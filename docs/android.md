@@ -8,7 +8,7 @@ The Android build: what it targets, how to build it, how to run it in an emulato
 |---|---|---|
 | Min SDK | 29 (Android 10) | NF-3 |
 | Target SDK | 36 (Android 16) | What Google Play requires for new apps and updates |
-| ABIs | arm64-v8a, x86_64 | Phones, and the emulator |
+| ABIs | arm64-v8a, and x86_64 in a debug build | Phones, and the emulator |
 | Orientation | Landscape, either way up | |
 | Package | `io.github.hrmasss.batteriesnotincluded` | Permanent once on the store |
 | Native libraries | Stored uncompressed, 16 KB page aligned | Play's page-size rule for apps targeting Android 15+ |
@@ -93,6 +93,32 @@ covered. What only phones can show is listed in [how to host](how-to-host.md).
 
 ## Size
 
-Godot 4.7.2's own engine library is about 71 MB on arm64, so a stock build cannot meet NF-4's
-67 MB install. A trimmed engine (a custom export template without the 3D and other unused
-modules) is the usual fix. Planned for R1; not done yet.
+NF-4 allows a 67 MB install.
+
+| Release APK, arm64 | Engine library | APK |
+|---|---|---|
+| Stock Godot 4.7.2 | 71 MB | about 94 MB |
+| `tools/build-engine.sh` | 36 MB | 59 MB |
+
+`tools/build-engine.sh` builds the same engine source with the modules the game uses and nothing else: no 3D,
+Vulkan, XR, video or web. It takes about 10 minutes on 4 cores and needs NDK 29.0.14206865.
+`tools/build-android.sh release` picks the result up from `ENGINE_DIR` and says which engine it used.
+A new module in the game (say a video, or a script needing full text shaping such as Arabic) has to be added to
+`KEEP` in that script.
+
+A release build is for phones only. For the emulator: `tools/build-engine.sh x86_64`, then
+`ABIS=x86_64 tools/build-android.sh release out.apk`.
+
+## Speed
+
+6 v 6 with bots, all six toys, 2027-01-01 (`"perf": true` in a `tools/shot/plans/` plan; `tools/sim/step_cost.gd`):
+
+| Map | Rules and 12 bots, per tick | Worst tick | Draw calls, worst | Video memory | Memory |
+|---|---|---|---|---|---|
+| Bedroom | 0.57 ms | 2.1 ms | 174 | 71 MB | 102 MB |
+| Kitchen | 0.56 ms | 2.1 ms | 173 | 54 MB | 90 MB |
+| Backyard | 0.67 ms | 3.1 ms | 142 | 60 MB | 96 MB |
+
+Measured on a desktop Xeon core. A frame has 16.7 ms, and a phone core may be four times slower, so the rules
+should fit. Frames per second, heat and touch delay are not in this table: the pictures were drawn in software,
+which says nothing about a phone's graphics chip.

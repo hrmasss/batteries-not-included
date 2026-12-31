@@ -119,7 +119,7 @@ that goes straight up, `sparks` adds sparks, and each row of `bits` throws `coun
 |---|---|
 | Choice | `SimToy.toy_type` and `toy_look`, picked in My toy and kept in `user://app.cfg` (US-41.1). The sim reads neither (US-41.3). `ToyCast.deal` gives the bots all six toys |
 | Rig | `ToyRig.of(toy, look)`: parts, pieces on the `actors` sheet, springs, sockets. `ToyRig.big` is the same on a sharper sheet, for menus |
-| Poses | Clips from `clips.json`: stand, crouch, rise, drop, a run loop that follows the distance covered (backwards when backing off), a flying loop with the legs trailing |
+| Poses | Clips from `clips.json`: stand, crouch (the head sits on the crouch hit area, T-18; a test holds every look to it), rise, drop, a run loop that follows the distance covered (backwards when backing off), a flying loop with the legs trailing |
 | Arms | Two-bone reach to the gun. Both hands hold every gun: the far one on its `support` point or, when that is out of reach, as far along as it gets. A second gun takes the far hand. `handless` floats the gun (US-11.5) |
 | Aim | The gun angle is the fighter's aim exactly, whatever the lean. Aimed up, the gun moves in front of the face to one side of it |
 | Lean | T-17, from the ruleset (US-03.4) |
