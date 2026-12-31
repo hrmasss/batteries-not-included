@@ -1,6 +1,6 @@
 class_name MainMenu
 extends Control
-## The main menu: Bootcamp, My toy, Lessons, Settings. On first launch it offers the lessons, never
+## The main menu: Bootcamp, Host and Join (nearby, no internet), My toy, Lessons, Settings. On first launch it offers the lessons, never
 ## forces them (US-35.4).
 
 var app: App
@@ -21,6 +21,7 @@ func _ready() -> void:
 	var start := Ui.button("Bootcamp", app.show_bootcamp, true, 220)
 	start.name = "Bootcamp"
 	col.add_child(start)
+	col.add_child(Ui.row([Ui.button("Host game", app.host_game, false, 106), Ui.button("Join game", app.show_join, false, 106)]))
 	var lessons := Ui.button("Lessons", app.show_lessons, false, 106)
 	lessons.name = "Lessons"
 	col.add_child(Ui.row([Ui.button("My toy", app.show_toy_picker, false, 106), lessons]))

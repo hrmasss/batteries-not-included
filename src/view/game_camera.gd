@@ -28,6 +28,9 @@ func area_zoom() -> float:
 
 ## One view frame: follow the toy body drawn at `target`. `dt` defaults to the frame time.
 func follow(target: Vector2, dt: float = -1.0) -> void:
+	if not is_current():
+		# Seen on Android: after a menu's camera was freed the engine was left with none.
+		make_current()
 	rig.step(dt if dt >= 0.0 else get_process_delta_time())
 	var vp := get_viewport_rect().size
 	var z := area_zoom()

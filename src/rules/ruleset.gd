@@ -186,6 +186,8 @@ var lag_limit: float
 var near_range: float
 var far_range: float
 var far_interval: float
+var idle_warn: float
+var idle_remove: float
 
 
 func copy() -> Ruleset:

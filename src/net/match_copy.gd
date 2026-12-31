@@ -60,6 +60,8 @@ var last_fix: float = 0.0
 var biggest_ease: float = 0.0
 var fixes: int = 0
 var starved_ticks: int = 0
+## Holds what the host says about its own toy against the rules.
+var watch: HostWatch
 
 var _ghost_sim: MatchSim
 var _ghost: Fighter
@@ -517,6 +519,8 @@ func on_snapshot(b: StreamPeerBuffer) -> void:
 		if not list.is_empty() and list.back().tick >= at:
 			continue
 		list.append(s)
+		if watch != null:
+			watch.on_sample(s)
 		if list.size() > SAMPLES:
 			list.pop_front()
 
@@ -537,6 +541,8 @@ func _is_mine(e: Dictionary) -> bool:
 
 func _take_event(e: Dictionary) -> void:
 	_log.append(e)
+	if watch != null:
+		watch.on_event(e)
 	_score(scores, e)
 	if e.type == &"pop":
 		NetCodec.count_fighters(combat, scores)

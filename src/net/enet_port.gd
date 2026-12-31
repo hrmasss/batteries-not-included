@@ -14,6 +14,8 @@ var _links: Dictionary = {}
 ## Opens the first free port from `from` for up to `players` phones. Null when none is free.
 static func open(from: int = NetProtocol.PORT, tries: int = NetProtocol.PORT_TRIES, players: int = 24) -> EnetPort:
 	for k in maxi(tries, 1):
+		if from > 0 and not _is_free(from + k):
+			continue
 		var e := ENetConnection.new()
 		if e.create_host_bound("*", from + k if from > 0 else 0, players, NetProtocol.CHANNELS) == OK:
 			var p := EnetPort.new()
@@ -21,6 +23,13 @@ static func open(from: int = NetProtocol.PORT, tries: int = NetProtocol.PORT_TRI
 			p.port = e.get_local_port()
 			return p
 	return null
+
+
+static func _is_free(udp_port: int) -> bool:
+	var probe := PacketPeerUDP.new()
+	var free := probe.bind(udp_port) == OK
+	probe.close()
+	return free
 
 
 ## Starts connecting to a host. Null when the address makes no sense.

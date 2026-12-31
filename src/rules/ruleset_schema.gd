@@ -177,6 +177,8 @@ const FIELDS: Array[Dictionary] = [
 	{"group": "network", "key": "near_range", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 100000.0, "unit": "u", "what": "Toys within this distance of the player are sent at the full rate"},
 	{"group": "network", "key": "far_range", "tid": "T-93", "type": FLOAT, "min": 1.0, "max": 100000.0, "unit": "u", "what": "Toys at this distance and beyond are sent at the slowest rate"},
 	{"group": "network", "key": "far_interval", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 10.0, "unit": "s", "what": "The slowest rate: one update per this long"},
+	{"group": "network", "key": "idle_warn", "tid": "T-94", "type": FLOAT, "min": 1.0, "max": 100000.0, "unit": "s", "what": "A player who touches nothing this long is warned"},
+	{"group": "network", "key": "idle_remove", "tid": "T-94", "type": FLOAT, "min": 2.0, "max": 100000.0, "unit": "s", "what": "And after this long leaves the match"},
 ]
 
 

@@ -13,8 +13,9 @@ var pid: int = 0
 ## The player's own id for this session, to know them again after a drop or a move of host.
 var uid: String = ""
 var name: String = ""
-var toy_type: StringName = &"plastic_soldier"
-var look: String = ""
+var toy_type: StringName = &"soldier"
+var look: StringName = &"base"
+var zoom_mode: Fighter.ZoomMode = Fighter.ZoomMode.values()[0]
 var team: int = 1
 ## Runs the match server in this player's app.
 var host: bool = false
@@ -33,6 +34,12 @@ var acked_event: int = 0
 ## Tick each toy was last sent to this player at (T-93).
 var sent_at: Dictionary = {}
 var view_lag: float = 0.0
+## Ticks since this player last moved, aimed or pressed anything (T-94).
+var still: int = 0
+## Whether others can connect to this phone, so it can host next: known once a call got through.
+var reachable: bool = false
+var probe: NetLink
+var probe_wait: float = 0.0
 ## Inputs thrown away because they came faster than the clock, for the match log.
 var skipped: int = 0
 
@@ -63,6 +70,7 @@ func reset_inputs() -> void:
 	_low_now = 99
 	_low_ticks = 0
 	acked_event = 0
+	still = 0
 	sent_at.clear()
 	ready = false
 
@@ -120,6 +128,7 @@ func next_input(match_tick: int, lag_limit: int) -> InputIntent:
 		_inputs.erase(_next)
 		view_lag = clampf(match_tick + 1 - float(_views[_next]), 0.0, lag_limit)
 		_views.erase(_next)
+		still = 0 if i.move != _last.move or i.aim != _last.aim or i.fire != _last.fire or i.buttons != _last.buttons else still + 1
 		_last = i
 		_alone = 0
 	else:
@@ -153,8 +162,18 @@ func depth() -> int:
 	return clampi(mini(_low, _low_now), -100, 100)
 
 
+static func to_zoom_mode(v: Variant) -> Fighter.ZoomMode:
+	return clampi(int(v), 0, Fighter.ZoomMode.size() - 1) as Fighter.ZoomMode
+
+
+## Puts this player's looks and settings on their toy.
+func dress(f: Fighter) -> void:
+	f.toy.toy_look = look
+	f.zoom_mode = zoom_mode
+
+
 func to_dict() -> Dictionary:
-	return {"pid": pid, "uid": uid, "name": name, "toy": String(toy_type), "look": look, "team": team, "host": host,
+	return {"pid": pid, "uid": uid, "name": name, "toy": String(toy_type), "look": String(look), "zoom": int(zoom_mode), "team": team, "host": host,
 		"address": address, "port": standby_port, "order": order, "toy_id": toy_id, "here": link != null, "ping": roundi(ping)}
 
 
@@ -163,8 +182,9 @@ static func from_dict(d: Dictionary) -> LanSeat:
 	s.pid = int(d.get("pid", 0))
 	s.uid = str(d.get("uid", ""))
 	s.name = str(d.get("name", ""))
-	s.toy_type = StringName(str(d.get("toy", "plastic_soldier")))
-	s.look = str(d.get("look", ""))
+	s.toy_type = StringName(str(d.get("toy", "soldier")))
+	s.look = StringName(str(d.get("look", "base")))
+	s.zoom_mode = to_zoom_mode(d.get("zoom", 0))
 	s.team = int(d.get("team", 1))
 	s.address = str(d.get("address", ""))
 	s.standby_port = int(d.get("port", 0))
