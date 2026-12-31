@@ -6,7 +6,8 @@ Godot checks need Godot 4.7 and `xvfb-run`.
 
 ```sh
 # regenerate every asset
-python3 art/src/weapons.py && python3 art/src/fx.py && python3 art/src/bedroom.py && python3 art/src/pickups.py
+python3 art/src/bedroom.py
+uv run --no-project --python 3.12 --with skia-python --with numpy --with pillow python art/weapons/ship.py
 
 # checks: Godot-safe SVG features, json cross-references, Godot raster vs librsvg per file
 python3 art/tools/check.py
@@ -16,6 +17,7 @@ python3 art/tools/check.py
 |---|---|
 | `lib/bni_svg.py` | The drawing kit: smooth shapes, gradients, and `molded()`, the shading every playable thing shares (rim light, shadow band, lit body, gloss, one outline weight) |
 | `src/` | One generator per asset family |
+| `weapons/` | Guns, throwables, pickups and effects, drawn with `cast/ink.py`. `kit.py` holds the shared parts, `look.py` draws props while you work, `ship.py` writes the game's files |
 | `tools/check.py` | The asset checks |
 | `cast/` | The six toys, drawn with Python and Skia, and `ship.py`, which writes `assets/toys/` ([how](../docs/art-in-game.md#toys-and-looks)) |
 | `previews/` | Contact sheets of the first kit |

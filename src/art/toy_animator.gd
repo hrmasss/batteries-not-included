@@ -58,7 +58,7 @@ const HOLD := Vector2(46, 12)
 const HOLD_OFF := Vector2(84, -10)
 const HOLD_MIN := 12.0
 ## How far ahead of the face the gun moves when aimed straight up.
-const BESIDE := 30.0
+const BESIDE := 58.0
 ## Where the second hand goes on a gun with no fore grip: under the first.
 const CUP := Vector2(9, 5)
 const PUNCH := Vector2(70, -4)
@@ -313,7 +313,7 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 		if not handless and off == null:
 			hold.x = clampf(_far_limit() - to_support.x, HOLD_MIN, HOLD.x)
 		# Aiming up, the gun goes up beside the face, not over it.
-		var lift := clampf(-_aim_deg / 80.0, 0.0, 1.0) if not handless else 0.0
+		var lift := smoothstep(8.0, 62.0, -_aim_deg) if not handless else 0.0
 		hold.x *= 1.0 - 0.3 * lift
 		var shake := deg_to_rad(gun_deg)
 		var grip := chest + Vector2(BESIDE * lift, 0.0) + (hold + Vector2(sin(_time * 2.4) * 0.8 - 15.0 * _recoil + 20.0 * punch, sin(_time * 2.1) * 0.8)).rotated(shake)
