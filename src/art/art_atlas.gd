@@ -55,7 +55,7 @@ static func set_density_for_screen(screen_height: float) -> void:
 
 
 ## The sheet for `key`, built from `files` on first use: piece name -> res:// path of an SVG, or
-## [path of a .webp, its size in author px].
+## [path of a .webp, its size in author px, and if it can do with less than full density, how much].
 ## `scale` multiplies the density, for art that may be softer (a muted backdrop).
 static func sheet(sheet_key: String, files: Dictionary, scale: float = 1.0, grows: bool = false) -> ArtAtlas:
 	if _sheets.has(sheet_key):
@@ -104,9 +104,9 @@ func _build(files: Dictionary) -> void:
 	build_ms = Time.get_ticks_msec() - t0
 
 
-## A piece's image at `texels` per u, from an SVG's path or a [.webp path, author size], or null.
+## A piece's image at `texels` per u, from an SVG's path or a [.webp path, author size, detail], or null.
 static func raster(source: Variant, texels: float) -> Image:
-	return raster_picture(source[0], source[1], texels) if source is Array else raster_svg(source, texels)
+	return raster_picture(source[0], source[1], texels * (source[2] if source.size() > 2 else 1.0)) if source is Array else raster_svg(source, texels)
 
 
 ## A .webp prop at `texels` per u. `size` is its size in author px, from its json.

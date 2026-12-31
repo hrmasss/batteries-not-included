@@ -94,21 +94,25 @@ def check_json():
             fail(f"fx.json: {n} file missing")
             continue
         inside(e["origin"], sizes[f], name=f"fx.json {n} origin")
-    # kit
-    kit = json.load(open(os.path.join(ASSETS, "maps", "bedroom", "kit.json")))["pieces"]
-    for n, e in kit.items():
-        f = os.path.join(ASSETS, "maps", "bedroom", e["file"])
-        if f not in sizes:
-            fail(f"kit.json: {n} file missing")
-            continue
-        inside(e["origin"], sizes[f], name=f"kit.json {n} origin")
-        for i, c in enumerate(e["collision"]):
-            if c["type"] not in ("solid", "platform"):
-                fail(f"kit.json {n}: shape {i} type {c['type']}")
-            if len(c["poly"]) < 3:
-                fail(f"kit.json {n}: shape {i} has under 3 points")
-            for pt in c["poly"]:
-                inside(pt, sizes[f], slack=40, name=f"kit.json {n} shape {i}")
+    # map kits
+    for path in sorted(glob.glob(os.path.join(ASSETS, "maps", "*", "kit.json"))):
+        folder, kit = os.path.dirname(path), json.load(open(path))
+        name = os.path.basename(folder)
+        if kit["memory_mb"]["total"] > 27:
+            fail(f"{name}: {kit['memory_mb']['total']} MB of texture, over 27")
+        for n, e in kit["pieces"].items():
+            if not os.path.exists(os.path.join(folder, e["file"])):
+                fail(f"{name}/kit.json: {n} file missing")
+            solid = e["kind"] in ("prop", "tile")
+            if solid != bool(e["collision"]):
+                fail(f"{name}/kit.json: {n} is a {e['kind']} with {len(e['collision'])} solid shapes")
+            for i, c in enumerate(e["collision"]):
+                if c["type"] not in ("solid", "platform"):
+                    fail(f"{name}/kit.json {n}: shape {i} type {c['type']}")
+                if len(c["poly"]) < 3:
+                    fail(f"{name}/kit.json {n}: shape {i} has under 3 points")
+                for pt in c["poly"]:
+                    inside(pt, e["size"], name=f"{name}/kit.json {n} shape {i}")
     # pickups
     pk_path = os.path.join(ASSETS, "pickups", "pickups.json")
     pickups = json.load(open(pk_path))["pickups"] if os.path.exists(pk_path) else {}
@@ -124,8 +128,6 @@ def check_json():
         referenced.add(os.path.join(ASSETS, "weapons", w["file"]))
     for e in fx.values():
         referenced.add(os.path.join(ASSETS, "fx", e["file"]))
-    for e in kit.values():
-        referenced.add(os.path.join(ASSETS, "maps", "bedroom", e["file"]))
     for e in pickups.values():
         referenced.add(os.path.join(ASSETS, "pickups", e["file"]))
     for p in sizes:

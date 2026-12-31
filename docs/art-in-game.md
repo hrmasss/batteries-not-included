@@ -10,7 +10,7 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 |---|---|
 | Source | `assets/**/*.svg` and `*.webp`, imported as **keep**: they ship as they are, Godot makes no texture of its own |
 | Raster | On first use, `ArtAtlas` rasters each SVG with Godot's ThorVG, or resizes each picture, at `texels_per_u` (2 to 4, picked from the screen height: 3 on a 1080 px phone) |
-| Pack | One sheet per family: `actors` (the toys in the match, weapons, effects, pickups), `bedroom` (props) and `bedroom_back` (backdrop, at 0.75 density). Edges are extruded into the gaps, then mipmaps |
+| Pack | One sheet per family: `actors` (the toys in the match, weapons, effects, pickups), and two per map kit, such as `bedroom` (things to stand on) and `bedroom_back` (backdrop and light, at half density). Edges are extruded into the gaps, then mipmaps |
 | Draw | Callers draw pieces in author px (8 per u) with `ArtAtlas.draw()`; a toy, its gun and its flash share one texture, so they batch |
 
 Measured on hapl-aux: actors sheet 2048 x 692 in about 300 ms, bedroom sheet 2572 x 2680 in about
