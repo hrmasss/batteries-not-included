@@ -130,3 +130,9 @@ func _rows_fit(under: Node) -> void:
 		var room := row._value.custom_minimum_size.x - 8.0
 		for t in row.texts:
 			assert_lte(HudStyle.text_width(t, Ui.FONT_SMALL + 1), room, "%s: '%s'" % [row.name, t])
+
+
+func test_us20_1_every_bot_name_fits_the_results() -> void:
+	var room := 173.0 - ScoreTable.NAME_AT - 13.0
+	for who in BotNames.NAMES:
+		assert_lte(HudStyle.text_width(who, ScoreTable.name_size(who, room)), room, who)

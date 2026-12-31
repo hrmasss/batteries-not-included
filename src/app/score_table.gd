@@ -100,11 +100,12 @@ func _draw_row(r: Scoreboard.Row, i: int) -> void:
 	var x := NAME_AT
 	if r.team > 0:
 		TeamPalette.draw_shape(self, r.team - 1, Vector2(x + 5.0, mid - 1.0), 4.5)
-		x += 14.0
-	_plain(r.name, Vector2(x, mid + 4.0), 14, (182.0 if not brief else 160.0) - x)
+		x += 13.0
+	var room := (192.0 if not brief else 173.0) - x
+	_plain(r.name, Vector2(x, mid + 4.0), name_size(r.name, room), room)
 	if brief:
-		UiSkin.frame(item, "frame/slot", Rect2(size.x - 50.0, y + 5.0, 42.0, h - 10.0))
-		_centred(str(r.kills), size.x - 29.0, mid + 5.0, 15, HudStyle.AMMO if mine else HudStyle.TEXT)
+		UiSkin.frame(item, "frame/slot", Rect2(size.x - 41.0, y + 5.0, 34.0, h - 10.0))
+		_centred(str(r.kills), size.x - 24.0, mid + 5.0, 15, HudStyle.AMMO if mine else HudStyle.TEXT)
 		return
 	UiSkin.frame(item, "frame/slot", Rect2(COLUMNS[0][1] - 20.0, y + 3.0, 40.0, h - 7.0))
 	_centred(str(r.kills), COLUMNS[0][1], mid + 4.0, 14, HudStyle.AMMO if mine else HudStyle.TEXT)
@@ -112,6 +113,14 @@ func _draw_row(r: Scoreboard.Row, i: int) -> void:
 	for k in values.size():
 		var words := str(values[k])
 		_plain(words, Vector2(COLUMNS[k + 1][1] - HudStyle.text_width(words, 14) * 0.5, mid + 4.0), 14)
+
+
+## The biggest letters, 14 at most and 13 at least, that show the whole name in `room`.
+static func name_size(who: String, room: float) -> int:
+	var s := 14
+	while s > 13 and HudStyle.text_width(who, s) > room:
+		s -= 1
+	return s
 
 
 ## Dark words on a tile, with no ink edge.

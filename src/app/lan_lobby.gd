@@ -19,6 +19,7 @@ var _menu: Control
 var _said: PackedStringArray = []
 var _left: float = 0.0
 var _built: Array = []
+var _panels: int = 2
 
 
 func _init(owner_app: App) -> void:
@@ -82,7 +83,7 @@ func refresh() -> void:
 	_left = float(lobby.get("countdown", 0.0)) if client.phase() == LanServer.Phase.COUNTDOWN else 0.0
 	# Built again only when something on it changed, so a finger on a button keeps it.
 	var now := [mine, client.phase(), lobby.get("cancel", false), int(cfg.mode), cfg.teams,
-		lobby.get("players", []).map(func(p: Dictionary) -> Array: return [p.pid, p.name, p.team, p.toy, p.host, _bars(p)])]
+		lobby.get("players", []).map(func(p: Dictionary) -> Array: return [p.pid, p.name, p.team, p.toy, p.get("look", ""), p.host, p.get("here", true), bars(p)])]
 	if now == _built:
 		return
 	_built = now
@@ -116,6 +117,7 @@ func _fill_teams(cfg: MatchConfig, mine: bool) -> void:
 		_teams.remove_child(c)
 		c.queue_free()
 	var players: Array = client.lobby.get("players", [])
+	_panels = cfg.teams if cfg.is_teams() else 2
 	if not cfg.is_teams():
 		# Everyone for themselves: one panel, two columns when it gets long.
 		_teams.add_child(_team_panel(Say.line("mode.ffa"), Ui.TEXT, players.slice(0, 6), mine))
@@ -128,7 +130,9 @@ func _fill_teams(cfg: MatchConfig, mine: bool) -> void:
 
 func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Control:
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(146, 0)
+	# As wide as the screen allows: up to four side by side.
+	panel.custom_minimum_size = Vector2(146 if _panels > 3 else 190, 0)
+	panel.add_theme_stylebox_override("panel", UiSkin.box("panel", Vector4(9, 8, 9, 8)))
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 0)
 	panel.add_child(col)
@@ -136,17 +140,29 @@ func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Con
 	for p: Dictionary in players:
 		var row := HBoxContainer.new()
 		row.custom_minimum_size = Vector2(0, 20)
+		row.add_theme_constant_override("separation", 3)
+		var face := ToyPreview.new(app.rules, true, 0.0)
+		face.name = "Face"
+		face.custom_minimum_size = Vector2(22, 20)
+		row.add_child(face)
+		face.show_toy(StringName(p.get("toy", "soldier")), StringName(p.get("look", "base")))
 		var who := Ui.label(str(p.name), Ui.FONT_SMALL, Ui.ACCENT if p.pid == client.pid else Ui.TEXT, HORIZONTAL_ALIGNMENT_LEFT)
 		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		who.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		who.clip_text = true
 		row.add_child(who)
-		row.add_child(Ui.label(Say.line("lobby.host") if p.host else _bars(p), Ui.FONT_SMALL, Ui.TEXT_DIM))
+		if p.host:
+			row.add_child(Ui.label(Say.line("lobby.host"), Ui.FONT_SMALL, Ui.TEXT_DIM))
+		elif not bool(p.get("here", true)):
+			row.add_child(Ui.label(Say.line("lobby.away"), Ui.FONT_SMALL, Ui.TEXT_DIM))
+		else:
+			row.add_child(_signal(bars(p)))
 		if mine and not p.host:
 			var x := Button.new()
 			x.name = "Remove"
 			x.text = "×"
 			x.tooltip_text = Say.line("lobby.remove_who", {"who": str(p.name)})
-			x.custom_minimum_size = Vector2(26, 18)
+			x.custom_minimum_size = Vector2(22, 18)
 			for state in ["normal", "hover", "pressed"]:
 				var slab := Ui.box(Ui.PANEL_LIGHT)
 				slab.set_content_margin_all(1)
@@ -159,12 +175,24 @@ func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Con
 	return panel
 
 
-## How good a player's connection is, in words that fit a corner.
-static func _bars(p: Dictionary) -> String:
-	if not bool(p.get("here", true)):
-		return Say.line("lobby.away")
+## How good a player's connection is, out of three.
+static func bars(p: Dictionary) -> int:
 	var ms := int(p.get("ping", 0))
-	return "" if ms < 80 else Say.line("lobby.slow") if ms < 200 else Say.line("lobby.very_slow")
+	return 3 if ms < 80 else 2 if ms < 200 else 1
+
+
+## Three bars, as a phone shows its own signal; the missing ones stay as shadows.
+func _signal(good: int) -> Control:
+	var c := Control.new()
+	c.name = "Signal"
+	c.custom_minimum_size = Vector2(17, 20)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		var color: Color = [Ui.TEXT_DIM, Ui.ACCENT, Ui.ACCENT, Ui.GOOD][good]
+		for k in 3:
+			var h := 5.0 + 4.0 * k
+			c.draw_rect(Rect2(2.0 + k * 5.0, 16.5 - h, 3.6, h), color if k < good else Color(1, 1, 1, 0.16)))
+	return c
 
 
 func _fill_buttons(cfg: MatchConfig, mine: bool) -> void:

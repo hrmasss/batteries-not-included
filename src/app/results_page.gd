@@ -161,6 +161,8 @@ func _card() -> Control:
 	card.add_child(col)
 	var won := Ui.ink(line, Ui.FONT)
 	won.name = "Winner"
+	if result.winner_team > 0:
+		won.add_theme_color_override("font_color", Ui.team_color(result.winner_team).darkened(0.35))
 	won.clip_text = true
 	col.add_child(won)
 	var mine := Ui.row([Ui.ink(Say.line("results.my_kills"), Ui.FONT_SMALL)])
