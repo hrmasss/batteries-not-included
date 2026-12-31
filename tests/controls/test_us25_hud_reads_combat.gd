@@ -131,3 +131,16 @@ func test_us08_2_two_guns_show_both_magazines() -> void:
 	me.held = 0
 	_read()
 	assert_eq(state.off_magazine, me.weapons[1].mag)
+
+
+func test_us15_3_a_feed_line_names_and_pictures_what_did_it() -> void:
+	make()
+	var me := add(400)
+	var you := add(700)
+	_hud(me)
+	combat.hurt(you, 1000.0, me.id(), &"uzi", CombatSim.Hurt.BULLET)
+	_read()
+	assert_eq(state.feed[0].killer, "Sarge")
+	assert_string_contains(state.feed[0].weapon, weapon(&"uzi").display_name)
+	for id: StringName in Array(rules.weapons.ids()) + [&"frag"]:
+		assert_true(ArtLibrary.actors().has(Hud.feed_picture(id)), "%s has a picture" % id)

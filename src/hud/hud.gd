@@ -9,6 +9,8 @@ extends Control
 ## at the bottom between the two inner buttons. No letter is smaller than 13 units, which is 2.2 mm
 ## on a 5-inch phone. Pictures come from the screens' sheet (`UiSkin`) and the match's own art.
 
+## Room for the weapon between two names in the kill feed.
+const FEED_PICTURE := 38.0
 const HIT_LIFE := 1.0
 ## Below this share a meter flashes.
 const LOW := 0.3
@@ -233,15 +235,23 @@ func _draw_feed() -> void:
 		var left := HudStyle.text_width(l.killer, font_size) if not l.suicide else 0.0
 		var right := HudStyle.text_width(l.victim, font_size)
 		var teams := 12.0 if l.victim_team >= 0 else 0.0
-		var total := left + right + 24.0 + teams * (1.0 if l.suicide else 2.0)
+		var total := left + right + FEED_PICTURE + teams * (1.0 if l.suicide else 2.0)
 		var x := r.end.x - total - 7.0
 		UiSkin.frame(get_canvas_item(), "frame/slot", Rect2(x - 7.0, y, total + 14.0, 19.0), Color(1, 1, 1, 0.82 * a))
 		if not l.suicide:
 			x = _name(l.killer, l.killer_team, x, y, font_size, a)
-		# A burst between the two names: a toy popped.
-		UiSkin.put(self, "icon/burst", Vector2(x + 12.0, y + 9.0), 25.0, Color(1, 1, 1, a))
-		_name(l.victim, l.victim_team, x + 24.0, y, font_size, a)
+		# What did it between the two names, on a burst: a toy popped (US-15.3).
+		var mid := Vector2(x + FEED_PICTURE * 0.5, y + 9.0)
+		var tint := Color(1, 1, 1, a)
+		UiSkin.put(self, "icon/burst", mid, 25.0, Color(1, 1, 1, a * 0.75))
+		if not UiSkin.prop(self, feed_picture(l.weapon_id), Rect2(mid - Vector2(17.0, 9.5), Vector2(34.0, 19.0)), tint) and l.weapon_id == CombatSim.BARE_HANDS:
+			UiSkin.put(self, "icon/melee", mid, 20.0, tint)
+		_name(l.victim, l.victim_team, x + FEED_PICTURE, y, font_size, a)
 		y += 20.0
+
+
+static func feed_picture(id: StringName) -> StringName:
+	return grenade_art(id) if WeaponTable.GRENADES.has(id) else ArtLibrary.weapon_piece(id)
 
 
 func _name(who: String, team: int, x: float, y: float, font_size: int, a: float) -> float:
