@@ -203,6 +203,19 @@ func test_us22_5_grenade_and_melee_end_protection_too() -> void:
 	assert_false(me.is_protected(), "a swing")
 
 
+# US-22.1: far from everyone on the whole is not enough. The sum of distances likes the far right
+# point best, but one enemy stands on it.
+func test_us22_1_never_beside_an_enemy_while_a_clear_point_is_free() -> void:
+	make(Array(), Callable(), _map_with_points([], [[Vector2(1900, FLOOR), -1], [Vector2(3600, FLOOR), -1]]))
+	for x: float in [100.0, 200.0, 300.0, 400.0, 3560.0]:
+		add(x, 2)
+	for k in 10:
+		combat.time += rules.spawn_reuse_block + 1.0
+		var f := Fighter.new()
+		f.team = 1
+		assert_eq(combat.choose_spawn(f).position.x, 1900.0)
+
+
 # US-22.6: team spawns use the team's group.
 func test_us22_6_team_spawns() -> void:
 	make(Array(), Callable(), _map_with_points([], [[Vector2(500, FLOOR), 2], [Vector2(3500, FLOOR), 3], [Vector2(2000, FLOOR), -1]]))

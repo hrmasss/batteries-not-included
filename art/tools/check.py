@@ -70,35 +70,14 @@ def check_json():
     for p in svg_files():
         root = ET.parse(p).getroot()
         sizes[p] = (float(root.get("width")), float(root.get("height")))
-    # rig
-    sd = os.path.join(ASSETS, "toys", "soldier")
-    rig = json.load(open(os.path.join(sd, "rig.json")))
-    names = {p["name"] for p in rig["parts"]} | {"root"}
-    zs = [p["z"] for p in rig["parts"]]
-    if len(zs) != len(set(zs)):
-        fail("rig.json: draw orders repeat")
-    for p in rig["parts"]:
-        f = os.path.join(sd, p["file"])
-        if f not in sizes:
-            fail(f"rig.json: {p['name']} file {p['file']} missing")
-            continue
-        if p["parent"] not in names:
-            fail(f"rig.json: {p['name']} parent {p['parent']} unknown")
-        inside(p["pivot"], sizes[f], name=f"rig.json {p['name']} pivot")
-    for k, f in list(rig["faces"].items()) + list(rig["team"]["baked"].items()) + list(rig["team"].get("pattern_files", {}).items()):
-        if os.path.join(sd, f) not in sizes:
-            fail(f"rig.json: {k} file {f} missing")
-    poses = json.load(open(os.path.join(sd, "poses.json")))
+    # the toys have their own checks: art/cast/ship.py and tests/art/test_toy_looks.gd
     weapons = json.load(open(os.path.join(ASSETS, "weapons", "weapons.json")))["weapons"]
-    for pn, pose in poses.items():
-        if pn.startswith("_"):
-            continue
-        for part in pose.get("rot", {}):
-            if part not in names:
-                fail(f"poses.json {pn}: unknown part {part}")
-        if pose.get("weapon") and pose["weapon"] not in weapons:
-            fail(f"poses.json {pn}: unknown weapon {pose['weapon']}")
-    # weapons
+    # weapons, effects and pickups ship as pictures: their size is in the json
+    for folder in ("weapons", "fx", "pickups"):
+        for e in json.load(open(os.path.join(ASSETS, folder, folder + ".json")))[folder].values():
+            f = os.path.join(ASSETS, folder, e["file"])
+            if os.path.exists(f):
+                sizes[f] = tuple(e["size"])
     for wn, w in weapons.items():
         f = os.path.join(ASSETS, "weapons", w["file"])
         if f not in sizes:
@@ -115,21 +94,25 @@ def check_json():
             fail(f"fx.json: {n} file missing")
             continue
         inside(e["origin"], sizes[f], name=f"fx.json {n} origin")
-    # kit
-    kit = json.load(open(os.path.join(ASSETS, "maps", "bedroom", "kit.json")))["pieces"]
-    for n, e in kit.items():
-        f = os.path.join(ASSETS, "maps", "bedroom", e["file"])
-        if f not in sizes:
-            fail(f"kit.json: {n} file missing")
-            continue
-        inside(e["origin"], sizes[f], name=f"kit.json {n} origin")
-        for i, c in enumerate(e["collision"]):
-            if c["type"] not in ("solid", "platform"):
-                fail(f"kit.json {n}: shape {i} type {c['type']}")
-            if len(c["poly"]) < 3:
-                fail(f"kit.json {n}: shape {i} has under 3 points")
-            for pt in c["poly"]:
-                inside(pt, sizes[f], slack=40, name=f"kit.json {n} shape {i}")
+    # map kits
+    for path in sorted(glob.glob(os.path.join(ASSETS, "maps", "*", "kit.json"))):
+        folder, kit = os.path.dirname(path), json.load(open(path))
+        name = os.path.basename(folder)
+        if kit["memory_mb"]["total"] > 27:
+            fail(f"{name}: {kit['memory_mb']['total']} MB of texture, over 27")
+        for n, e in kit["pieces"].items():
+            if not os.path.exists(os.path.join(folder, e["file"])):
+                fail(f"{name}/kit.json: {n} file missing")
+            solid = e["kind"] in ("prop", "tile")
+            if solid != bool(e["collision"]):
+                fail(f"{name}/kit.json: {n} is a {e['kind']} with {len(e['collision'])} solid shapes")
+            for i, c in enumerate(e["collision"]):
+                if c["type"] not in ("solid", "platform"):
+                    fail(f"{name}/kit.json {n}: shape {i} type {c['type']}")
+                if len(c["poly"]) < 3:
+                    fail(f"{name}/kit.json {n}: shape {i} has under 3 points")
+                for pt in c["poly"]:
+                    inside(pt, e["size"], name=f"{name}/kit.json {n} shape {i}")
     # pickups
     pk_path = os.path.join(ASSETS, "pickups", "pickups.json")
     pickups = json.load(open(pk_path))["pickups"] if os.path.exists(pk_path) else {}
@@ -141,16 +124,10 @@ def check_json():
         inside(e["origin"], sizes[f], name=f"pickups.json {n} origin")
     # every svg is referenced by some json
     referenced = set()
-    for p in rig["parts"]:
-        referenced.add(os.path.join(sd, p["file"]))
-    for f in list(rig["faces"].values()) + list(rig["team"]["baked"].values()) + list(rig["team"].get("pattern_files", {}).values()):
-        referenced.add(os.path.join(sd, f))
     for w in weapons.values():
         referenced.add(os.path.join(ASSETS, "weapons", w["file"]))
     for e in fx.values():
         referenced.add(os.path.join(ASSETS, "fx", e["file"]))
-    for e in kit.values():
-        referenced.add(os.path.join(ASSETS, "maps", "bedroom", e["file"]))
     for e in pickups.values():
         referenced.add(os.path.join(ASSETS, "pickups", e["file"]))
     for p in sizes:

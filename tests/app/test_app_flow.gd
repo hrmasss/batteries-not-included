@@ -43,8 +43,11 @@ func test_us35_4_first_launch_offers_lessons_never_forces() -> void:
 
 func test_us19_1_bootcamp_offers_the_host_choices() -> void:
 	await _press("Bootcamp")
-	for row in ["Mode", "Teams", "Map", "Bots", "Botskill", "Matchtime", "Killlimit", "Pickups"]:
+	for row in ["Mode", "Teams", "Bots", "Botskill", "Matchtime", "Killlimit", "Pickups"]:
 		assert_true(app._screen.find_child(row, true, false) is ChoiceRow, "%s choice" % row)
+	assert_eq((app._screen.find_child("map", true, false) as MapPicker).choices().size(), 3, "three maps, by picture")
+	await _press("MapKitchen")
+	assert_eq((app._screen as BootcampSetup).cfg.map_path, "res://maps/kitchen/kitchen.tscn")
 	var bots := app._screen.find_child("Bots", true, false) as ChoiceRow
 	assert_eq(bots.values.front(), 1, "US-36.1 from 1 bot")
 	assert_eq(bots.values.back(), int(app.rules.players_max) - 1, "to 11 bots")
@@ -65,7 +68,12 @@ func test_us20_3_to_5_results_then_rematch_in_one_tap() -> void:
 	await wait_process_frames(2)
 	var results := m.find_child("Results", true, false)
 	assert_not_null(results, "results show")
-	assert_not_null(results.find_child("ScoreTable", true, false), "with the full scoreboard")
+	assert_not_null(results.find_child("ScoreTable", true, false), "with the scoreboard")
+	assert_not_null(results.find_child("Winner", true, false), "the winner")
+	assert_not_null(results.find_child("Best", true, false), "and the best player")
+	assert_false((results.find_child("AllNumbers", true, false) as Control).visible)
+	await _press("OpenRankings")
+	assert_true((results.find_child("AllNumbers", true, false) as Control).visible, "every number is one tap away")
 	var seats := m.runner.scores.order.map(func(id: int) -> int: return m.runner.scores.row(id).team)
 	var before := m.cfg.to_dict()
 	await _press("Rematch")
@@ -117,6 +125,49 @@ func test_ui_wears_the_hud_look() -> void:
 	# Menus and HUD share one look (HudStyle): ink rims, cream text, the ammo yellow.
 	assert_eq(Ui.TEXT, HudStyle.TEXT)
 	assert_eq(Ui.ACCENT, HudStyle.AMMO)
-	var box := Ui.theme().get_stylebox("normal", "Button") as StyleBoxFlat
-	assert_eq(box.border_color, HudStyle.INK)
-	assert_gt(box.border_width_top, 0)
+	assert_true(Ui.theme().get_stylebox("normal", "Button") is SkinBox, "drawn from the screens' sheet")
+	assert_true(Ui.theme().get_stylebox("panel", "PanelContainer") is SkinBox)
+	assert_true(UiSkin.has("frame/meter"), "and the HUD's plates come from the same one")
+
+
+func test_us41_1_toy_look_and_name_are_picked_and_remembered() -> void:
+	await _press("MyToy")
+	assert_true(app._screen is ToyPicker, "the picker opens from the menu")
+	for t in ToyCast.toys():
+		assert_not_null(app._screen.find_child(String(t).to_pascal_case(), true, false), "%s can be picked" % t)
+	await _press("Robot")
+	var looks := app._screen.find_child("Look", true, false) as ChoiceRow
+	assert_eq(looks.values, ToyCast.looks(&"robot"), "every look of the toy is offered")
+	var edit := app._screen.find_child("PlayerName", true, false) as LineEdit
+	edit.text = "  Tin\tCan  "
+	edit.text_changed.emit(edit.text)
+	var kept := AppSettings.load_or_default(SETTINGS)
+	assert_eq(kept.toy, &"robot")
+	assert_eq(kept.toy_look, looks.value())
+	assert_eq(kept.player_name, "TinCan")
+	await _press("Done")
+	assert_true(app._screen is MainMenu)
+	var cfg := app.config.copy()
+	cfg.bots = 11
+	app.start_match(cfg)
+	await wait_process_frames(2)
+	var screen := app._screen as MatchScreen
+	assert_eq(screen.view.player.toy_type, &"robot", "the match uses it")
+	assert_eq(screen.runner.scores.row(screen.view.me.id()).name, "TinCan")
+	var seen := {}
+	for v in screen.view.toy_views:
+		seen[v.toy.toy_type] = true
+	assert_eq(seen.size(), ToyCast.toys().size(), "the bots bring every toy")
+
+
+func test_us41_1_a_choice_this_version_lacks_falls_back() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("me", "toy", "yeti")
+	cfg.set_value("me", "look", "gold")
+	cfg.set_value("me", "name", "")
+	cfg.save(SETTINGS)
+	var s := AppSettings.load_or_default(SETTINGS)
+	assert_eq(s.toy, ToyCast.default_toy())
+	assert_eq(s.toy_look, ToyCast.BASE)
+	assert_eq(s.shown_name(), Say.line("common.me"))
+	assert_eq(AppSettings.clean_name("a very long name indeed").length(), AppSettings.NAME_MAX)

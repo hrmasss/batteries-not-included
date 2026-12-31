@@ -21,7 +21,10 @@ const OFFER := Color(1.0, 0.95, 0.75, 0.55)
 const BLINK := Color(1.0, 0.25, 0.15)
 const HIT_LIFE := 0.25
 ## Size of loose items on the floor, against their size in a hand.
-const ITEM_SCALE := 0.9
+const ITEM_SCALE := 1.1
+## Grenades are small: they lie and fly bigger than life, so they read at game size (US-16.6).
+const GRENADE_FLOOR_SCALE := 1.6
+const GRENADE_FLIGHT_SCALE := 1.15
 ## Health and battery packs read bigger than toy scale, so they are seen from afar.
 const PACK_SCALE := 1.5
 ## Rocket smoke puffs per second.
@@ -121,10 +124,11 @@ func _draw() -> void:
 	for r in combat.rockets:
 		_draw_rocket(r)
 	for g in combat.grenades:
-		var piece := ArtLibrary.weapon_piece(&"frag_grenade")
-		var w := ArtLibrary.weapon(&"frag_grenade")
+		var id := _grenade_art(g.type)
+		var piece := ArtLibrary.weapon_piece(id)
+		var w := ArtLibrary.weapon(id)
 		var c := ArtLibrary.weapon_grip(w)
-		draw_set_transform_matrix(Transform2D(g.age * 9.0, Vector2(PX, PX) * 0.8, 0.0, g.pos) * Transform2D(0.0, -c))
+		draw_set_transform_matrix(Transform2D(g.age * 9.0, Vector2(PX, PX) * GRENADE_FLIGHT_SCALE, 0.0, g.pos) * Transform2D(0.0, -c))
 		_atlas.draw(self, piece)
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 	for f in combat.fighters:
@@ -199,15 +203,21 @@ func _draw_item(it: CombatSim.FloorItem) -> void:
 		draw_set_transform_matrix(Transform2D(0.0, Vector2(PX, PX) * PACK_SCALE, 0.0, at) * Transform2D(0.0, -o))
 		_atlas.draw(self, StringName("pickups/" + id), Vector2.ZERO, Color(1, 1, 1, a))
 	else:
-		var wid := &"frag_grenade" if it.item == &"frag" else it.item
+		var wid := _grenade_art(it.item)
 		var w := ArtLibrary.weapon(wid)
 		if w.is_empty():
 			return
 		var size := _atlas.size_of(ArtLibrary.weapon_piece(wid))
 		# Lying on the floor: bottom centre on the item's point.
-		draw_set_transform_matrix(Transform2D(0.0, Vector2(PX, PX) * ITEM_SCALE, 0.0, at) * Transform2D(0.0, -Vector2(size.x * 0.5, size.y)))
+		draw_set_transform_matrix(Transform2D(0.0, Vector2(PX, PX) * (ITEM_SCALE if wid == it.item else GRENADE_FLOOR_SCALE), 0.0, at) * Transform2D(0.0, -Vector2(size.x * 0.5, size.y)))
 		_atlas.draw(self, ArtLibrary.weapon_piece(wid), Vector2.ZERO, Color(1, 1, 1, a))
 	draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## A grenade type's picture (`frag` is `frag_grenade`); anything else keeps its own id.
+static func _grenade_art(id: StringName) -> StringName:
+	var g := StringName(String(id) + "_grenade")
+	return g if ArtLibrary.weapons().has(String(g)) else id
 
 
 func _draw_fighter(f: Fighter) -> void:

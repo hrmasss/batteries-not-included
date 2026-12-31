@@ -1,0 +1,15 @@
+{
+  "autoplay": true,
+  "fresh": true,
+  "config": {"mode": 0, "bots": 11, "length": 20, "skill": "hard", "seed": 8, "batteries_included": true},
+  "steps": [
+    {"t": 0.5, "press": "NotNow"},
+    {"t": 0.7, "press": "Bootcamp"},
+    {"t": 1.0, "press": "Start"},
+    {"when": "match", "delay": 7.0, "shot": "match-batteries-included"},
+    {"when": "results", "delay": 1.5, "shot": "results-ffa"},
+    {"when": "results", "delay": 0.1, "press": "OpenRankings"},
+    {"when": "results", "delay": 0.4, "shot": "results-all-ffa"},
+    {"when": "results", "delay": 0.5, "quit": true}
+  ]
+}

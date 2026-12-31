@@ -1,0 +1,23 @@
+{
+	"id": "bunny",
+	"title": "Bunny adventurer",
+	"scale": 0.92,
+	"looks": [
+		{"id": "base", "title": "Classic"},
+		{"id": "gardener", "title": "Gardener"},
+		{"id": "pirate", "title": "Pirate"},
+		{"id": "snow", "title": "Snow", "of": "base", "dye": {"TAN": "#eee6e0", "PNK": "#8fb8e8", "INN": "#e8a0b0"}},
+		{"id": "cocoa", "title": "Cocoa", "of": "base", "dye": {"TAN": "#8f5d40", "PNK": "#efbe6a", "YEL": "#ea7088"}},
+		{"id": "mint", "title": "Mint", "of": "base", "dye": {"TAN": "#9fd0b4", "PNK": "#f2a24a", "GRN": "#b06cc0"}}
+	],
+	"pop": {
+		"parts": {"speed": [70, 150], "up": [110, 200], "spin": 5, "gravity": 330, "bounce": 0.12, "drag": 1.4, "life": [1.6, 2.1]},
+		"high": "ear_near",
+		"bits": [
+			{"piece": "puff", "count": 14, "speed": [60, 300], "up": [40, 220], "spin": 3, "gravity": 70, "drag": 3.2, "grow": 0.25, "bounce": 0.05, "life": [1.3, 2.1], "scale": [0.7, 1.5]},
+			{"piece": "button", "count": 3, "speed": [120, 260], "up": [160, 280], "spin": 14, "gravity": 560, "bounce": 0.6, "life": [1.5, 2]},
+			{"piece": "scrap_a", "count": 2, "speed": [80, 180], "up": [120, 220], "spin": 5, "gravity": 160, "drag": 2.2, "bounce": 0.05, "life": [1.4, 2]},
+			{"piece": "scrap_b", "count": 2, "speed": [80, 180], "up": [120, 220], "spin": 5, "gravity": 160, "drag": 2.2, "bounce": 0.05, "life": [1.4, 2]}
+		]
+	}
+}

@@ -1,0 +1,13 @@
+{
+  "fresh": true,
+  "steps": [
+    {"t": 0.5, "press": "NotNow"},
+    {"t": 0.8, "press": "Settings"},
+    {"t": 1.5, "shot": "settings"},
+    {"t": 1.6, "press": "About"},
+    {"t": 2.3, "shot": "about"},
+    {"t": 2.4, "press": "TabEngine"},
+    {"t": 3.2, "shot": "engine"},
+    {"t": 3.5, "quit": true}
+  ]
+}

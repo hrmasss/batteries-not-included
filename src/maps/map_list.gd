@@ -6,7 +6,7 @@ extends RefCounted
 const DIR := "res://maps"
 
 
-## [{path, name}] sorted by name.
+## [{path, name, picture}] sorted by name. `picture` is the map's own `picture.webp`, or "".
 static func all() -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for folder in ResourceLoader.list_directory(DIR):
@@ -24,6 +24,7 @@ static func all() -> Array[Dictionary]:
 		if node is GameMap and (node as GameMap).display_name != "":
 			map_name = (node as GameMap).display_name
 		node.free()
-		out.append({"path": path, "name": map_name})
+		var picture := DIR.path_join(id).path_join("picture.webp")
+		out.append({"path": path, "name": map_name, "picture": picture if ResourceLoader.exists(picture) else ""})
 	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.name < b.name)
 	return out

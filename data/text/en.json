@@ -1,0 +1,158 @@
+{
+	"language": "English",
+	"common": {
+		"back": "Back", "done": "Done", "close": "Close", "off": "Off", "on": "On", "start": "Start", "skip": "Skip",
+		"me": "Player", "percent": "{n}%", "seconds": "{n} s",
+		"bad_rules": "The rules file is broken:\n{why}"
+	},
+	"map": {"bedroom": "Bedroom", "kitchen": "Kitchen", "backyard": "Backyard", "bedroom_blockout": "Plain bedroom"},
+	"menu": {
+		"play": "PLAY", "against_bots": "against bots", "host": "Host game", "join": "Join game", "toy": "My toy",
+		"offer": "New here? The lessons teach the controls in a few minutes.", "offer_yes": "Teach me", "offer_no": "Not now"
+	},
+	"setup": {
+		"title": "BOOTCAMP", "about": "You against 1 to 11 bots, offline.",
+		"mode": "Mode", "teams": "Teams", "map": "Map", "bots": "Bots", "skill": "Bot skill", "time": "Match time", "limit": "Kill limit",
+		"pickups": "Pickups", "batteries": "Batteries Incl.", "batteries_about": "Batteries Included: endless battery and ammo.",
+		"team_count": {"one": "{n} team", "many": "{n} teams"}, "bot_count": {"one": "{n} bot", "many": "{n} bots"},
+		"kill_count": {"one": "{n} kill", "many": "{n} kills"}, "every": "Every {n} s", "players": "Players", "up_to": "Up to {n}"
+	},
+	"mode": {"ffa": "Free-for-all", "tdm": "Team battle"},
+	"skill": {"easy": "Easy", "normal": "Normal", "hard": "Hard"},
+	"team": {"0": "Blue", "1": "Orange", "2": "Pink", "3": "Yellow"},
+	"settings": {
+		"title": "SETTINGS", "auto": "Standard", "again": "Offer the lessons again", "again_done": "The menu will offer them",
+		"tab": {"controls": "Controls", "camera": "Camera", "sound": "Sound", "screen": "Screen"},
+		"stick_size": "Stick size", "button_size": "Button size", "opacity": "See-through", "stick_in": "Sticks inward", "stick_up": "Sticks up",
+		"floating_sticks": "Floating sticks", "left_handed": "Left-handed", "fire_button": "Fire button", "invert_move": "Flip moving",
+		"invert_aim": "Flip aiming", "haptics": "Vibration",
+		"look_ahead": "Look ahead", "look_ahead_mode": "Long gun", "panning_speed": "Look speed", "zoom_speed": "Zoom speed", "zoom_mode": "On gun change",
+		"shake": "Screen shake",
+		"volume_master": "Everything", "volume_effects": "Fighting", "volume_music": "Music", "volume_voice": "Toy voices",
+		"graphics": "Graphics", "colour_vision": "Clearer colours", "language": "Language", "tuning_overlay": "Tuning panel",
+		"fire_edge": "Off: stick edge", "fire_on": "On", "flip": {"0": "Off", "1": "Left-right", "2": "Up-down", "3": "Both"},
+		"zoom": {"0": "Last used", "1": "Keep zoom", "2": "Widest"}, "look": {"0": "Looks further", "1": "Same as any"},
+		"quality": {"0": "Low", "1": "Standard", "2": "High"}, "units": "{n} pt"
+	},
+	"hud": {
+		"too_late": "Too late, somebody took it",
+		"popped": "POPPED!", "by": "by {who}", "by_with": "by {who} with {what}", "by_floor": "by the floor", "back_in": "Back in {n}",
+		"yourself": "yourself", "toy": "Toy {n}", "bare_hands": "bare hands", "no_gun": "Bare hands", "edge": "the edge of the map",
+		"frag": "a frag", "the_gun": "the {gun}", "count": "x{n}"
+	},
+	"match": {
+		"paused": "PAUSED", "resume": "Resume", "restart": "Restart", "settings": "Settings", "quit": "Quit to menu",
+		"scores": "SCORES", "menu": "Menu"
+	},
+	"scores": {
+		"player": "Player", "kills": "Kills", "deaths": "Deaths", "suicides": "Suicides", "team_kills": "Team kills", "damage": "Damage", "streak": "Best streak"
+	},
+	"results": {
+		"title": "MATCH RESULTS", "win": "VICTORY!", "lose": "DEFEAT", "tie": "TIE GAME",
+		"line_tie": "Tie game!", "line_team": "{team} team wins!", "line_me": "You win!", "line_player": "{who} wins!", "line_over": "Match over",
+		"my_kills": "YOUR KILLS", "deaths": "Deaths {n}", "streak": "Streak {n}", "best": "Best player: {who}", "best_me": "BEST\nTOY!", "rankings": "RANKINGS",
+		"rematch": "Rematch", "menu": "Main menu", "setup": "Change setup", "all": "All numbers", "less": "Fewer numbers"
+	},
+	"lessons": {
+		"title": "LESSONS", "about": "Each one takes about a minute. Skip or replay any of them.", "well_done": "Done!",
+		"move": {
+			"title": "Move",
+			"walk": "Walk: slide the left stick left and right.", "walk_keys": "A and D to walk",
+			"jump": "Jump: push the left stick up.", "jump_keys": "W or Space to jump",
+			"crouch": "Crouch: pull the left stick down.", "crouch_keys": "S to crouch"
+		},
+		"fly": {
+			"title": "Jump and fly",
+			"up": "Jump and keep pushing up: the jetpack takes over.", "up_keys": "Hold W",
+			"round": "Fly anywhere: the stick points the way. Up drains the battery fastest.", "round_keys": "WASD to fly",
+			"land": "Let go to land. The battery refills a moment after you stop.", "land_keys": "Let go of the keys"
+		},
+		"aim_fire": {
+			"title": "Aim and fire",
+			"aim": "Aim with the right stick.", "aim_keys": "Move the mouse to aim",
+			"fire": "Push the aim stick to its edge to fire. Pop the target!", "fire_keys": "Left mouse button fires"
+		},
+		"pick_up": {
+			"title": "Pick up and swap",
+			"walk": "A gun lies on the floor. Walk to it.", "walk_keys": "A and D to walk",
+			"take": "Tap the pick-up button to take it.", "take_keys": "E picks up",
+			"swap": "Tap the swap button to change between your two guns.", "swap_keys": "Q swaps guns"
+		},
+		"zoom": {
+			"title": "Zoom",
+			"take": "This gun sees far. Tap the pick-up button to take it.", "take_keys": "E picks up",
+			"out": "Tap the zoom button to see further.", "out_keys": "Z zooms",
+			"again": "Tap it until the view is back where it was. Every gun has its own steps.", "again_keys": "Z zooms"
+		},
+		"grenade": {
+			"title": "Grenades",
+			"throw": "Tap the grenade button: a frag flies where you aim.", "throw_keys": "G throws a frag",
+			"catch": "Frags bounce and roll, then blast. Catch the target in one!", "catch_keys": "Aim, then G"
+		},
+		"melee": {
+			"title": "Hit up close",
+			"swing": "Tap the hit button to swing.", "swing_keys": "F swings",
+			"hit": "Walk right up to the target and hit it.", "hit_keys": "Walk close, then F"
+		}
+	},
+	"about": {
+		"open": "About", "title": "ABOUT", "version": "Version {v}",
+		"tab": {"game": "The game", "gpl": "Code", "art": "Art", "font": "Letters", "engine": "Engine"},
+		"what": "Toys, jetpacks and one household. No ads, no tracking, no account.",
+		"code": "The code is free software under the GNU GPL, version 3 or later. It comes with no warranty. Read it, change it, pass it on: {source}",
+		"art": "The art, sound and maps are under Creative Commons BY-SA 4.0.",
+		"font": "Letters: Lilita One by Juan Montoreano, under the SIL Open Font License.",
+		"engine": "Made with Godot Engine {engine}, under the MIT licence.",
+		"free": "Games over your own wi-fi and bootcamp are free, and stay free.",
+		"made": "Made by the Batteries Not Included contributors."
+	},
+	"tune": {
+		"title": "Tune", "record": "Record", "stop": "Stop", "save": "Save", "load": "Load", "reset": "Reset", "compare": "Compare", "drills": "Drills", "marks": "Marks",
+		"saved": "Saved to {where}", "loaded": "Loaded: {n} values differ from the standard", "was_reset": "Back to the standard rules",
+		"recording": "Recording what you do…", "recorded": "Recorded {n} s. Change something, then compare.", "no_take": "Record a run first.",
+		"compared": "Standard (yellow) > yours (green): {numbers}", "refused": "Not allowed: {why}"
+	},
+	"toy": {"title": "MY TOY", "name": "Name", "look": "Look"},
+	"join": {
+		"title": "JOIN A GAME", "go": "Join address", "hint": "Host's address, like 192.168.1.20", "here": "{n}/{most}", "joining": "Joining…",
+		"looking": "Looking for games on this Wi-Fi…",
+		"none": "No games found yet. Be on the same Wi-Fi or hotspot as the host,\nor type the address shown on the host's screen.",
+		"no_search": "This phone could not look for games. Type the host's address.",
+		"bad_address": "Type the numbers shown on the host's screen, like 192.168.1.20."
+	},
+	"rules": {
+		"title": "GAME RULES", "limit": "first to {n}", "no_pickups": "no pickups", "pickups": "pickups {n} s", "batteries": "Batteries Included",
+		"standard": "standard rules", "custom": "own rules: {name}", "playing": "playing now"
+	},
+	"lobby": {
+		"title": "{who}'s game", "address": "Friends on this Wi-Fi or hotspot tap Join game, or type {at}", "wait_for": "Waiting for {who} to start.",
+		"hosts": "{who} hosts now.", "starting": "Starting in {n}", "loading": "Loading the map…",
+		"alone": "Waiting for another player.", "one_team": "Everyone is on one team. Balance the teams or switch.",
+		"host": "host", "away": "away",
+		"leave": "Leave", "switch": "Switch team", "balance": "Balance", "rules": "Rules", "cancel": "Cancel",
+		"remove": "Remove", "remove_who": "Remove {who}", "ask_remove": "Remove {who} from this game?", "keep": "Keep"
+	},
+	"lan": {
+		"menu": "THE MATCH GOES ON", "heir": "If you leave, {who} hosts and they play on.", "say": "Say", "leave": "Leave match", "play_on": "Play on",
+		"log": "Match log", "you_host": "You host now. Play on!", "hosts": "{who} hosts now. Play on!",
+		"rematch_in": "Rematch in {n}", "loading": "Loading…", "wait_host": "Waiting for the host."
+	},
+	"chat": {
+		"0": "Hi!", "1": "Ready!", "2": "Wait for me", "3": "Swap teams?", "4": "Nice one!", "5": "Oops", "6": "Follow me", "7": "Need help here",
+		"8": "One more!", "9": "Good game", "team_only": "Only my team", "to_team": "(team)"
+	},
+	"net": {
+		"player": "Player {n}", "no_port": "This phone could not open a network port.", "host_left": "The host left.",
+		"moving": "The host left. Passing the game to {who}.", "nobody": "The host left and nobody could take over.",
+		"update_yours": "The host has a newer game ({host}). Update yours ({mine}) to join.",
+		"update_host": "The host has an older game ({host}). The host needs to update to {mine}.",
+		"full": "That game is full.", "ending": "That match is just ending. Try again in a moment.", "kicked": "The host removed you from the game.",
+		"closed": "The host closed the game.", "rules": "The host's rules do not work on this version of the game.",
+		"map": "The host is playing a map this phone does not have.", "idle": "You were away from the controls, so you left the match.",
+		"lost": "The connection was lost.", "no_answer": "No answer from that address.", "no_join": "Could not join that game.",
+		"idle_soon": "Still there? Move, or you leave the match soon.",
+		"bad_input": "{who} sent an input that makes no sense; ignored", "too_fast": "{who} sent moves faster than the game's clock; the extra ones were ignored",
+		"unknown": "{who} sent something unknown; ignored", "not_host": "{who} asked for something only the host can do; ignored",
+		"host": {"speed": "{who}, who hosts, moved faster than the rules allow", "fire": "{who}, who hosts, fired faster than the weapon allows"}
+	}
+}

@@ -2,7 +2,7 @@
   "map": "res://maps/bedroom/bedroom.tscn",
   "duration": 7.0,
   "overlay": false,
-  "spawn": 7,
+  "spawn": 9,
   "team": 1,
   "seed": 3,
   "arm": [
@@ -56,8 +56,8 @@
   "dummies": [
     {
       "at": [
-        1013,
-        -52.5
+        800,
+        -154.5
       ],
       "team": 2,
       "protect": false,

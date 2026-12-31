@@ -1,15 +1,12 @@
 class_name LessonRunner
 extends RefCounted
-## The first lessons (US-35, a short first set): move, fly, aim and fire, pick up, grenade.
+## The first lessons (US-35.1), in the spec's order: move, jump and fly, aim and fire, pick up and
+## swap, zoom, grenades, melee. Their words are in the text file under `lessons`.
 ## Each lesson is a few steps; a step names the thing to do and the control to use, and the
 ## lesson moves on only when the player has done it (US-35.2). It reads the match and the
 ## player's intents; targets and items it needs come in through the match like any toy's.
 
-const LESSONS: Array[StringName] = [&"move", &"fly", &"aim_fire", &"pick_up", &"grenade"]
-const TITLES := {
-	&"move": "Move", &"fly": "Jump and fly", &"aim_fire": "Aim and fire",
-	&"pick_up": "Pick up and swap", &"grenade": "Grenades",
-}
+const LESSONS: Array[StringName] = [&"move", &"fly", &"aim_fire", &"pick_up", &"zoom", &"grenade", &"melee"]
 
 ## Controls a step can point at, named like the touch layout's.
 const MOVE_STICK := &"move_stick"
@@ -17,6 +14,8 @@ const AIM_STICK := &"aim_stick"
 const PICK_UP := &"pick_up"
 const SWITCH := &"switch"
 const GRENADE := &"grenade"
+const ZOOM := &"zoom"
+const MELEE := &"melee"
 
 ## What each lesson asks for. Lesson pacing, not match rules.
 const WALK_DISTANCE := 300.0
@@ -27,6 +26,9 @@ const TARGET_DISTANCE := 220.0
 const ITEM_DISTANCE := 110.0
 const GRENADE_TARGET_DISTANCE := 320.0
 const GUN := &"smg"
+## The zoom lesson's gun: the one with the most steps.
+const FAR_GUN := &"sniper_rifle"
+const MELEE_TARGET_DISTANCE := 90.0
 ## Placing things beside the player: shares of the asked distance tried, nearest to the ask
 ## first, how far above the player's feet a floor may be, the step along a floor and the
 ## height change that still counts as the same floor. Solver detail, not lesson pacing.
@@ -50,9 +52,10 @@ class Step:
 	var control: StringName
 	var check: Callable
 
-	func _init(t: String, k: String, c: StringName, done: Callable) -> void:
-		text = t
-		keys = k
+	## `line` is the step's key in the text file.
+	func _init(line: String, c: StringName, done: Callable) -> void:
+		text = Say.line("lessons." + line)
+		keys = Say.line("lessons." + line + "_keys")
 		control = c
 		check = done
 
@@ -83,6 +86,10 @@ func _init(match_sim: MatchSim, fighter: Fighter, spawner: Callable) -> void:
 	combat = match_sim.combat
 	me = fighter
 	spawn_target = spawner
+
+
+static func title(lesson: StringName) -> String:
+	return Say.line("lessons.%s.title" % lesson)
 
 
 static func next_of(lesson: StringName) -> StringName:
@@ -250,52 +257,68 @@ func best_start() -> int:
 
 
 ## A still target beside the player, once; a popped one respawns by the match's own rules.
-func _target_at(distance: float) -> void:
+func _target_at(distance: float, walk: bool = false) -> void:
 	if target != null:
 		return
-	target = spawn_target.call(me.team + 1, _beside(distance))
+	target = spawn_target.call(me.team + 1, _beside(distance, walk))
 
 
 func _steps(lesson: StringName) -> Array[Step]:
 	var s: Array[Step] = []
 	match lesson:
 		&"move":
-			s.append(Step.new("Walk: slide the left stick left and right.", "A and D to walk", MOVE_STICK,
+			s.append(Step.new("move.walk", MOVE_STICK,
 				func() -> bool: return _walked >= WALK_DISTANCE))
-			s.append(Step.new("Jump: push the left stick up.", "W or Space to jump", MOVE_STICK,
+			s.append(Step.new("move.jump", MOVE_STICK,
 				func() -> bool: return _saw_jump()))
-			s.append(Step.new("Crouch: pull the left stick down.", "S to crouch", MOVE_STICK,
+			s.append(Step.new("move.crouch", MOVE_STICK,
 				func() -> bool: return me.toy.crouched))
 		&"fly":
-			s.append(Step.new("Jump and keep pushing up: the jetpack takes over.", "Hold W", MOVE_STICK,
+			s.append(Step.new("fly.up", MOVE_STICK,
 				func() -> bool: return me.toy.flight_time - _flight_at_step >= FLY_FIRST))
-			s.append(Step.new("Fly anywhere: the stick points the way. Up drains the battery fastest.", "WASD to fly", MOVE_STICK,
+			s.append(Step.new("fly.round", MOVE_STICK,
 				func() -> bool: return me.toy.flight_time - _flight_at_step >= FLY_MORE))
-			s.append(Step.new("Let go to land. The battery refills a moment after you stop.", "Let go of the keys", MOVE_STICK,
+			s.append(Step.new("fly.land", MOVE_STICK,
 				func() -> bool: return me.toy.foot_contact and me.toy.battery > _battery_low + sim.rules.refill_rate * FLY_FIRST))
 		&"aim_fire":
-			s.append(Step.new("Aim with the right stick.", "Move the mouse to aim", AIM_STICK,
+			s.append(Step.new("aim_fire.aim", AIM_STICK,
 				func() -> bool: return _aimed >= AIM_TIME))
-			s.append(Step.new("Push the aim stick to its edge to fire. Pop the target!", "Left mouse button fires", AIM_STICK,
+			s.append(Step.new("aim_fire.fire", AIM_STICK,
 				func() -> bool:
 					_target_at(TARGET_DISTANCE)
 					return _saw(&"pop", func(e: Dictionary) -> bool: return e.toy == target.id() and e.killer == me.id())))
 		&"pick_up":
-			s.append(Step.new("A gun lies on the floor. Walk to it.", "A and D to walk", MOVE_STICK,
+			s.append(Step.new("pick_up.walk", MOVE_STICK,
 				func() -> bool:
 					_place_gun()
 					return me.offer >= 0))
-			s.append(Step.new("Tap Pick up to take it.", "E picks up", PICK_UP,
+			s.append(Step.new("pick_up.take", PICK_UP,
 				func() -> bool: return _saw(&"pickup", func(e: Dictionary) -> bool: return _mine(e) and e.item == GUN)))
-			s.append(Step.new("Tap the gun display to swap between your two guns.", "Q swaps guns", SWITCH,
+			s.append(Step.new("pick_up.swap", SWITCH,
 				func() -> bool: return _saw(&"switch", _mine)))
+		&"zoom":
+			s.append(Step.new("zoom.take", PICK_UP,
+				func() -> bool:
+					_place_gun(FAR_GUN, 0.0)
+					return _saw(&"pickup", func(e: Dictionary) -> bool: return _mine(e) and e.item == FAR_GUN)))
+			s.append(Step.new("zoom.out", ZOOM,
+				func() -> bool: return me.zoom_level > 1))
+			s.append(Step.new("zoom.again", ZOOM,
+				func() -> bool: return me.zoom_level == 1))
+		&"melee":
+			s.append(Step.new("melee.swing", MELEE,
+				func() -> bool: return _saw(&"swing", _mine)))
+			s.append(Step.new("melee.hit", MELEE,
+				func() -> bool:
+					_target_at(MELEE_TARGET_DISTANCE, true)
+					return _saw(&"hit", func(e: Dictionary) -> bool: return e.toy == target.id() and e.attacker == me.id() and e.kind == CombatSim.Hurt.MELEE)))
 		&"grenade":
-			s.append(Step.new("Tap the grenade button: a frag flies where you aim.", "G throws a frag", GRENADE,
+			s.append(Step.new("grenade.throw", GRENADE,
 				func() -> bool:
 					_target_at(GRENADE_TARGET_DISTANCE)
 					_restock()
 					return _saw(&"throw", _mine)))
-			s.append(Step.new("Frags bounce and roll, then blast. Catch the target in one!", "Aim, then G", GRENADE,
+			s.append(Step.new("grenade.catch", GRENADE,
 				func() -> bool:
 					_target_at(GRENADE_TARGET_DISTANCE)
 					_restock()
@@ -307,11 +330,12 @@ func _saw_jump() -> bool:
 	return not me.toy.foot_contact and me.toy.since_jump < SimClock.TICK * 2.0
 
 
-func _place_gun() -> void:
+## A gun on the floor `distance` to one side, once; at 0 it lies at the player's feet.
+func _place_gun(gun: StringName = GUN, distance: float = ITEM_DISTANCE) -> void:
 	if _gun_placed:
 		return
 	_gun_placed = true
-	combat.place_item(GUN, _origin(_beside(ITEM_DISTANCE, true)))
+	combat.place_item(gun, _origin(_beside(distance, true)) if distance > 0.0 else me.toy.position)
 
 
 ## Out of frags: a frag pickup lands at the player's feet, as one from the map would.

@@ -1,195 +1,295 @@
 {
-  "units": "author px, 4 per game px at 720p; points are px from the file's top-left",
-  "facing": "right; mirror on y-axis to face left",
-  "grip": "where the trigger hand's fist centre sits",
-  "support": "where the other hand holds it; absent for one-handed weapons",
-  "muzzle": "where bullets and the muzzle flash leave",
-  "projectiles": "rocket is the launcher's projectile (origin at its tail, exhaust for the thrust flame); the frag in flight uses frag_grenade",
-  "weapons": {
-    "pistol": {
-      "file": "pistol.svg",
-      "size": [
-        140,
-        110
-      ],
-      "grip": [
-        34,
-        74
-      ],
-      "muzzle": [
-        118,
-        26
-      ],
-      "hands": 1,
-      "label": "pistol",
-      "support": [
-        38,
-        80
-      ]
-    },
-    "uzi": {
-      "file": "uzi.svg",
-      "size": [
-        176,
-        152
-      ],
-      "grip": [
-        76,
-        82
-      ],
-      "muzzle": [
-        165,
-        39
-      ],
-      "hands": 1,
-      "label": "Uzi"
-    },
-    "smg": {
-      "file": "smg.svg",
-      "size": [
-        262,
-        150
-      ],
-      "grip": [
-        124,
-        82
-      ],
-      "muzzle": [
-        251,
-        40
-      ],
-      "hands": 2,
-      "label": "SMG",
-      "support": [
-        170,
-        82
-      ]
-    },
-    "assault_rifle": {
-      "file": "assault_rifle.svg",
-      "size": [
-        360,
-        160
-      ],
-      "grip": [
-        138,
-        102
-      ],
-      "muzzle": [
-        357,
-        58
-      ],
-      "hands": 2,
-      "label": "assault rifle",
-      "support": [
-        240,
-        82
-      ]
-    },
-    "shotgun": {
-      "file": "shotgun.svg",
-      "size": [
-        400,
-        128
-      ],
-      "grip": [
-        146,
-        70
-      ],
-      "muzzle": [
-        389,
-        28
-      ],
-      "hands": 2,
-      "label": "pump shotgun",
-      "support": [
-        292,
-        54
-      ]
-    },
-    "sniper_rifle": {
-      "file": "sniper_rifle.svg",
-      "size": [
-        450,
-        160
-      ],
-      "grip": [
-        156,
-        112
-      ],
-      "muzzle": [
-        445,
-        66
-      ],
-      "hands": 2,
-      "label": "sniper rifle",
-      "support": [
-        260,
-        94
-      ]
-    },
-    "rocket_launcher": {
-      "file": "rocket_launcher.svg",
-      "size": [
-        380,
-        150
-      ],
-      "grip": [
-        138,
-        110
-      ],
-      "muzzle": [
-        364,
-        63
-      ],
-      "hands": 2,
-      "label": "rocket launcher",
-      "support": [
-        208,
-        110
-      ],
-      "exhaust": [
-        14,
-        63
-      ]
-    },
-    "frag_grenade": {
-      "file": "frag_grenade.svg",
-      "size": [
-        92,
-        104
-      ],
-      "grip": [
-        44,
-        66
-      ],
-      "muzzle": [
-        44,
-        66
-      ],
-      "hands": 1,
-      "label": "frag grenade"
-    },
-    "rocket": {
-      "file": "rocket.svg",
-      "size": [
-        112,
-        60
-      ],
-      "grip": [
-        16,
-        30
-      ],
-      "muzzle": [
-        108,
-        30
-      ],
-      "hands": 0,
-      "label": "rocket (projectile)",
-      "exhaust": [
-        8,
-        30
-      ]
-    }
-  }
+	"units": "author px, 8 per u; points are px from the picture's top-left; texels is texture px per author px",
+	"facing": "right; mirror on y-axis to face left",
+	"grip": "where the trigger hand's fist centre sits",
+	"support": "where the other hand holds it; absent for guns made for one hand",
+	"muzzle": "where bullets and the muzzle flash leave",
+	"shell": "where spent cases fly out",
+	"flash": "its muzzle flash in fx.json",
+	"projectiles": "rocket is the launcher's projectile; exhaust is where its flame goes. A grenade in flight uses its own picture, turning about grip",
+	"weapons": {
+		"pistol": {
+			"file": "pistol.webp",
+			"texels": 2,
+			"size": [
+				124,
+				82
+			],
+			"grip": [
+				35.0,
+				57.0
+			],
+			"support": [
+				41.5,
+				65.5
+			],
+			"muzzle": [
+				118.0,
+				26.5
+			],
+			"shell": [
+				40.0,
+				10.5
+			],
+			"flash": "flash_small",
+			"hands": 1,
+			"label": "pistol"
+		},
+		"uzi": {
+			"file": "uzi.webp",
+			"texels": 2,
+			"size": [
+				102,
+				120
+			],
+			"grip": [
+				32.0,
+				62.0
+			],
+			"muzzle": [
+				95.0,
+				32.5
+			],
+			"shell": [
+				44.5,
+				24.5
+			],
+			"flash": "flash_small",
+			"hands": 1,
+			"label": "Uzi"
+		},
+		"smg": {
+			"file": "smg.webp",
+			"texels": 2,
+			"size": [
+				178,
+				94
+			],
+			"grip": [
+				47.0,
+				71.0
+			],
+			"support": [
+				100.5,
+				55.5
+			],
+			"muzzle": [
+				171.5,
+				43.5
+			],
+			"shell": [
+				77.0,
+				31.0
+			],
+			"flash": "flash_spark",
+			"hands": 2,
+			"label": "SMG"
+		},
+		"assault_rifle": {
+			"file": "assault_rifle.webp",
+			"texels": 2,
+			"size": [
+				246,
+				92
+			],
+			"grip": [
+				92.0,
+				69.0
+			],
+			"support": [
+				167.0,
+				52.5
+			],
+			"muzzle": [
+				240.5,
+				39.5
+			],
+			"shell": [
+				119.5,
+				31.0
+			],
+			"flash": "flash_long",
+			"hands": 2,
+			"label": "assault rifle"
+		},
+		"shotgun": {
+			"file": "shotgun.webp",
+			"texels": 2,
+			"size": [
+				280,
+				86
+			],
+			"grip": [
+				104.0,
+				63.0
+			],
+			"support": [
+				177.0,
+				61.0
+			],
+			"muzzle": [
+				274.5,
+				35.0
+			],
+			"shell": [
+				119.0,
+				25.5
+			],
+			"flash": "flash_wide",
+			"hands": 2,
+			"label": "pump shotgun"
+		},
+		"sniper_rifle": {
+			"file": "sniper_rifle.webp",
+			"texels": 2,
+			"size": [
+				328,
+				100
+			],
+			"grip": [
+				111.0,
+				76.0
+			],
+			"support": [
+				176.5,
+				60.0
+			],
+			"muzzle": [
+				322.5,
+				48.0
+			],
+			"shell": [
+				138.5,
+				38.5
+			],
+			"flash": "flash_beam",
+			"hands": 2,
+			"label": "sniper rifle"
+		},
+		"rocket_launcher": {
+			"file": "rocket_launcher.webp",
+			"texels": 2,
+			"size": [
+				258,
+				100
+			],
+			"grip": [
+				107.0,
+				76.0
+			],
+			"support": [
+				152.0,
+				69.5
+			],
+			"muzzle": [
+				253.0,
+				38.5
+			],
+			"shell": [
+				7.0,
+				38.5
+			],
+			"exhaust": [
+				8.0,
+				38.5
+			],
+			"flash": "flash_boom",
+			"hands": 2,
+			"label": "rocket launcher"
+		},
+		"rocket": {
+			"file": "rocket.webp",
+			"texels": 2,
+			"size": [
+				114,
+				64
+			],
+			"grip": [
+				17.5,
+				32.0
+			],
+			"muzzle": [
+				108.5,
+				32.0
+			],
+			"exhaust": [
+				6.0,
+				32.0
+			],
+			"hands": 0,
+			"label": "rocket (projectile)"
+		},
+		"frag_grenade": {
+			"file": "frag_grenade.webp",
+			"texels": 2,
+			"size": [
+				82,
+				92
+			],
+			"grip": [
+				37.0,
+				55.0
+			],
+			"muzzle": [
+				37.0,
+				55.0
+			],
+			"hands": 1,
+			"label": "frag grenade"
+		},
+		"gas_grenade": {
+			"file": "gas_grenade.webp",
+			"texels": 2,
+			"size": [
+				80,
+				92
+			],
+			"grip": [
+				40.0,
+				57.0
+			],
+			"muzzle": [
+				40.0,
+				57.0
+			],
+			"hands": 1,
+			"label": "gas grenade"
+		},
+		"proximity_grenade": {
+			"file": "proximity_grenade.webp",
+			"texels": 2,
+			"size": [
+				76,
+				82
+			],
+			"grip": [
+				35.0,
+				51.0
+			],
+			"muzzle": [
+				35.0,
+				51.0
+			],
+			"hands": 1,
+			"label": "proximity grenade"
+		},
+		"emp_grenade": {
+			"file": "emp_grenade.webp",
+			"texels": 2,
+			"size": [
+				76,
+				94
+			],
+			"grip": [
+				38.0,
+				60.0
+			],
+			"muzzle": [
+				38.0,
+				60.0
+			],
+			"hands": 1,
+			"label": "EMP grenade"
+		}
+	}
 }

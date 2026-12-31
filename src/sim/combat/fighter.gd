@@ -55,6 +55,10 @@ var suicides: int = 0
 var team_kills: int = 0
 
 var prev_buttons: int = 0
+## How far behind the match server this player's screen shows the others, in ticks. The match
+## server sets it from the player's inputs, inside the lag limit, and judges their shots
+## against that moment (US-34.2). 0 for bots and offline play.
+var view_lag: float = 0.0
 
 
 func id() -> int:

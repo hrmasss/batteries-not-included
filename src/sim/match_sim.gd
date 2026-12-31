@@ -27,7 +27,17 @@ func setup(ruleset: Ruleset, map_node: GameMap) -> void:
 	refresh_env()
 
 
-## Call after changing rules (the tuning sandbox does) so the match picks them up.
+## Call after changing rules (the tuning sandbox does) so the match and its toys pick them up.
+func refresh_rules() -> void:
+	refresh_env()
+	for t in toys:
+		t.battery_max = env.battery_full
+		t.battery = minf(t.battery, t.battery_max)
+		t.reshape(rules)
+	if combat != null:
+		combat.refresh_weights()
+
+
 func refresh_env() -> void:
 	env.batteries_included = rules.batteries_included
 	env.battery_full = battery_full()
@@ -43,7 +53,7 @@ func battery_full() -> float:
 
 
 ## Spawns a toy at spawn point `index` (wrapping), or at `at` when given (feet position).
-func spawn_toy(index: int = 0, toy_type: StringName = &"plastic_soldier", at: Variant = null) -> SimToy:
+func spawn_toy(index: int = 0, toy_type: StringName = &"soldier", at: Variant = null) -> SimToy:
 	var toy := SimToy.new()
 	toy.toy_id = _next_id
 	_next_id += 1

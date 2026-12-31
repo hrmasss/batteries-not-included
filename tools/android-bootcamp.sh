@@ -5,7 +5,8 @@
 #
 # Usage: tools/android-bootcamp.sh <apk> <out_dir>
 # Env: ANDROID_HOME (~/Android/Sdk), AVD (bni), PORT (5562), GPU (host; needs DISPLAY),
-#      EMULATOR_LOCK (a file to flock while the emulator runs), MATCH (match seconds, 60).
+#      EMULATOR_LOCK (a file to flock while the emulator runs), MATCH (match seconds, 60),
+#      BOTS (5), MODE (0 free-for-all, 1 two teams), TOY (soldier). The match's cost goes to the log.
 # Tap positions are for a 2400 x 1080 screen (the pixel_6 AVD) in landscape.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -66,7 +67,7 @@ for try in 1 2 3; do
   sleep 15
 done
 # The app's own settings: lessons already offered, a short bootcamp setup, autoplay on.
-printf '[app]\n\nlessons_offered=true\nlast_bootcamp={"bots": 5, "length": %s.0, "mode": 0, "seed": 7, "skill": "normal"}\n\n[debug]\n\nautoplay=true\n' "$MATCH" \
+printf '[app]\n\nlessons_offered=true\nlast_bootcamp={"bots": %s, "length": %s.0, "mode": %s, "seed": 7, "skill": "normal"}\n\n[me]\n\ntoy="%s"\n\n[debug]\n\nautoplay=true\nperf=true\n' "${BOTS:-5}" "$MATCH" "${MODE:-0}" "${TOY:-soldier}" \
   | "${ADB[@]}" shell "run-as $PKG sh -c 'mkdir -p files && cat > files/app.cfg'"
 "${ADB[@]}" logcat -c
 ACTIVITY="$("${ADB[@]}" shell cmd package resolve-activity --brief "$PKG" | tr -d '\r' | tail -n1)"
@@ -85,10 +86,10 @@ wait_log() { # wait for a line in the game's log, up to $2 s
 }
 sleep 10
 shot 01-main-menu
-tap 1200 531 Bootcamp
+tap 1748 500 Bootcamp
 sleep 3
 shot 02-bootcamp-setup
-tap 1362 843 Start
+tap 1380 1005 Start
 wait_log "bni: match started" 30 && log "match started" || log "no match start in the log"
 sleep 15
 shot 03-match
@@ -96,7 +97,7 @@ wait_log "bni: match over" $(( MATCH * 4 )) && log "match over" || log "no match
 sleep 2
 shot 04-results
 sleep 3
-tap 1569 879 Rematch
+tap 1630 965 Rematch
 sleep 8
 shot 05-rematch
 "${ADB[@]}" shell pkill -INT screenrecord >/dev/null 2>&1 || true

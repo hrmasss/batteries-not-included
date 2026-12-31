@@ -11,6 +11,10 @@ const VERSION := 1
 
 enum ZoomMode { LAST_USED, KEEP, WIDEST }
 enum LookAheadMode { ADAPTIVE, CONSTANT }
+enum Graphics { LOW, STANDARD, HIGH }
+
+## What each graphics quality costs: art px per world unit, and edge smoothing.
+const ART_TEXELS: Array[float] = [2.0, 3.0, 4.0]
 
 # Controls
 ## Stick size multiplier (US-23.5). Scales radius and drawing; capture grows with it.
@@ -19,6 +23,9 @@ var stick_size: float = 1.0
 var button_size: float = 1.0
 ## Opacity of sticks and buttons, 0 to 1 (US-23.5). The classic's 200 of 255.
 var opacity: float = 0.78
+## How far the sticks sit in from their usual place and up from it, points (the full editor is US-23.7).
+var stick_in: float = 0.0
+var stick_up: float = 0.0
 ## US-23.3.
 var floating_sticks: bool = false
 ## US-23.4: mirror sticks and buttons.
@@ -44,11 +51,19 @@ var shake: float = 1.0
 var volume_master: float = 1.0
 var volume_effects: float = 1.0
 var volume_music: float = 0.7
+## The toys' own yelps and cheers (US-27.5).
+var volume_voice: float = 0.8
+
+# Screen
+var graphics: Graphics = Graphics.STANDARD
+## US-42.4: colours that stay apart for the common colour-vision deficiencies.
+var colour_vision: bool = false
 
 const _KEYS: PackedStringArray = [
 	"stick_size", "button_size", "opacity", "floating_sticks", "left_handed", "invert_move",
 	"invert_aim", "fire_button", "haptics", "look_ahead", "look_ahead_mode", "panning_speed",
 	"zoom_speed", "zoom_mode", "shake", "volume_master", "volume_effects", "volume_music",
+	"volume_voice", "stick_in", "stick_up", "graphics", "colour_vision",
 ]
 
 
@@ -69,6 +84,9 @@ func effective_zoom_speed(v: ViewRules) -> float:
 func clamp_all() -> void:
 	stick_size = clampf(stick_size, 0.5, 2.0)
 	button_size = clampf(button_size, 0.5, 2.0)
+	stick_in = clampf(stick_in, 0.0, 40.0)
+	stick_up = clampf(stick_up, 0.0, 60.0)
+	graphics = clampi(graphics, 0, Graphics.size() - 1) as Graphics
 	opacity = clampf(opacity, 0.15, 1.0)
 	invert_move = clampi(invert_move, 0, 3)
 	invert_aim = clampi(invert_aim, 0, 3)
@@ -81,6 +99,7 @@ func clamp_all() -> void:
 	volume_master = clampf(volume_master, 0.0, 1.0)
 	volume_effects = clampf(volume_effects, 0.0, 1.0)
 	volume_music = clampf(volume_music, 0.0, 1.0)
+	volume_voice = clampf(volume_voice, 0.0, 1.0)
 
 
 func to_config() -> ConfigFile:
@@ -120,15 +139,21 @@ static func load_or_default(path: String = PATH) -> ControlSettings:
 	return s
 
 
-## Applies the volumes to the audio buses that exist ("Master", "Effects", "Music").
+## Sets the mixer to the player's volumes.
 func apply_audio() -> void:
-	_bus_volume("Master", volume_master)
-	_bus_volume("Effects", volume_effects)
-	_bus_volume("Music", volume_music)
+	AudioBuses.ensure()
+	AudioBuses.set_volume(AudioBuses.MASTER, volume_master)
+	AudioBuses.set_volume(AudioBuses.EFFECTS, volume_effects)
+	AudioBuses.set_volume(AudioBuses.MUSIC, volume_music)
+	AudioBuses.set_volume(AudioBuses.VOICE, volume_voice)
 
 
-static func _bus_volume(bus: String, share: float) -> void:
-	var i := AudioServer.get_bus_index(bus)
-	if i >= 0:
-		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(share, 0.0001)))
-		AudioServer.set_bus_mute(i, share <= 0.0)
+## Everything a setting changes outside the match's own controls and camera: volumes, colours,
+## light and edges. How fine the art is drawn changes with the next match (`ArtAtlas.use_texels`).
+func apply() -> void:
+	apply_audio()
+	TeamPalette.colour_vision = colour_vision
+	FxField.light = graphics != Graphics.LOW
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null:
+		tree.root.msaa_2d = Viewport.MSAA_4X if graphics == Graphics.HIGH else Viewport.MSAA_DISABLED

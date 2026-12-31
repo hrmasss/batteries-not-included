@@ -124,6 +124,7 @@ var spawn_enemy_weight: float
 var spawn_explosive_weight: float
 var spawn_pick_share: float
 var spawn_reuse_block: float
+var spawn_clear: float
 var pickup_interval: float
 var floor_lifetime_lead: float
 var floor_fade: float
@@ -141,6 +142,8 @@ var kill_limit: float
 var players_max: float
 var players_default: float
 var players_min: float
+var lobby_countdown: float
+var lobby_cancel: float
 var teams_min: float
 var teams_max: float
 
@@ -178,6 +181,14 @@ var bots: BotSkills
 # modifiers
 var batteries_included: bool
 var battery_size: float
+
+# network
+var lag_limit: float
+var near_range: float
+var far_range: float
+var far_interval: float
+var idle_warn: float
+var idle_remove: float
 
 
 func copy() -> Ruleset:

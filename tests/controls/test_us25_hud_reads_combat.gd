@@ -118,3 +118,29 @@ func test_us07_3_pick_up_shows_when_a_weapon_is_in_reach() -> void:
 	run(0.3)
 	_read()
 	assert_true(state.can_pick_up)
+
+
+func test_us08_2_two_guns_show_both_magazines() -> void:
+	make()
+	var me := add(400)
+	_hud(me)
+	arm(me, &"uzi")
+	_read()
+	assert_eq(state.off_magazine, -1, "one gun, one number")
+	me.weapons = [WeaponItem.fresh(weapon(&"uzi")), WeaponItem.fresh(weapon(&"pistol"))]
+	me.held = 0
+	_read()
+	assert_eq(state.off_magazine, me.weapons[1].mag)
+
+
+func test_us15_3_a_feed_line_names_and_pictures_what_did_it() -> void:
+	make()
+	var me := add(400)
+	var you := add(700)
+	_hud(me)
+	combat.hurt(you, 1000.0, me.id(), &"uzi", CombatSim.Hurt.BULLET)
+	_read()
+	assert_eq(state.feed[0].killer, "Sarge")
+	assert_string_contains(state.feed[0].weapon, weapon(&"uzi").display_name)
+	for id: StringName in Array(rules.weapons.ids()) + [&"frag"]:
+		assert_true(ArtLibrary.actors().has(Hud.feed_picture(id)), "%s has a picture" % id)

@@ -29,6 +29,8 @@ const HALF := 0.5
 const UNSTICK_TIME := 0.6
 ## Least speed the flight controller counts on reaching, u/s. Solver detail.
 const MIN_MISSING := 1.0
+## A bot stands this close to an item's middle to take it: the slack the grid itself works with.
+const ITEM_GAP := NavGrid.MARGIN
 ## Replan a path at least this often, s. Solver detail.
 const REPLAN := 0.5
 
@@ -75,6 +77,9 @@ var _throw_left: float = 0.0
 
 var _wander_left: float = 0.0
 var _item_uid: int = -1
+## Seconds spent standing at the wanted item, and the items given up on: another lies on top.
+var _item_wait: float = 0.0
+var _item_skip: Dictionary = {}
 var _strafe: float = 0.0
 var _strafe_left: float = 0.0
 
@@ -108,6 +113,8 @@ func id() -> int:
 
 ## This tick's intent. Call once per tick, before the match steps.
 func intent(dt: float) -> InputIntent:
+	if target != null and not is_instance_valid(target.toy):
+		target = null  # That player left the match.
 	var i := InputIntent.new()
 	if not fighter.alive:
 		_was_alive = false
@@ -267,6 +274,12 @@ func _wander() -> void:
 
 
 func _go_item(it: CombatSim.FloorItem) -> void:
+	if it.uid != _item_uid or fighter.toy.position.distance_to(it.pos) > skill.reach:
+		_item_wait = 0.0
+	else:
+		_item_wait += skill.think_interval
+		if _item_wait > skill.memory:
+			_item_skip[it.uid] = true
 	_set_goal(Goal.ITEM, it.pos)
 	_item_uid = it.uid
 
@@ -334,7 +347,7 @@ func _best_item(health: float) -> CombatSim.FloorItem:
 	var best_score := 0.0
 	for it in combat.items:
 		var d := t.position.distance_to(it.pos)
-		if d > skill.sight or not nav.sees(eye(), it.pos):
+		if d > skill.sight or _item_skip.has(it.uid) or not nav.sees(eye(), it.pos):
 			continue
 		var value := 0.0
 		if it.item == CombatSim.HEALTH_PACK:
@@ -412,6 +425,9 @@ func _check_stuck(dt: float) -> void:
 	var trying := goal != Goal.FIGHT and p.distance_to(goal_pos) > skill.reach and not resting
 	if trying and moved < skill.stuck_distance:
 		stuck_events += 1
+		if goal == Goal.ITEM:
+			# Seen, but no way to it from here.
+			_item_skip[_item_uid] = true
 		_unstick_left = UNSTICK_TIME
 		_unstick_side = -_unstick_side
 		_wander()
@@ -429,6 +445,10 @@ func _drive(i: InputIntent, dt: float) -> void:
 	if t.position.distance_to(dest) < skill.reach:
 		if goal == Goal.FIGHT:
 			_hold(i)
+		elif goal == Goal.ITEM and t.foot_contact and absf(dest.x - t.position.x) > ITEM_GAP:
+			# Close is not enough to pick it up: step on to it.
+			i.move_held = true
+			i.move = Vector2(signf(dest.x - t.position.x), STICK_LAND_DOWN).normalized()
 		# Else let go: the brake stops the toy and the battery refills.
 		return
 	if resting:

@@ -1,6 +1,6 @@
 class_name BootcampSetup
 extends Control
-## Bootcamp: play against 1 to 11 bots (US-36.1). Mode, teams, map, bots, skill, match time,
+## Bootcamp: play against 1 to 11 bots (US-36.1). The map by its picture; mode, teams, bots, skill, match time,
 ## kill limit, pickups and Batteries Included (US-19.1, US-19.2), each from the ruleset's
 ## allowed choices. The last setup is kept for next time.
 
@@ -19,12 +19,21 @@ func _init(owner_app: App) -> void:
 func _ready() -> void:
 	var rules := app.rules
 	var page := Ui.screen(self)
-	page.add_child(Ui.label("BOOTCAMP", Ui.FONT_BIG, Ui.ACCENT))
-	page.add_child(Ui.label("You against 1 to 11 bots, offline.", Ui.FONT_SMALL, Ui.TEXT_DIM))
+	_head(page)
 	var cols := HBoxContainer.new()
 	cols.alignment = BoxContainer.ALIGNMENT_CENTER
-	cols.add_theme_constant_override("separation", 12)
-	page.add_child(cols)
+	cols.add_theme_constant_override("separation", 8)
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var inside := VBoxContainer.new()
+	inside.add_theme_constant_override("separation", 3)
+	panel.add_child(inside)
+	if not app.maps.is_empty():
+		var maps := MapPicker.new(app.maps, cfg.map_path)
+		maps.changed.connect(func(path: String) -> void: cfg.map_path = path)
+		inside.add_child(maps)
+	inside.add_child(cols)
+	page.add_child(panel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
 	cols.add_child(col)
@@ -32,20 +41,13 @@ func _ready() -> void:
 	right.add_theme_constant_override("separation", 4)
 	cols.add_child(right)
 
-	_add(col, "Mode", [MatchConfig.Mode.FFA, MatchConfig.Mode.TDM], ["Free-for-all", "Team deathmatch"], cfg.mode, func(v: Variant) -> void:
+	_add(col, "Mode", "mode", [MatchConfig.Mode.FFA, MatchConfig.Mode.TDM], [Say.line("mode.ffa"), Say.line("mode.tdm")], cfg.mode, func(v: Variant) -> void:
 		cfg.mode = v
 		_teams_row.visible = cfg.is_teams())
 	var team_counts: Array = range(int(rules.teams_min), int(rules.teams_max) + 1)
-	_teams_row = _add(col, "Teams", team_counts, PackedStringArray(team_counts.map(func(n: int) -> String: return "%d teams" % n)), cfg.teams, func(v: Variant) -> void: cfg.teams = v)
+	_teams_row = _add(col, "Teams", "teams", team_counts, PackedStringArray(team_counts.map(func(n: int) -> String: return Say.count("setup.team_count", n))), cfg.teams, func(v: Variant) -> void: cfg.teams = v)
 	_teams_row.visible = cfg.is_teams()
-	var map_paths: Array = app.maps.map(func(m: Dictionary) -> String: return m.path)
-	var map_names := PackedStringArray(app.maps.map(func(m: Dictionary) -> String: return m.name))
-	if not map_paths.is_empty():
-		_add(col, "Map", map_paths, map_names, cfg.map_path, func(v: Variant) -> void: cfg.map_path = v)
-	var bot_counts: Array = range(1, int(rules.players_max))
-	_add(col, "Bots", bot_counts, PackedStringArray(bot_counts.map(func(n: int) -> String: return "%d bot%s" % [n, "" if n == 1 else "s"])), cfg.bots, func(v: Variant) -> void: cfg.bots = v)
-	var levels: Array = rules.bots.order.duplicate()
-	_add(col, "Bot skill", levels, PackedStringArray(levels.map(func(s: StringName) -> String: return String(s).capitalize())), cfg.skill, func(v: Variant) -> void: cfg.skill = v)
+	_who_plays(col)
 	var lengths: Array = []
 	var t := rules.match_length_min
 	while t <= rules.match_length_max + CombatSim.TIME_EPSILON:
@@ -54,7 +56,7 @@ func _ready() -> void:
 	if not lengths.has(cfg.length):
 		lengths.append(cfg.length)
 		lengths.sort()
-	_add(right, "Match time", lengths, PackedStringArray(lengths.map(func(s: float) -> String: return Ui.clock(s))), cfg.length, func(v: Variant) -> void: cfg.length = v)
+	_add(right, "Matchtime", "time", lengths, PackedStringArray(lengths.map(func(s: float) -> String: return Ui.clock(s))), cfg.length, func(v: Variant) -> void: cfg.length = v)
 	var limits: Array = [0]
 	for k in range(5, 55, 5):
 		limits.append(k)
@@ -62,7 +64,7 @@ func _ready() -> void:
 		limits.append(int(rules.kill_limit))
 		limits.sort()
 	var current_limit: int = cfg.kill_limit if cfg.kill_limit_on else 0
-	_limit_row = _add(right, "Kill limit", limits, PackedStringArray(limits.map(func(n: int) -> String: return "Off" if n == 0 else "%d kills" % n)), current_limit, func(v: Variant) -> void:
+	_limit_row = _add(right, "Killlimit", "limit", limits, PackedStringArray(limits.map(func(n: int) -> String: return Say.line("common.off") if n == 0 else Say.count("setup.kill_count", n))), current_limit, func(v: Variant) -> void:
 		cfg.kill_limit_on = int(v) > 0
 		if int(v) > 0:
 			cfg.kill_limit = v)
@@ -71,18 +73,34 @@ func _ready() -> void:
 	if not intervals.has(cfg.pickup_interval):
 		intervals.append(cfg.pickup_interval)
 		intervals.sort()
-	_add(right, "Pickups", intervals, PackedStringArray(intervals.map(func(s: float) -> String: return "Off" if s <= 0.0 else "Every %d s" % int(s))), cfg.pickup_interval, func(v: Variant) -> void: cfg.pickup_interval = v)
-	_add(right, "Batteries Incl.", [false, true], ["Off", "On"], cfg.batteries_included, func(v: Variant) -> void: cfg.batteries_included = v)
+	_add(right, "Pickups", "pickups", intervals, PackedStringArray(intervals.map(func(s: float) -> String: return Say.line("common.off") if s <= 0.0 else Say.line("setup.every", {"n": int(s)}))), cfg.pickup_interval, func(v: Variant) -> void: cfg.pickup_interval = v)
+	_add(right, "BatteriesIncl", "batteries", [false, true], [Say.line("common.off"), Say.line("common.on")], cfg.batteries_included, func(v: Variant) -> void: cfg.batteries_included = v)
 
-	var start := Ui.button("Start", _start, true, 180)
-	start.name = "Start"
-	right.add_child(Ui.label("Batteries Included: endless battery and ammo.", Ui.FONT_SMALL, Ui.TEXT_DIM))
-	page.add_child(Ui.row([Ui.button("Back", app.show_menu, false, 100), start]))
-	start.grab_focus.call_deferred()
+	page.add_child(Ui.label(Say.line("setup.batteries_about"), Ui.FONT_SMALL))
+	_foot(page)
 
 
-func _add(col: VBoxContainer, title: String, values: Array, texts: PackedStringArray, current: Variant, on_change: Callable) -> ChoiceRow:
-	var r := ChoiceRow.new(title, values, texts, current)
+func _head(page: VBoxContainer) -> void:
+	page.add_child(Ui.title(Say.line("setup.title")))
+
+
+func _who_plays(col: VBoxContainer) -> void:
+	var bot_counts: Array = range(1, int(app.rules.players_max))
+	_add(col, "Bots", "bots", bot_counts, PackedStringArray(bot_counts.map(func(n: int) -> String: return Say.count("setup.bot_count", n))), cfg.bots, func(v: Variant) -> void: cfg.bots = v)
+	var levels: Array = app.rules.bots.order.duplicate()
+	_add(col, "Botskill", "skill", levels, PackedStringArray(levels.map(func(s: StringName) -> String: return Say.line("skill." + s) if Say.has("skill." + s) else String(s).capitalize())), cfg.skill, func(v: Variant) -> void: cfg.skill = v)
+
+
+func _foot(page: VBoxContainer) -> void:
+	var start := Ui.action("Start", Say.line("common.start"), _start, "green", 180, "play")
+	start.custom_minimum_size.y = 38.0
+	Ui.letters(start, Ui.FONT_BIG, 6)
+	page.add_child(Ui.row([Ui.action("Back", Say.line("common.back"), app.show_menu, "brown", 110, "back"), start]))
+	Ui.start_at(start)
+
+
+func _add(col: VBoxContainer, id: String, text: String, values: Array, texts: PackedStringArray, current: Variant, on_change: Callable) -> ChoiceRow:
+	var r := ChoiceRow.new(Say.line("setup." + text), values, texts, current, 92.0, 104.0, id)
 	r.changed.connect(on_change)
 	col.add_child(r)
 	return r
@@ -91,3 +109,9 @@ func _add(col: VBoxContainer, title: String, values: Array, texts: PackedStringA
 func _start() -> void:
 	cfg.clamp_to(app.rules)
 	app.start_match(cfg)
+
+
+## A map's name in the player's language, or the one in its scene for a map without a line.
+static func map_name(m: Dictionary) -> String:
+	var key := "map." + str(m.path).get_file().get_basename()
+	return Say.line(key) if Say.has(key) else str(m.name)

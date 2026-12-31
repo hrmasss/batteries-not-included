@@ -12,15 +12,12 @@ signal haptic
 const Id := TouchLayout.Id
 
 const _ICONS := {
-	Id.GRENADE: HudIcons.Kind.GRENADE,
-	Id.MELEE: HudIcons.Kind.MELEE,
-	Id.RELOAD: HudIcons.Kind.RELOAD,
-	Id.SWITCH: HudIcons.Kind.SWITCH,
-	Id.PICK_UP: HudIcons.Kind.PICK_UP,
-	Id.ZOOM: HudIcons.Kind.ZOOM,
-	Id.GRENADE_SWITCH: HudIcons.Kind.GRENADE_SWITCH,
-	Id.FIRE: HudIcons.Kind.FIRE,
+	Id.GRENADE: "icon/burst", Id.MELEE: "icon/melee", Id.RELOAD: "icon/reload", Id.SWITCH: "icon/swap", Id.PICK_UP: "icon/pick_up",
+	Id.ZOOM: "icon/zoom", Id.GRENADE_SWITCH: "icon/replay", Id.FIRE: "icon/fire",
 }
+## A dish's drawn rim, as a share of its picture's half size: the rim is the trigger (T-86).
+const DISH_RIM := 0.94
+const KNOB_RIM := 0.94
 const _ACTS := {
 	Id.GRENADE: InputIntent.Act.GRENADE,
 	Id.MELEE: InputIntent.Act.MELEE,
@@ -39,9 +36,28 @@ var layout: TouchLayout
 var move_stick := TouchStick.new()
 var aim_stick := TouchStick.new()
 ## Text on the zoom button, "1X" to "7X".
-var zoom_label: String = "1X"
+var zoom_label: String = "1X":
+	set(v):
+		if zoom_label != v:
+			zoom_label = v
+			queue_redraw()
+## Pieces of the match's art shown on the buttons they act on; empty for none.
+var grenade_art: StringName = &"":
+	set(v):
+		if grenade_art != v:
+			grenade_art = v
+			queue_redraw()
+var other_gun_art: StringName = &"":
+	set(v):
+		if other_gun_art != v:
+			other_gun_art = v
+			queue_redraw()
 ## The pick-up button shows only when something is in reach.
-var can_pick_up: bool = false
+var can_pick_up: bool = false:
+	set(v):
+		if can_pick_up != v:
+			can_pick_up = v
+			queue_redraw()
 
 ## Touch index to the button it pressed.
 var _button_touches: Dictionary = {}
@@ -57,6 +73,7 @@ func setup(rules: ViewRules, control_settings: ControlSettings) -> void:
 	view_rules = rules
 	settings = control_settings
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	apply_settings()
 
 
@@ -206,37 +223,41 @@ func _draw() -> void:
 			continue
 		var c := layout.center(id)
 		var r := layout.radius(id)
-		var dim := 1.0
 		var down: bool = pressed.has(id)
-		var fill := HudStyle.PLASTIC_SHADE if down else HudStyle.PLASTIC
-		if id == Id.FIRE:
-			fill = Color("ff6b5e") if not down else Color("d94a3f")
-		HudStyle.disc(self, c + (Vector2(0, 2) if down else Vector2.ZERO), r, Color(fill, 0.92), a * dim)
-		HudIcons.draw(self, _ICONS[id], c + (Vector2(0, 2) if down else Vector2.ZERO), r * 0.62, Color(HudStyle.INK, a * dim))
+		if down:
+			c.y += 2.0
+		var face := "round/fire" if id == Id.FIRE else "round/disc"
+		UiSkin.put(self, face + ("_down" if down else ""), c, r * 2.0 / 0.95, Color(1, 1, 1, a))
+		_draw_sign(id, c, r, Color(1, 1, 1, minf(1.0, a + 0.15)))
 		if id == Id.ZOOM:
 			# The level as a badge on the button's edge, toward the screen centre.
 			var side := 1.0 if c.x < size.x * 0.5 else -1.0
-			var badge := c + Vector2(side * r * 0.85, r * 0.55)
-			HudStyle.slab(self, Rect2(badge - Vector2(14, 9), Vector2(28, 18)), Color(HudStyle.INK, 0.85 * a), 6.0, 0.0)
-			HudStyle.text(self, badge + Vector2(-14, 5), zoom_label, 13, Color(HudStyle.AMMO, a), HORIZONTAL_ALIGNMENT_CENTER, 28.0)
+			var badge := c + Vector2(side * r * 0.85, r * 0.6)
+			UiSkin.frame(get_canvas_item(), "frame/slot", Rect2(badge - Vector2(15, 9), Vector2(30, 18)), Color(1, 1, 1, a))
+			HudStyle.text(self, badge + Vector2(-15, 5), zoom_label, 13, Color(HudStyle.AMMO, a), HORIZONTAL_ALIGNMENT_CENTER, 30.0)
+
+
+## What a button does: its sign, or the very thing it uses.
+func _draw_sign(id: int, c: Vector2, r: float, tint: Color) -> void:
+	var box := Rect2(c - Vector2.ONE * r * 0.62, Vector2.ONE * r * 1.24)
+	if id == Id.GRENADE and UiSkin.prop(self, grenade_art, box, tint):
+		return
+	if id == Id.SWITCH and other_gun_art != &"":
+		UiSkin.prop(self, other_gun_art, Rect2(c + Vector2(-r * 0.68, -r * 0.62), Vector2(r * 1.36, r * 0.85)), tint)
+		UiSkin.put(self, _ICONS[id], c + Vector2(0, r * 0.42), r * 0.95, tint)
+		return
+	UiSkin.put(self, _ICONS[id], c, r * 1.55, tint)
+	if id == Id.GRENADE_SWITCH and grenade_art != &"":
+		UiSkin.prop(self, grenade_art, Rect2(c - Vector2.ONE * r * 0.26, Vector2.ONE * r * 0.52), tint)
 
 
 func _draw_stick(s: TouchStick, a: float, fire_ring: bool) -> void:
 	var c := s.center
 	var r := s.radius
 	var hot := fire_ring and s.past_ring()
-	# Base: a recessed plastic dish with the ring edge marked, since the edge is the trigger (T-86).
-	draw_circle(c, r + 6.0, Color(HudStyle.INK, 0.35 * a))
-	draw_circle(c, r, Color(HudStyle.PLASTIC, 0.16 * a))
-	var ring := HudStyle.HIT if hot else HudStyle.PLASTIC
-	draw_arc(c, r, 0.0, TAU, 48, Color(ring, (0.95 if hot else 0.6) * a), 3.0 if hot else 2.0, true)
-	if fire_ring and not hot:
-		# Tick marks on the ring: past here fires.
-		for i in 8:
-			var t := TAU * i / 8.0
-			var d := Vector2(cos(t), sin(t))
-			draw_line(c + d * (r - 4.0), c + d * (r + 4.0), Color(HudStyle.PLASTIC, 0.5 * a), 2.0, true)
-	var knob_r := r * 0.55
-	HudStyle.disc(self, c + s.knob, knob_r, Color(HudStyle.HIT if hot else HudStyle.PLASTIC, 0.95), a)
+	UiSkin.put(self, "round/stick", c, r * 2.0 / DISH_RIM, Color(1, 1, 1, a))
+	if hot:
+		draw_arc(c, r, 0.0, TAU, 48, Color(HudStyle.danger(), a), 3.5, true)
+	UiSkin.put(self, "round/knob_hot" if hot else "round/knob", c + s.knob, r * 0.55 * 2.0 / KNOB_RIM, Color(1, 1, 1, a))
 	if fire_ring:
-		HudIcons.draw(self, HudIcons.Kind.FIRE, c + s.knob, knob_r * 0.6, Color(HudStyle.INK, 0.8 * a))
+		UiSkin.put(self, "icon/fire", c + s.knob, r * 0.62, Color(1, 1, 1, 0.85 * a))

@@ -10,7 +10,7 @@ extends RefCounted
 ## `tid` is the tuning name (T-N). An empty `tid` marks a value the classic has but 04_tuning
 ## does not name yet; each one has a row in the workspace's `recon/questions.md`.
 
-const GROUPS: PackedStringArray = ["movement", "hitbox", "surfaces", "battery", "health", "guns", "throwables", "match", "camera", "modifiers"]
+const GROUPS: PackedStringArray = ["movement", "hitbox", "surfaces", "battery", "health", "guns", "throwables", "match", "camera", "modifiers", "network"]
 
 const FLOAT := TYPE_FLOAT
 const BOOL := TYPE_BOOL
@@ -123,6 +123,7 @@ const FIELDS: Array[Dictionary] = [
 	{"group": "match", "key": "spawn_explosive_weight", "tid": "T-71", "type": FLOAT, "min": 0.0, "max": 100.0, "unit": "weight", "what": "Spawn score weight on distance to each live explosive"},
 	{"group": "match", "key": "spawn_pick_share", "tid": "T-71", "type": FLOAT, "min": 0.01, "max": 1.0, "unit": "share", "what": "Spawns pick at random from this best share of points"},
 	{"group": "match", "key": "spawn_reuse_block", "tid": "T-71", "type": FLOAT, "min": 0.0, "max": 600.0, "unit": "s", "what": "Skip spawn points used this recently"},
+	{"group": "match", "key": "spawn_clear", "tid": "", "type": FLOAT, "min": 0.0, "max": 2000.0, "unit": "u", "what": "Skip spawn points with an enemy this near while a clear one is free"},
 	{"group": "match", "key": "pickup_interval", "tid": "T-76", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "Pickup point respawn interval; 0 turns map pickups off"},
 	{"group": "match", "key": "floor_lifetime_lead", "tid": "T-77", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "A map item lasts its interval less this"},
 	{"group": "match", "key": "floor_fade", "tid": "T-77", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "Items fade over the last this many s of their lifetime"},
@@ -139,6 +140,8 @@ const FIELDS: Array[Dictionary] = [
 	{"group": "match", "key": "kill_limit", "tid": "T-73", "type": FLOAT, "min": 1.0, "max": 1000.0, "unit": "kills", "what": "Kills that end the match when the limit is on"},
 	{"group": "match", "key": "players_max", "tid": "T-75", "type": FLOAT, "min": 2.0, "max": 64.0, "unit": "players", "what": "Most toys in a match, bots included"},
 	{"group": "match", "key": "players_default", "tid": "T-75", "type": FLOAT, "min": 2.0, "max": 64.0, "unit": "players", "what": "Toys in a match by default"},
+	{"group": "match", "key": "lobby_countdown", "tid": "T-74", "type": FLOAT, "min": 0.0, "max": 600.0, "unit": "s", "what": "Lobby countdown before a match"},
+	{"group": "match", "key": "lobby_cancel", "tid": "T-74", "type": FLOAT, "min": 0.0, "max": 600.0, "unit": "s", "what": "The host can cancel the countdown this long"},
 	{"group": "match", "key": "players_min", "tid": "T-75", "type": FLOAT, "min": 2.0, "max": 64.0, "unit": "players", "what": "Fewest toys a match starts with"},
 	{"group": "match", "key": "teams_min", "tid": "T-78", "type": FLOAT, "min": 2.0, "max": 16.0, "unit": "teams", "what": "Fewest teams in team deathmatch"},
 	{"group": "match", "key": "teams_max", "tid": "T-78", "type": FLOAT, "min": 2.0, "max": 16.0, "unit": "teams", "what": "Most teams in team deathmatch"},
@@ -170,6 +173,13 @@ const FIELDS: Array[Dictionary] = [
 	# Modifiers (01_world "Rulesets"): host options that change the ruleset for one match
 	{"group": "modifiers", "key": "batteries_included", "tid": "", "type": BOOL, "min": 0.0, "max": 1.0, "unit": "flag", "what": "Batteries Included: every toy's battery stays full (US-02.10)"},
 	{"group": "modifiers", "key": "battery_size", "tid": "T-20", "type": FLOAT, "min": -1.0, "max": 10000.0, "unit": "charge", "what": "Battery size for this match; -1 keeps the map's or the ruleset's"},
+
+	{"group": "network", "key": "lag_limit", "tid": "NF-6", "type": FLOAT, "min": 0.0, "max": 1.0, "unit": "s", "what": "A shot is judged where the shooter saw the target, for networks up to this slow"},
+	{"group": "network", "key": "near_range", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 100000.0, "unit": "u", "what": "Toys within this distance of the player are sent at the full rate"},
+	{"group": "network", "key": "far_range", "tid": "T-93", "type": FLOAT, "min": 1.0, "max": 100000.0, "unit": "u", "what": "Toys at this distance and beyond are sent at the slowest rate"},
+	{"group": "network", "key": "far_interval", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 10.0, "unit": "s", "what": "The slowest rate: one update per this long"},
+	{"group": "network", "key": "idle_warn", "tid": "T-94", "type": FLOAT, "min": 1.0, "max": 100000.0, "unit": "s", "what": "A player who touches nothing this long is warned"},
+	{"group": "network", "key": "idle_remove", "tid": "T-94", "type": FLOAT, "min": 2.0, "max": 100000.0, "unit": "s", "what": "And after this long leaves the match"},
 ]
 
 

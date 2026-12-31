@@ -1,1463 +1,1913 @@
 {
-  "units": "author px, 4 per game px at 720p; 30 px per cm, room 240 cm tall",
-  "origin": "px from the file's top-left: a prop's floor contact (bottom-left), the fan's ceiling mount",
-  "collision": "polygons in px from the file's top-left; solid blocks, platform is stood on from above",
-  "kinds": "prop and tile are playable and inked; backdrop is muted and never collides; light is added",
-  "pieces": {
-    "floor": {
-      "file": "floor.svg",
-      "kind": "tile",
-      "size": [
-        1536,
-        278
-      ],
-      "origin": [
-        0,
-        94
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              0,
-              94
-            ],
-            [
-              1536,
-              94
-            ],
-            [
-              1536,
-              274
-            ],
-            [
-              0,
-              274
-            ]
-          ]
-        }
-      ],
-      "note": "tiles horizontally; y=0 is the walking line"
-    },
-    "bed": {
-      "file": "bed.svg",
-      "kind": "prop",
-      "size": [
-        4260,
-        2470
-      ],
-      "origin": [
-        30,
-        2440
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              30,
-              40
-            ],
-            [
-              230,
-              40
-            ],
-            [
-              230,
-              2440
-            ],
-            [
-              30,
-              2440
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              4030,
-              740
-            ],
-            [
-              4230,
-              740
-            ],
-            [
-              4230,
-              2440
-            ],
-            [
-              4030,
-              2440
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              230,
-              1210
-            ],
-            [
-              4030,
-              1210
-            ],
-            [
-              4030,
-              1800
-            ],
-            [
-              230,
-              1800
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              190,
-              1800
-            ],
-            [
-              4070,
-              1800
-            ],
-            [
-              4070,
-              2020
-            ],
-            [
-              190,
-              2020
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              330,
-              990
-            ],
-            [
-              730,
-              940
-            ],
-            [
-              1110,
-              980
-            ],
-            [
-              1130,
-              1200
-            ],
-            [
-              310,
-              1200
-            ]
-          ]
-        }
-      ],
-      "note": "open under the rail: a toy fits underneath"
-    },
-    "bookshelf": {
-      "file": "bookshelf.svg",
-      "kind": "prop",
-      "size": [
-        1860,
-        3070
-      ],
-      "origin": [
-        30,
-        3040
-      ],
-      "collision": [
-        {
-          "type": "platform",
-          "poly": [
-            [
-              140,
-              2298.6
-            ],
-            [
-              242.7,
-              2298.6
-            ],
-            [
-              242.7,
-              2900
-            ],
-            [
-              140,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              248.7,
-              2365.6
-            ],
-            [
-              356.2,
-              2365.6
-            ],
-            [
-              356.2,
-              2900
-            ],
-            [
-              248.7,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              362.2,
-              2663.4
-            ],
-            [
-              702.2,
-              2663.4
-            ],
-            [
-              702.2,
-              2900
-            ],
-            [
-              362.2,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              960.4,
-              2346.9
-            ],
-            [
-              1068.8,
-              2346.9
-            ],
-            [
-              1068.8,
-              2900
-            ],
-            [
-              960.4,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1074.8,
-              2264.9
-            ],
-            [
-              1196.8,
-              2264.9
-            ],
-            [
-              1196.8,
-              2900
-            ],
-            [
-              1074.8,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1202.8,
-              2365.9
-            ],
-            [
-              1313.1,
-              2365.9
-            ],
-            [
-              1313.1,
-              2900
-            ],
-            [
-              1202.8,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1319.1,
-              2313.7
-            ],
-            [
-              1424.6,
-              2313.7
-            ],
-            [
-              1424.6,
-              2900
-            ],
-            [
-              1319.1,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1430.6,
-              2276.0
-            ],
-            [
-              1552.5,
-              2276.0
-            ],
-            [
-              1552.5,
-              2900
-            ],
-            [
-              1430.6,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1558.5,
-              2222.9
-            ],
-            [
-              1681.3,
-              2222.9
-            ],
-            [
-              1681.3,
-              2900
-            ],
-            [
-              1558.5,
-              2900
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              373.7,
-              1326.6
-            ],
-            [
-              499.8,
-              1326.6
-            ],
-            [
-              499.8,
-              2040
-            ],
-            [
-              373.7,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              505.8,
-              1803.6
-            ],
-            [
-              845.8,
-              1803.6
-            ],
-            [
-              845.8,
-              2040
-            ],
-            [
-              505.8,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              865.8,
-              1453.8
-            ],
-            [
-              973.4,
-              1453.8
-            ],
-            [
-              973.4,
-              2040
-            ],
-            [
-              865.8,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              979.4,
-              1442.8
-            ],
-            [
-              1072.6,
-              1442.8
-            ],
-            [
-              1072.6,
-              2040
-            ],
-            [
-              979.4,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1078.6,
-              1321.1
-            ],
-            [
-              1183.6,
-              1321.1
-            ],
-            [
-              1183.6,
-              2040
-            ],
-            [
-              1078.6,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1189.6,
-              1331.6
-            ],
-            [
-              1315.4,
-              1331.6
-            ],
-            [
-              1315.4,
-              2040
-            ],
-            [
-              1189.6,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1571.7,
-              1321.0
-            ],
-            [
-              1699.5,
-              1321.0
-            ],
-            [
-              1699.5,
-              2040
-            ],
-            [
-              1571.7,
-              2040
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              140,
-              613.6
-            ],
-            [
-              252.8,
-              613.6
-            ],
-            [
-              252.8,
-              1180
-            ],
-            [
-              140,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              258.8,
-              597.3
-            ],
-            [
-              363.2,
-              597.3
-            ],
-            [
-              363.2,
-              1180
-            ],
-            [
-              258.8,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              369.2,
-              931.4
-            ],
-            [
-              709.2,
-              931.4
-            ],
-            [
-              709.2,
-              1180
-            ],
-            [
-              369.2,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              729.2,
-              626.8
-            ],
-            [
-              823.9,
-              626.8
-            ],
-            [
-              823.9,
-              1180
-            ],
-            [
-              729.2,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              829.9,
-              468.0
-            ],
-            [
-              946.0,
-              468.0
-            ],
-            [
-              946.0,
-              1180
-            ],
-            [
-              829.9,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              952.0,
-              942.4
-            ],
-            [
-              1292.0,
-              942.4
-            ],
-            [
-              1292.0,
-              1180
-            ],
-            [
-              952.0,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1312.0,
-              444.3
-            ],
-            [
-              1434.9,
-              444.3
-            ],
-            [
-              1434.9,
-              1180
-            ],
-            [
-              1312.0,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1440.9,
-              591.9
-            ],
-            [
-              1570.8,
-              591.9
-            ],
-            [
-              1570.8,
-              1180
-            ],
-            [
-              1440.9,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1576.8,
-              653.1
-            ],
-            [
-              1682.7,
-              653.1
-            ],
-            [
-              1682.7,
-              1180
-            ],
-            [
-              1576.8,
-              1180
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              120,
-              2040
-            ],
-            [
-              1740,
-              2040
-            ],
-            [
-              1740,
-              2120
-            ],
-            [
-              120,
-              2120
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              120,
-              1180
-            ],
-            [
-              1740,
-              1180
-            ],
-            [
-              1740,
-              1260
-            ],
-            [
-              120,
-              1260
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              30,
-              40
-            ],
-            [
-              120,
-              40
-            ],
-            [
-              120,
-              3040
-            ],
-            [
-              30,
-              3040
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1740,
-              40
-            ],
-            [
-              1830,
-              40
-            ],
-            [
-              1830,
-              3040
-            ],
-            [
-              1740,
-              3040
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              6,
-              20
-            ],
-            [
-              1854,
-              20
-            ],
-            [
-              1854,
-              130
-            ],
-            [
-              6,
-              130
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              120,
-              2900
-            ],
-            [
-              1740,
-              2900
-            ],
-            [
-              1740,
-              3040
-            ],
-            [
-              120,
-              3040
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1026.0,
-              38
-            ],
-            [
-              1266.0,
-              38
-            ],
-            [
-              1266.0,
-              240
-            ],
-            [
-              1026.0,
-              240
-            ]
-          ]
-        }
-      ],
-      "note": "shelves are platforms; the dark back panel is not solid"
-    },
-    "desk": {
-      "file": "desk.svg",
-      "kind": "prop",
-      "size": [
-        3120,
-        3190
-      ],
-      "origin": [
-        60,
-        3160
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              20,
-              1060
-            ],
-            [
-              3100,
-              1060
-            ],
-            [
-              3100,
-              1160
-            ],
-            [
-              20,
-              1160
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              60,
-              1160
-            ],
-            [
-              960,
-              1160
-            ],
-            [
-              960,
-              3160
-            ],
-            [
-              60,
-              3160
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              2910,
-              1160
-            ],
-            [
-              3010,
-              1160
-            ],
-            [
-              3010,
-              3160
-            ],
-            [
-              2910,
-              3160
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1960,
-              850
-            ],
-            [
-              2720,
-              850
-            ],
-            [
-              2720,
-              1060
-            ],
-            [
-              1960,
-              1060
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1560,
-              640
-            ],
-            [
-              1820,
-              640
-            ],
-            [
-              1820,
-              1060
-            ],
-            [
-              1560,
-              1060
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              240,
-              980
-            ],
-            [
-              680,
-              980
-            ],
-            [
-              680,
-              1060
-            ],
-            [
-              240,
-              1060
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              880,
-              160
-            ],
-            [
-              1060,
-              160
-            ],
-            [
-              1060,
-              190
-            ],
-            [
-              880,
-              190
-            ]
-          ]
-        }
-      ],
-      "note": "the lamp's light is in desk_lamp_glow (add)"
-    },
-    "desk_lamp_glow": {
-      "file": "desk_lamp_glow.svg",
-      "kind": "light",
-      "size": [
-        1400,
-        1400
-      ],
-      "origin": [
-        700,
-        700
-      ],
-      "blend": "add",
-      "collision": [],
-      "note": "centre it on the lamp mouth: desk px 970, 420"
-    },
-    "wall_shelf": {
-      "file": "wall_shelf.svg",
-      "kind": "prop",
-      "size": [
-        1580,
-        1100
-      ],
-      "origin": [
-        40,
-        700
-      ],
-      "collision": [
-        {
-          "type": "platform",
-          "poly": [
-            [
-              20,
-              700
-            ],
-            [
-              1560,
-              700
-            ],
-            [
-              1560,
-              790
-            ],
-            [
-              20,
-              790
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              150,
-              260
-            ],
-            [
-              450,
-              260
-            ],
-            [
-              450,
-              700
-            ],
-            [
-              150,
-              700
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              680,
-              260
-            ],
-            [
-              920,
-              260
-            ],
-            [
-              920,
-              700
-            ],
-            [
-              680,
-              700
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1220,
-              280
-            ],
-            [
-              1290,
-              280
-            ],
-            [
-              1290,
-              700
-            ],
-            [
-              1220,
-              700
-            ]
-          ]
-        }
-      ],
-      "note": "origin is the plank's top-left; hang on the wall"
-    },
-    "toy_chest": {
-      "file": "toy_chest.svg",
-      "kind": "prop",
-      "size": [
-        1960,
-        1370
-      ],
-      "origin": [
-        80,
-        1340
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              30,
-              110
-            ],
-            [
-              1930,
-              110
-            ],
-            [
-              1930,
-              290
-            ],
-            [
-              30,
-              290
-            ]
-          ]
-        },
-        {
-          "type": "solid",
-          "poly": [
-            [
-              80,
-              290
-            ],
-            [
-              1880,
-              290
-            ],
-            [
-              1880,
-              1340
-            ],
-            [
-              80,
-              1340
-            ]
-          ]
-        }
-      ]
-    },
-    "ceiling_fan": {
-      "file": "ceiling_fan.svg",
-      "kind": "prop",
-      "size": [
-        3280,
-        1000
-      ],
-      "origin": [
-        1640,
-        40
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              1390,
-              440
-            ],
-            [
-              1890,
-              440
-            ],
-            [
-              1890,
-              650
-            ],
-            [
-              1390,
-              650
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              40,
-              510
-            ],
-            [
-              1480,
-              520
-            ],
-            [
-              1480,
-              540
-            ],
-            [
-              40,
-              540
-            ]
-          ]
-        },
-        {
-          "type": "platform",
-          "poly": [
-            [
-              1800,
-              520
-            ],
-            [
-              3240,
-              510
-            ],
-            [
-              3240,
-              540
-            ],
-            [
-              1800,
-              540
-            ]
-          ]
-        }
-      ],
-      "note": "hangs from its origin at the ceiling; the long blades are platforms"
-    },
-    "block_star": {
-      "file": "block_star.svg",
-      "kind": "prop",
-      "size": [
-        250,
-        250
-      ],
-      "origin": [
-        20,
-        230
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              20,
-              20
-            ],
-            [
-              230,
-              20
-            ],
-            [
-              230,
-              230
-            ],
-            [
-              20,
-              230
-            ]
-          ]
-        }
-      ],
-      "note": "stack them; 210 px cube"
-    },
-    "block_moon": {
-      "file": "block_moon.svg",
-      "kind": "prop",
-      "size": [
-        250,
-        250
-      ],
-      "origin": [
-        20,
-        230
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              20,
-              20
-            ],
-            [
-              230,
-              20
-            ],
-            [
-              230,
-              230
-            ],
-            [
-              20,
-              230
-            ]
-          ]
-        }
-      ],
-      "note": "stack them; 210 px cube"
-    },
-    "block_heart": {
-      "file": "block_heart.svg",
-      "kind": "prop",
-      "size": [
-        250,
-        250
-      ],
-      "origin": [
-        20,
-        230
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              20,
-              20
-            ],
-            [
-              230,
-              20
-            ],
-            [
-              230,
-              230
-            ],
-            [
-              20,
-              230
-            ]
-          ]
-        }
-      ],
-      "note": "stack them; 210 px cube"
-    },
-    "book_stack": {
-      "file": "book_stack.svg",
-      "kind": "prop",
-      "size": [
-        820,
-        360
-      ],
-      "origin": [
-        40,
-        330
-      ],
-      "collision": [
-        {
-          "type": "solid",
-          "poly": [
-            [
-              40,
-              30
-            ],
-            [
-              800,
-              30
-            ],
-            [
-              800,
-              330
-            ],
-            [
-              40,
-              330
-            ]
-          ]
-        }
-      ]
-    },
-    "wall_tile": {
-      "file": "wall_tile.svg",
-      "kind": "backdrop",
-      "size": [
-        1024,
-        1024
-      ],
-      "origin": [
-        0,
-        0
-      ],
-      "collision": [],
-      "note": "tiles both ways"
-    },
-    "skirting": {
-      "file": "skirting.svg",
-      "kind": "backdrop",
-      "size": [
-        1024,
-        220
-      ],
-      "origin": [
-        0,
-        220
-      ],
-      "collision": [],
-      "note": "tiles horizontally; sits on the floor's back edge"
-    },
-    "window": {
-      "file": "window.svg",
-      "kind": "backdrop",
-      "size": [
-        2320,
-        2400
-      ],
-      "origin": [
-        260,
-        60
-      ],
-      "collision": [],
-      "note": "origin is the frame's top-left"
-    },
-    "poster": {
-      "file": "poster.svg",
-      "kind": "backdrop",
-      "size": [
-        940,
-        1270
-      ],
-      "origin": [
-        20,
-        40
-      ],
-      "collision": []
-    }
-  }
+	"units": "author px, 8 per world unit; a toy stands about 330 px",
+	"origin": "px from the picture's top-left to the piece's own (0, 0): a prop's floor contact at its left end, unless its note says otherwise",
+	"collision": "polygons in px from the picture's top-left. All are solid. Parts drawn darker, like table legs, stand behind and do not block",
+	"kinds": "prop and tile are playable: crisp, strong in colour, outlined; what you see is what you stand on. backdrop is muted, soft and never collides. light is added",
+	"texels": "texture px per author px in the file",
+	"detail": "how much of the sheet's density the piece gets in the game, 1 when missing",
+	"layers": {
+		"far": {
+			"scroll": [
+				0.8,
+				0.88
+			]
+		},
+		"mid": {
+			"scroll": [
+				0.9,
+				0.94
+			]
+		},
+		"near": {
+			"scroll": [
+				1,
+				1
+			]
+		}
+	},
+	"back_density": 0.5,
+	"memory_mb": {
+		"front": 24.1,
+		"back": 2.4,
+		"total": 26.5,
+		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 with mipmaps"
+	},
+	"pieces": {
+		"shelf_small": {
+			"file": "shelf_small.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				504,
+				152
+			],
+			"origin": [
+				20,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							485,
+							20
+						],
+						[
+							485,
+							74
+						],
+						[
+							20,
+							74
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							50,
+							74
+						],
+						[
+							455,
+							74
+						],
+						[
+							455,
+							102
+						],
+						[
+							50,
+							102
+						]
+					]
+				}
+			],
+			"note": "origin is the board's top-left; hang it on the wall"
+		},
+		"shelf_long": {
+			"file": "shelf_long.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				984,
+				152
+			],
+			"origin": [
+				20,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							960,
+							20
+						],
+						[
+							960,
+							74
+						],
+						[
+							20,
+							74
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							74,
+							74
+						],
+						[
+							906,
+							74
+						],
+						[
+							906,
+							102
+						],
+						[
+							74,
+							102
+						]
+					]
+				}
+			],
+			"note": "origin is the board's top-left; hang it on the wall"
+		},
+		"wall_shelf": {
+			"file": "wall_shelf.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1584,
+				232
+			],
+			"origin": [
+				44,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							24,
+							20
+						],
+						[
+							1564,
+							20
+						],
+						[
+							1564,
+							94
+						],
+						[
+							24,
+							94
+						]
+					]
+				}
+			],
+			"note": "origin is the plank's top-left; hang it on the wall"
+		},
+		"table": {
+			"file": "table.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				824,
+				408
+			],
+			"origin": [
+				20,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							800,
+							20
+						],
+						[
+							800,
+							76
+						],
+						[
+							20,
+							76
+						]
+					]
+				}
+			],
+			"note": "origin is the top's left end, 365 px over the floor. The legs stand behind: toys walk past them"
+		},
+		"ladder": {
+			"file": "ladder.webp",
+			"kind": "backdrop",
+			"texels": 0.5,
+			"size": [
+				232,
+				600
+			],
+			"origin": [
+				28,
+				580
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "leans on the wall behind the toys, so it does not block; stack two for a tall one"
+		},
+		"book_stack": {
+			"file": "book_stack.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				816,
+				368
+			],
+			"origin": [
+				28,
+				348
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							48,
+							18
+						],
+						[
+							768,
+							18
+						],
+						[
+							768,
+							122
+						],
+						[
+							48,
+							122
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							24,
+							122
+						],
+						[
+							790,
+							122
+						],
+						[
+							790,
+							244
+						],
+						[
+							24,
+							244
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							36,
+							244
+						],
+						[
+							784,
+							244
+						],
+						[
+							784,
+							348
+						],
+						[
+							36,
+							348
+						]
+					]
+				}
+			]
+		},
+		"books_small": {
+			"file": "books_small.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				232,
+				128
+			],
+			"origin": [
+				28,
+				108
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							36,
+							22
+						],
+						[
+							212,
+							22
+						],
+						[
+							212,
+							64
+						],
+						[
+							36,
+							64
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							64
+						],
+						[
+							212,
+							64
+						],
+						[
+							212,
+							108
+						],
+						[
+							28,
+							108
+						]
+					]
+				}
+			]
+		},
+		"books_row": {
+			"file": "books_row.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				328,
+				216
+			],
+			"origin": [
+				20,
+				196
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							78
+						],
+						[
+							72,
+							78
+						],
+						[
+							72,
+							196
+						],
+						[
+							20,
+							196
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							74,
+							40
+						],
+						[
+							120,
+							40
+						],
+						[
+							120,
+							196
+						],
+						[
+							74,
+							196
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							122,
+							22
+						],
+						[
+							198,
+							22
+						],
+						[
+							198,
+							196
+						],
+						[
+							122,
+							196
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							208,
+							48
+						],
+						[
+							288,
+							48
+						],
+						[
+							288,
+							196
+						],
+						[
+							208,
+							196
+						]
+					]
+				}
+			],
+			"note": "stands on a shelf"
+		},
+		"block_star": {
+			"file": "block_star.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				216,
+				216
+			],
+			"origin": [
+				20,
+				196
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							196,
+							20
+						],
+						[
+							196,
+							196
+						],
+						[
+							20,
+							196
+						]
+					]
+				}
+			],
+			"note": "stack them; 176 px cube"
+		},
+		"block_moon": {
+			"file": "block_moon.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				216,
+				216
+			],
+			"origin": [
+				20,
+				196
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							196,
+							20
+						],
+						[
+							196,
+							196
+						],
+						[
+							20,
+							196
+						]
+					]
+				}
+			],
+			"note": "stack them; 176 px cube"
+		},
+		"block_heart": {
+			"file": "block_heart.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				216,
+				216
+			],
+			"origin": [
+				20,
+				196
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							196,
+							20
+						],
+						[
+							196,
+							196
+						],
+						[
+							20,
+							196
+						]
+					]
+				}
+			],
+			"note": "stack them; 176 px cube"
+		},
+		"block_leaf": {
+			"file": "block_leaf.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				216,
+				216
+			],
+			"origin": [
+				20,
+				196
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							196,
+							20
+						],
+						[
+							196,
+							196
+						],
+						[
+							20,
+							196
+						]
+					]
+				}
+			],
+			"note": "stack them; 176 px cube"
+		},
+		"castle": {
+			"file": "castle.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				368,
+				280
+			],
+			"origin": [
+				52,
+				260
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							78,
+							122
+						],
+						[
+							172,
+							22
+						],
+						[
+							268,
+							122
+						],
+						[
+							268,
+							260
+						],
+						[
+							78,
+							260
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							26,
+							194
+						],
+						[
+							78,
+							194
+						],
+						[
+							78,
+							260
+						],
+						[
+							26,
+							260
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							268,
+							178
+						],
+						[
+							342,
+							178
+						],
+						[
+							342,
+							260
+						],
+						[
+							268,
+							260
+						]
+					]
+				}
+			],
+			"note": "toy bricks; the arch is painted on"
+		},
+		"ball": {
+			"file": "ball.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				280,
+				280
+			],
+			"origin": [
+				20,
+				260
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							138.0,
+							24.0
+						],
+						[
+							197.0,
+							39.8
+						],
+						[
+							240.2,
+							83.0
+						],
+						[
+							256.0,
+							142.0
+						],
+						[
+							240.2,
+							201.0
+						],
+						[
+							197.0,
+							244.2
+						],
+						[
+							138.0,
+							260.0
+						],
+						[
+							79.0,
+							244.2
+						],
+						[
+							35.8,
+							201.0
+						],
+						[
+							20.0,
+							142.0
+						],
+						[
+							35.8,
+							83.0
+						],
+						[
+							79.0,
+							39.8
+						]
+					]
+				}
+			],
+			"note": "a beach ball; round, so toys slide off it"
+		},
+		"duck": {
+			"file": "duck.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				184,
+				184
+			],
+			"origin": [
+				20,
+				164
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							24,
+							80
+						],
+						[
+							70,
+							80
+						],
+						[
+							84,
+							36
+						],
+						[
+							108,
+							22
+						],
+						[
+							132,
+							34
+						],
+						[
+							142,
+							64
+						],
+						[
+							124,
+							98
+						],
+						[
+							128,
+							164
+						],
+						[
+							32,
+							164
+						],
+						[
+							22,
+							118
+						]
+					]
+				}
+			]
+		},
+		"bear": {
+			"file": "bear.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				160,
+				192
+			],
+			"origin": [
+				20,
+				172
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							34,
+							60
+						],
+						[
+							50,
+							22
+						],
+						[
+							106,
+							22
+						],
+						[
+							124,
+							60
+						],
+						[
+							138,
+							132
+						],
+						[
+							132,
+							172
+						],
+						[
+							26,
+							172
+						],
+						[
+							20,
+							132
+						]
+					]
+				}
+			]
+		},
+		"globe": {
+			"file": "globe.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				192,
+				248
+			],
+			"origin": [
+				12,
+				228
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							86.0,
+							50.0
+						],
+						[
+							119.0,
+							58.8
+						],
+						[
+							143.2,
+							83.0
+						],
+						[
+							152.0,
+							116.0
+						],
+						[
+							143.2,
+							149.0
+						],
+						[
+							119.0,
+							173.2
+						],
+						[
+							86.0,
+							182.0
+						],
+						[
+							53.0,
+							173.2
+						],
+						[
+							28.8,
+							149.0
+						],
+						[
+							20.0,
+							116.0
+						],
+						[
+							28.8,
+							83.0
+						],
+						[
+							53.0,
+							58.8
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							50,
+							200
+						],
+						[
+							134,
+							200
+						],
+						[
+							134,
+							228
+						],
+						[
+							50,
+							228
+						]
+					]
+				}
+			]
+		},
+		"bed": {
+			"file": "bed.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				4272,
+				2440
+			],
+			"origin": [
+				44,
+				2420
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							44,
+							60
+						],
+						[
+							244,
+							60
+						],
+						[
+							244,
+							1996
+						],
+						[
+							44,
+							1996
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							4044,
+							730
+						],
+						[
+							4244,
+							730
+						],
+						[
+							4244,
+							1996
+						],
+						[
+							4044,
+							1996
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							244,
+							1184
+						],
+						[
+							4044,
+							1184
+						],
+						[
+							4044,
+							1780
+						],
+						[
+							244,
+							1780
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							244,
+							1780
+						],
+						[
+							4044,
+							1780
+						],
+						[
+							4044,
+							1996
+						],
+						[
+							244,
+							1996
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							284,
+							1184
+						],
+						[
+							284,
+							860
+						],
+						[
+							684,
+							752
+						],
+						[
+							1050,
+							736
+						],
+						[
+							1154,
+							900
+						],
+						[
+							1244,
+							1184
+						]
+					]
+				}
+			],
+			"detail": 0.82,
+			"note": "open under the rail: toys walk underneath, past the feet. The head board, darker, stands behind"
+		},
+		"nightstand": {
+			"file": "nightstand.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1064,
+				800
+			],
+			"origin": [
+				44,
+				780
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							24,
+							20
+						],
+						[
+							1044,
+							20
+						],
+						[
+							1044,
+							160
+						],
+						[
+							24,
+							160
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							64,
+							160
+						],
+						[
+							1004,
+							160
+						],
+						[
+							1004,
+							780
+						],
+						[
+							64,
+							780
+						]
+					]
+				}
+			]
+		},
+		"lamp": {
+			"file": "lamp.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				456,
+				696
+			],
+			"origin": [
+				12,
+				676
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							112,
+							36
+						],
+						[
+							342,
+							36
+						],
+						[
+							432,
+							346
+						],
+						[
+							432,
+							386
+						],
+						[
+							22,
+							386
+						],
+						[
+							22,
+							346
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							188,
+							386
+						],
+						[
+							266,
+							386
+						],
+						[
+							266,
+							566
+						],
+						[
+							188,
+							566
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							112,
+							566
+						],
+						[
+							342,
+							566
+						],
+						[
+							342,
+							676
+						],
+						[
+							112,
+							676
+						]
+					]
+				}
+			],
+			"note": "its light is lamp_glow (add), centred at 215, -440"
+		},
+		"toy_chest": {
+			"file": "toy_chest.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1952,
+				1272
+			],
+			"origin": [
+				76,
+				1252
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							26,
+							22
+						],
+						[
+							1926,
+							22
+						],
+						[
+							1926,
+							292
+						],
+						[
+							26,
+							292
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							76,
+							292
+						],
+						[
+							1876,
+							292
+						],
+						[
+							1876,
+							1252
+						],
+						[
+							76,
+							1252
+						]
+					]
+				}
+			],
+			"detail": 0.82
+		},
+		"bookshelf": {
+			"file": "bookshelf.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1888,
+				3080
+			],
+			"origin": [
+				44,
+				3060
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							44,
+							60
+						],
+						[
+							134,
+							60
+						],
+						[
+							134,
+							2636
+						],
+						[
+							44,
+							2636
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							1754,
+							60
+						],
+						[
+							1844,
+							60
+						],
+						[
+							1844,
+							2636
+						],
+						[
+							1754,
+							2636
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							20
+						],
+						[
+							1868,
+							20
+						],
+						[
+							1868,
+							140
+						],
+						[
+							20,
+							140
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							134,
+							2140
+						],
+						[
+							1754,
+							2140
+						],
+						[
+							1754,
+							2060
+						],
+						[
+							134,
+							2060
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							134,
+							1200
+						],
+						[
+							1754,
+							1200
+						],
+						[
+							1754,
+							1280
+						],
+						[
+							134,
+							1280
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							154,
+							1560
+						],
+						[
+							564,
+							1560
+						],
+						[
+							564,
+							2060
+						],
+						[
+							154,
+							2060
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							1334,
+							1664
+						],
+						[
+							1734,
+							1664
+						],
+						[
+							1734,
+							2060
+						],
+						[
+							1334,
+							2060
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							1024,
+							730
+						],
+						[
+							1734,
+							730
+						],
+						[
+							1734,
+							1200
+						],
+						[
+							1024,
+							1200
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							284,
+							970
+						],
+						[
+							684,
+							970
+						],
+						[
+							684,
+							1200
+						],
+						[
+							284,
+							1200
+						]
+					]
+				}
+			],
+			"detail": 0.82,
+			"note": "shelves are floors; the dark back is not solid, nor are the feet: toys walk in under the lowest shelf"
+		},
+		"desk": {
+			"file": "desk.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				3120,
+				2144
+			],
+			"origin": [
+				60,
+				2124
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							24
+						],
+						[
+							3100,
+							24
+						],
+						[
+							3100,
+							164
+						],
+						[
+							20,
+							164
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							60,
+							164
+						],
+						[
+							960,
+							164
+						],
+						[
+							960,
+							2124
+						],
+						[
+							60,
+							2124
+						]
+					]
+				}
+			],
+			"detail": 0.82,
+			"note": "the right leg stands behind: toys walk in under the top"
+		},
+		"ceiling_fan": {
+			"file": "ceiling_fan.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				3240,
+				736
+			],
+			"origin": [
+				1620,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							1370,
+							400
+						],
+						[
+							1870,
+							400
+						],
+						[
+							1870,
+							580
+						],
+						[
+							1370,
+							580
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							460
+						],
+						[
+							1460,
+							460
+						],
+						[
+							1460,
+							520
+						],
+						[
+							20,
+							520
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							1780,
+							460
+						],
+						[
+							3220,
+							460
+						],
+						[
+							3220,
+							520
+						],
+						[
+							1780,
+							520
+						]
+					]
+				}
+			],
+			"detail": 0.82,
+			"note": "hangs from its origin at the ceiling; the blades are floors"
+		},
+		"floor": {
+			"file": "floor.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				1408,
+				290
+			],
+			"origin": [
+				0,
+				10
+			],
+			"repeat": "x",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							0,
+							10
+						],
+						[
+							1408,
+							10
+						],
+						[
+							1408,
+							190
+						],
+						[
+							0,
+							190
+						]
+					]
+				}
+			],
+			"note": "repeats along x; y = 0 is the walking line"
+		},
+		"side_wall": {
+			"file": "side_wall.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				216,
+				1024
+			],
+			"origin": [
+				8,
+				0
+			],
+			"repeat": "y",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							8,
+							0
+						],
+						[
+							208,
+							0
+						],
+						[
+							208,
+							1024
+						],
+						[
+							8,
+							1024
+						]
+					]
+				}
+			],
+			"note": "the room's end post; repeats down. Flip it for the right side"
+		},
+		"wall_tile": {
+			"file": "wall_tile.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1024,
+				1024
+			],
+			"origin": [
+				0,
+				0
+			],
+			"layer": "far",
+			"repeat": "both",
+			"collision": [],
+			"note": "striped wallpaper; repeats both ways. Clouds are wall_cloud"
+		},
+		"wall_cloud": {
+			"file": "wall_cloud.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				208,
+				136
+			],
+			"origin": [
+				100,
+				100
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "one cloud of the wallpaper: scatter them unevenly, so the wall never shows a repeat. Origin is its foot, in the middle"
+		},
+		"skirting": {
+			"file": "skirting.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1024,
+				224
+			],
+			"origin": [
+				0,
+				224
+			],
+			"layer": "near",
+			"repeat": "x",
+			"collision": [],
+			"note": "panel along the foot of the wall; repeats along x, y = 0 is the floor"
+		},
+		"window": {
+			"file": "window.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1440,
+				1576
+			],
+			"origin": [
+				340,
+				292
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "origin is the frame's top-left. Put window_light over it"
+		},
+		"window_light": {
+			"file": "window_light.webp",
+			"kind": "light",
+			"texels": 0.0625,
+			"size": [
+				2416,
+				2144
+			],
+			"origin": [
+				528,
+				400
+			],
+			"layer": "far",
+			"blend": "add",
+			"collision": [],
+			"detail": 0.25,
+			"note": "daylight falling in; origin on the window's top-left"
+		},
+		"lamp_glow": {
+			"file": "lamp_glow.webp",
+			"kind": "light",
+			"texels": 0.0625,
+			"size": [
+				1440,
+				1440
+			],
+			"origin": [
+				720,
+				720
+			],
+			"blend": "add",
+			"collision": [],
+			"detail": 0.25,
+			"note": "centre it on a lamp: lamp 215, -440; ceiling_fan 0, 620"
+		},
+		"poster": {
+			"file": "poster.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				464,
+				584
+			],
+			"origin": [
+				28,
+				140
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "origin is the frame's top-left"
+		},
+		"shelf_back": {
+			"file": "shelf_back.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				600,
+				368
+			],
+			"origin": [
+				36,
+				236
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "a far shelf with books; origin is the board's top-left"
+		},
+		"bed_back": {
+			"file": "bed_back.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				2056,
+				1168
+			],
+			"origin": [
+				32,
+				1136
+			],
+			"layer": "mid",
+			"collision": [],
+			"note": "a giant bed far behind; stands on the floor line"
+		},
+		"plant_back": {
+			"file": "plant_back.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				384,
+				680
+			],
+			"origin": [
+				68,
+				276
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "origin is the pot's foot; the vine hangs below it"
+		},
+		"rug": {
+			"file": "rug.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1848,
+				200
+			],
+			"origin": [
+				24,
+				-48
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "lies on the front face of the floor: x along the floor, y = 60 under the walking line"
+		}
+	}
 }

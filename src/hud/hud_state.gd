@@ -7,6 +7,9 @@ extends RefCounted
 ## layer was not read.
 const FEED_LIFE := 6.0
 const FEED_MAX := 4
+## How long after a press the match may still say who got the pickup, s: longer than any lag.
+const REACH_MEMORY := 1.0
+const MISSED_LIFE := 1.4
 
 class Grenade:
 	extends RefCounted
@@ -21,6 +24,8 @@ class FeedLine:
 	var victim: String = ""
 	var victim_team: int = -1
 	var weapon: String = ""
+	## What did it, for its picture.
+	var weapon_id: StringName = &""
 	## Seconds since it happened.
 	var age: float = 0.0
 	var suicide: bool = false
@@ -55,8 +60,15 @@ var battery_max: float = 100.0
 ## Batteries Included: draw the battery as infinite (US-25.2).
 var batteries_included: bool = false
 var weapon_name: String = ""
+## The held gun and the other one, by weapon id; empty for bare hands.
+var weapon: StringName = &""
+var other_weapon: StringName = &""
 var magazine: int = 0
 var reserve: int = 0
+## Rounds in the other gun while both fire, one in each hand (US-08.2); -1 otherwise.
+var off_magazine: int = -1
+## Someone else took the pickup the player reached for: seconds the note still shows (US-07.5).
+var missed_pickup: float = 0.0
 ## Infinite ammo under Batteries Included.
 var ammo_infinite: bool = false
 var reloading: bool = false
@@ -77,6 +89,7 @@ var protected_for: float = 0.0
 ## Hits this frame: world positions the damage came from.
 var hits_from: Array[Vector2] = []
 var my_team: int = -1
+var my_kills: int = 0
 var my_position: Vector2 = Vector2.ZERO
 var contacts: Array[Contact] = []
 ## Something in pick-up reach.

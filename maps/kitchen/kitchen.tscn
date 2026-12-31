@@ -1,0 +1,1091 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/maps/game_map.gd" id="1_uukfq"]
+[ext_resource type="Script" path="res://src/art/kit_tiles.gd" id="2_u538l"]
+[ext_resource type="Script" path="res://src/art/kit_prop.gd" id="3_bqe14"]
+[ext_resource type="Script" path="res://src/maps/terrain.gd" id="4_7s314"]
+[ext_resource type="Script" path="res://src/maps/spawn_point.gd" id="5_270x6"]
+[ext_resource type="Script" path="res://src/maps/pickup_point.gd" id="6_8nc0s"]
+[ext_resource type="Script" path="res://src/maps/team_base.gd" id="7_7ehnt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4wcf"]
+size = Vector2(1628, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_syf64"]
+size = Vector2(64, 920)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l1oih"]
+size = Vector2(64, 920)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ilebo"]
+size = Vector2(1628, 64)
+
+[node name="Kitchen" type="Node2D" unique_id=387927837]
+script = ExtResource("1_uukfq")
+display_name = "Kitchen"
+bounds = Rect2(0, -760, 1500, 783)
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=735731994]
+z_index = -10
+
+[node name="Wall" type="Parallax2D" parent="Backdrop" unique_id=939047137]
+scroll_scale = Vector2(0.84, 0.9)
+
+[node name="WallTile1" type="Node2D" parent="Backdrop/Wall" unique_id=184414728]
+script = ExtResource("2_u538l")
+kit = "kitchen"
+area = Rect2(-400, -1060, 2300, 1460)
+size_scale = 1.25
+wash_top = Color(0.12, 0.1, 0.16, 0.24)
+wash_bottom = Color(1, 0.84, 0.6, 0.12)
+
+[node name="Window1" type="Node2D" parent="Backdrop/Wall" unique_id=906937700]
+position = Vector2(328.4, -558)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "window"
+size_scale = 3.0
+cast_shadow = false
+
+[node name="Window2" type="Node2D" parent="Backdrop/Wall" unique_id=1618542633]
+position = Vector2(1000.39996, -576)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "window"
+size_scale = 2.6
+cast_shadow = false
+
+[node name="WindowLight1" type="Node2D" parent="Backdrop/Wall" unique_id=969092703]
+position = Vector2(328.4, -558)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "window_light"
+size_scale = 2.6
+cast_shadow = false
+
+[node name="WindowLight2" type="Node2D" parent="Backdrop/Wall" unique_id=887112869]
+position = Vector2(1000.39996, -576)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "window_light"
+size_scale = 2.2
+cast_shadow = false
+
+[node name="Furniture" type="Parallax2D" parent="Backdrop" unique_id=1764934546]
+scroll_scale = Vector2(0.92, 0.95)
+
+[node name="CounterBack1" type="Node2D" parent="Backdrop/Furniture" unique_id=976404323]
+script = ExtResource("2_u538l")
+kit = "kitchen"
+piece = "counter_back"
+area = Rect2(-500, 16.850004, 2500, 40)
+along_x = true
+size_scale = 2.9
+
+[node name="Hood1" type="Node2D" parent="Backdrop/Furniture" unique_id=560465333]
+position = Vector2(660.39996, -318.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "hood"
+size_scale = 3.6
+cast_shadow = false
+
+[node name="PanRail1" type="Node2D" parent="Backdrop/Furniture" unique_id=106958466]
+position = Vector2(835.2, -304.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pan_rail"
+size_scale = 2.4
+cast_shadow = false
+
+[node name="PanRail2" type="Node2D" parent="Backdrop/Furniture" unique_id=384794852]
+position = Vector2(108.399994, -437.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pan_rail"
+size_scale = 1.8
+cast_shadow = false
+
+[node name="ShelfBack1" type="Node2D" parent="Backdrop/Furniture" unique_id=2126035563]
+position = Vector2(80.799995, -209.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_back"
+size_scale = 2.0
+cast_shadow = false
+
+[node name="ShelfBack2" type="Node2D" parent="Backdrop/Furniture" unique_id=1623417301]
+position = Vector2(908.8, -152.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_back"
+size_scale = 1.8
+cast_shadow = false
+
+[node name="ShelfBack3" type="Node2D" parent="Backdrop/Furniture" unique_id=448385375]
+position = Vector2(1258.4, -352)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_back"
+size_scale = 2.0
+cast_shadow = false
+
+[node name="ShelfBack4" type="Node2D" parent="Backdrop/Furniture" unique_id=1455346832]
+position = Vector2(522.4, -437.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_back"
+size_scale = 1.7
+cast_shadow = false
+
+[node name="Behind" type="Node2D" parent="." unique_id=865133495]
+z_index = -2
+
+[node name="Post1" type="Node2D" parent="Behind" unique_id=2129617640]
+script = ExtResource("2_u538l")
+kit = "kitchen"
+piece = "post"
+area = Rect2(618, -232, 27.3, 180)
+size_scale = 1.4
+
+[node name="Post2" type="Node2D" parent="Behind" unique_id=226556839]
+script = ExtResource("2_u538l")
+kit = "kitchen"
+piece = "post"
+area = Rect2(1098, -272, 27.3, 272)
+size_scale = 1.4
+
+[node name="Ladder1" type="Node2D" parent="Behind" unique_id=1632229297]
+position = Vector2(262, -97.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.1297071129707112
+cast_shadow = false
+
+[node name="Ladder2" type="Node2D" parent="Behind" unique_id=1264592328]
+position = Vector2(262, -30)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.1297071129707112
+cast_shadow = false
+
+[node name="Ladder3" type="Node2D" parent="Behind" unique_id=1129720191]
+position = Vector2(316, -363.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.108786610878661
+cast_shadow = false
+
+[node name="Ladder4" type="Node2D" parent="Behind" unique_id=394701970]
+position = Vector2(316, -297.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.108786610878661
+cast_shadow = false
+
+[node name="Ladder5" type="Node2D" parent="Behind" unique_id=850108864]
+position = Vector2(316, -231.25)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.108786610878661
+cast_shadow = false
+
+[node name="Ladder6" type="Node2D" parent="Behind" unique_id=1969317609]
+position = Vector2(316, -165)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.108786610878661
+cast_shadow = false
+
+[node name="Ladder7" type="Node2D" parent="Behind" unique_id=872816981]
+position = Vector2(830, -126)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2384937238493723
+cast_shadow = false
+
+[node name="Ladder8" type="Node2D" parent="Behind" unique_id=397832643]
+position = Vector2(830, -52)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2384937238493723
+cast_shadow = false
+
+[node name="Ladder9" type="Node2D" parent="Behind" unique_id=1461846912]
+position = Vector2(1310, -229.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.0125523012552302
+cast_shadow = false
+
+[node name="Ladder10" type="Node2D" parent="Behind" unique_id=1220878732]
+position = Vector2(1310, -169)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.0125523012552302
+cast_shadow = false
+
+[node name="Ladder11" type="Node2D" parent="Behind" unique_id=1607771723]
+position = Vector2(1380, -515)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2552301255230125
+cast_shadow = false
+
+[node name="Ladder12" type="Node2D" parent="Behind" unique_id=856877764]
+position = Vector2(1380, -440)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2552301255230125
+cast_shadow = false
+
+[node name="Ladder13" type="Node2D" parent="Behind" unique_id=819192765]
+position = Vector2(1380, -365)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2552301255230125
+cast_shadow = false
+
+[node name="Ladder14" type="Node2D" parent="Behind" unique_id=642710944]
+position = Vector2(1380, -290)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "ladder"
+size_scale = 1.2552301255230125
+cast_shadow = false
+
+[node name="PlantBack1" type="Node2D" parent="Behind" unique_id=1293448848]
+position = Vector2(520, -555)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "plant_back"
+size_scale = 1.2
+cast_shadow = false
+
+[node name="PlantBack2" type="Node2D" parent="Behind" unique_id=962625737]
+position = Vector2(1220, -470)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "plant_back"
+size_scale = 1.1
+cast_shadow = false
+
+[node name="Props" type="Node2D" parent="." unique_id=483192638]
+
+[node name="Fridge1" type="Node2D" parent="Props" unique_id=1659864454]
+position = Vector2(8, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "fridge"
+size_scale = 1.5
+
+[node name="CounterLow1" type="Node2D" parent="Props" unique_id=1562984524]
+position = Vector2(190, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "counter_low"
+size_scale = 1.5
+
+[node name="Crate1" type="Node2D" parent="Props" unique_id=369938951]
+position = Vector2(205, -30)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "crate"
+size_scale = 1.3
+
+[node name="Crate2" type="Node2D" parent="Props" unique_id=1542972878]
+position = Vector2(235, -30)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "crate"
+size_scale = 1.3
+
+[node name="Crate3" type="Node2D" parent="Props" unique_id=1235610340]
+position = Vector2(219, -57.5)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "crate"
+size_scale = 1.3
+
+[node name="Stool1" type="Node2D" parent="Props" unique_id=806674315]
+position = Vector2(452, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "stool"
+size_scale = 1.5
+
+[node name="Counter1" type="Node2D" parent="Props" unique_id=1712553124]
+position = Vector2(560, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "counter"
+size_scale = 1.5
+
+[node name="Stove1" type="Node2D" parent="Props" unique_id=857908116]
+position = Vector2(703, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "stove"
+size_scale = 1.38
+
+[node name="Counter2" type="Node2D" parent="Props" unique_id=1812813818]
+position = Vector2(750, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "counter"
+size_scale = 1.5
+
+[node name="Stand1" type="Node2D" parent="Props" unique_id=1405540828]
+position = Vector2(945, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "stand"
+size_scale = 1.6
+
+[node name="VegBox1" type="Node2D" parent="Props" unique_id=1177977069]
+position = Vector2(1120, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "veg_box"
+size_scale = 1.3
+
+[node name="Cupboard1" type="Node2D" parent="Props" unique_id=1717271100]
+position = Vector2(1205, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "cupboard"
+size_scale = 1.5
+
+[node name="Counter3" type="Node2D" parent="Props" unique_id=1923459120]
+position = Vector2(1363, 0)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "counter"
+size_scale = 1.5
+
+[node name="Kettle1" type="Node2D" parent="Props" unique_id=1129652851]
+position = Vector2(708, -51.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "kettle"
+size_scale = 1.3
+
+[node name="PotBlue1" type="Node2D" parent="Props" unique_id=1899844515]
+position = Vector2(830, -51.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pot_blue"
+size_scale = 1.1
+
+[node name="Mixer1" type="Node2D" parent="Props" unique_id=2119345498]
+position = Vector2(575, -51.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "mixer"
+size_scale = 1.3
+
+[node name="Jars1" type="Node2D" parent="Props" unique_id=2140130967]
+position = Vector2(1000, -84)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "jars"
+
+[node name="Toaster1" type="Node2D" parent="Props" unique_id=1138844862]
+position = Vector2(1450, -51.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "toaster"
+size_scale = 1.3
+
+[node name="Basket1" type="Node2D" parent="Props" unique_id=1997363705]
+position = Vector2(1330, -168.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "basket"
+size_scale = 1.3
+
+[node name="Cloche1" type="Node2D" parent="Props" unique_id=534729868]
+position = Vector2(1215, -168.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "cloche"
+size_scale = 1.2
+
+[node name="CookieJar1" type="Node2D" parent="Props" unique_id=793688869]
+position = Vector2(84, -201.75)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "cookie_jar"
+size_scale = 1.3
+
+[node name="Bowls1" type="Node2D" parent="Props" unique_id=64969629]
+position = Vector2(390, -30)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "bowls"
+size_scale = 1.3
+
+[node name="WallCabinet1" type="Node2D" parent="Props" unique_id=1039289710]
+position = Vector2(565, -230)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "wall_cabinet"
+size_scale = 1.3
+
+[node name="WallCabinet2" type="Node2D" parent="Props" unique_id=595163312]
+position = Vector2(1045, -270)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "wall_cabinet"
+size_scale = 1.3
+
+[node name="ShelfTileLong1" type="Node2D" parent="Props" unique_id=1907266282]
+position = Vector2(185, -165)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_long"
+size_scale = 1.3
+
+[node name="ShelfTileSmall1" type="Node2D" parent="Props" unique_id=1224746290]
+position = Vector2(415, -250)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_small"
+size_scale = 1.3
+
+[node name="ShelfWoodLong1" type="Node2D" parent="Props" unique_id=1414445455]
+position = Vector2(790, -200)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_long"
+size_scale = 1.3
+
+[node name="ShelfTileLong2" type="Node2D" parent="Props" unique_id=48339678]
+position = Vector2(1290, -290)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_long"
+size_scale = 1.3
+
+[node name="ShelfWoodLong2" type="Node2D" parent="Props" unique_id=1186307810]
+position = Vector2(30, -330)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_long"
+size_scale = 1.3
+
+[node name="ShelfTileLong3" type="Node2D" parent="Props" unique_id=397829420]
+position = Vector2(230, -430)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_long"
+size_scale = 1.3
+
+[node name="ShelfWoodSmall1" type="Node2D" parent="Props" unique_id=1276693175]
+position = Vector2(450, -560)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_small"
+size_scale = 1.3
+
+[node name="ShelfTileLong4" type="Node2D" parent="Props" unique_id=1294778878]
+position = Vector2(740, -500)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_long"
+size_scale = 1.3
+
+[node name="ShelfWoodSmall2" type="Node2D" parent="Props" unique_id=1792987619]
+position = Vector2(960, -400)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_small"
+size_scale = 1.3
+
+[node name="ShelfTileSmall2" type="Node2D" parent="Props" unique_id=1530896861]
+position = Vector2(1240, -470)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_tile_small"
+size_scale = 1.3
+
+[node name="ShelfWoodLong3" type="Node2D" parent="Props" unique_id=350322176]
+position = Vector2(1370, -590)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_long"
+size_scale = 1.3
+
+[node name="ShelfWoodSmall3" type="Node2D" parent="Props" unique_id=828271153]
+position = Vector2(60, -590)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "shelf_wood_small"
+size_scale = 1.3
+
+[node name="Pendant1" type="Node2D" parent="Props" unique_id=868636049]
+position = Vector2(660, -760)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pendant"
+size_scale = 1.3
+
+[node name="Pendant2" type="Node2D" parent="Props" unique_id=916044870]
+position = Vector2(1060, -760)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pendant"
+size_scale = 1.3
+
+[node name="FruitBowl1" type="Node2D" parent="Props" unique_id=1779128676]
+position = Vector2(195, -165)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "fruit_bowl"
+size_scale = 1.3
+
+[node name="BooksLean1" type="Node2D" parent="Props" unique_id=1861668245]
+position = Vector2(310, -165)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "books_lean"
+size_scale = 1.3
+
+[node name="Pot1" type="Node2D" parent="Props" unique_id=82443161]
+position = Vector2(425, -250)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "pot"
+size_scale = 1.3
+
+[node name="Canister1" type="Node2D" parent="Props" unique_id=1566285377]
+position = Vector2(800, -200)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "canister"
+size_scale = 1.3
+
+[node name="Tin1" type="Node2D" parent="Props" unique_id=3443548]
+position = Vector2(890, -200)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "tin"
+size_scale = 1.3
+
+[node name="PottedPlant1" type="Node2D" parent="Props" unique_id=329814024]
+position = Vector2(1420, -290)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "potted_plant"
+size_scale = 1.3
+
+[node name="Jars2" type="Node2D" parent="Props" unique_id=917834115]
+position = Vector2(1300, -290)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "jars"
+size_scale = 1.1
+
+[node name="Jug1" type="Node2D" parent="Props" unique_id=1856228664]
+position = Vector2(40, -330)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "jug"
+size_scale = 1.3
+
+[node name="PottedPlant2" type="Node2D" parent="Props" unique_id=1816552267]
+position = Vector2(240, -430)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "potted_plant"
+size_scale = 1.3
+
+[node name="Bowls2" type="Node2D" parent="Props" unique_id=410126440]
+position = Vector2(750, -500)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "bowls"
+size_scale = 1.3
+
+[node name="CookieJar2" type="Node2D" parent="Props" unique_id=198183390]
+position = Vector2(860, -500)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "cookie_jar"
+size_scale = 1.3
+
+[node name="Apple1" type="Node2D" parent="Props" unique_id=1000524916]
+position = Vector2(1290, -470)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "apple"
+size_scale = 1.3
+
+[node name="Canister2" type="Node2D" parent="Props" unique_id=55760497]
+position = Vector2(1455, -590)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "canister"
+size_scale = 1.3
+
+[node name="BooksLean2" type="Node2D" parent="Props" unique_id=1387362111]
+position = Vector2(570, -334)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "books_lean"
+size_scale = 1.3
+
+[node name="RollingPin1" type="Node2D" parent="Props" unique_id=1756005618]
+position = Vector2(1100, -374)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "rolling_pin"
+size_scale = 1.3
+
+[node name="Bowl1" type="Node2D" parent="Props" unique_id=1244290933]
+position = Vector2(70, -590)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "bowl"
+size_scale = 1.3
+
+[node name="Terrain" type="StaticBody2D" parent="." unique_id=1941482794]
+script = ExtResource("4_7s314")
+draw_shapes = false
+
+[node name="Floor" type="CollisionShape2D" parent="Terrain" unique_id=1175568087]
+position = Vector2(750, 48)
+shape = SubResource("RectangleShape2D_v4wcf")
+
+[node name="WallLeft" type="CollisionShape2D" parent="Terrain" unique_id=2002206662]
+position = Vector2(-32, -364)
+shape = SubResource("RectangleShape2D_syf64")
+
+[node name="WallRight" type="CollisionShape2D" parent="Terrain" unique_id=1759785129]
+position = Vector2(1532, -364)
+shape = SubResource("RectangleShape2D_l1oih")
+
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain" unique_id=2123815545]
+position = Vector2(750, -792)
+shape = SubResource("RectangleShape2D_ilebo")
+
+[node name="Fridge1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1748182269]
+polygon = PackedVector2Array(8, -187.5, 12.875, -196.875, 24.875, -201.75, 103.625, -201.75, 115.625, -196.875, 120.5, -187.5, 120.5, 0, 8, 0)
+
+[node name="CounterLow1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=320396330]
+polygon = PackedVector2Array(187.75, -30, 417.25, -30, 417.25, -21, 187.75, -21)
+
+[node name="CounterLow1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1650259966]
+polygon = PackedVector2Array(190, -21, 415, -21, 415, 0, 190, 0)
+
+[node name="Crate1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1236365141]
+polygon = PackedVector2Array(205, -57.625, 233.6, -57.625, 233.6, -30, 205, -30)
+
+[node name="Crate2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2085436460]
+polygon = PackedVector2Array(235, -57.625, 263.6, -57.625, 263.6, -30, 235, -30)
+
+[node name="Crate3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=772195249]
+polygon = PackedVector2Array(219, -85.125, 247.6, -85.125, 247.6, -57.500004, 219, -57.500004)
+
+[node name="Stool1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2092838511]
+polygon = PackedVector2Array(450.875, -88.125, 455.75, -93.75, 508.25, -93.75, 513.125, -88.125, 510.125, -81.75, 453.875, -81.75)
+
+[node name="Counter1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2090431748]
+polygon = PackedVector2Array(557.75, -51.75, 699.125, -51.75, 699.125, -42.75, 557.75, -42.75)
+
+[node name="Counter1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1300981967]
+polygon = PackedVector2Array(560, -42.75, 696.875, -42.75, 696.875, 0, 560, 0)
+
+[node name="Stove1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1649064517]
+polygon = PackedVector2Array(703, -51.75, 743.02, -51.75, 743.02, 0, 703, 0)
+
+[node name="Counter2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1233375008]
+polygon = PackedVector2Array(747.75, -51.75, 889.125, -51.75, 889.125, -42.75, 747.75, -42.75)
+
+[node name="Counter2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1038437758]
+polygon = PackedVector2Array(750, -42.75, 886.875, -42.75, 886.875, 0, 750, 0)
+
+[node name="Stand1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1037951806]
+polygon = PackedVector2Array(945, -84, 1073, -84, 1073, -74.4, 945, -74.4)
+
+[node name="Stand1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=749042960]
+polygon = PackedVector2Array(948.2, -74.4, 1069.8, -74.4, 1069.8, -67.200005, 948.2, -67.200005)
+
+[node name="VegBox1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=293358880]
+polygon = PackedVector2Array(1120, -19.499998, 1126.5, -28.599998, 1157.375, -28.599998, 1163.875, -19.499998, 1163.875, 0, 1120, 0)
+
+[node name="Cupboard1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2029957719]
+polygon = PackedVector2Array(1202.75, -168.75, 1361, -168.75, 1361, -159.75, 1202.75, -159.75)
+
+[node name="Cupboard1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1086851141]
+polygon = PackedVector2Array(1205, -159.75, 1358.75, -159.75, 1358.75, 0, 1205, 0)
+
+[node name="Counter3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1036162488]
+polygon = PackedVector2Array(1360.75, -51.75, 1502.125, -51.75, 1502.125, -42.75, 1360.75, -42.75)
+
+[node name="Counter3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=27841017]
+polygon = PackedVector2Array(1363, -42.75, 1499.875, -42.75, 1499.875, 0, 1363, 0)
+
+[node name="Kettle1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1128182529]
+polygon = PackedVector2Array(711.25, -64.100006, 725.875, -64.100006, 728.8, -57.275, 726.19995, -51.75, 710.925, -51.75, 708.64996, -57.275)
+
+[node name="PotBlue1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1296338064]
+polygon = PackedVector2Array(829.175, -84.75, 842.375, -90.525, 858.875, -90.525, 872.075, -84.75, 871.25, -81.175, 869.325, -51.750004, 831.925, -51.750004, 830, -81.175)
+
+[node name="Mixer1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=768799163]
+polygon = PackedVector2Array(575, -78.72499, 578.25, -80.674995, 599.375, -80.674995, 602.625, -76.12499, 601, -68.649994, 601.65, -51.749996, 575.97504, -51.749996, 575.97504, -54.999992, 578.25, -56.624992, 575.65, -67.99999, 575, -69.62499)
+
+[node name="Jars1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1854166864]
+polygon = PackedVector2Array(1000, -95.5, 1009, -95.5, 1009, -84, 1000, -84)
+
+[node name="Jars1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=92030224]
+polygon = PackedVector2Array(1010.75, -95.5, 1019.75, -95.5, 1019.75, -84, 1010.75, -84)
+
+[node name="Jars1_3" type="CollisionPolygon2D" parent="Terrain" unique_id=435839223]
+polygon = PackedVector2Array(1021.5, -95.5, 1030.5, -95.5, 1030.5, -84, 1021.5, -84)
+
+[node name="Toaster1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2067868083]
+polygon = PackedVector2Array(1452.275, -76.12499, 1456.5, -79.7, 1482.5, -79.7, 1486.725, -74.49999, 1489, -51.749996, 1450, -51.749996)
+
+[node name="Basket1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1740921952]
+polygon = PackedVector2Array(1330, -193.125, 1334.875, -199.625, 1356, -200.59999, 1362.5, -193.125, 1359.8999, -168.75, 1332.9249, -168.75)
+
+[node name="Cloche1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=12406854]
+polygon = PackedVector2Array(1215, -172.35, 1221, -185.25, 1230, -191.25, 1242, -191.25, 1251, -185.25, 1257, -172.35, 1254, -168.75, 1218, -168.75)
+
+[node name="CookieJar1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=770953899]
+polygon = PackedVector2Array(85.3, -219.95, 88.875, -225.475, 101.875, -225.475, 105.45, -219.95, 106.425, -209.875, 103.5, -201.75, 87.25, -201.75, 84.325, -209.875)
+
+[node name="Bowls1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=991906459]
+polygon = PackedVector2Array(390, -45.925, 411.45, -45.925, 409.5, -38.774998, 406.25, -30, 395.2, -30, 391.95, -38.774998)
+
+[node name="WallCabinet1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=29465892]
+polygon = PackedVector2Array(563.05005, -334, 700.2, -334, 700.2, -326.2, 563.05005, -326.2)
+
+[node name="WallCabinet1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=619545467]
+polygon = PackedVector2Array(565, -326.2, 698.25, -326.2, 698.25, -230, 565, -230)
+
+[node name="WallCabinet2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1114655588]
+polygon = PackedVector2Array(1043.05, -374, 1180.2, -374, 1180.2, -366.2, 1043.05, -366.2)
+
+[node name="WallCabinet2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1927640796]
+polygon = PackedVector2Array(1045, -366.2, 1178.25, -366.2, 1178.25, -270, 1045, -270)
+
+[node name="ShelfTileLong1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=701140708]
+polygon = PackedVector2Array(185, -165, 341, -165, 341, -157.2, 185, -157.2)
+
+[node name="ShelfTileLong1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1286199687]
+polygon = PackedVector2Array(187.6, -157.2, 338.4, -157.2, 338.4, -151.35, 187.6, -151.35)
+
+[node name="ShelfTileSmall1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1889039944]
+polygon = PackedVector2Array(415, -250, 484.875, -250, 484.875, -242.2, 415, -242.2)
+
+[node name="ShelfTileSmall1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1455441181]
+polygon = PackedVector2Array(417.6, -242.2, 482.275, -242.2, 482.275, -236.35, 417.6, -236.35)
+
+[node name="ShelfWoodLong1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=756741320]
+polygon = PackedVector2Array(790, -200, 913.5, -200, 913.5, -191.55, 790, -191.55)
+
+[node name="ShelfTileLong2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2143804898]
+polygon = PackedVector2Array(1290, -290, 1446, -290, 1446, -282.2, 1290, -282.2)
+
+[node name="ShelfTileLong2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1657591036]
+polygon = PackedVector2Array(1292.6, -282.2, 1443.4, -282.2, 1443.4, -276.35, 1292.6, -276.35)
+
+[node name="ShelfWoodLong2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=409514541]
+polygon = PackedVector2Array(30, -330, 153.5, -330, 153.5, -321.55, 30, -321.55)
+
+[node name="ShelfTileLong3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1013614357]
+polygon = PackedVector2Array(230, -430, 386, -430, 386, -422.2, 230, -422.2)
+
+[node name="ShelfTileLong3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1899267214]
+polygon = PackedVector2Array(232.6, -422.2, 383.4, -422.2, 383.4, -416.35, 232.6, -416.35)
+
+[node name="ShelfWoodSmall1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1788583394]
+polygon = PackedVector2Array(450, -560, 516.625, -560, 516.625, -551.55, 450, -551.55)
+
+[node name="ShelfTileLong4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=47190574]
+polygon = PackedVector2Array(740, -500, 896, -500, 896, -492.2, 740, -492.2)
+
+[node name="ShelfTileLong4_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1141292010]
+polygon = PackedVector2Array(742.6, -492.2, 893.4, -492.2, 893.4, -486.35, 742.6, -486.35)
+
+[node name="ShelfWoodSmall2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1967606200]
+polygon = PackedVector2Array(960, -400, 1026.625, -400, 1026.625, -391.55, 960, -391.55)
+
+[node name="ShelfTileSmall2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=940017613]
+polygon = PackedVector2Array(1240, -470, 1309.875, -470, 1309.875, -462.2, 1240, -462.2)
+
+[node name="ShelfTileSmall2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=206181585]
+polygon = PackedVector2Array(1242.6, -462.2, 1307.275, -462.2, 1307.275, -456.35, 1242.6, -456.35)
+
+[node name="ShelfWoodLong3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1950168613]
+polygon = PackedVector2Array(1370, -590, 1493.5, -590, 1493.5, -581.55, 1370, -581.55)
+
+[node name="ShelfWoodSmall3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=709643518]
+polygon = PackedVector2Array(60, -590, 126.625, -590, 126.625, -581.55, 60, -581.55)
+
+[node name="Pendant1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2017735706]
+polygon = PackedVector2Array(635.625, -706.375, 650.25, -725.875, 669.75, -725.875, 684.375, -706.375, 684.375, -702.15, 635.625, -702.15)
+
+[node name="Pendant2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=77037567]
+polygon = PackedVector2Array(1035.625, -706.375, 1050.25, -725.875, 1069.75, -725.875, 1084.375, -706.375, 1084.375, -702.15, 1035.625, -702.15)
+
+[node name="FruitBowl1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1654197330]
+polygon = PackedVector2Array(195, -175.725, 199.875, -179.95, 212.875, -179.95, 218.72499, -175.725, 212.875, -165, 201.175, -165)
+
+[node name="BooksLean1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=842536281]
+polygon = PackedVector2Array(310, -165, 318.44998, -184.17499, 324.94998, -181.25, 318.775, -165)
+
+[node name="BooksLean1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=160456156]
+polygon = PackedVector2Array(320.07498, -180.92499, 336.65, -180.92499, 336.65, -165, 320.07498, -165)
+
+[node name="Pot1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1230174496]
+polygon = PackedVector2Array(424.34998, -263.65002, 431.5, -266.575, 441.25, -266.575, 448.4, -263.65002, 446.775, -250.00002, 425.97498, -250.00002)
+
+[node name="Canister1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1167999384]
+polygon = PackedVector2Array(800, -219.5, 809.1, -222.42499, 818.2, -219.5, 817.55, -200, 800.65, -200)
+
+[node name="Tin1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1467230319]
+polygon = PackedVector2Array(890, -212.35, 908.85, -212.35, 908.85, -200, 890, -200)
+
+[node name="PottedPlant1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1243421533]
+polygon = PackedVector2Array(1422.925, -299.425, 1439.825, -299.425, 1439.825, -290, 1422.925, -290)
+
+[node name="Jars2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1103971647]
+polygon = PackedVector2Array(1300, -302.65002, 1309.9, -302.65002, 1309.9, -290, 1300, -290)
+
+[node name="Jars2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=879527193]
+polygon = PackedVector2Array(1311.8251, -302.65002, 1321.725, -302.65002, 1321.725, -290, 1311.8251, -290)
+
+[node name="Jars2_3" type="CollisionPolygon2D" parent="Terrain" unique_id=1754741973]
+polygon = PackedVector2Array(1323.65, -302.65002, 1333.55, -302.65002, 1333.55, -290, 1323.65, -290)
+
+[node name="Jug1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1291852947]
+polygon = PackedVector2Array(42.6, -346.25, 54.949997, -346.25, 54.949997, -330, 43.574997, -330, 40.975, -337.15)
+
+[node name="PottedPlant2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=71651991]
+polygon = PackedVector2Array(242.925, -439.425, 259.825, -439.425, 259.825, -430, 242.925, -430)
+
+[node name="Bowls2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1669360042]
+polygon = PackedVector2Array(750, -515.925, 771.45, -515.925, 769.5, -508.77496, 766.25, -499.99997, 755.2, -499.99997, 751.95, -508.77496)
+
+[node name="CookieJar2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=687789687]
+polygon = PackedVector2Array(861.3, -518.2, 864.875, -523.725, 877.875, -523.725, 881.45, -518.2, 882.425, -508.125, 879.5, -500, 863.25, -500, 860.325, -508.125)
+
+[node name="Apple1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1120306352]
+polygon = PackedVector2Array(1294.225, -478.125, 1296.6138, -477.345, 1298.0925, -475.31375, 1298.0925, -472.81125, 1296.6138, -470.78, 1294.225, -470, 1291.8363, -470.78, 1290.3575, -472.81125, 1290.3575, -475.31375, 1291.8363, -477.345)
+
+[node name="Canister2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=763793991]
+polygon = PackedVector2Array(1455, -609.5, 1464.1, -612.42505, 1473.2, -609.5, 1472.55, -590, 1455.65, -590)
+
+[node name="BooksLean2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1948989774]
+polygon = PackedVector2Array(570, -334, 578.45, -353.175, 584.95, -350.25, 578.77496, -334)
+
+[node name="BooksLean2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=249653831]
+polygon = PackedVector2Array(580.075, -349.925, 596.64996, -349.925, 596.64996, -334, 580.075, -334)
+
+[node name="RollingPin1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=173057641]
+polygon = PackedVector2Array(1111.375, -386.35, 1153.625, -386.35, 1153.625, -374, 1111.375, -374)
+
+[node name="RollingPin1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=753034446]
+polygon = PackedVector2Array(1100.65, -382.775, 1164.35, -382.775, 1164.35, -377.575, 1100.65, -377.575)
+
+[node name="Bowl1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=192335470]
+polygon = PackedVector2Array(70, -597.475, 84.3, -597.475, 80.725, -590, 73.575, -590)
+
+[node name="Front" type="Node2D" parent="." unique_id=1268151203]
+
+[node name="Floor1" type="Node2D" parent="Front" unique_id=815266292]
+script = ExtResource("2_u538l")
+kit = "kitchen"
+piece = "floor"
+area = Rect2(-64, -12, 1628, 12)
+along_x = true
+below = Color(0.4165, 0.184, 0.07321, 1)
+
+[node name="Towel1" type="Node2D" parent="Front" unique_id=1878382235]
+position = Vector2(330, -30)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "towel"
+size_scale = 1.3
+cast_shadow = false
+
+[node name="Mitts1" type="Node2D" parent="Front" unique_id=1252423290]
+position = Vector2(610, -46)
+script = ExtResource("3_bqe14")
+kit = "kitchen"
+piece = "mitts"
+size_scale = 1.3
+cast_shadow = false
+
+[node name="Spawns" type="Node2D" parent="." unique_id=432838573]
+
+[node name="FloorLeft" type="Marker2D" parent="Spawns" unique_id=822521447]
+position = Vector2(152, 0)
+script = ExtResource("5_270x6")
+
+[node name="ShelfPots" type="Marker2D" parent="Spawns" unique_id=614023036]
+position = Vector2(1262, -470)
+script = ExtResource("5_270x6")
+
+[node name="FloorMid" type="Marker2D" parent="Spawns" unique_id=641258080]
+position = Vector2(530, 0)
+script = ExtResource("5_270x6")
+
+[node name="Island" type="Marker2D" parent="Spawns" unique_id=123278649]
+position = Vector2(640, -51.75)
+script = ExtResource("5_270x6")
+
+[node name="UnderTable" type="Marker2D" parent="Spawns" unique_id=332050712]
+position = Vector2(960, 0)
+script = ExtResource("5_270x6")
+
+[node name="Cupboard" type="Marker2D" parent="Spawns" unique_id=578346813]
+position = Vector2(1290, -168.75)
+script = ExtResource("5_270x6")
+
+[node name="Counter" type="Marker2D" parent="Spawns" unique_id=869304688]
+position = Vector2(1410, -51.75)
+script = ExtResource("5_270x6")
+
+[node name="Fridge" type="Marker2D" parent="Spawns" unique_id=1690092544]
+position = Vector2(40, -201.75)
+script = ExtResource("5_270x6")
+
+[node name="ShelfLow" type="Marker2D" parent="Spawns" unique_id=670644850]
+position = Vector2(270, -165)
+script = ExtResource("5_270x6")
+
+[node name="Cabinet" type="Marker2D" parent="Spawns" unique_id=743371755]
+position = Vector2(660, -334)
+script = ExtResource("5_270x6")
+
+[node name="ShelfMid" type="Marker2D" parent="Spawns" unique_id=1667648832]
+position = Vector2(850, -200)
+script = ExtResource("5_270x6")
+
+[node name="CabinetRight" type="Marker2D" parent="Spawns" unique_id=1430335714]
+position = Vector2(1080, -374)
+script = ExtResource("5_270x6")
+
+[node name="ShelfRight" type="Marker2D" parent="Spawns" unique_id=264117285]
+position = Vector2(1380, -290)
+script = ExtResource("5_270x6")
+
+[node name="ShelfLeft" type="Marker2D" parent="Spawns" unique_id=1703039030]
+position = Vector2(95, -330)
+script = ExtResource("5_270x6")
+
+[node name="ShelfHigh" type="Marker2D" parent="Spawns" unique_id=1955183383]
+position = Vector2(340, -430)
+script = ExtResource("5_270x6")
+
+[node name="ShelfTopLeft" type="Marker2D" parent="Spawns" unique_id=553318163]
+position = Vector2(105, -590)
+script = ExtResource("5_270x6")
+
+[node name="ShelfTop" type="Marker2D" parent="Spawns" unique_id=445193757]
+position = Vector2(820, -500)
+script = ExtResource("5_270x6")
+
+[node name="ShelfTopRight" type="Marker2D" parent="Spawns" unique_id=1872762689]
+position = Vector2(1410, -590)
+script = ExtResource("5_270x6")
+
+[node name="Pickups" type="Node2D" parent="." unique_id=1117730384]
+
+[node name="Crates" type="Marker2D" parent="Pickups" unique_id=1536857559]
+position = Vector2(360, -30)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("uzi", "smg")
+
+[node name="UnderTable" type="Marker2D" parent="Pickups" unique_id=924892588]
+position = Vector2(1040, 0)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("health_pack", "battery_pack")
+
+[node name="Stove" type="Marker2D" parent="Pickups" unique_id=1295214834]
+position = Vector2(740, -51.75)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("pump_shotgun", "uzi")
+
+[node name="Stool" type="Marker2D" parent="Pickups" unique_id=1727761823]
+position = Vector2(480, -93.75)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("frag")
+interval = 30.0
+
+[node name="Cupboard" type="Marker2D" parent="Pickups" unique_id=33612868]
+position = Vector2(1290, -168.75)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("frag", "health_pack")
+interval = 30.0
+
+[node name="Cabinet" type="Marker2D" parent="Pickups" unique_id=912776728]
+position = Vector2(610, -334)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("assault_rifle", "pump_shotgun")
+
+[node name="ShelfMid" type="Marker2D" parent="Pickups" unique_id=790308094]
+position = Vector2(950, -84)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("battery_pack", "health_pack")
+
+[node name="ShelfLeft" type="Marker2D" parent="Pickups" unique_id=1029780621]
+position = Vector2(135, -330)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("health_pack", "battery_pack")
+
+[node name="ShelfHigh" type="Marker2D" parent="Pickups" unique_id=460860267]
+position = Vector2(290, -430)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("smg", "assault_rifle")
+
+[node name="ShelfTop" type="Marker2D" parent="Pickups" unique_id=588094562]
+position = Vector2(480, -560)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("rocket_launcher", "assault_rifle", "pump_shotgun", "smg")
+interval = 120.0
+
+[node name="ShelfTopRight" type="Marker2D" parent="Pickups" unique_id=1993824980]
+position = Vector2(1390, -590)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("sniper_rifle", "assault_rifle")
+interval = 90.0
+
+[node name="ShelfTopLeft" type="Marker2D" parent="Pickups" unique_id=850644961]
+position = Vector2(110, -590)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("frag", "health_pack")
+interval = 30.0
+
+[node name="Counter" type="Marker2D" parent="Pickups" unique_id=174570395]
+position = Vector2(1410, -51.75)
+script = ExtResource("6_8nc0s")
+items = PackedStringArray("smg", "battery_pack")
+
+[node name="Bases" type="Node2D" parent="." unique_id=248364601]
+
+[node name="BaseTeam0" type="Marker2D" parent="Bases" unique_id=12498676]
+position = Vector2(152, 0)
+script = ExtResource("7_7ehnt")
+
+[node name="BaseTeam1" type="Marker2D" parent="Bases" unique_id=1671884563]
+position = Vector2(1180, 0)
+script = ExtResource("7_7ehnt")
+team = 1

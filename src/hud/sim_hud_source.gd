@@ -19,6 +19,10 @@ var _feed: Array[HudState.FeedLine] = []
 var _hits: Array[Vector2] = []
 var _fired: Dictionary = {}
 var _combat: CombatSim = null
+## The pickup the player last pressed for, and how long ago.
+var _reached: int = -1
+var _reached_ago: float = 0.0
+var _missed: float = 0.0
 
 
 func _init(match_sim: MatchSim, toy_id: int) -> void:
@@ -28,7 +32,7 @@ func _init(match_sim: MatchSim, toy_id: int) -> void:
 
 
 func name_of(toy_id: int) -> String:
-	return names.get(toy_id, "Toy %d" % toy_id)
+	return names.get(toy_id, Say.line("hud.toy", {"n": toy_id}))
 
 
 ## The HUD's team index for a fighter: -1 with no team, else 0 for the first team.
@@ -72,15 +76,23 @@ func read(into: HudState, dt: float) -> void:
 		l.age += dt
 	_feed = _feed.filter(func(l: HudState.FeedLine) -> bool: return l.age < HudState.FEED_LIFE)
 	into.feed = _feed
+	_reached_ago += dt
+	_missed = maxf(0.0, _missed - dt)
+	into.missed_pickup = _missed
 	into.hits_from = _hits.duplicate()
 	_hits.clear()
 
 
 func _read_fighter(into: HudState, f: Fighter) -> void:
 	var w := f.main_weapon() if f != null else null
-	into.weapon_name = w.def.display_name if w != null else "Bare hands"
+	into.weapon_name = w.def.display_name if w != null else Say.line("hud.no_gun")
+	into.weapon = w.id() if w != null else &""
+	into.other_weapon = f.weapons[1 - f.held].id() if f != null and f.weapons.size() == Fighter.SLOTS else &""
+	into.my_kills = f.kills if f != null else 0
 	into.magazine = w.mag if w != null else 0
 	into.reserve = w.reserve if w != null else 0
+	var off := f.off_weapon() if f != null else null
+	into.off_magazine = off.mag if off != null else -1
 	into.ammo_infinite = into.batteries_included or w == null
 	into.reloading = w != null and w.reloading()
 	var nades: Array[HudState.Grenade] = []
@@ -101,7 +113,7 @@ func _read_fighter(into: HudState, f: Fighter) -> void:
 	into.respawn_in = maxf(0.0, f.respawn_left) if into.popped else 0.0
 	if into.popped:
 		var killer := _combat.fighter(f.popped_by)
-		into.popped_by = "" if killer == null else ("yourself" if killer == f else name_of(f.popped_by))
+		into.popped_by = "" if killer == null else (Say.line("hud.yourself") if killer == f else name_of(f.popped_by))
 		into.popped_by_team = hud_team(killer)
 		into.popped_with = _weapon_name(f.popped_with)
 	into.protected_for = maxf(0.0, f.protect_left) if f != null else 0.0
@@ -151,8 +163,19 @@ func _watch() -> void:
 	_combat.event.connect(_on_event)
 
 
+## The player pressed pick up on the pickup `uid`.
+func reach_for(uid: int) -> void:
+	_reached = uid
+	_reached_ago = 0.0
+
+
 func _on_event(e: Dictionary) -> void:
 	match e.type:
+		&"pickup":
+			if int(e.uid) == _reached and _reached >= 0:
+				if e.toy != me_id and _reached_ago < HudState.REACH_MEMORY:
+					_missed = HudState.MISSED_LIFE
+				_reached = -1
 		&"shot", &"throw":
 			# T-87: a toy that fired lights its radar arrow.
 			_fired[e.toy] = true
@@ -175,6 +198,7 @@ func _pop_line(e: Dictionary) -> void:
 	l.killer = "" if killer == null else name_of(killer.id())
 	l.killer_team = hud_team(killer)
 	l.weapon = _weapon_name(e.weapon)
+	l.weapon_id = e.weapon
 	_feed.push_front(l)
 	if _feed.size() > HudState.FEED_MAX:
 		_feed.resize(HudState.FEED_MAX)
@@ -186,10 +210,10 @@ func _weapon_name(id: StringName) -> String:
 		&"":
 			return ""
 		CombatSim.BARE_HANDS:
-			return "bare hands"
+			return Say.line("hud.bare_hands")
 		CombatSim.OUT_OF_BOUNDS:
-			return "the edge of the map"
+			return Say.line("hud.edge")
 		&"frag":
-			return "a frag"
+			return Say.line("hud.frag")
 	var d := sim.rules.weapons.get_def(id) if sim.rules.weapons != null else null
-	return "the %s" % d.display_name if d != null else String(id).replace("_", " ")
+	return Say.line("hud.the_gun", {"gun": d.display_name}) if d != null else String(id).replace("_", " ")

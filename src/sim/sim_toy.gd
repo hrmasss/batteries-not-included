@@ -20,8 +20,10 @@ const FLOOR_NORMAL_Y := -0.5
 const PROBE_DISTANCE := 0.5
 
 var toy_id: int = 0
-## Cosmetic family (plastic soldier, plush, tin robot...). Never read by the rules.
-var toy_type: StringName = &"plastic_soldier"
+## Which toy it is (`ToyCast`): soldier, heroine, bunny... Cosmetic, never read by the rules.
+var toy_type: StringName = &"soldier"
+## Which of the toy's looks it wears (`ToyCast`). Cosmetic too: never read by the rules (US-41.3).
+var toy_look: StringName = &"base"
 
 var health: float = 0.0
 ## False while popped and waiting to respawn: the toy neither moves nor takes hits.
@@ -77,12 +79,23 @@ func build(rules: Ruleset) -> void:
 func _add_box(shape_name: String, width: float, bottom: float, top: float) -> CollisionShape2D:
 	var cs := CollisionShape2D.new()
 	cs.name = shape_name
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(width, top - bottom)
-	cs.shape = rect
-	cs.position = Vector2(0.0, -(top + bottom) * 0.5)
+	cs.shape = RectangleShape2D.new()
+	_size_box(cs, width, bottom, top)
 	add_child(cs)
 	return cs
+
+
+static func _size_box(cs: CollisionShape2D, width: float, bottom: float, top: float) -> void:
+	(cs.shape as RectangleShape2D).size = Vector2(width, top - bottom)
+	cs.position = Vector2(0.0, -(top + bottom) * 0.5)
+
+
+## The hitbox again from changed rules (the tuning sandbox).
+func reshape(rules: Ruleset) -> void:
+	_size_box(_body_shape, rules.body_width, rules.body_bottom, rules.body_top)
+	_size_box(_crouch_shape, rules.crouch_width, rules.crouch_bottom, rules.crouch_top)
+	(_head_shape.shape as CircleShape2D).radius = rules.head_radius
+	_head_shape.position = Vector2(0.0, -rules.head_height)
 
 
 func set_crouched(on: bool) -> void:
@@ -102,13 +115,24 @@ func hit_shapes() -> Array[CollisionShape2D]:
 	return out
 
 
+## The shapes that take hits when the toy is crouched or not, whatever it is right now: the
+## match server judges a late shot against where the toy was (US-34.2).
+func hit_shapes_when(is_crouched: bool) -> Array[CollisionShape2D]:
+	return [_body_shape, _crouch_shape if is_crouched else _head_shape]
+
+
 ## World-space box around every live hit shape.
 func hit_bounds() -> Rect2:
+	return hit_bounds_at(position, crouched)
+
+
+## The same box with the toy at `at`, crouched or not.
+func hit_bounds_at(at: Vector2, is_crouched: bool) -> Rect2:
 	var box := Rect2()
 	var first := true
-	for cs: CollisionShape2D in hit_shapes():
+	for cs: CollisionShape2D in hit_shapes_when(is_crouched):
 		var r := cs.shape.get_rect()
-		r.position += cs.position + position
+		r.position += cs.position + at
 		box = r if first else box.merge(r)
 		first = false
 	return box

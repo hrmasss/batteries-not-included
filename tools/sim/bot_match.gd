@@ -1,6 +1,6 @@
 extends SceneTree
 ## Runs one bootcamp match headless and prints the scoreboard and how the bots moved.
-## godot --headless --path . -s tools/sim/bot_match.gd -- [bots] [seconds] [mode ffa|tdm] [skill] [seed] [map: bedroom|blockout|res path]
+## godot --headless --path . -s tools/sim/bot_match.gd -- [bots] [seconds] [mode ffa|tdm] [skill] [seed] [map: bedroom|kitchen|backyard|blockout|res path]
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -17,7 +17,7 @@ func _init() -> void:
 		cfg.skill = StringName(args[3])
 	cfg.seed_value = int(args[4]) if args.size() > 4 else 1
 	if args.size() > 5:
-		cfg.map_path = {"bedroom": MatchConfig.DEFAULT_MAP, "blockout": MatchConfig.BLOCKOUT_MAP}.get(args[5], args[5])
+		cfg.map_path = {"bedroom": MatchConfig.DEFAULT_MAP, "kitchen": "res://maps/kitchen/kitchen.tscn", "backyard": "res://maps/backyard/backyard.tscn", "blockout": MatchConfig.BLOCKOUT_MAP}.get(args[5], args[5])
 	print("map %s" % cfg.map_path)
 	var rules := cfg.apply(loaded.ruleset)
 	var sim := MatchSim.new()

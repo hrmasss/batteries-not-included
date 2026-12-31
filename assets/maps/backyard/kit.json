@@ -1,0 +1,1924 @@
+{
+	"units": "author px, 8 per world unit; a toy stands about 330 px",
+	"origin": "px from the picture's top-left to the piece's own (0, 0): a prop's floor contact at its left end, unless its note says otherwise",
+	"collision": "polygons in px from the picture's top-left. All are solid. Parts drawn darker, like table legs, stand behind and do not block",
+	"kinds": "prop and tile are playable: crisp, strong in colour, outlined; what you see is what you stand on. backdrop is muted, soft and never collides. light is added",
+	"texels": "texture px per author px in the file",
+	"detail": "how much of the sheet's density the piece gets in the game, 1 when missing",
+	"layers": {
+		"far": {
+			"scroll": [
+				0.8,
+				0.88
+			]
+		},
+		"mid": {
+			"scroll": [
+				0.9,
+				0.94
+			]
+		},
+		"near": {
+			"scroll": [
+				1,
+				1
+			]
+		}
+	},
+	"back_density": 0.5,
+	"memory_mb": {
+		"front": 10.6,
+		"back": 2.6,
+		"total": 13.2,
+		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 with mipmaps"
+	},
+	"pieces": {
+		"soil_low": {
+			"file": "soil_low.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				376,
+				176
+			],
+			"origin": [
+				28,
+				156
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							20
+						],
+						[
+							348,
+							20
+						],
+						[
+							348,
+							60
+						],
+						[
+							28,
+							60
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							60
+						],
+						[
+							336,
+							60
+						],
+						[
+							336,
+							156
+						],
+						[
+							40,
+							156
+						]
+					]
+				}
+			],
+			"note": "a block of garden; set them against each other for steps"
+		},
+		"soil_step": {
+			"file": "soil_step.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				456,
+				320
+			],
+			"origin": [
+				28,
+				300
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							24
+						],
+						[
+							428,
+							24
+						],
+						[
+							428,
+							64
+						],
+						[
+							28,
+							64
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							64
+						],
+						[
+							416,
+							64
+						],
+						[
+							416,
+							300
+						],
+						[
+							40,
+							300
+						]
+					]
+				}
+			],
+			"note": "a block of garden; set them against each other for steps"
+		},
+		"soil_tall": {
+			"file": "soil_tall.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				256,
+				528
+			],
+			"origin": [
+				28,
+				508
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							22
+						],
+						[
+							228,
+							22
+						],
+						[
+							228,
+							62
+						],
+						[
+							28,
+							62
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							62
+						],
+						[
+							216,
+							62
+						],
+						[
+							216,
+							508
+						],
+						[
+							40,
+							508
+						]
+					]
+				}
+			],
+			"note": "a block of garden; set them against each other for steps"
+		},
+		"soil_wide": {
+			"file": "soil_wide.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				440,
+				528
+			],
+			"origin": [
+				28,
+				508
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							22
+						],
+						[
+							408,
+							22
+						],
+						[
+							408,
+							62
+						],
+						[
+							28,
+							62
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							62
+						],
+						[
+							396,
+							62
+						],
+						[
+							396,
+							508
+						],
+						[
+							40,
+							508
+						]
+					]
+				}
+			],
+			"note": "a block of garden; set them against each other for steps"
+		},
+		"soil_hill": {
+			"file": "soil_hill.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1056,
+				744
+			],
+			"origin": [
+				28,
+				724
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							24
+						],
+						[
+							1028,
+							24
+						],
+						[
+							1028,
+							64
+						],
+						[
+							28,
+							64
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							64
+						],
+						[
+							1016,
+							64
+						],
+						[
+							1016,
+							724
+						],
+						[
+							40,
+							724
+						]
+					]
+				}
+			],
+			"note": "a block of garden; set them against each other for steps"
+		},
+		"slab": {
+			"file": "slab.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				328,
+				128
+			],
+			"origin": [
+				28,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							20
+						],
+						[
+							298,
+							20
+						],
+						[
+							298,
+							64
+						],
+						[
+							28,
+							64
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							48,
+							64
+						],
+						[
+							278,
+							64
+						],
+						[
+							278,
+							104
+						],
+						[
+							48,
+							104
+						]
+					]
+				}
+			],
+			"note": "a floating shelf of turf; origin is its top-left"
+		},
+		"slab_long": {
+			"file": "slab_long.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				696,
+				128
+			],
+			"origin": [
+				28,
+				20
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							20
+						],
+						[
+							668,
+							20
+						],
+						[
+							668,
+							64
+						],
+						[
+							28,
+							64
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							48,
+							64
+						],
+						[
+							648,
+							64
+						],
+						[
+							648,
+							104
+						],
+						[
+							48,
+							104
+						]
+					]
+				}
+			],
+			"note": "a floating shelf of turf; origin is its top-left"
+		},
+		"ramp": {
+			"file": "ramp.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				272,
+				200
+			],
+			"origin": [
+				20,
+				164
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							164
+						],
+						[
+							228,
+							22
+						],
+						[
+							246,
+							22
+						],
+						[
+							246,
+							56
+						],
+						[
+							86,
+							164
+						]
+					]
+				}
+			],
+			"note": "a plank path up to the right: 226 long, 142 high. Flip it to go down"
+		},
+		"bridge_short": {
+			"file": "bridge_short.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				432,
+				264
+			],
+			"origin": [
+				44,
+				156
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							44.0,
+							156.0
+						],
+						[
+							78.5,
+							174.7
+						],
+						[
+							113.0,
+							189.3
+						],
+						[
+							147.5,
+							199.7
+						],
+						[
+							182.0,
+							205.9
+						],
+						[
+							216.5,
+							208.0
+						],
+						[
+							251.0,
+							205.9
+						],
+						[
+							285.5,
+							199.7
+						],
+						[
+							320.0,
+							189.3
+						],
+						[
+							354.5,
+							174.7
+						],
+						[
+							389.0,
+							156.0
+						],
+						[
+							389.0,
+							190.0
+						],
+						[
+							354.5,
+							208.7
+						],
+						[
+							320.0,
+							223.3
+						],
+						[
+							285.5,
+							233.7
+						],
+						[
+							251.0,
+							239.9
+						],
+						[
+							216.5,
+							242.0
+						],
+						[
+							182.0,
+							239.9
+						],
+						[
+							147.5,
+							233.7
+						],
+						[
+							113.0,
+							223.3
+						],
+						[
+							78.5,
+							208.7
+						],
+						[
+							44.0,
+							190.0
+						]
+					]
+				}
+			],
+			"note": "hangs between two ledges; origin is the left end of the deck. The ropes do not block"
+		},
+		"bridge": {
+			"file": "bridge.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				728,
+				296
+			],
+			"origin": [
+				44,
+				156
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							44.0,
+							156.0
+						],
+						[
+							108.0,
+							187.0
+						],
+						[
+							172.0,
+							211.0
+						],
+						[
+							236.0,
+							228.2
+						],
+						[
+							300.0,
+							238.6
+						],
+						[
+							364.0,
+							242.0
+						],
+						[
+							428.0,
+							238.6
+						],
+						[
+							492.0,
+							228.2
+						],
+						[
+							556.0,
+							211.0
+						],
+						[
+							620.0,
+							187.0
+						],
+						[
+							684.0,
+							156.0
+						],
+						[
+							684.0,
+							190.0
+						],
+						[
+							620.0,
+							221.0
+						],
+						[
+							556.0,
+							245.0
+						],
+						[
+							492.0,
+							262.2
+						],
+						[
+							428.0,
+							272.6
+						],
+						[
+							364.0,
+							276.0
+						],
+						[
+							300.0,
+							272.6
+						],
+						[
+							236.0,
+							262.2
+						],
+						[
+							172.0,
+							245.0
+						],
+						[
+							108.0,
+							221.0
+						],
+						[
+							44.0,
+							190.0
+						]
+					]
+				}
+			],
+			"note": "hangs between two ledges; origin is the left end of the deck. The ropes do not block"
+		},
+		"pipe": {
+			"file": "pipe.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1136,
+				528
+			],
+			"origin": [
+				68,
+				508
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							68,
+							38
+						],
+						[
+							1068,
+							38
+						],
+						[
+							1068,
+							98
+						],
+						[
+							68,
+							98
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							68,
+							494
+						],
+						[
+							1068,
+							494
+						],
+						[
+							1068,
+							508
+						],
+						[
+							68,
+							508
+						]
+					]
+				}
+			],
+			"note": "a tunnel: toys run through it, safe from above. Its dark inside is not solid"
+		},
+		"pipe_end": {
+			"file": "pipe_end.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				376,
+				352
+			],
+			"origin": [
+				28,
+				292
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							292
+						],
+						[
+							34,
+							142
+						],
+						[
+							82,
+							56
+						],
+						[
+							158,
+							24
+						],
+						[
+							218,
+							24
+						],
+						[
+							294,
+							56
+						],
+						[
+							342,
+							142
+						],
+						[
+							348,
+							292
+						]
+					]
+				}
+			],
+			"note": "a drain end; too small to enter, so all of it is solid"
+		},
+		"crate": {
+			"file": "crate.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				216,
+				208
+			],
+			"origin": [
+				20,
+				188
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							18
+						],
+						[
+							196,
+							18
+						],
+						[
+							196,
+							188
+						],
+						[
+							20,
+							188
+						]
+					]
+				}
+			],
+			"note": "stack them; 176 wide, 170 high"
+		},
+		"duck": {
+			"file": "duck.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				184,
+				184
+			],
+			"origin": [
+				20,
+				164
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							24,
+							80
+						],
+						[
+							70,
+							80
+						],
+						[
+							84,
+							36
+						],
+						[
+							108,
+							22
+						],
+						[
+							132,
+							34
+						],
+						[
+							142,
+							64
+						],
+						[
+							124,
+							98
+						],
+						[
+							128,
+							164
+						],
+						[
+							32,
+							164
+						],
+						[
+							22,
+							118
+						]
+					]
+				}
+			]
+		},
+		"rock": {
+			"file": "rock.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				208,
+				144
+			],
+			"origin": [
+				20,
+				124
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							124
+						],
+						[
+							28,
+							74
+						],
+						[
+							64,
+							28
+						],
+						[
+							120,
+							20
+						],
+						[
+							166,
+							50
+						],
+						[
+							186,
+							100
+						],
+						[
+							188,
+							124
+						]
+					]
+				}
+			]
+		},
+		"rock_small": {
+			"file": "rock_small.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				136,
+				96
+			],
+			"origin": [
+				20,
+				76
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							76
+						],
+						[
+							34,
+							32
+						],
+						[
+							72,
+							20
+						],
+						[
+							108,
+							40
+						],
+						[
+							118,
+							76
+						]
+					]
+				}
+			]
+		},
+		"watering_can": {
+			"file": "watering_can.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				488,
+				488
+			],
+			"origin": [
+				20,
+				460
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							160
+						],
+						[
+							190,
+							142
+						],
+						[
+							286,
+							160
+						],
+						[
+							286,
+							460
+						],
+						[
+							20,
+							460
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							286,
+							340
+						],
+						[
+							350,
+							184
+						],
+						[
+							390,
+							210
+						],
+						[
+							320,
+							400
+						],
+						[
+							286,
+							400
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							338,
+							130
+						],
+						[
+							376,
+							88
+						],
+						[
+							458,
+							160
+						],
+						[
+							458,
+							198
+						],
+						[
+							412,
+							210
+						]
+					]
+				}
+			],
+			"note": "the handle does not block"
+		},
+		"pot_blue": {
+			"file": "pot_blue.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				328,
+				368
+			],
+			"origin": [
+				28,
+				348
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							202
+						],
+						[
+							304,
+							202
+						],
+						[
+							304,
+							248
+						],
+						[
+							272,
+							348
+						],
+						[
+							60,
+							348
+						],
+						[
+							28,
+							248
+						]
+					]
+				}
+			],
+			"note": "only the pot is solid"
+		},
+		"pot_clay": {
+			"file": "pot_clay.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				400,
+				320
+			],
+			"origin": [
+				76,
+				300
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							76,
+							180
+						],
+						[
+							336,
+							180
+						],
+						[
+							332,
+							216
+						],
+						[
+							298,
+							300
+						],
+						[
+							114,
+							300
+						],
+						[
+							80,
+							216
+						]
+					]
+				}
+			],
+			"note": "only the pot is solid"
+		},
+		"pot_giant": {
+			"file": "pot_giant.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				696,
+				1112
+			],
+			"origin": [
+				36,
+				1092
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							36,
+							392
+						],
+						[
+							676,
+							392
+						],
+						[
+							676,
+							552
+						],
+						[
+							626,
+							572
+						],
+						[
+							576,
+							1092
+						],
+						[
+							136,
+							1092
+						],
+						[
+							86,
+							572
+						],
+						[
+							36,
+							552
+						]
+					]
+				}
+			],
+			"note": "a tower to climb; only the pot is solid, its rim is a floor"
+		},
+		"cup": {
+			"file": "cup.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				232,
+				136
+			],
+			"origin": [
+				36,
+				116
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							60,
+							24
+						],
+						[
+							212,
+							24
+						],
+						[
+							212,
+							116
+						],
+						[
+							60,
+							116
+						]
+					]
+				}
+			]
+		},
+		"bucket": {
+			"file": "bucket.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				344,
+				520
+			],
+			"origin": [
+				20,
+				500
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							238
+						],
+						[
+							320,
+							238
+						],
+						[
+							284,
+							500
+						],
+						[
+							56,
+							500
+						]
+					]
+				}
+			]
+		},
+		"planter": {
+			"file": "planter.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				720,
+				424
+			],
+			"origin": [
+				28,
+				404
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							194
+						],
+						[
+							688,
+							194
+						],
+						[
+							688,
+							244
+						],
+						[
+							668,
+							404
+						],
+						[
+							48,
+							404
+						],
+						[
+							28,
+							244
+						]
+					]
+				}
+			],
+			"note": "only the box is solid"
+		},
+		"bench": {
+			"file": "bench.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1568,
+				1048
+			],
+			"origin": [
+				36,
+				1020
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							76,
+							600
+						],
+						[
+							1496,
+							600
+						],
+						[
+							1496,
+							670
+						],
+						[
+							76,
+							670
+						]
+					]
+				},
+				{
+					"type": "solid",
+					"poly": [
+						[
+							146,
+							20
+						],
+						[
+							1426,
+							20
+						],
+						[
+							1426,
+							140
+						],
+						[
+							146,
+							140
+						]
+					]
+				}
+			],
+			"note": "sit on the seat or the back's top rail; the arms, the slats behind and the iron legs do not block"
+		},
+		"picnic_table": {
+			"file": "picnic_table.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1560,
+				1032
+			],
+			"origin": [
+				28,
+				1012
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							28,
+							100
+						],
+						[
+							268,
+							44
+						],
+						[
+							778,
+							20
+						],
+						[
+							1288,
+							44
+						],
+						[
+							1528,
+							100
+						],
+						[
+							1528,
+							154
+						],
+						[
+							1278,
+							132
+						],
+						[
+							778,
+							112
+						],
+						[
+							278,
+							132
+						],
+						[
+							28,
+							154
+						]
+					]
+				}
+			],
+			"note": "the legs stand behind; toys fly in under the top"
+		},
+		"umbrella": {
+			"file": "umbrella.webp",
+			"kind": "prop",
+			"texels": 0.5,
+			"size": [
+				1088,
+				1168
+			],
+			"origin": [
+				20,
+				1148
+			],
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							20,
+							388
+						],
+						[
+							110,
+							248
+						],
+						[
+							290,
+							118
+						],
+						[
+							545,
+							58
+						],
+						[
+							800,
+							118
+						],
+						[
+							980,
+							248
+						],
+						[
+							1070,
+							388
+						],
+						[
+							1020,
+							408
+						],
+						[
+							70,
+							408
+						]
+					]
+				}
+			],
+			"note": "the canopy is solid, the pole stands behind; set its foot on the table"
+		},
+		"ground": {
+			"file": "ground.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				1404,
+				412
+			],
+			"origin": [
+				0,
+				12
+			],
+			"repeat": "x",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							0,
+							12
+						],
+						[
+							1404,
+							12
+						],
+						[
+							1404,
+							192
+						],
+						[
+							0,
+							192
+						]
+					]
+				}
+			],
+			"note": "repeats along x; y = 0 is the walking line"
+		},
+		"soil": {
+			"file": "soil.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				512,
+				512
+			],
+			"origin": [
+				0,
+				0
+			],
+			"repeat": "both",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							0,
+							0
+						],
+						[
+							512,
+							0
+						],
+						[
+							512,
+							512
+						],
+						[
+							0,
+							512
+						]
+					]
+				}
+			],
+			"note": "fills the inside of hills; repeats both ways. Cap it with turf"
+		},
+		"turf": {
+			"file": "turf.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				702,
+				92
+			],
+			"origin": [
+				0,
+				12
+			],
+			"repeat": "x",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							0,
+							12
+						],
+						[
+							702,
+							12
+						],
+						[
+							702,
+							52
+						],
+						[
+							0,
+							52
+						]
+					]
+				}
+			],
+			"note": "the grass cap alone, for hills built of soil; repeats along x"
+		},
+		"hedge": {
+			"file": "hedge.webp",
+			"kind": "tile",
+			"texels": 0.5,
+			"size": [
+				280,
+				1024
+			],
+			"origin": [
+				40,
+				0
+			],
+			"repeat": "y",
+			"collision": [
+				{
+					"type": "solid",
+					"poly": [
+						[
+							40,
+							0
+						],
+						[
+							240,
+							0
+						],
+						[
+							240,
+							1024
+						],
+						[
+							40,
+							1024
+						]
+					]
+				}
+			],
+			"note": "the garden's side wall; repeats down"
+		},
+		"sky": {
+			"file": "sky.webp",
+			"kind": "backdrop",
+			"texels": 0.125,
+			"size": [
+				512,
+				2400
+			],
+			"origin": [
+				0,
+				2400
+			],
+			"layer": "far",
+			"repeat": "x",
+			"collision": [],
+			"note": "daylight sky, y = 0 is the horizon; repeats along x"
+		},
+		"cloud": {
+			"file": "cloud.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				520,
+				224
+			],
+			"origin": [
+				28,
+				196
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "origin is its left foot"
+		},
+		"trees_far": {
+			"file": "trees_far.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1440,
+				640
+			],
+			"origin": [
+				0,
+				620
+			],
+			"layer": "far",
+			"repeat": "x",
+			"collision": [],
+			"note": "tree tops over the fence; repeats along x"
+		},
+		"house": {
+			"file": "house.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				704,
+				544
+			],
+			"origin": [
+				36,
+				516
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "stands behind the trees; origin is its left foot"
+		},
+		"fence": {
+			"file": "fence.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1140,
+				480
+			],
+			"origin": [
+				0,
+				480
+			],
+			"layer": "mid",
+			"repeat": "x",
+			"collision": [],
+			"note": "white garden fence; repeats along x, y = 0 is the ground"
+		},
+		"shrubs": {
+			"file": "shrubs.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1440,
+				440
+			],
+			"origin": [
+				0,
+				420
+			],
+			"layer": "mid",
+			"repeat": "x",
+			"collision": [],
+			"note": "bushes and blossom before the fence; repeats along x"
+		},
+		"lawn": {
+			"file": "lawn.webp",
+			"kind": "backdrop",
+			"texels": 0.125,
+			"size": [
+				512,
+				320
+			],
+			"origin": [
+				0,
+				300
+			],
+			"layer": "mid",
+			"repeat": "x",
+			"collision": [],
+			"note": "the far lawn at the foot of the shrubs; repeats along x"
+		},
+		"chair_back": {
+			"file": "chair_back.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1280,
+				1384
+			],
+			"origin": [
+				24,
+				1352
+			],
+			"layer": "mid",
+			"collision": [],
+			"note": "a giant garden chair; origin is under its front leg, on the ground"
+		},
+		"branch": {
+			"file": "branch.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				1520,
+				280
+			],
+			"origin": [
+				84,
+				36
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "leaves hanging in at the top; origin is where the branch comes in, at the left"
+		},
+		"fern": {
+			"file": "fern.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				392,
+				296
+			],
+			"origin": [
+				64,
+				264
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "tall grass behind the toys; origin is its foot"
+		},
+		"tuft": {
+			"file": "tuft.webp",
+			"kind": "backdrop",
+			"texels": 0.5,
+			"size": [
+				104,
+				80
+			],
+			"origin": [
+				20,
+				52
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "a tuft in the turf, in front; origin is its foot"
+		},
+		"flowers": {
+			"file": "flowers.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				336,
+				312
+			],
+			"origin": [
+				40,
+				248
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "yellow flowers behind the toys; origin is their foot"
+		},
+		"ivy": {
+			"file": "ivy.webp",
+			"kind": "backdrop",
+			"texels": 0.5,
+			"size": [
+				336,
+				440
+			],
+			"origin": [
+				60,
+				76
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "hangs over an edge, in front; origin is where it starts"
+		},
+		"ladder": {
+			"file": "ladder.webp",
+			"kind": "backdrop",
+			"texels": 0.5,
+			"size": [
+				200,
+				512
+			],
+			"origin": [
+				28,
+				492
+			],
+			"layer": "near",
+			"collision": [],
+			"note": "leans on the soil behind the toys, so it does not block; stack two for a tall one"
+		},
+		"sun_light": {
+			"file": "sun_light.webp",
+			"kind": "light",
+			"texels": 0.0625,
+			"size": [
+				2272,
+				2000
+			],
+			"origin": [
+				848,
+				704
+			],
+			"layer": "far",
+			"blend": "add",
+			"collision": [],
+			"detail": 0.25,
+			"note": "sun from the upper left; origin is the picture's top-left"
+		}
+	}
+}

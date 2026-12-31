@@ -1,0 +1,15 @@
+{
+  "fresh": true,
+  "steps": [
+    {"t": 0.5, "press": "NotNow"},
+    {"t": 0.8, "press": "HostGame"},
+    {"t": 3.0, "shot": "lobby"},
+    {"t": 3.2, "press": "Rules"},
+    {"t": 3.8, "shot": "lobby-rules"},
+    {"t": 4.0, "press": "Done"},
+    {"t": 4.6, "press": "Leave"},
+    {"t": 5.2, "press": "JoinGame"},
+    {"t": 6.4, "shot": "join"},
+    {"t": 6.6, "quit": true}
+  ]
+}

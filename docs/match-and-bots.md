@@ -59,9 +59,12 @@ around it. Specs: workspace `docs/specs/01_world.md` ("A match", "Modes", "Spawn
 Skill levels are rows in `bots.cfg`: easy is the classic's drone exactly; normal and hard see
 farther, react sooner, turn faster and wait less between bursts. A new level is a new section.
 
-Bots play the art bedroom by default and the blockout in tests; `tests/bots/test_bots_on_bedroom.gd`
-runs every bots check again on the bedroom. Art maps are not on the grid: the grid finds a
+Bots play the bedroom by default and the blockout in tests; `tests/bots/test_bots_on_bedroom.gd`
+runs every bots check again on the bedroom, and `tests/maps/test_launch_maps.gd` plays all three
+launch maps. Floors with no way to them from a spawn are left out of the grid. Art maps are not on the grid: the grid finds a
 standing spot on any surface, wherever it falls in a cell, so thin shelf tops count as floor.
+
+An item a bot stands on for 4 s without getting it (another gun lies on top) is given up.
 
 ## Lessons
 

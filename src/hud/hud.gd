@@ -4,10 +4,25 @@ extends Control
 ## clock and scores, the kill feed, the respawn panel, radar edge arrows and hit direction.
 ## Draws what its `HudSource` gives it; decides nothing.
 ##
-## Lay it over the whole screen in a CanvasLayer. Everything sits clear of the sticks' thumb
-## areas (US-25.5): the meters and clock along the top centre, the feed under the right meter.
+## Lay it over the whole screen in a CanvasLayer. Everything sits clear of the thumbs (US-25.5):
+## the face, meters, scores and clock along the top, the feed under the clock, the gun and grenades
+## at the bottom between the two inner buttons. No letter is smaller than 13 units, which is 2.2 mm
+## on a 5-inch phone. Pictures come from the screens' sheet (`UiSkin`) and the match's own art.
 
+## Room for the weapon between two names in the kill feed.
+const FEED_PICTURE := 38.0
 const HIT_LIFE := 1.0
+## Below this share a meter flashes.
+const LOW := 0.3
+## The clock turns to the danger colour for the last seconds.
+const LAST_SECONDS := 30.0
+const FACE_TEXELS := 7.0
+## The bottom row: the ammo plate's width, a plate's height, the gap, and the room between the
+## grenade and melee buttons on the narrowest screen.
+const AMMO_WIDTH := 96.0
+const BOX := Vector2(36, 42)
+const GAP := 4.0
+const BOTTOM_ROOM := 172.0
 
 var source: HudSource
 var state := HudState.new()
@@ -18,12 +33,15 @@ var view_rect: Rect2 = Rect2()
 ## Hit markers: direction (y down) and age.
 var _hits: Array[Dictionary] = []
 var _t: float = 0.0
+var _at: Dictionary = {}
+var _face: ToyPreview = null
 
 
 func setup(hud_source: HudSource, view_rules: ViewRules) -> void:
 	source = hud_source
 	radar = Radar.new(view_rules)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 func _process(dt: float) -> void:
@@ -43,194 +61,230 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 
+## Where each plate sits on a screen of `area`, so a test can hold them clear of the thumbs
+## (US-25.5) and of each other.
+static func plates(area: Vector2, scores: int = 2, grenade_kinds: int = 1) -> Dictionary:
+	var w := area.x
+	var kinds := maxi(grenade_kinds, 1)
+	var box := minf(BOX.x, (BOTTOM_ROOM - AMMO_WIDTH) / kinds - GAP)
+	var row := AMMO_WIDTH + (box + GAP) * kinds
+	var out := {
+		"portrait": Rect2(8, 4, 54, 54), "health": Rect2(46, 6, 124, 25), "battery": Rect2(46, 30, 116, 25),
+		"scores": Rect2(w * 0.5 - (scores * 34.0 + 16.0) * 0.5, 3, scores * 34.0 + 16.0, 47),
+		"clock": Rect2(w - 232, 9, 88, 28), "kills": Rect2(w - 130, 9, 74, 28),
+		"ammo": Rect2(w * 0.5 - row * 0.5, area.y - BOX.y - 5.0, AMMO_WIDTH, BOX.y),
+		"feed": Rect2(w - 270, 51, 206, HudState.FEED_MAX * 20.0),
+	}
+	for i in kinds:
+		out["grenade%d" % i] = Rect2(w * 0.5 - row * 0.5 + AMMO_WIDTH + GAP + (box + GAP) * i, area.y - BOX.y - 5.0, box, BOX.y)
+	return out
+
+
 func _draw() -> void:
-	var w := size.x
+	_at = plates(size, maxi(state.scores.size(), 1), state.grenades.size())
 	_draw_radar()
 	_draw_hits()
-	_draw_vitals(Rect2(w * 0.5 - 222.0, 6.0, 168.0, 40.0))
-	_draw_clock(Vector2(w * 0.5, 6.0))
-	_draw_ammo(Rect2(w * 0.5 + 54.0, 6.0, 168.0, 40.0))
-	_draw_feed(Vector2(w * 0.5 + 222.0, 62.0))
+	_draw_vitals()
+	# A lesson has no clock and no score.
+	if state.clock >= 0.0:
+		_draw_scores()
+		_draw_clock()
+	_draw_ammo()
+	_draw_feed()
 	if state.popped:
 		_draw_respawn()
+	elif state.missed_pickup > 0.0:
+		_words(Rect2(size.x * 0.5 - 120.0, size.y * 0.5 + 34.0, 240.0, 20.0), Say.line("hud.too_late"), 16, Color(HudStyle.AMMO, minf(1.0, state.missed_pickup * 3.0)))
+
+
+## The player's own face in the ring beside the meters.
+func show_face(toy: StringName, look: StringName, rules: Ruleset) -> void:
+	if _face == null:
+		_face = ToyPreview.new(rules, true, FACE_TEXELS)
+		_face.name = "Face"
+		var ring: Rect2 = plates(size).portrait
+		_face.position = ring.position + Vector2(3, 1)
+		_face.size = ring.size - Vector2(6, 6)
+		add_child(_face)
+	_face.show_toy(toy, look)
+
+
+func _plate(name: String, r: Rect2) -> void:
+	UiSkin.frame(get_canvas_item(), "frame/" + name, r)
+
+
+func _words(r: Rect2, s: String, font_size: int, color: Color = HudStyle.TEXT) -> void:
+	# Centred both ways on capitals and digits.
+	HudStyle.text(self, Vector2(r.position.x, r.get_center().y + font_size * 0.35), s, font_size, color, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
 
 
 # --- health and battery (US-25.1, US-25.2) ---
 
-func _draw_vitals(r: Rect2) -> void:
-	HudStyle.slab(self, r, HudStyle.PANEL, 10.0, 2.0)
-	# Health: heart and bar.
+func _draw_vitals() -> void:
 	var hp := clampf(state.health / maxf(state.health_max, 1.0), 0.0, 1.0)
-	var heart_c := r.position + Vector2(15.0, 13.0)
-	var beat := 1.0 + (0.12 * absf(sin(_t * 6.0)) if hp < 0.3 else 0.0)
-	HudIcons.draw(self, HudIcons.Kind.HEART, heart_c + Vector2(0, 1), 9.0 * beat, HudStyle.INK)
-	HudIcons.draw(self, HudIcons.Kind.HEART, heart_c, 8.0 * beat, HudStyle.HEALTH)
-	var bar := Rect2(r.position + Vector2(28.0, 7.0), Vector2(r.size.x - 66.0, 12.0))
-	_bar(bar, hp, HudStyle.HEALTH if hp >= 0.3 else HudStyle.HEALTH_LOW)
-	HudStyle.text(self, Vector2(bar.end.x + 4.0, bar.end.y + 1.0), str(ceili(state.health)), 15, HudStyle.TEXT)
-	# Battery: an AA battery lying on its side.
-	var batt := Rect2(r.position + Vector2(8.0, 23.0), Vector2(r.size.x - 46.0, 12.0))
+	var low := hp < LOW
 	var share := 1.0 if state.batteries_included else clampf(state.battery / maxf(state.battery_max, 0.001), 0.0, 1.0)
-	_battery(batt, share)
+	for name: String in ["health", "battery"]:
+		_plate("meter", _at[name])
+	var health := _tube(_at.health)
+	_bar(health, hp, "frame/bar_red" if low and fmod(_t, 0.5) < 0.3 else HudStyle.health_bar())
+	_words(health, "%d" % ceili(state.health), 14)
+	var battery := _tube(_at.battery)
+	_bar(battery, share, "frame/bar_red" if share < LOW and fmod(_t, 0.5) < 0.3 else HudStyle.battery_bar())
 	if state.batteries_included:
-		_infinity(Vector2(batt.end.x + 18.0, batt.get_center().y), 7.0)
+		# US-25.2: it never runs down, so it says so instead of a number.
+		UiSkin.put(self, "icon/infinity", battery.get_center(), 34.0)
 	else:
-		HudStyle.text(self, Vector2(batt.end.x + 8.0, batt.end.y + 1.0), str(roundi(share * 100.0)), 13, HudStyle.TEXT)
+		_words(battery, Say.line("common.percent", {"n": roundi(share * 100.0)}), 14)
+	UiSkin.put(self, "round/ring", (_at.portrait as Rect2).get_center(), _at.portrait.size.x)
+	var beat := 1.0 + (0.16 * absf(sin(_t * 6.0)) if low and state.health > 0.0 else 0.0)
+	UiSkin.put(self, "icon/heart", Vector2(health.position.x - 1.0, health.get_center().y), 30.0 * beat)
+	UiSkin.put(self, "icon/bolt", Vector2(battery.position.x - 1.0, battery.get_center().y), 30.0)
 
 
-func _bar(r: Rect2, share: float, col: Color) -> void:
-	HudStyle.slab(self, r, Color(HudStyle.INK, 0.9), 5.0, 1.5)
+## Where a capsule's tube runs, right of its icon.
+func _tube(plate: Rect2) -> Rect2:
+	return Rect2(plate.position + Vector2(25, 5), plate.size - Vector2(32, 10))
+
+
+func _bar(r: Rect2, share: float, name: String) -> void:
+	_plate("bar_back", r)
 	if share > 0.0:
-		var f := Rect2(r.position + Vector2(2, 2), Vector2((r.size.x - 4.0) * share, r.size.y - 4.0))
-		HudStyle.slab(self, f, col, 4.0, 0.0)
-
-
-func _battery(r: Rect2, share: float) -> void:
-	# Copper body with a dark band at the minus end and a nub on the plus end, the charge as a
-	# lit window along the body.
-	var nub := Rect2(Vector2(r.end.x, r.get_center().y - 3.0), Vector2(4.0, 6.0))
-	draw_rect(nub.grow(1.5), HudStyle.INK)
-	draw_rect(nub, HudStyle.PLASTIC_SHADE)
-	HudStyle.slab(self, r, HudStyle.BATTERY_COPPER, 5.0, 1.5)
-	draw_rect(Rect2(r.position + Vector2(1.5, 1.5), Vector2(10.0, r.size.y - 3.0)), HudStyle.BATTERY_BAND)
-	var win := Rect2(r.position + Vector2(14.0, 3.0), Vector2(r.size.x - 18.0, r.size.y - 6.0))
-	draw_rect(win, Color(HudStyle.INK, 0.85))
-	var col := HudStyle.BATTERY_CHARGE if share > 0.25 else HudStyle.BATTERY_LOW
-	if share > 0.0:
-		draw_rect(Rect2(win.position, Vector2(win.size.x * share, win.size.y)), col)
-	# Cell ticks so the level reads at a glance.
-	for i in range(1, 4):
-		var x := win.position.x + win.size.x * i / 4.0
-		draw_line(Vector2(x, win.position.y), Vector2(x, win.end.y), Color(HudStyle.INK, 0.6), 1.0)
-
-
-func _infinity(c: Vector2, s: float) -> void:
-	var pts := PackedVector2Array()
-	for i in 41:
-		var t := TAU * i / 40.0
-		var d := 1.0 + sin(t) * sin(t)
-		pts.append(c + Vector2(cos(t), sin(t) * cos(t)) * s * 1.4 / d)
-	draw_polyline(pts, HudStyle.INK, 5.0, true)
-	draw_polyline(pts, HudStyle.BATTERY_CHARGE, 2.5, true)
+		var w := maxf(r.size.x * share, minf(r.size.y * 0.6, r.size.x))
+		UiSkin.frame(get_canvas_item(), name, Rect2(r.position, Vector2(w, r.size.y)))
 
 
 # --- clock and scores ---
 
-func _draw_clock(top: Vector2) -> void:
-	var r := Rect2(top + Vector2(-46.0, 0.0), Vector2(92.0, 28.0))
-	HudStyle.slab(self, r, HudStyle.PLASTIC, 9.0, 2.5)
-	var txt := "--:--"
-	if state.clock >= 0.0:
-		var s := ceili(state.clock)
-		txt = "%d:%02d" % [s / 60, s % 60]
-	var low := state.clock >= 0.0 and state.clock <= 30.0
-	HudStyle.text(self, Vector2(r.position.x, r.end.y - 6.0), txt, 20, HudStyle.HIT if low else HudStyle.INK.lightened(0.05), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	# Scores under the clock: team chips, or my kills and the leader's.
-	var chips := state.scores
-	if chips.is_empty():
+func _draw_clock() -> void:
+	var r: Rect2 = _at.clock
+	_plate("meter", r)
+	UiSkin.put(self, "icon/stopwatch", Vector2(r.position.x + 9.0, r.get_center().y - 2.0), 40.0)
+	var s := ceili(state.clock)
+	var words := "%d:%02d" % [s / 60, s % 60]
+	var low := state.clock <= LAST_SECONDS
+	var beat := 2 if low and fmod(state.clock, 1.0) > 0.75 else 0
+	_words(Rect2(r.position + Vector2(24, 0), r.size - Vector2(30, 0)), words, 19 + beat, HudStyle.danger().lightened(0.25) if low else HudStyle.TEXT)
+	if state.team_mode:
+		var k: Rect2 = _at.kills
+		_plate("meter", k)
+		UiSkin.put(self, "icon/star", Vector2(k.position.x + 9.0, k.get_center().y - 1.0), 36.0)
+		_words(Rect2(k.position + Vector2(22, 0), k.size - Vector2(28, 0)), str(state.my_kills), 19)
+
+
+## Each team's shape and kills, or the player's kills and the best of the others.
+func _draw_scores() -> void:
+	if state.scores.is_empty():
 		return
-	var cw := 34.0
-	var x := top.x - cw * chips.size() * 0.5
-	for sc in chips:
-		var chip := Rect2(Vector2(x + 2.0, r.end.y + 3.0), Vector2(cw - 4.0, 17.0))
-		var col := TeamPalette.color(sc.team) if sc.team >= 0 else (HudStyle.AMMO if sc.mine else HudStyle.PLASTIC_SHADE)
-		HudStyle.slab(self, chip, Color(HudStyle.INK, 0.7), 5.0, 1.5)
-		draw_rect(Rect2(chip.position + Vector2(2, chip.size.y - 4.0), Vector2(chip.size.x - 4.0, 2.5)), col)
+	var r: Rect2 = _at.scores
+	_plate("meter_gold", r)
+	var x := r.position.x + 8.0
+	for sc in state.scores:
+		var c := Vector2(x + 17.0, r.position.y + 16.0)
+		if sc.mine:
+			UiSkin.frame(get_canvas_item(), "frame/slot", Rect2(x + 1.0, r.position.y + 5.0, 32.0, r.size.y - 10.0), Color(1.9, 1.7, 1.2))
 		if sc.team >= 0:
-			TeamPalette.draw_shape(self, sc.team, chip.position + Vector2(8.0, 8.0), 3.5)
-		HudStyle.text(self, Vector2(chip.position.x + (6.0 if sc.team >= 0 else 0.0), chip.end.y - 4.0), str(sc.kills), 13, HudStyle.TEXT, HORIZONTAL_ALIGNMENT_CENTER, chip.size.x)
-		x += cw
+			TeamPalette.draw_shape(self, sc.team, c, 7.5)
+		else:
+			UiSkin.put(self, "icon/star" if sc.mine else "icon/crown", c, 27.0)
+		_words(Rect2(x, r.position.y + 24.0, 34.0, 18.0), str(sc.kills), 17, HudStyle.AMMO if sc.mine else HudStyle.TEXT)
+		x += 34.0
 
 
 # --- ammo and grenades ---
 
-func _draw_ammo(r: Rect2) -> void:
-	HudStyle.slab(self, r, HudStyle.PANEL, 10.0, 2.0)
-	var mag := "∞" if state.ammo_infinite else str(state.magazine)
-	var res := "" if state.ammo_infinite else "/ %d" % state.reserve
-	var mag_col := HudStyle.AMMO if state.magazine > 0 or state.ammo_infinite else HudStyle.HIT
-	HudIcons.draw(self, HudIcons.Kind.GUN, r.position + Vector2(16.0, 14.0), 9.0, HudStyle.PLASTIC)
-	HudStyle.text(self, r.position + Vector2(30.0, 21.0), mag, 21, mag_col)
-	var mw := HudStyle.text_width(mag, 21)
-	HudStyle.text(self, r.position + Vector2(34.0 + mw, 21.0), res, 13, Color(HudStyle.TEXT, 0.8))
-	var label := "RELOADING" if state.reloading else state.weapon_name.to_upper()
-	HudStyle.text(self, r.position + Vector2(10.0, 36.0), label, 10, Color(HudStyle.TEXT, 0.85))
-	# Grenades by type: an icon and count each, the selected one first and brighter.
-	var gx := r.end.x - 12.0
-	for i in range(state.grenades.size() - 1, -1, -1):
+func _draw_ammo() -> void:
+	var r: Rect2 = _at.ammo
+	_plate("meter_gold", r)
+	var picture := Rect2(r.position + Vector2(7, 6), Vector2(41, r.size.y - 12.0))
+	if not UiSkin.prop(self, ArtLibrary.weapon_piece(state.weapon), picture):
+		UiSkin.put(self, "icon/melee", picture.get_center(), 32.0)
+	var right := Rect2(r.position + Vector2(48, 0), Vector2(r.size.x - 53.0, r.size.y))
+	if state.reloading:
+		draw_set_transform(right.get_center(), _t * 9.0)
+		UiSkin.put(self, "icon/reload", Vector2.ZERO, 36.0)
+		draw_set_transform(Vector2.ZERO)
+	elif state.ammo_infinite:
+		UiSkin.put(self, "icon/infinity", right.get_center(), 36.0)
+	else:
+		var empty := state.magazine <= 0 and state.off_magazine <= 0
+		_words(Rect2(right.position + Vector2(0, 4), Vector2(right.size.x, 19)), str(state.magazine) if state.off_magazine < 0 else "%d+%d" % [state.magazine, state.off_magazine], 20 if state.off_magazine < 0 else 18, HudStyle.danger().lightened(0.2) if empty else HudStyle.TEXT)
+		_words(Rect2(right.position + Vector2(0, 21), Vector2(right.size.x, 14)), "/ %d" % state.reserve, 13, HudStyle.PLASTIC_SHADE)
+	# Grenades by type with their counts, the one thrown next first and lit (US-12.4).
+	for i in state.grenades.size():
 		var g: HudState.Grenade = state.grenades[i]
-		var col := HudStyle.PLASTIC if i == 0 else Color(HudStyle.PLASTIC, 0.55)
-		var c := Vector2(gx - 14.0, r.position.y + 14.0)
-		HudIcons.draw(self, HudIcons.Kind.GRENADE, c, 8.0, _grenade_color(g.kind, i == 0))
-		HudStyle.text(self, Vector2(c.x - 10.0, r.position.y + 35.0), "x%d" % g.count, 11, col, HORIZONTAL_ALIGNMENT_CENTER, 20.0)
-		gx -= 26.0
+		var b: Rect2 = _at["grenade%d" % i]
+		var tint := Color.WHITE if g.count > 0 and i == 0 else Color(0.62, 0.62, 0.66)
+		_plate("meter_gold", b)
+		UiSkin.prop(self, grenade_art(g.kind), b.grow(-7.0), tint)
+		HudStyle.text(self, Vector2(b.position.x, b.end.y - 6.0), Say.line("hud.count", {"n": g.count}), 14, tint, HORIZONTAL_ALIGNMENT_RIGHT, b.size.x - 5.0)
 
 
-func _grenade_color(kind: StringName, selected: bool) -> Color:
-	var col := HudStyle.BATTERY_CHARGE
-	match kind:
-		&"gas":
-			col = Color("b4e04e")
-		&"proximity":
-			col = HudStyle.HIT
-		&"emp":
-			col = Color("5ec8ff")
-		_:
-			col = Color("7fae4a")
-	return col if selected else Color(col, 0.55)
+static func grenade_art(kind: StringName) -> StringName:
+	return ArtLibrary.weapon_piece(StringName("%s_grenade" % kind))
 
 
 # --- kill feed ("popped") ---
 
-func _draw_feed(top_right: Vector2) -> void:
-	var y := top_right.y
+func _draw_feed() -> void:
+	var r: Rect2 = _at.feed
+	var y := r.position.y
 	for l in state.feed:
 		var a := clampf((HudState.FEED_LIFE - l.age) / 0.6, 0.0, 1.0)
-		var size := 12
-		var parts: Array = []
-		if l.suicide:
-			parts = [[l.victim, l.victim_team], [" popped", -9]]
-		else:
-			parts = [[l.killer, l.killer_team], [" popped ", -9], [l.victim, l.victim_team]]
-		var total := 0.0
-		for p in parts:
-			total += HudStyle.text_width(p[0], size)
-		var shapes := 0.0
-		for p in parts:
-			if int(p[1]) >= 0:
-				shapes += 11.0
-		var x := top_right.x - total - shapes - 8.0
-		var plate := Rect2(Vector2(x - 6.0, y - 13.0), Vector2(total + shapes + 14.0, 17.0))
-		HudStyle.slab(self, plate, Color(HudStyle.INK, 0.5 * a), 6.0, 0.0)
-		for p in parts:
-			var team := int(p[1])
-			if team >= 0:
-				TeamPalette.draw_shape(self, team, Vector2(x + 4.0, y - 4.5), 3.5, a)
-				x += 11.0
-			var col := Color(HudStyle.TEXT, a) if team == -9 else Color(_name_color(team), a)
-			if team == -9:
-				col = Color(HudStyle.AMMO, a)
-			HudStyle.text(self, Vector2(x, y), p[0], size, col)
-			x += HudStyle.text_width(p[0], size)
-		y += 19.0
+		var font_size := 13
+		var left := HudStyle.text_width(l.killer, font_size) if not l.suicide else 0.0
+		var right := HudStyle.text_width(l.victim, font_size)
+		var teams := 12.0 if l.victim_team >= 0 else 0.0
+		var total := left + right + FEED_PICTURE + teams * (1.0 if l.suicide else 2.0)
+		var x := r.end.x - total - 7.0
+		UiSkin.frame(get_canvas_item(), "frame/slot", Rect2(x - 7.0, y, total + 14.0, 19.0), Color(1, 1, 1, 0.82 * a))
+		if not l.suicide:
+			x = _name(l.killer, l.killer_team, x, y, font_size, a)
+		# What did it between the two names, on a burst: a toy popped (US-15.3).
+		var mid := Vector2(x + FEED_PICTURE * 0.5, y + 9.0)
+		var tint := Color(1, 1, 1, a)
+		UiSkin.put(self, "icon/burst", mid, 25.0, Color(1, 1, 1, a * 0.75))
+		if not UiSkin.prop(self, feed_picture(l.weapon_id), Rect2(mid - Vector2(17.0, 9.5), Vector2(34.0, 19.0)), tint) and l.weapon_id == CombatSim.BARE_HANDS:
+			UiSkin.put(self, "icon/melee", mid, 20.0, tint)
+		_name(l.victim, l.victim_team, x + FEED_PICTURE, y, font_size, a)
+		y += 20.0
+
+
+static func feed_picture(id: StringName) -> StringName:
+	return grenade_art(id) if WeaponTable.GRENADES.has(id) else ArtLibrary.weapon_piece(id)
+
+
+func _name(who: String, team: int, x: float, y: float, font_size: int, a: float) -> float:
+	if team >= 0:
+		TeamPalette.draw_shape(self, team, Vector2(x + 5.0, y + 9.0), 3.6, a)
+		x += 12.0
+	HudStyle.text(self, Vector2(x, y + 14.0), who, font_size, Color(_name_color(team), a))
+	return x + HudStyle.text_width(who, font_size)
 
 
 func _name_color(team: int) -> Color:
-	return TeamPalette.color(team).lightened(0.25) if team >= 0 else HudStyle.TEXT
+	return TeamPalette.color(team).lightened(0.35) if team >= 0 else HudStyle.TEXT
 
 
 # --- respawn countdown ---
 
+## As wide as its longest line needs.
+static func respawn_width(by: String) -> float:
+	return maxf(260.0, HudStyle.text_width(by, 15) + 32.0)
+
+
 func _draw_respawn() -> void:
-	var c := size * 0.5
-	var r := Rect2(c + Vector2(-140.0, -58.0), Vector2(280.0, 92.0))
-	HudStyle.slab(self, r, Color(HudStyle.INK, 0.72), 14.0, 2.5)
-	HudStyle.text(self, Vector2(r.position.x, r.position.y + 32.0), "POPPED!", 30, HudStyle.AMMO, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	var by := "by %s" % state.popped_by if state.popped_by != "" else "by the floor"
-	if state.popped_with != "":
-		by += " with %s" % state.popped_with
-	HudStyle.text(self, Vector2(r.position.x, r.position.y + 54.0), by, 14, _name_color(state.popped_by_team), HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
-	HudStyle.text(self, Vector2(r.position.x, r.position.y + 80.0), "back in %d" % ceili(state.respawn_in), 17, HudStyle.TEXT, HORIZONTAL_ALIGNMENT_CENTER, r.size.x)
+	var by := Say.line("hud.by_floor")
+	if state.popped_by != "":
+		by = Say.line("hud.by_with" if state.popped_with != "" else "hud.by", {"who": state.popped_by, "what": state.popped_with})
+	var wide := respawn_width(by)
+	var r := Rect2(size * 0.5 + Vector2(-wide * 0.5, -46.0), Vector2(wide, 104.0))
+	_plate("meter_gold", r)
+	UiSkin.put(self, "icon/burst", r.position + Vector2(34, 26), 52.0)
+	UiSkin.put(self, "icon/burst", Vector2(r.end.x - 34, r.position.y + 26), 52.0)
+	_words(Rect2(r.position + Vector2(0, 9), Vector2(r.size.x, 34)), Say.line("hud.popped"), 30, HudStyle.AMMO)
+	_words(Rect2(r.position + Vector2(0, 46), Vector2(r.size.x, 18)), by, 15, _name_color(state.popped_by_team))
+	_words(Rect2(r.position + Vector2(0, 70), Vector2(r.size.x, 22)), Say.line("hud.back_in", {"n": ceili(state.respawn_in)}), 18)
 
 
 # --- radar arrows (US-25.3) and hit direction (US-25.4) ---
@@ -246,7 +300,7 @@ func _draw_radar() -> void:
 		var col: Color
 		if a.enemy:
 			# Enemy: a solid red arrowhead.
-			col = Color(HudStyle.HIT, a.alpha)
+			col = Color(HudStyle.danger(), a.alpha)
 			var pts := PackedVector2Array([p + a.dir * 10.0, p - a.dir * 6.0 + side * 8.0, p - a.dir * 6.0 - side * 8.0])
 			var rim := PackedVector2Array([p + a.dir * 12.5, p - a.dir * 7.5 + side * 10.0, p - a.dir * 7.5 - side * 10.0])
 			draw_colored_polygon(rim, Color(HudStyle.INK, a.alpha))
@@ -267,7 +321,7 @@ func _draw_hits() -> void:
 		var dir: Vector2 = h.dir
 		var ang := dir.angle()
 		draw_arc(c, ring, ang - 0.32, ang + 0.32, 16, Color(HudStyle.INK, 0.6 * a), 9.0, true)
-		draw_arc(c, ring, ang - 0.3, ang + 0.3, 16, Color(HudStyle.HIT, 0.9 * a), 5.0, true)
+		draw_arc(c, ring, ang - 0.3, ang + 0.3, 16, Color(HudStyle.danger(), 0.9 * a), 5.0, true)
 		var tip := c + dir * (ring + 12.0)
 		var side := Vector2(-dir.y, dir.x)
-		draw_colored_polygon(PackedVector2Array([tip, c + dir * (ring + 2.0) + side * 7.0, c + dir * (ring + 2.0) - side * 7.0]), Color(HudStyle.HIT, 0.9 * a))
+		draw_colored_polygon(PackedVector2Array([tip, c + dir * (ring + 2.0) + side * 7.0, c + dir * (ring + 2.0) - side * 7.0]), Color(HudStyle.danger(), 0.9 * a))
