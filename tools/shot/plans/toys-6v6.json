@@ -1,0 +1,15 @@
+{
+  "autoplay": true,
+  "fresh": true,
+  "perf": true,
+  "config": {"mode": 1, "teams": 2, "bots": 11, "length": 180, "seed": 7, "skill": "normal"},
+  "steps": [
+    {"t": 0.5, "press": "Bootcamp"},
+    {"t": 1.0, "press": "Start"},
+    {"when": "pop", "delay": 0.12, "shot": "pop-1"},
+    {"when": "pop", "delay": 0.3, "shot": "pop-2"},
+    {"when": "pop", "delay": 0.2, "shot": "pop-3"},
+    {"t": 40, "shot": "end"},
+    {"t": 41, "quit": true}
+  ]
+}
