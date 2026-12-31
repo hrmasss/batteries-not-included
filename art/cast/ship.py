@@ -216,11 +216,11 @@ def paint(c, rig, img, pose, face='happy', team=None, pattern=None, only=None, a
 
 def battery_share(toy, look):
     """Share of the base look's visible battery pack that this look still shows, worst pose."""
-    poses = json.load(open(f'{TOYS}/{toy}/clips.json')); worst = 1
+    poses = json.load(open(f'{TOYS}/{toy}/clips.json')); worst = 1; drawn = [read(toy, l) for l in ('base', look)]
     for n, i in (('stand', 0), ('run', 0), ('run', 10), ('fly', 0), ('crouch', 0)):
         seen = []
-        for l in ('base', look):
-            rig, img = read(toy, l); s = skia.Surface(500, 500); s.getCanvas().clear(0); paint(s.getCanvas(), rig, img, poses[n][i], only='pack', at=(250, 440)); a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+        for rig, img in drawn:
+            s = skia.Surface(500, 500); s.getCanvas().clear(0); paint(s.getCanvas(), rig, img, poses[n][i], only='pack', at=(250, 440)); a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
             seen.append(((a[..., 0] > 40) & (a[..., 1] < 20)).sum())
         worst = min(worst, seen[1] / max(1, seen[0]))
     return worst
