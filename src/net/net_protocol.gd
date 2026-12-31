@@ -42,20 +42,26 @@ enum Msg {
 	STATE, ## host to all: the full copy a new host needs
 	WAIT, ## a phone that may take over: not hosting yet, hold on
 	NOTE, ## host to all: a line for the match log
-	HERE, ## app to host: nothing to say, still here
+	HERE, ## either way: nothing to say, still here
 }
 
 ## Why a host says no, or a game ends for a player.
-enum Reason { NONE, VERSION, FULL, IN_RESULTS, KICKED, BAD_HELLO, HOST_LEFT, HOST_ALIVE, RULES, MAP, LOST, NO_ANSWER }
+enum Reason { NONE, VERSION, FULL, IN_RESULTS, KICKED, BAD_HELLO, HOST_LEFT, HOST_ALIVE, RULES, MAP, LOST, NO_ANSWER, IDLE }
 
 ## A joiner is told why within these many seconds, or it gives up.
 const JOIN_PATIENCE := 6.0
 ## No word from the host for this long means it is gone (US-31.2 leaves 5 s for everything).
 const HOST_SILENCE := 1.8
+## Outside a running match the host says it is there this often. These are the packets that may
+## get lost: orders wait in line behind a lost one and would look like silence.
+const BEAT := 0.1
 ## How long a phone tries the next host before it goes on to the one after.
 const TAKEOVER_TRY := 1.2
 ## How long a new host waits for the others before play goes on.
 const TAKEOVER_WAIT := 1.5
+## A phone still on its way to the new host by then, or one whose line just broke, keeps its
+## seat and toy this much longer.
+const LATE_WAIT := 3.0
 ## A player who drops keeps their team and score this long (US-32.1).
 const SEAT_KEPT := 60.0
 ## A player silent this long is gone.
@@ -104,6 +110,8 @@ static func reason_text(reason: int) -> String:
 			return "The host's rules do not work on this version of the game."
 		Reason.MAP:
 			return "The host is playing a map this phone does not have."
+		Reason.IDLE:
+			return "You were away from the controls, so you left the match."
 		Reason.LOST:
 			return "The connection was lost."
 		Reason.NO_ANSWER:

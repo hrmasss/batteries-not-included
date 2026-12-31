@@ -109,6 +109,42 @@ func test_us31_2_nobody_is_left_behind_on_a_terrible_network() -> void:
 	room = null
 
 
+func test_us31_3_a_slow_phone_keeps_its_toy() -> void:
+	play(4, 0.02)
+	room.run(2.0)
+	var slow := room.phones[3]
+	var id: int = slow.copy().my_id
+	var link_on := slow.session.dial
+	slow.session.dial = func(_a: String, _n: int) -> NetLink: return room.dial("nowhere", 1, slow)
+	room.kill(room.phones[0])
+	room.run(NetProtocol.HOST_SILENCE + NetProtocol.TAKEOVER_WAIT + 0.4)
+	assert_eq(room.server().phase, LanServer.Phase.PLAYING, "the others play on")
+	assert_not_null(room.server().sim.combat.fighter(id), "its toy waits in the match")
+	slow.session.dial = link_on
+	slow.session._told_alive({"address": "test", "port": room.server().port.port})
+	assert_true(room.run_until(func() -> bool: return slow.session.client.is_live(), 2.0))
+	assert_eq(slow.copy().my_id, id, "and it is the same toy")
+
+
+func test_nobody_leaves_a_host_that_is_only_slow() -> void:
+	for round_nr in 6:
+		room = NetRoom.new(self, rules, 0.08, 0.2, 0.03)
+		room._seed = 50 * round_nr
+		room.gather(4)
+		room.run(10.0)
+		assert_true(room.phones.all(func(p: NetRoom.Phone) -> bool: return p.moves.is_empty()), "a bad line in the lobby is not a dead host")
+		room.done()
+	room = NetRoom.new(self, rules, 0.03)
+	room.gather(3)
+	room.server().start_countdown()
+	room.run_until(func() -> bool: return room.server().phase == LanServer.Phase.LOADING, 3.0)
+	room.phones[0].frozen = true
+	room.run(5.0)
+	room.phones[0].frozen = false
+	assert_true(room.run_until(func() -> bool: return room.phones.all(func(p: NetRoom.Phone) -> bool: return p.session.client.is_live()), 3.0), "5 s to load a map is fine")
+	assert_true(room.phones.all(func(p: NetRoom.Phone) -> bool: return p.moves.is_empty()))
+
+
 func test_us31_2_a_better_connection_goes_first() -> void:
 	room = NetRoom.new(self, rules)
 	room.gather(4)

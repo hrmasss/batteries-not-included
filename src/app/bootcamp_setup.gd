@@ -19,8 +19,7 @@ func _init(owner_app: App) -> void:
 func _ready() -> void:
 	var rules := app.rules
 	var page := Ui.screen(self)
-	page.add_child(Ui.label("BOOTCAMP", Ui.FONT_BIG, Ui.ACCENT))
-	page.add_child(Ui.label("You against 1 to 11 bots, offline.", Ui.FONT_SMALL, Ui.TEXT_DIM))
+	_head(page)
 	var cols := HBoxContainer.new()
 	cols.alignment = BoxContainer.ALIGNMENT_CENTER
 	cols.add_theme_constant_override("separation", 12)
@@ -42,10 +41,7 @@ func _ready() -> void:
 	var map_names := PackedStringArray(app.maps.map(func(m: Dictionary) -> String: return m.name))
 	if not map_paths.is_empty():
 		_add(col, "Map", map_paths, map_names, cfg.map_path, func(v: Variant) -> void: cfg.map_path = v)
-	var bot_counts: Array = range(1, int(rules.players_max))
-	_add(col, "Bots", bot_counts, PackedStringArray(bot_counts.map(func(n: int) -> String: return "%d bot%s" % [n, "" if n == 1 else "s"])), cfg.bots, func(v: Variant) -> void: cfg.bots = v)
-	var levels: Array = rules.bots.order.duplicate()
-	_add(col, "Bot skill", levels, PackedStringArray(levels.map(func(s: StringName) -> String: return String(s).capitalize())), cfg.skill, func(v: Variant) -> void: cfg.skill = v)
+	_who_plays(col)
 	var lengths: Array = []
 	var t := rules.match_length_min
 	while t <= rules.match_length_max + CombatSim.TIME_EPSILON:
@@ -74,9 +70,25 @@ func _ready() -> void:
 	_add(right, "Pickups", intervals, PackedStringArray(intervals.map(func(s: float) -> String: return "Off" if s <= 0.0 else "Every %d s" % int(s))), cfg.pickup_interval, func(v: Variant) -> void: cfg.pickup_interval = v)
 	_add(right, "Batteries Incl.", [false, true], ["Off", "On"], cfg.batteries_included, func(v: Variant) -> void: cfg.batteries_included = v)
 
+	right.add_child(Ui.label("Batteries Included: endless battery and ammo.", Ui.FONT_SMALL, Ui.TEXT_DIM))
+	_foot(page)
+
+
+func _head(page: VBoxContainer) -> void:
+	page.add_child(Ui.label("BOOTCAMP", Ui.FONT_BIG, Ui.ACCENT))
+	page.add_child(Ui.label("You against 1 to 11 bots, offline.", Ui.FONT_SMALL, Ui.TEXT_DIM))
+
+
+func _who_plays(col: VBoxContainer) -> void:
+	var bot_counts: Array = range(1, int(app.rules.players_max))
+	_add(col, "Bots", bot_counts, PackedStringArray(bot_counts.map(func(n: int) -> String: return "%d bot%s" % [n, "" if n == 1 else "s"])), cfg.bots, func(v: Variant) -> void: cfg.bots = v)
+	var levels: Array = app.rules.bots.order.duplicate()
+	_add(col, "Bot skill", levels, PackedStringArray(levels.map(func(s: StringName) -> String: return String(s).capitalize())), cfg.skill, func(v: Variant) -> void: cfg.skill = v)
+
+
+func _foot(page: VBoxContainer) -> void:
 	var start := Ui.button("Start", _start, true, 180)
 	start.name = "Start"
-	right.add_child(Ui.label("Batteries Included: endless battery and ammo.", Ui.FONT_SMALL, Ui.TEXT_DIM))
 	page.add_child(Ui.row([Ui.button("Back", app.show_menu, false, 100), start]))
 	start.grab_focus.call_deferred()
 

@@ -15,6 +15,9 @@ var tuning_overlay: bool = false
 var lessons_offered: bool = false
 var lessons_done: PackedStringArray = []
 var last_bootcamp: Dictionary = {}
+## The rules last hosted with (US-28.1) and the address last typed in (US-29.3).
+var last_hosted: Dictionary = {}
+var last_address: String = ""
 ## My toy, its look and my name (US-41.1). An empty name shows as `DEFAULT_NAME`.
 var toy: StringName = ToyCast.default_toy()
 var toy_look: StringName = ToyCast.BASE
@@ -37,6 +40,9 @@ static func load_or_default(path: String = PATH) -> AppSettings:
 		s.lessons_done = PackedStringArray(done) if done is PackedStringArray or done is Array else PackedStringArray()
 		var last: Variant = cfg.get_value("app", "last_bootcamp", {})
 		s.last_bootcamp = last if last is Dictionary else {}
+		var hosted: Variant = cfg.get_value("app", "last_hosted", {})
+		s.last_hosted = hosted if hosted is Dictionary else {}
+		s.last_address = str(cfg.get_value("app", "last_address", ""))
 		# A toy or look this version does not have falls back to one it has.
 		s.toy = ToyCast.toy_or_default(StringName(str(cfg.get_value("me", "toy", s.toy))))
 		s.toy_look = ToyCast.look_or_base(s.toy, StringName(str(cfg.get_value("me", "look", s.toy_look))))
@@ -51,6 +57,8 @@ func save() -> Error:
 	cfg.set_value("app", "lessons_offered", lessons_offered)
 	cfg.set_value("app", "lessons_done", lessons_done)
 	cfg.set_value("app", "last_bootcamp", last_bootcamp)
+	cfg.set_value("app", "last_hosted", last_hosted)
+	cfg.set_value("app", "last_address", last_address)
 	cfg.set_value("me", "toy", String(toy))
 	cfg.set_value("me", "look", String(toy_look))
 	cfg.set_value("me", "name", player_name)

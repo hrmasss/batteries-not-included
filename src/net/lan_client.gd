@@ -49,6 +49,8 @@ var leaving_tree: bool = false
 
 var _hello_sent: bool = false
 var _here_due: float = 0.0
+## The map being read in the background.
+var _ahead: String = ""
 var _live: bool = false
 var _host_rules: Ruleset
 
@@ -126,7 +128,7 @@ func advance(dt: float) -> void:
 		if link != null and link.state == NetLink.State.OPEN and not _hello_sent:
 			_hello_sent = true
 			_send(NetProtocol.pack(NetProtocol.Msg.HELLO, {"protocol": NetProtocol.VERSION, "game": NetProtocol.game_version(),
-				"uid": uid, "name": str(profile.get("name", "")), "toy": str(profile.get("toy", "plastic_soldier")), "look": str(profile.get("look", "")),
+				"uid": uid, "name": str(profile.get("name", "")), "toy": str(profile.get("toy", "soldier")), "look": str(profile.get("look", "base")), "zoom": int(profile.get("zoom", 0)),
 				"port": standby_port, "ruleset": RulesetLoader.fingerprint(_host_rules)}))
 	quiet += dt
 	if copy != null:
@@ -170,6 +172,7 @@ func _heard(data: PackedByteArray) -> void:
 				copy.on_state(data.slice(1))
 		NetProtocol.Msg.LOBBY:
 			lobby = NetProtocol.unpack(data)
+			_load_ahead()
 			lobby_changed.emit()
 		NetProtocol.Msg.WELCOME:
 			_welcome(NetProtocol.unpack(data))
@@ -188,6 +191,14 @@ func _heard(data: PackedByteArray) -> void:
 			var d := NetProtocol.unpack(data)
 			var reason := int(d.get("reason", 0))
 			turned_away.emit(reason, str(d.get("text", NetProtocol.reason_text(reason))), d)
+
+
+## Reads the map in the background during the countdown, so the match starts sooner.
+func _load_ahead() -> void:
+	var path := str((lobby.get("config", {}) as Dictionary).get("map", ""))
+	if phase() == LanServer.Phase.COUNTDOWN and path != _ahead and path.begins_with(MapList.DIR + "/") and ResourceLoader.exists(path):
+		_ahead = path
+		ResourceLoader.load_threaded_request(path)
 
 
 func _note(line: String) -> void:

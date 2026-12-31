@@ -42,6 +42,7 @@ var _texts: PackedByteArray
 var _world: SubViewport
 var _clock := SimClock.new()
 var _strangers: Array = []
+var _beat: float = 0.0
 ## Fixes where toys and items land, for tests; 0 is a new match every time.
 var match_seed: int = 0
 ## Tells this game from others in a seeker's list.
@@ -102,6 +103,13 @@ func advance(dt: float) -> void:
 			_hold_left -= dt
 			if _hold_left <= 0.0 or seats.all(func(s: LanSeat) -> bool: return s.link != null and (s.ready or runner == null)):
 				_end_hold()
+	if phase != Phase.PLAYING:
+		_beat -= dt
+		if _beat <= 0.0:
+			_beat = NetProtocol.BEAT
+			for s in seats:
+				if s.link != null:
+					s.link.send(PackedByteArray([NetProtocol.Msg.HERE]), NetProtocol.Channel.FAST, false)
 	_lobby_due -= dt
 	if _lobby_due <= 0.0:
 		_send_lobby()
@@ -174,8 +182,9 @@ func _hello(link: NetLink, d: Dictionary, own: bool) -> void:
 	seat.quiet = 0.0
 	seat.host = own
 	seat.name = clean_name(str(d.get("name", "")), seat.pid)
-	seat.toy_type = StringName(str(d.get("toy", "plastic_soldier")).left(40))
-	seat.look = str(d.get("look", "")).left(40)
+	seat.toy_type = StringName(str(d.get("toy", "soldier")).left(40))
+	seat.look = StringName(str(d.get("look", "base")).left(40))
+	seat.zoom_mode = LanSeat.to_zoom_mode(d.get("zoom", 0))
 	seat.standby_port = clampi(int(d.get("port", 0)), 0, 65535)
 	seat.address = link.address
 	seat.reset_inputs()
@@ -247,6 +256,7 @@ func _join_match(seat: LanSeat) -> void:
 	_away.erase(seat.uid)
 	var f := sim.combat.join_waiting(seat.team if config.is_teams() else Fighter.NO_TEAM, seat.toy_type)
 	seat.toy_id = f.id()
+	seat.dress(f)
 	runner.add_human(f, seat.name)
 	if not back.is_empty():
 		var row := runner.scores.row(f.id())
@@ -258,6 +268,10 @@ func _join_match(seat: LanSeat) -> void:
 
 func _listen(s: LanSeat, dt: float) -> void:
 	if s.link == null:
+		# Known from the old host and not here yet.
+		s.quiet += dt
+		if phase != Phase.HOLD and s.quiet > NetProtocol.LATE_WAIT:
+			drop(s)
 		return
 	s.link.poll(dt)
 	s.quiet += dt
@@ -266,8 +280,14 @@ func _listen(s: LanSeat, dt: float) -> void:
 		_heard(s, data)
 		if s.link == null:
 			return
-	if s.link.state == NetLink.State.CLOSED or s.quiet > NetProtocol.PLAYER_SILENCE:
+	if s.quiet > NetProtocol.PLAYER_SILENCE + (NetProtocol.LOAD_PATIENCE if runner != null and not s.ready else 0.0):
 		drop(s)
+	elif s.link.state == NetLink.State.CLOSED:
+		# Gone without a goodbye: the seat waits a moment, for the phone may be back at once.
+		s.link = null
+		s.quiet = 0.0
+		s.ready = false
+		_send_lobby()
 
 
 func _heard(s: LanSeat, data: PackedByteArray) -> void:
@@ -377,6 +397,12 @@ func _command(s: LanSeat, d: Dictionary) -> void:
 			if phase in [Phase.LOBBY, Phase.COUNTDOWN, Phase.RESULTS] and t >= FIRST_TEAM and t < FIRST_TEAM + config.teams:
 				s.team = t
 				_send_lobby()
+			return
+		"zoom":
+			s.zoom_mode = LanSeat.to_zoom_mode(d.get("mode", 0))
+			var f := sim.combat.fighter(s.toy_id) if sim != null else null
+			if f != null:
+				sim.combat.set_zoom_mode(f, s.zoom_mode)
 			return
 		"chat":
 			_chat(s, int(d.get("line", -1)), bool(d.get("team", false)))
@@ -528,6 +554,7 @@ func _start_match() -> void:
 	for s in seats:
 		var f := sim.combat.spawn(s.team if config.is_teams() else Fighter.NO_TEAM, s.toy_type)
 		s.toy_id = f.id()
+		s.dress(f)
 		runner.add_human(f, s.name)
 		s.reset_inputs()
 	phase = Phase.LOADING
@@ -535,6 +562,9 @@ func _start_match() -> void:
 	for s in seats:
 		_send_start(s)
 	_send_lobby()
+	if port != null:
+		# Now, before this phone's own app stops to load the map.
+		port.flush()
 
 
 func _send_start(s: LanSeat) -> void:
@@ -574,6 +604,7 @@ func _tick() -> void:
 			continue
 		intents[s.toy_id] = s.next_input(sim.tick, sim.combat.lag_limit)
 		f.view_lag = s.view_lag
+	_watch_idle()
 	runner.step(intents)
 	if runner.is_over():
 		return
@@ -581,6 +612,18 @@ func _tick() -> void:
 		_send_snapshots()
 	if sim.tick % NetProtocol.STATE_EVERY == 0:
 		_send_state()
+
+
+## T-94: warns a player who left the controls, then lets them go. The host stays.
+func _watch_idle() -> void:
+	for s: LanSeat in seats.duplicate():
+		if s.host or s.link == null:
+			continue
+		if s.still == roundi(_rules.idle_warn * SimClock.TICK_RATE):
+			s.link.send(NetProtocol.pack(NetProtocol.Msg.NOTE, {"line": "Still there? Move, or you leave the match soon."}))
+		elif s.still >= roundi(_rules.idle_remove * SimClock.TICK_RATE):
+			s.link.send(NetProtocol.pack(NetProtocol.Msg.GOODBYE, {"reason": NetProtocol.Reason.IDLE}))
+			drop(s)
 
 
 ## Rule A5: the full copy every phone keeps.
@@ -715,9 +758,8 @@ func take_over(known: Dictionary, copy: Dictionary) -> void:
 
 func _end_hold() -> void:
 	var kept := _hold_then
-	for s: LanSeat in seats.duplicate():
-		if s.link == null:
-			drop(s)
+	for s in seats:
+		s.quiet = 0.0
 	_clock.reset()
 	_go(kept)
 

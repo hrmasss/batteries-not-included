@@ -395,6 +395,7 @@ func state_bytes(sim: MatchSim, scores: Scoreboard) -> PackedByteArray:
 		b.put_u16(f.id())
 		b.put_u8(f.team)
 		b.put_utf8_string(String(f.toy.toy_type))
+		b.put_utf8_string(String(f.toy.toy_look))
 		put_fighter(b, f)
 	b.put_u16(c.items.size())
 	for it in c.items:
@@ -484,6 +485,7 @@ func read_state(data: PackedByteArray, sim: MatchSim, scores: Scoreboard, keep: 
 		var id := b.get_u16()
 		var team := b.get_u8()
 		var type := StringName(b.get_utf8_string())
+		var look := StringName(b.get_utf8_string())
 		here[id] = true
 		var f := c.fighter(id)
 		var fresh := f == null
@@ -491,6 +493,7 @@ func read_state(data: PackedByteArray, sim: MatchSim, scores: Scoreboard, keep: 
 			f = Fighter.new()
 			f.toy = sim.spawn_toy(0, type)
 			f.toy.toy_id = id
+			f.toy.toy_look = look
 			f.toy.name = "Toy%d" % id
 		f.team = team
 		if id == keep and not fresh:
