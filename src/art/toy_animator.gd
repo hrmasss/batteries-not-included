@@ -68,6 +68,8 @@ const FLOAT := Vector2(118, 26)
 const ARM_OVER_HEAD := -16.0
 const JOINTS: Array[StringName] = [&"near_forearm", &"far_forearm", &"near_shin", &"far_shin", &"head", &"near_upper_arm", &"far_upper_arm", &"near_thigh", &"far_thigh"]
 
+## Places in `_near` and `_far`.
+enum { UPPER, FORE, HAND, THIGH, SHIN, FOOT }
 ## Places in a clip frame (`fields` in clips.json).
 enum { N_THIGH, N_SHIN, N_FOOT, F_THIGH, F_SHIN, F_FOOT, N_UPPER, N_FORE, F_UPPER, F_FORE, LEAN, HEAD, N_HIP, F_HIP, DY, COUNT }
 
@@ -91,6 +93,14 @@ var _proud_left: float = 0.0
 var _angry_left: float = 0.0
 var _air: float = 0.0
 var _aim_deg: float = 0.0
+## Places of the parts it names, in the rig's list, and this frame's world angles by place
+## (NAN: hangs on its parent as drawn).
+var _torso: int
+var _head: int
+var _near: PackedInt32Array = []
+var _far: PackedInt32Array = []
+var _turn: PackedFloat32Array = []
+var _joints: PackedInt32Array = []
 var _swing: PackedFloat32Array = []
 var _swing_speed: PackedFloat32Array = []
 
@@ -108,6 +118,16 @@ func wear(toy_rig: ToyRig) -> void:
 	_clips = _clips_of(rig.toy)
 	_swing.resize(rig.springs.size())
 	_swing_speed.resize(rig.springs.size())
+	_torso = rig.index[&"torso"]
+	_head = rig.index[&"head"]
+	_near.clear()
+	_far.clear()
+	for n: String in ["upper_arm", "forearm", "hand", "thigh", "shin", "foot"]:
+		_near.append(rig.index[StringName("near_" + n)])
+		_far.append(rig.index[StringName("far_" + n)])
+	_joints.clear()
+	for n in JOINTS:
+		_joints.append(rig.index[n])
 
 
 static func _clips_of(toy: StringName) -> Dictionary:
@@ -245,23 +265,32 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 	f.lean = _lean
 	var p := _pose
 	var parts := rig.parts
-	var at := rig.index
 	var gun_deg := _aim_deg
 	var lean := rad_to_deg(_lean) * _facing + p[LEAN] - 9.0 * _flinch * _flinch_side - 3.0 * _recoil
 	var look := clampf(_aim_deg * 0.3, -20.0, 16.0)
 	var head := lean * 0.55 + p[HEAD] + look - 8.0 * _flinch * _flinch_side - 3.0 * _recoil
 
-	# World angle of every part; what is not named hangs on its parent as drawn.
-	var turn := {&"torso": lean, &"head": head, &"pelvis": 0.0,
-		&"near_thigh": p[N_THIGH], &"near_shin": p[N_SHIN], &"near_foot": p[N_FOOT],
-		&"far_thigh": p[F_THIGH], &"far_shin": p[F_SHIN], &"far_foot": p[F_FOOT],
-		&"near_upper_arm": p[N_UPPER], &"near_forearm": p[N_FORE], &"far_upper_arm": p[F_UPPER], &"far_forearm": p[F_FORE]}
+	_turn.resize(parts.size())
+	_turn.fill(NAN)
+	_turn[_torso] = lean
+	_turn[_head] = head
+	_turn[_near[THIGH]] = p[N_THIGH]
+	_turn[_near[SHIN]] = p[N_SHIN]
+	_turn[_near[FOOT]] = p[N_FOOT]
+	_turn[_far[THIGH]] = p[F_THIGH]
+	_turn[_far[SHIN]] = p[F_SHIN]
+	_turn[_far[FOOT]] = p[F_FOOT]
+	_turn[_near[UPPER]] = p[N_UPPER]
+	_turn[_near[FORE]] = p[N_FORE]
+	_turn[_far[UPPER]] = p[F_UPPER]
+	_turn[_far[FORE]] = p[F_FORE]
+	_turn[rig.index[&"pelvis"]] = 0.0
 
 	# Guns and arms, about the middle of the shoulders.
-	var torso_part := parts[at[&"torso"]]
+	var torso_part := parts[_torso]
 	var torso := Transform2D(deg_to_rad(lean), torso_part.pos + Vector2(-10.0 * _flinch * _flinch_side, p[DY]))
-	var near_shoulder := torso * parts[at[&"near_upper_arm"]].pos
-	var far_shoulder := torso * parts[at[&"far_upper_arm"]].pos
+	var near_shoulder := torso * parts[_near[UPPER]].pos
+	var far_shoulder := torso * parts[_far[UPPER]].pos
 	var chest := (near_shoulder + far_shoulder) * 0.5
 	var main: WeaponItem = fighter.main_weapon() if fighter != null else null
 	var off: WeaponItem = fighter.off_weapon() if fighter != null else null
@@ -292,7 +321,7 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 		if not handless:
 			near_hand = &"trigger"
 			main_xf.origin += _pull(near_shoulder, main_xf, rig.near_grip, rig.near_reach)
-			_arm(turn, "near", near_shoulder, main_xf, rig.near_grip, rig.near_reach)
+			_arm(_near, near_shoulder, main_xf, rig.near_grip, rig.near_reach)
 			if off == null:
 				far_hand = &"support"
 				# The hand slides back along the gun when the fore grip is out of reach.
@@ -302,9 +331,9 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 						break
 					to_support = to_support * 0.85
 					hand_xf = main_xf * Transform2D(0.0, to_support)
-				_arm(turn, "far", far_shoulder, hand_xf, rig.far_grip, rig.far_reach)
+				_arm(_far, far_shoulder, hand_xf, rig.far_grip, rig.far_reach)
 	elif punch > 0.0:
-		_arm(turn, "near", near_shoulder, Transform2D(deg_to_rad(gun_deg), chest + (PUNCH * punch).rotated(deg_to_rad(gun_deg))), rig.near_grip, rig.near_reach)
+		_arm(_near, near_shoulder, Transform2D(deg_to_rad(gun_deg), chest + (PUNCH * punch).rotated(deg_to_rad(gun_deg))), rig.near_grip, rig.near_reach)
 	if off_piece != null:
 		var grip2 := chest + (HOLD_OFF - Vector2(15.0 * _recoil_off, 0)).rotated(deg_to_rad(gun_deg))
 		if handless:
@@ -313,7 +342,7 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 		if not handless:
 			far_hand = &"trigger"
 			off_xf.origin += _pull(far_shoulder, off_xf, rig.far_grip, rig.far_reach)
-			_arm(turn, "far", far_shoulder, off_xf, rig.far_grip, rig.far_reach)
+			_arm(_far, far_shoulder, off_xf, rig.far_grip, rig.far_reach)
 
 	# Every part's matrix in rig space, parents first.
 	var solved: Array[Transform2D] = []
@@ -328,14 +357,16 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 		var origin := Vector2(0, p[DY])
 		if part.parent >= 0:
 			above = angles[part.parent]
-			if part.name == &"near_thigh":
+			if i == _near[THIGH]:
 				pos.x += p[N_HIP]
-			elif part.name == &"far_thigh":
+			elif i == _far[THIGH]:
 				pos.x += p[F_HIP]
 			origin = solved[part.parent] * pos
 		else:
 			origin = torso.origin
-		var a: float = turn.get(part.name, above)
+		var a := _turn[i]
+		if is_nan(a):
+			a = above
 		if part.spring != null:
 			a = above + _spring(part.spring, above, air, delta) * (1.0 - part.spring.bend)
 		angles[i] = a
@@ -345,7 +376,7 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 	# head goes over the head circle: sideways always, up and down in the air.
 	var s := rig.scale / ArtAtlas.AUTHOR_PX_PER_U
 	var feet := -rules.body_bottom
-	var spot := solved[at[&"head"]] * rig.head_spot
+	var spot := solved[_head] * rig.head_spot
 	var shift := Vector2(-spot.x, lerpf(0.0, (-rules.head_height - feet) / s - spot.y, _air))
 	var root := Transform2D(0.0, Vector2(_facing * s, s), 0.0, Vector2(0.0, feet)) * Transform2D(0.0, shift)
 	for i in solved.size():
@@ -362,7 +393,7 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 			_add_gun(f, main_piece, main, root * main_xf)
 			# Its fingers come round the near side of the gun.
 			if far_hand == &"support":
-				_add_part(f, parts[at[&"far_hand"]], solved[at[&"far_hand"]], far_hand)
+				_add_part(f, parts[_far[HAND]], solved[_far[HAND]], far_hand)
 		if n == order.size():
 			break
 		var part := parts[order[n]]
@@ -386,17 +417,17 @@ func _compose(toy: SimToy, fighter: Fighter, mode: SimToy.Mode, velocity: Vector
 		f.muzzles.reverse()
 		f.grips.reverse()
 	if main_piece != null and not handless:
-		f.fists.append(solved[at[&"near_hand"]] * rig.near_grip)
+		f.fists.append(solved[_near[HAND]] * rig.near_grip)
 	if far_hand == &"trigger" or far_hand == &"support":
-		f.fists.append(solved[at[&"far_hand"]] * rig.far_grip)
+		f.fists.append(solved[_far[HAND]] * rig.far_grip)
 
 	# Nozzles and the way the thrust pushes: away from the stick (US-03.1).
 	for n in rig.nozzles:
-		f.nozzles.append(solved[at[&"pack"]] * n)
+		f.nozzles.append(solved[rig.index[&"pack"]] * n)
 	var push := Vector2(toy.stick.x, -toy.stick.y)
 	f.thrust_dir = -push.normalized() if toy.stick_held and push.length() > 0.1 else Vector2.DOWN
-	for n in JOINTS:
-		f.joints.append(solved[at[n]].origin)
+	for n in _joints:
+		f.joints.append(solved[n].origin)
 	return f
 
 
@@ -439,11 +470,11 @@ static func _pull(shoulder: Vector2, hand: Transform2D, fist: Vector2, bones: Ve
 	return shoulder + (wrist - shoulder).limit_length(bones.x + bones.y - 1.0) - wrist
 
 
-func _arm(turn: Dictionary, side: String, shoulder: Vector2, hand: Transform2D, fist: Vector2, bones: Vector2) -> void:
+func _arm(limb: PackedInt32Array, shoulder: Vector2, hand: Transform2D, fist: Vector2, bones: Vector2) -> void:
 	var a := ToyRig.reach(shoulder, _wrist(hand, fist), bones)
-	turn[StringName(side + "_upper_arm")] = a.x
-	turn[StringName(side + "_forearm")] = a.y
-	turn[StringName(side + "_hand")] = rad_to_deg(hand.get_rotation()) - 90.0
+	_turn[limb[UPPER]] = a.x
+	_turn[limb[FORE]] = a.y
+	_turn[limb[HAND]] = rad_to_deg(hand.get_rotation()) - 90.0
 
 
 ## One hanging part's swing, degrees: pushed by the wind and by gravity against the tilt of

@@ -38,6 +38,9 @@ var fixed_fighter: Fighter
 var animator: ToyAnimator
 var frame: ToyAnimator.Frame
 
+## Time all toys spent on posing and drawing, microseconds, for `PerfLog`.
+static var spent_usec: int = 0
+
 var _atlas: ArtAtlas
 var _glow: Node2D
 var _front: Node2D
@@ -86,7 +89,14 @@ func fighter() -> Fighter:
 	return combat.fighter(toy.toy_id) if combat != null else null
 
 
+## Shows the toy between its last two ticks, `alpha` of the way.
 func sync(alpha: float, delta: float) -> void:
+	var t0 := Time.get_ticks_usec()
+	_sync(alpha, delta)
+	spent_usec += Time.get_ticks_usec() - t0
+
+
+func _sync(alpha: float, delta: float) -> void:
 	var at := toy.prev_position.lerp(toy.position, alpha)
 	if delta > 0.0:
 		_vel = _vel.lerp((at - _last_pos) / delta, clampf(delta * 20.0, 0.0, 1.0))
@@ -203,6 +213,7 @@ func _update_shadow() -> void:
 func _draw() -> void:
 	if not _shown:
 		return
+	var t0 := Time.get_ticks_usec()
 	# Contact shadow on whatever is under the feet, smaller and lighter the higher the toy.
 	if _shadow_k > 0.0:
 		var w := 15.0 * (0.55 + 0.45 * _shadow_k)
@@ -220,6 +231,7 @@ func _draw() -> void:
 			draw_set_transform_matrix(Transform2D(rot, s, 0.0, n) * Transform2D(0.0, -origin))
 			_atlas.draw(self, piece)
 	draw_frame(self, _atlas, animator.rig, frame, _team_color, _edge_color, _pattern, TeamLook.has_marks(_team))
+	spent_usec += Time.get_ticks_usec() - t0
 
 
 ## Draws a posed toy onto `ci`: the team outline, then the pieces back to front, the battery
