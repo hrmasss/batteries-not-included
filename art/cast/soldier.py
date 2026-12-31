@@ -8,6 +8,8 @@ SO = Mat('#150e05', '#4a3511', '#7d6026', '#a8883e', '#e0c88c')
 BELT = Mat('#1a0a05', '#3f1c0d', '#6a351b', '#8d5230', '#c08a60')
 STRAP = Mat('#1a0a05', '#52270f', '#8d4e29', '#b97443', '#e2ae82')
 SK = Mat('#3b0f08', '#e87b4c', '#ffb079', '#ffca97', '#ffe8d0')
+LOOP = Mat('#150f05', '#4c5a16', '#7c8330', '#a0a548', '#c8c878')
+COLLAR = '#a9b84c'
 BROWN = Hair('#1a0804', '#260d06', '#3a170b', '#57270f', '#74381a', '#9a5a34', '#b98a6a')
 
 
@@ -19,6 +21,7 @@ class Soldier(Fig):
     REST = dict(near_arm=(-24.4, -12.2), far_arm=(17.8, 15.3), near_leg=(-19.4, -14.5, 0), far_leg=(-4.3, -3.2, 0))
     SOLE = 101; FOOT_K = 1.13; KNEE_R = 60; HAND = SK; HAND_K = (1.17, 1.12); HARD_ARM = True; MERGE = True; KNEE_MAT = GRN; HIP_MAT = GRN; HAIR_SWING = False
     ARM_LINE = LEG_LINE = BOOT_LINE = GRN.line; FACE_BOX = (220, 40, 640, 740); HEADS = 2.8
+    CUFF = (.355, .515); HEM = .725; LACE = ('#dc9c5c', '#f6c48c', '#e0a468')
     PACK = dict(far=(313, 520), near=(404, 535), deg=10, noz=(316, 744), L=200, w=90, mark='')
     PACK_CUT = [(230, 480), (452, 480), (450, 545), (410, 770), (230, 770)]
 
@@ -26,15 +29,7 @@ class Soldier(Fig):
     def head_all(s, pen, part=None):
         h = BROWN
         if part in (None, 'head'):
-            und = curve([(328, 350), (318, 405), (332, 434), (362, 450), (402, 456), (480, 452), (600, 470), (743, 376), (785, 342), (810, 300), (816, 262), (800, 228), (762, 200), (600, 180), (420, 260)])
-            nape = curve([(400, 440), (416, 474), (426, 482), (438, 484), (452, 495), (468, 494), (482, 502), (520, 502), (540, 440), (470, 400)])
-            pen.ink(und, HEL.line); pen.ink(nape, h.line); pen.fill(und, '#2c3509')
-            if pen.phase != 'line':
-                with pen.clip(und):
-                    pen.edge(und, HEL.mid, 9, -9, 1.2, 1); pen.edge(und, HEL.mid, -13, -7, 1.2, 1); pen.edge(und, HEL.rim, 4, -5, 1, .8); pen.edge(und, HEL.light, -4, -3, 1, .8)
-                    pen.fill(oval(600, 300, 175, 140, -20), '#161a04', .7, 24)
-                pen.fill(nape, h.dark); pen.edge(nape, h.light, 0, -7, 3, .6)
-                for x in (430, 452, 476): pen.brush([(x + 10, 452), (x, 474), (x + 4, 492)], 5, h.line, .7)
+            s.under(pen)
             side = Sheet([[(505, 262), (440, 300), (385, 345), (365, 385), (378, 430), (400, 455)], [(510, 270), (470, 310), (430, 350), (400, 385), (395, 420), (410, 450)], [(512, 285), (496, 310), (482, 340), (470, 375), (440, 400), (420, 440)]])
             burn = Sheet([[(470, 310), (452, 350), (450, 385), (466, 414), (482, 424)], [(494, 288), (482, 338), (482, 375), (492, 405), (494, 418), (482, 424)]])
             right = Sheet([[(702, 222), (712, 252), (728, 285), (734, 315), (740, 345)], [(716, 222), (742, 244), (752, 275), (748, 310), (740, 345)], [(730, 222), (758, 245), (766, 275), (757, 305), (740, 345)]])
@@ -54,6 +49,19 @@ class Soldier(Fig):
             for b, q in ((b1, 6), (b2, 7)): pen.line(b.outline(), h.line, 9); b.draw(pen, h, 0, (.4, .5), seed=q, ink=False, locks=4)
         if part in (None, 'face'): s.features(pen)
         if part in (None, 'front'): s.helmet(pen)
+
+    def under(s, pen):
+        """Behind the face: the inside of the helmet and the hair at the neck."""
+        h = BROWN
+        und = curve([(328, 350), (318, 405), (332, 434), (362, 450), (402, 456), (480, 452), (600, 470), (743, 376), (785, 342), (810, 300), (816, 262), (800, 228), (762, 200), (600, 180), (420, 260)])
+        nape = curve([(400, 440), (416, 474), (426, 482), (438, 484), (452, 495), (468, 494), (482, 502), (520, 502), (540, 440), (470, 400)])
+        pen.ink(und, HEL.line); pen.ink(nape, h.line); pen.fill(und, '#2c3509')
+        if pen.phase != 'line':
+            with pen.clip(und):
+                pen.edge(und, HEL.mid, 9, -9, 1.2, 1); pen.edge(und, HEL.mid, -13, -7, 1.2, 1); pen.edge(und, HEL.rim, 4, -5, 1, .8); pen.edge(und, HEL.light, -4, -3, 1, .8)
+                pen.fill(oval(600, 300, 175, 140, -20), '#161a04', .7, 24)
+            pen.fill(nape, h.dark); pen.edge(nape, h.light, 0, -7, 3, .6)
+            for x in (430, 452, 476): pen.brush([(x + 10, 452), (x, 474), (x + 4, 492)], 5, h.line, .7)
 
     def features(s, pen):
         if pen.phase == 'line': return
@@ -93,7 +101,7 @@ class Soldier(Fig):
 
     def draw_arm(s, pen, near, hand=True, part=None):
         L = s.arm(near); m = GRN if near else GRN.far(.12); c = s.wn if near else s.wf; ang = s.p['near_arm' if near else 'far_arm'][1]; k = 1 if near else .84
-        A, B = .355, .515
+        A, B = s.CUFF
         if part != 'upper':
             def fore():
                 q = L.path(.5, 1.0); pen.form(q, SK, 15, 6, .3)
@@ -112,14 +120,17 @@ class Soldier(Fig):
                 with pen.clip(q):
                     pen.fill(L.band(A - .06, A + .03, pad=8), m.dark, .7, 5)
                     pen.brush([L.pt(.31, -.95), L.pt(.325, -.2), L.pt(.29, .5)], 7, m.dark, .7, 1); pen.brush([L.pt(.18, .98), L.pt(.24, .5), L.pt(.33, .35)], 10, m.dark, .7, 2)
-                if near:
-                    z = -.5 + .42 * clamp(abs(s.p['near_arm'][0] + 24) / 70)
-                    with pen.frame(L.pt(.175, z), -24.4 - s.p['near_arm'][0]):
-                        plate(pen, [(-28, -4), (-14, -26), (-4, -8), (22, -22), (30, 0), (-14, 30)], lw=4.5, r=3); pen.line(curve([(-19, 4), (-4, 8, 0), (22, -7)], False), GRN.dark, 6)
+                s.badge(pen, L, near)
             r = soften(L.band(A, B, pad=13 * k, bow=-.022, bow1=.02), 17); pen.form(r, m, 17, 9 if near else 6, .4)
             if pen.phase != 'line':
                 with pen.clip(r):
                     pen.brush([L.pt(A + .03, -1.1), L.pt(A + .055, -.3), L.pt(A + .06, .5), L.pt(A + .05, 1.15)], 6, m.dark, .8, 1); pen.brush([L.pt(A + .1, -1.15), L.pt(A + .115, 0), L.pt(A + .09, 1.1)], 9, m.light, .7, 2)
+
+    def badge(s, pen, L, near):
+        if not near: return
+        z = -.5 + .42 * clamp(abs(s.p['near_arm'][0] + 24) / 70)
+        with pen.frame(L.pt(.175, z), -24.4 - s.p['near_arm'][0]):
+            plate(pen, [(-28, -4), (-14, -26), (-4, -8), (22, -22), (30, 0), (-14, 30)], lw=4.5, r=3); pen.line(curve([(-19, 4), (-4, 8, 0), (22, -7)], False), GRN.dark, 6)
 
     def leg(s, near):
         r = [(0, 58), (.16, 70), (.34, 63), (.48, 57), (.56, 64), (.64, 78), (.70, 76), (.735, 62), (.76, 52), (.9, 50), (1, 47)]; o = [(0, 0), (.16, -8), (.5, -3), (.64, -10), (.72, -8), (.9, -2), (1, 0)]
@@ -132,18 +143,19 @@ class Soldier(Fig):
         else: foot_side(pen, s.an if near else s.af, foot, B, So, s.FOOT_K, shaft=shaft)
 
     def draw_leg(s, pen, near, boot=True):
-        L = s.leg(near); m = GRN if near else GRN.far(.12); B = BT if near else BT.far(.12); HEM = .725; front = near and s.p.get('front')
+        L = s.leg(near); m = GRN if near else GRN.far(.12); B = BT if near else BT.far(.12); HEM = s.HEM; front = near and s.p.get('front')
         def go():
             shaft = L.path(HEM + .03, 1.0)
             if boot: s.draw_foot(pen, near, shaft)
             else: pen.form(shaft, B, 15, 6, .3)
             if pen.phase != 'line':
                 with pen.clip(shaft): pen.fill(L.band(HEM - .02, HEM + .045, pad=10), B.dark, .95, 6)
-                v0, v1 = (-.42, .5) if front else (.22, .95); lace = lambda a, b: (pen.line(poly([a, b], False), B.line, 11), pen.line(poly([a, b], False), '#dc9c5c', 6.5), pen.line(poly([add(a, (0, -1.5)), add(b, (0, -1.5))], False), '#f6c48c', 2.2))
+                v0, v1 = (-.42, .5) if front else (.22, .95); lace = lambda a, b: (pen.line(poly([a, b], False), B.line, 11), pen.line(poly([a, b], False), s.LACE[0], 6.5), pen.line(poly([add(a, (0, -1.5)), add(b, (0, -1.5))], False), s.LACE[1], 2.2))
                 pen.line(poly([L.pt(HEM, v0 - .25), L.pt(.9, v0 - .28), L.pt(.97, v0 - .1)], False), B.line, 3, .7)
                 for t in (.765, .825, .885):
                     lace(L.pt(t + .035, v0), L.pt(t, v1)); lace(L.pt(t, v0), L.pt(t + .035, v1 - .08))
-                    for q in (L.pt(t, v0 - .04), L.pt(t, v1)): pen.fill(oval(*q, 6, 6), B.line); pen.fill(oval(*q, 4, 4), '#e0a468')
+                    for q in (L.pt(t, v0 - .04), L.pt(t, v1)): pen.fill(oval(*q, 6, 6), B.line); pen.fill(oval(*q, 4, 4), s.LACE[2])
+            s.ankle(pen, L, near)
             pant = soften(L.path(0, HEM, cap1=False), 26)
             pen.form(pant, m, 24, 9 if near else 6, .4, sa=1)
             if pen.phase != 'line':
@@ -154,6 +166,8 @@ class Soldier(Fig):
                     if L.fold > 40: pen.brush([L.pt(.5, -1.0), L.pt(.5, -.4), L.pt(.49, .1)], 9, m.line, .9); pen.fill(oval(*L.pt(.5, -.8), 40, 40), m.dark, .7, 10)
                 s.pocket(pen, L, m, near)
         pen.two(go)
+
+    def ankle(s, pen, L, near): pass
 
     def pocket(s, pen, L, m, near):
         a, b = (-1.12, .3) if near else (.62, 1.16)
@@ -186,27 +200,41 @@ class Soldier(Fig):
             pen.form(t, m, 22, 0, .3)
             if pen.phase == 'line': return
             with pen.clip(t):
-                pen.line(curve([(645, 606), (651, 660), (650, 750)], False), m.line, 5); pen.line(curve([(661, 612), (668, 670), (665, 750)], False), m.dark, 4); pen.line(curve([(656, 612), (660, 670), (658, 750)], False), m.light, 4, .7)
-                pen.fill(curve([(520, 730), (720, 725), (720, 760), (520, 760)]), m.dark, .7, 7); pen.fill(curve([(500, 540), (560, 600), (585, 680), (560, 760), (500, 760)]), m.dark, .55, 9)
-                for bd, fl, bt in (([(569, 640), (626, 640), (625, 707), (568, 708)], [(572, 628), (622, 624), (629, 646), (600, 664), (572, 654)], (598, 651)), ([(678, 640), (714, 640), (712, 705), (684, 704)], [(672, 624), (704, 622), (716, 642), (704, 661), (682, 654)], (698, 646))):
-                    q = rpoly(bd, 9); pen.line(q, m.dark, 5); pen.fill(q, m.mid); pen.edge(q, m.light, -3, -3, 1, .8); pen.edge(q, m.dark, 0, 16, 9, .7)
-                    q = rpoly(fl, 6); pen.line(q, m.line, 5, .85); pen.fill(q, blend(m.mid, m.light, .25)); pen.edge(q, m.dark, 0, -7, 4, .7); pen.edge(q, m.light, 3, 4, 1, .9); s.button(pen, *bt, 6)
+                s.shirt(pen)
             pen.line(neck, '#3b0f08', 7); pen.fill(neck, SKN.mid)
             with pen.clip(neck):
                 pen.fill(oval(580, 505, 66, 36), '#c4552e', .85, 9); pen.edge(neck, SKN.dark, 9, -6, 8, .6); pen.brush([(622, 540), (618, 552), (628, 562)], 3.5, '#a63f2c', .7)
         pen.two(go)
         strap(pen, [(676, 548), (702, 580), (717, 620), (722, 660), (714, 760)], 11, STRAP, 5); plate(pen, [(708, 619), (724, 616), (730, 654), (715, 658)], lw=4, r=5, hole=[(713, 627), (720, 625), (724, 646), (718, 648)], inside=STRAP.dark)
+        s.collar(pen); s.belt(pen)
+        s.strap_near(pen, [(405, 612), (436, 574), (470, 553), (505, 550), (535, 574), (555, 610), (560, 650), (546, 692), (515, 736), (470, 764), (415, 756)], 16, STRAP)
+        plate(pen, [(538, 622), (572, 621), (575, 664), (541, 665)], lw=5, hole=[(549, 632), (563, 631), (565, 654), (551, 655)], r=7, inside=STRAP.dark)
+
+    def shirt(s, pen):
+        """What is on the cloth of the chest."""
+        m = GRN
+        pen.line(curve([(645, 606), (651, 660), (650, 750)], False), m.line, 5); pen.line(curve([(661, 612), (668, 670), (665, 750)], False), m.dark, 4); pen.line(curve([(656, 612), (660, 670), (658, 750)], False), m.light, 4, .7)
+        pen.fill(curve([(520, 730), (720, 725), (720, 760), (520, 760)]), m.dark, .7, 7); pen.fill(curve([(500, 540), (560, 600), (585, 680), (560, 760), (500, 760)]), m.dark, .55, 9)
+        s.chest_pockets(pen, m)
+
+    def chest_pockets(s, pen, m):
+        for bd, fl, bt in (([(569, 640), (626, 640), (625, 707), (568, 708)], [(572, 628), (622, 624), (629, 646), (600, 664), (572, 654)], (598, 651)), ([(678, 640), (714, 640), (712, 705), (684, 704)], [(672, 624), (704, 622), (716, 642), (704, 661), (682, 654)], (698, 646))):
+            q = rpoly(bd, 9); pen.line(q, m.dark, 5); pen.fill(q, m.mid); pen.edge(q, m.light, -3, -3, 1, .8); pen.edge(q, m.dark, 0, 16, 9, .7)
+            q = rpoly(fl, 6); pen.line(q, m.line, 5, .85); pen.fill(q, blend(m.mid, m.light, .25)); pen.edge(q, m.dark, 0, -7, 4, .7); pen.edge(q, m.light, 3, 4, 1, .9); s.button(pen, *bt, 6)
+
+    def collar(s, pen):
+        m = GRN
         def collar():
             for q in ([(503, 540, 0), (513, 517), (533, 509, 0), (560, 534), (600, 562), (642, 608, 0), (612, 590), (592, 572), (577, 570), (561, 587, 0), (532, 564)], [(625, 521, 0), (650, 527), (674, 546), (685, 577, 0), (664, 566), (656, 582), (645, 610, 0), (640, 575), (622, 545)]):
-                p = curve(q); pen.ink(p, m.line, 6); pen.fill(p, m.mid); pen.edge(p, m.dark, -8, 10, 9, .8); pen.edge(p, '#a9b84c', 3, -4, 1, .9); pen.edge(p, m.light, 4, 5, 2, .6)
+                p = curve(q); pen.ink(p, m.line, 6); pen.fill(p, m.mid); pen.edge(p, m.dark, -8, 10, 9, .8); pen.edge(p, COLLAR, 3, -4, 1, .9); pen.edge(p, m.light, 4, 5, 2, .6)
         pen.two(collar)
+
+    def belt(s, pen):
         b = curve([(486, 746, 0), (560, 752), (650, 750), (717, 742, 0), (720, 790, 0), (650, 798), (560, 798), (484, 792, 0)]); pen.form(b, BELT, 11, 0, .3, lw=6)
         if pen.phase != 'line':
             pen.line(curve([(500, 756), (570, 760), (650, 758), (714, 750)], False), BELT.light, 3, .8)
             for x in (531, 557, 602, 695): pen.fill(oval(x, 772, 3.5, 4), BELT.line)
-        for x, w in ((567, 24), (702, 18)): plate(pen, [(x, 741), (x + w, 741), (x + w - 1, 806), (x - 2, 806)], Mat(GRN.line, '#4c5a16', '#7c8330', '#a0a548', '#c8c878'), lw=5, r=5)
+        for x, w in ((567, 24), (702, 18)): plate(pen, [(x, 741), (x + w, 741), (x + w - 1, 806), (x - 2, 806)], LOOP, lw=5, r=5)
         plate(pen, [(623, 739), (681, 736), (684, 801), (624, 804)], lw=6, hole=[(638, 753), (668, 751), (670, 787), (639, 789)], r=8, inside=BELT.mid)
         if pen.phase != 'line':
             for a, b_ in (((634, 771), (648, 771)), ((666, 770), (674, 769))): pen.line(poly([a, b_], False), GOLD.line, 9); pen.line(poly([a, b_], False), GOLD.light, 5)
-        s.strap_near(pen, [(405, 612), (436, 574), (470, 553), (505, 550), (535, 574), (555, 610), (560, 650), (546, 692), (515, 736), (470, 764), (415, 756)], 16, STRAP)
-        plate(pen, [(538, 622), (572, 621), (575, 664), (541, 665)], lw=5, hole=[(549, 632), (563, 631), (565, 654), (551, 655)], r=7, inside=STRAP.dark)

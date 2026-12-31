@@ -3,7 +3,12 @@
 	"title": "Wooden boy",
 	"scale": 0.92,
 	"looks": [
-		{"id": "base", "title": "Classic"}
+		{"id": "base", "title": "Classic"},
+		{"id": "sailor", "title": "Sailor"},
+		{"id": "circus", "title": "Circus"},
+		{"id": "birch", "title": "Birch", "of": "base", "dye": {"WD": "#efd9b0", "FC": "#f8e2bc", "G": "#c8a468", "COL": "#5d9a68", "SHOE": "#466e4c", "SOLE": "#c9a878"}},
+		{"id": "walnut", "title": "Walnut", "of": "base", "dye": {"WD": "#a4643c", "FC": "#c98d5c", "G": "#6e3a1c", "COL": "#e0a83c", "SHOE": "#4a3a34"}},
+		{"id": "bluebell", "title": "Bluebell", "of": "base", "dye": {"WD": "#6c9fdc", "G": "#3f6cae", "COL": "#f2c542", "SHOE": "#34508c", "SOLE": "#e6d8c0"}}
 	],
 	"pop": {
 		"parts": {"speed": [130, 250], "up": [130, 250], "spin": 13, "gravity": 600, "bounce": 0.55, "life": [1.6, 2.1]},

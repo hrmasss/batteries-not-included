@@ -15,6 +15,7 @@ extends Node
 ##                                     optional targets; they stand still and may hold fire.
 ##                                     With "steps" (ScriptedInput steps) they move too; with
 ##                                     "aim_at_player": true their aim tracks the player
+##                                     "toy": "bunny", "look": "pirate" dresses them
 ##     "arm": ["assault_rifle"],       optional: the player's weapons, replacing the spawn kit
 ##                                     (dummies take "arm" too)
 ##     "aim_at_enemy": true,           optional: the player's aim tracks the nearest enemy
@@ -81,6 +82,9 @@ func _ready() -> void:
 			var at: Variant = Vector2(float(d.at[0]), float(d.at[1])) if d.has("at") else null
 			var f := _view.add_dummy(int(d.get("team", 1)), at, bool(d.get("protect", false)))
 			_arm(f, d.get("arm", []))
+			if d.has("toy"):
+				f.toy.toy_type = StringName(d.toy)
+				f.toy.toy_look = StringName(d.get("look", "base"))
 			if d.has("steps"):
 				_movers.append([f, ScriptedInput.from_steps(d.steps), bool(d.get("aim_at_player", false))])
 			elif d.has("aim") or d.has("fire"):

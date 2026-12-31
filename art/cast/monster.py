@@ -5,6 +5,7 @@ RED = Mat('#2a0810', '#cf2c50', '#fb566c', '#ff8488', '#ffb4d6')
 VIO = Mat('#190a28', '#562a8c', '#9560cc', '#b88ce8', '#dcc6ff')
 STR = Mat('#1c0804', '#4a200e', '#8a4c2a', '#b5703f', '#e0a880')
 LN = '#26100c'; WARM, COOL = '#d8685c', '#6a70c4'
+NOSE = ('#d8860e', '#6e2c08', '#ffe45a'); CHEEK = ('#ff5c26', '#e03c14', '#ffb088'); LIPS = '#5a1c08'; UNDER = '#c86a10'       # nostrils, cheeks, mouth line, shadow round the eyes
 ARM_C = dict(near=[(0, '#ffab1a'), (.2, '#ff9428'), (.33, '#ff6a50'), (.42, '#fd5668'), (1, '#fb566c')], far=[(0, '#46c8e4'), (.45, '#40b0e4'), (.75, '#5c9ae8'), (1, '#8a72dc')])
 LEG_C = dict(near=[(0, '#ffbb10'), (.34, '#ffb212'), (.52, '#ff9a1e'), (.66, '#ff6c3e'), (.8, '#fb5560'), (1, '#fb566c')], far=[(0, '#40c4de'), (.42, '#34a8d6'), (.58, '#6496e4'), (.74, '#8c62cc'), (1, '#9560cc')])
 
@@ -35,7 +36,7 @@ class Monster(Fig):
     P = (632, 905); NECK = (592, 560); SN, SF = (512, 668), (738, 686); HN, HF = (556, 928), (698, 928)
     ARM_N, ARM_F = (132, 84), (112, 76); LEG_N, LEG_F = (148, 138), (145, 125)
     REST = dict(near_arm=(-28, -5), far_arm=(26, 17), near_leg=(-12, -20, 0), far_leg=(-4, -5, 0))
-    SOLE = 110; FOOT_K = 1.15; KNEE_R = 60; MERGE = BARE_WRIST = True; HIP_R = 94; HAIR_SWING = False; HEADS = 2.7; HAND_K = (1.36, 1.28)
+    SOLE = 110; FOOT_K = 1.15; KNEE_R = 60; MERGE = BARE_WRIST = True; HIP_R = 94; HAIR_SWING = False; HEADS = 2.7; HAND_K = (1.36, 1.28); WRIST = True
     ARM_LINE = LEG_LINE = BOOT_LINE = LN; FACE_BOX = (220, 90, 660, 740)
     PACK = dict(far=(343, 566), near=(426, 578), deg=5, noz=(345, 778), L=200, w=87, mark='+')
     PACK_CUT = [(230, 500), (480, 500), (474, 580), (456, 780), (450, 880), (230, 880)]
@@ -83,7 +84,7 @@ class Monster(Fig):
         e = s.face
         for (x, y), (R1, R2), (bx, by, bw, bh), (ix, iy, rx, ry), t, c, n in (((545, 364), (72, 71), (552, 368, 58, 61), (563, 366, 39, 43), 0, ('#6e0f30', '#e8305e', '#ff7a9a'), 1), ((742, 330), (47, 61), (740, 332, 38, 50), (748, 330, 29, 40), -9, ('#0d5058', '#2fae9c', '#86e4cc'), -1)):
             ring = oval(x, y, R1, R2, t); ball = oval(bx, by, bw, bh, t); lid = None
-            pen.fill(moved(ring, 3, 6), '#c86a10', .45, 6); pen.fill(ring, c[1]); pen.edge(ring, c[0], 4, 7, 4, .7); pen.edge(ring, c[2], -5, -6, 2, .9); pen.line(oval(bx, by, bw + 2, bh + 2, t), c[0], 5); pen.edge(ring, c[2], 14, 5, 5, .25)
+            pen.fill(moved(ring, 3, 6), UNDER, .45, 6); pen.fill(ring, c[1]); pen.edge(ring, c[0], 4, 7, 4, .7); pen.edge(ring, c[2], -5, -6, 2, .9); pen.line(oval(bx, by, bw + 2, bh + 2, t), c[0], 5); pen.edge(ring, c[2], 14, 5, 5, .25)
             if e == 'angry':
                 lid = poly([(x - n * 130, y - 105), (x + n * 130, y + 12), (x + n * 130, y - 300), (x - n * 130, y - 300)])
             pen.fill(ball, '#fff1d6'); pen.edge(ball, '#d9a877', -8, -9, 9, .75); pen.edge(ball, '#c9a080', 4, 12, 9, .5)
@@ -100,11 +101,11 @@ class Monster(Fig):
                 with pen.clip(ring): pen.fill(lid, c[1]); pen.edge(lid, c[0], 0, -9, 4, .7)
                 a, b = (x - n * 66, y - 78), (x + n * 58, y - 18); m = mixp(a, b, .5); br = curve([(a[0] - n * 4, a[1] + 14), (a[0] + n * 12, a[1] - 12), (m[0], m[1] - 18), (b[0], b[1] - 6), (b[0] + n * 6, b[1] + 16), (b[0] - n * 12, b[1] + 24), (m[0], m[1] + 20)])
                 pen.fill(moved(br, 0, 5), c[0], .8, 3); pen.fill(br, c[1]); pen.edge(br, c[2], 5, 9, 5, .8); pen.edge(br, c[0], -3, -6, 4, .7)
-        for x, y, w, h, t in ((655, 386, 8, 10.5, 6), (686, 381, 7, 10.5, -4)): o = oval(x, y, w, h, t); pen.fill(moved(o, 0, 0), '#d8860e'); pen.fill(oval(x + 1, y + 1, w * .8, h * .85, t), '#6e2c08'); pen.edge(o, '#ffe45a', -2, -3, 1, .7)
-        for x, y, w, h in ((500, 470, 37, 34), (800, 418, 20, 32)): o = oval(x, y, w, h); pen.fill(o, '#ff5c26', .92, 1); pen.edge(o, '#e03c14', -6, -8, 7, .5); pen.fill(oval(x + w * .3, y - h * .62, w * .28, h * .16, 10), '#ffb088', .7, 2)
+        for x, y, w, h, t in ((655, 386, 8, 10.5, 6), (686, 381, 7, 10.5, -4)): o = oval(x, y, w, h, t); pen.fill(moved(o, 0, 0), NOSE[0]); pen.fill(oval(x + 1, y + 1, w * .8, h * .85, t), NOSE[1]); pen.edge(o, NOSE[2], -2, -3, 1, .7)
+        for x, y, w, h in ((500, 470, 37, 34), (800, 418, 20, 32)): o = oval(x, y, w, h); pen.fill(o, CHEEK[0], .92, 1); pen.edge(o, CHEEK[1], -6, -8, 7, .5); pen.fill(oval(x + w * .3, y - h * .62, w * .28, h * .16, 10), CHEEK[2], .7, 2)
         if e == 'hurt': return grit(pen, (672, 446), 52, 17, -10, n=6)
         q = [(593, 440), (604, 436), (645, 446), (700, 435), (738, 415), (750, 414), (740, 442), (704, 472), (658, 483), (614, 468)] if e == 'happy' else [(600, 432, 0), (650, 440), (704, 430), (750, 404, 0), (744, 446), (712, 478), (662, 490), (618, 474)] if e == 'angry' else [(628, 452), (650, 436), (682, 432), (704, 446), (700, 470), (672, 482), (642, 476)]
-        p = curve(q); pen.line(p, '#5a1c08', 8); pen.line(moved(p, 0, 5), '#ffe45a', 3, .0); pen.fill(p, '#6e0f14')
+        p = curve(q); pen.line(p, LIPS, 8); pen.line(moved(p, 0, 5), '#ffe45a', 3, .0); pen.fill(p, '#6e0f14')
         with pen.clip(p):
             pen.fill(oval(680, 486, 52, 22, -10), '#d02a2c', 1, 3); pen.edge(p, '#3a0508', 0, 10, 6, .7)
             if e == 'ko': pen.fill(oval(668, 478, 24, 18), '#ff6a6a')
@@ -120,7 +121,8 @@ class Monster(Fig):
         r = [(0, 74), (.2, 80), (.4, 69), (.5, 66), (.68, 80), (.84, 73), (1, 68)]; k = 1 if near else .9
         return Limb(*((s.on, s.kn, s.an) if near else (s.of, s.kf, s.af)), [(t, v * k) for t, v in r], [(0, 0), (.25, -6), (.5, -4), (.68, -8), (1, 0)] if near else None)
 
-    def tube(s, pen, L, path, cols, tint, ink, extra=None):
+    def tube(s, pen, L, path, name, tint, ink, extra=None):
+        cols = (ARM_C if 'arm' in name else LEG_C)[name.split('_')[0]]
         def paint():
             n = 40
             for i in range(n): pen.fill(L.band(i / n - (.3 if i == 0 else .002), (i + 1) / n + (.3 if i == n - 1 else .03), pad=26), ramp(cols, (i + .5) / n), 1, 4)
@@ -133,10 +135,10 @@ class Monster(Fig):
             v = ramp(ARM_C[w], .62); pen.glow(*L.pt(.66, -.1), 44, 50, blend(v, '#ffffff', .3), .55); pen.glow(*L.pt(.16, .1), 40, 40, blend(ramp(ARM_C[w], .1), '#ffff60', .3), .5)
             pen.brush([L.pt(.38, -1), L.pt(.44, -.3), L.pt(.45, .4), L.pt(.40, 1)], 10, blend(v, '#a01850' if near else '#1a3a90', .45), .5, 4); pen.brush(L.across(.9, .04), 9, blend(v, '#a01850' if near else '#4a2a90', .5), .45, 4)
         def go():
-            s.tube(pen, L, L.path(0, 1.0), ARM_C[w], WARM if near else COOL, LN, x)
+            s.tube(pen, L, L.path(0, 1.0), w + '_arm', WARM if near else COOL, LN, x)
             if hand:
                 s.draw_hand(pen, near, c, ang, m); d = down(ang); k = 1 if near else .8
-                pen.fill(oval(c[0] - d[0] * 4, c[1] - d[1] * 4, 44 * k, 26 * k, -ang), m.mid, 1, 9)
+                if s.WRIST: pen.fill(oval(c[0] - d[0] * 4, c[1] - d[1] * 4, 44 * k, 26 * k, -ang), m.mid, 1, 9)
         pen.two(go)
 
     def draw_hand(s, pen, near, c, ang, m):
@@ -152,6 +154,7 @@ class Monster(Fig):
             if pen.phase == 'line': return
             ink = blend(m.line, m.dark, .25)
             with pen.clip(p):
+                s.coat(pen, p, 'fist' if side else 'fist_far')
                 if side:
                     pen.glow(456, 892, 60, 46, m.light, .8); pen.fill(curve([(500, 950), (478, 938), (468, 962), (484, 984), (505, 970)]), m.dark, .5, 6)
                     pen.brush([(504, 952), (486, 942), (476, 922), (482, 904), (500, 898)], 13, m.dark, .7, 5); pen.brush([(508, 953), (490, 943), (478, 924), (480, 910)], 9, ink, 1, .8, peak=.35)
@@ -174,7 +177,9 @@ class Monster(Fig):
             if pen.phase == 'line': return
             with pen.clip(p):
                 t = oval(*toe); pen.fill(moved(t, -6, -10), m.dark, .5, 9); pen.fill(t, m.mid, 1, 4); pen.glow(toe[0] + 4, toe[1] - 8, 70, 36, m.light, .85, toe[4]); pen.glow(*g, 24, 12, blend(m.light, '#ffffff', .45), .9)
-                pen.edge(p, m.rim, 7, 1, 1.2, .55); pen.glow(o[0], o[1] - 34, 78, 44, m.mid, 1); pen.brush([(o[0] - 34, o[1] + 16), (o[0], o[1] + 4), (o[0] + 40, o[1] + 6)], 9, m.dark, .5, 5)
+                pen.edge(p, m.rim, 7, 1, 1.2, .55); pen.glow(o[0], o[1] - 34, 78, 44, m.mid, 1); pen.brush([(o[0] - 34, o[1] + 16), (o[0], o[1] + 4), (o[0] + 40, o[1] + 6)], 9, m.dark, .5, 5); s.coat(pen, p, 'foot_front' if front else 'foot' if near else 'foot_far')
+
+    def coat(s, pen, path, name): """An outfit's own pattern on a fist or a foot."""
 
     def draw_leg(s, pen, near, boot=True):
         L = s.leg(near); w = 'near' if near else 'far'; warm = near
@@ -185,7 +190,7 @@ class Monster(Fig):
             k = L.pt(.45, .25); b = oval(*k, 33, 32); pen.fill(moved(b, 4, 7), blend(v(.46), D, .4), .7, 6); pen.fill(b, blend(v(.4), '#ffe040' if warm else '#70d8f4', .3), 1, 2); pen.edge(b, blend(v(.46), D, .25), -7, -9, 8, .8); pen.glow(k[0] - 2, k[1] - 9, 20, 15, blend(v(.4), '#ffff90' if warm else '#b0f0ff', .6), .9)
             pen.brush(L.across(.63, .05), 14, blend(v(.62), D, .35), .5, 5); pen.brush(L.across(.86, .04), 12, blend(v(.86), D, .4), .45, 5); pen.glow(*L.pt(.74, .1), 50, 34, blend(v(.72), '#ffffff', .25), .5)
         def go():
-            s.tube(pen, L, L.path(0, 1.0), LEG_C[w], WARM if warm else COOL, LN, x)
+            s.tube(pen, L, L.path(0, 1.0), w + '_leg', WARM if warm else COOL, LN, x)
             if boot: s.draw_foot(pen, near)
         pen.two(go)
 

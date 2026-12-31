@@ -3,7 +3,12 @@
 	"title": "Retro robot",
 	"scale": 0.92,
 	"looks": [
-		{"id": "base", "title": "Classic"}
+		{"id": "base", "title": "Classic"},
+		{"id": "copper", "title": "Copper"},
+		{"id": "space", "title": "Space"},
+		{"id": "gold", "title": "Gold", "of": "base", "dye": {"ST": "#e8b84a", "SIDE": "#8f6420", "ORG": "#c8373a", "ORD": "#9a2226"}},
+		{"id": "lagoon", "title": "Lagoon", "of": "base", "dye": {"ST": "#5fb0d8", "SIDE": "#2f5f94", "ORG": "#f4c62e", "ORD": "#d89a18"}},
+		{"id": "bubblegum", "title": "Bubblegum", "of": "base", "dye": {"ST": "#f0a8c4", "SIDE": "#b05a86", "ORG": "#5ac0a8", "ORD": "#38988a"}}
 	],
 	"pop": {
 		"parts": {"speed": [130, 260], "up": [140, 270], "spin": 11, "gravity": 640, "bounce": 0.5, "life": [1.6, 2.1]},
