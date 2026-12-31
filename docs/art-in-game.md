@@ -13,7 +13,7 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 | Pack | One sheet per family: `actors` (the toys in the match, weapons, effects, pickups), and two per map kit, such as `bedroom` (things to stand on) and `bedroom_back` (backdrop and light, at half density). Edges are extruded into the gaps, then mipmaps |
 | Draw | Callers draw pieces in author px (8 per u) with `ArtAtlas.draw()`; a toy, its gun and its flash share one texture, so they batch |
 
-Measured on hapl-aux: actors sheet 2048 x 692 in about 300 ms, bedroom sheet 2572 x 2680 in about
+Measured on a desktop: actors sheet 2048 x 692 in about 300 ms, bedroom sheet 2572 x 2680 in about
 200 ms, both at density 3.
 
 ## Toys and looks
