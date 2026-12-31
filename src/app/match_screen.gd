@@ -31,6 +31,8 @@ func _ready() -> void:
 	view.ruleset = cfg.apply(app.rules)
 	view.map_scene = load(cfg.map_path)
 	view.player_team = cfg.team_of_seat(0)
+	view.player_toy = app.settings.toy
+	view.player_look = app.settings.toy_look
 	view.combat_seed = cfg.seed_value
 	view.show_overlay = app.settings.tuning_overlay
 	var autoplay: BotSource = null
@@ -39,9 +41,13 @@ func _ready() -> void:
 		view.source = autoplay
 	add_child(view)
 	runner = MatchRunner.new(view.sim, cfg)
-	runner.add_human(view.me, "You")
+	runner.add_human(view.me, app.settings.shown_name())
 	names = BotNames.pick(cfg.bots, cfg.seed_value)
+	var toys := ToyCast.deal(cfg.bots, cfg.seed_value, app.settings.toy)
 	for f in runner.spawn_bots(names):
+		var pick: Array = toys.pop_front()
+		f.toy.toy_type = pick[0]
+		f.toy.toy_look = pick[1]
 		view.add_toy_view(f.toy)
 	if autoplay != null:
 		var skill := app.rules.bots.get_level(cfg.skill)

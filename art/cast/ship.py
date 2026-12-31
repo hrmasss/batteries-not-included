@@ -13,6 +13,7 @@ import rig as R
 from body import *
 from clips import run_pose, run_heights, fly_pose
 from look import load
+from bits import BITS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOYS = os.path.normpath(HERE + '/../../assets/toys')
@@ -102,6 +103,8 @@ def ship_look(toy, look):
         if k.endswith(':edge'): pieces[k[:-5]]['edge']['rect'] = r
         else: pieces[k]['rect'] = r
     spot, share = head_spot(base)
+    for n, q in rig['springs'].items():
+        if 'leg' in q: q['rest'] = -T.REST['near_leg' if q['leg'] == 'back' else 'far_leg'][0]
     out = dict(toy=toy, look=look, px_per_author=TEX, size=list(size), parts=parts, pieces=pieces, team=team, springs=rig['springs'], sockets=rig['sockets'], head=dict(spot=spot, inside=share))
     d = f'{TOYS}/{toy}/looks'; os.makedirs(d, exist_ok=True)
     save(s.makeImageSnapshot(), f'{d}/{look}.webp'); dump(out, f'{d}/{look}.json')
@@ -169,6 +172,17 @@ def ship_poses(toy):
     out = dict(fields=FIELDS, stand=[frame(T('stand', **GAME['stand']))], crouch=[frame(T('crouch', **GAME['crouch']))], rise=[frame(T('rise', **GAME['rise']))], drop=[frame(T('drop', **GAME['drop']))],
                run=[frame(T('run', **{**run_pose(i / RUN), 'dy': up[i]})) for i in range(RUN)], fly=[frame(T('fly', **{**fly_pose(i / FLY), 'dy': 0})) for i in range(FLY)])
     dump(out, f'{TOYS}/{toy}/clips.json')
+
+
+def ship_bits(toy):
+    """What flies out of this toy when it pops."""
+    pics, pieces = {}, {}
+    for n, fn in BITS[toy].items():
+        p = Pen(240, 240, R.K * TEX, (-120, -120)); fn(p); a = p.image().toarray(colorType=skia.kRGBA_8888_ColorType); ys, xs = np.nonzero(a[..., 3] > 2)
+        pics[n] = p.image().makeSubset(skia.IRect.MakeLTRB(int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+    at, size = pack_rects({k: (v.width(), v.height()) for k, v in pics.items()}, 160); s = skia.Surface(*size); c = s.getCanvas(); c.clear(0)
+    for k, r in at.items(): c.drawImage(pics[k], r[0], r[1]); pieces[k] = dict(size=[r[2] / TEX, r[3] / TEX], rect=r)
+    save(s.makeImageSnapshot(), f'{TOYS}/{toy}/bits.webp'); dump(dict(toy=toy, pieces=pieces), f'{TOYS}/{toy}/bits.json')
 
 
 # ---------------------------------------------------------------- checks and a sheet, from the shipped files
@@ -256,7 +270,7 @@ def main(a):
     if a and a[0] == '--sheet': return sheet(a[1], a[2], a[3:] or [r['id'] for r in rows(a[2])['looks']])
     ok = True
     for toy in a[:1] or cast():
-        if not a[1:]: ship_poses(toy)
+        if not a[1:]: ship_poses(toy); ship_bits(toy)
         todo = [r for r in rows(toy)['looks'] if r['id'] in a[1:] or not a[1:]]
         for r in sorted(todo, key=lambda r: ('of' in r, r['id'] != 'base')):
             recolour(toy, r) if 'recolour' in r else ship_look(toy, r['id'])

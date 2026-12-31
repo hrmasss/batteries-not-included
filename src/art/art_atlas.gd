@@ -1,6 +1,6 @@
 class_name ArtAtlas
 extends RefCounted
-## One texture holding many pieces of art, rasterized from the art lab's SVGs when first asked
+## One texture holding many pieces of art, rasterized from SVGs when first asked
 ## for (Godot's own SVG renderer, the one `art/tools/check.py` checks against librsvg).
 ##
 ## Why at load and not as imported textures: one texture per family means a whole toy, its gun
@@ -21,7 +21,11 @@ static var _sheets: Dictionary = {}
 static var texels_per_u: float = 3.0
 
 var key: String = ""
-var texture: ImageTexture
+var texture: ImageTexture:
+	get:
+		if _stale:
+			_commit()
+		return _texture
 ## Piece name -> Rect2 in texels.
 var regions: Dictionary = {}
 ## Piece name -> size in author px (the SVG's own size).
@@ -29,6 +33,12 @@ var sizes: Dictionary = {}
 var density: float = 3.0
 ## Milliseconds the build took, for the perf note.
 var build_ms: int = 0
+
+var _texture: ImageTexture
+var _sheet: Image
+var _stale: bool = false
+var _width: int = 0
+var _bottom: int = 0
 
 
 ## Texels per u that match the screen: the standard view is 360 u tall (T-88), so a 1080 px tall
@@ -76,63 +86,19 @@ func draw(ci: CanvasItem, piece: StringName, at: Vector2 = Vector2.ZERO, modulat
 
 func _build(files: Dictionary) -> void:
 	var t0 := Time.get_ticks_msec()
-	var raster_scale := density / AUTHOR_PX_PER_U
 	var images: Array = []
 	for piece: StringName in files:
-		if files[piece] is Array:
-			var pic := raster_picture(files[piece][0], files[piece][1], density)
-			if pic != null:
-				images.append([piece, pic])
-				sizes[piece] = files[piece][1]
-			continue
-		var src := FileAccess.get_file_as_string(files[piece])
-		if src.is_empty():
-			push_error("ArtAtlas: cannot read %s" % files[piece])
-			continue
-		var img := Image.new()
-		var err := img.load_svg_from_string(src, raster_scale)
-		if err != OK:
-			push_error("ArtAtlas: cannot raster %s (%s)" % [files[piece], error_string(err)])
-			continue
-		img.convert(Image.FORMAT_RGBA8)
-		img.fix_alpha_edges()
-		images.append([piece, img])
-		sizes[piece] = Vector2(img.get_size()) / raster_scale
-	# Shelf packing, tallest first.
-	images.sort_custom(func(a: Array, b: Array) -> bool: return (a[1] as Image).get_height() > (b[1] as Image).get_height())
-	var width := PAD
-	var area := 0.0
-	for e: Array in images:
-		var im: Image = e[1]
-		width = maxi(width, im.get_width() + PAD * 2)
-		area += (im.get_width() + PAD) * (im.get_height() + PAD)
-	# Near square: GPUs cap each side, not the area.
-	width = maxi(width, int(sqrt(area) * 1.15))
-	width = clampi((maxi(width, 256) + 3) / 4 * 4, 256, MAX_WIDTH)
-	var x := PAD
-	var y := PAD
-	var row := 0
-	var places: Array = []
-	for e: Array in images:
-		var img: Image = e[1]
-		if x + img.get_width() + PAD > width:
-			x = PAD
-			y += row + PAD
-			row = 0
-		places.append(Vector2i(x, y))
-		x += img.get_width() + PAD
-		row = maxi(row, img.get_height())
-	var height := (y + row + PAD + 3) / 4 * 4
-	var sheet_img := Image.create_empty(width, height, false, Image.FORMAT_RGBA8)
-	for i in images.size():
-		var img: Image = images[i][1]
-		var at: Vector2i = places[i]
-		sheet_img.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), at)
-		_extrude(sheet_img, img, at)
-		regions[images[i][0]] = Rect2(Vector2(at), Vector2(img.get_size()))
-	sheet_img.generate_mipmaps()
-	texture = ImageTexture.create_from_image(sheet_img)
+		var img := raster(files[piece], density)
+		if img != null:
+			images.append([piece, img, files[piece][1] if files[piece] is Array else Vector2(img.get_size()) * AUTHOR_PX_PER_U / density])
+	add(images)
+	_commit()
 	build_ms = Time.get_ticks_msec() - t0
+
+
+## A piece's image at `texels` per u, from an SVG's path or a [.webp path, author size], or null.
+static func raster(source: Variant, texels: float) -> Image:
+	return raster_picture(source[0], source[1], texels) if source is Array else raster_svg(source, texels)
 
 
 ## A .webp prop at `texels` per u. `size` is its size in author px, from its json.
@@ -151,6 +117,76 @@ static func raster_picture(path: String, size: Vector2, texels: float) -> Image:
 			img.shrink_x2()
 		img.resize(to.x, to.y, Image.INTERPOLATE_CUBIC)
 	return img
+
+
+## An SVG drawn at `texels` per u, or null.
+static func raster_svg(path: String, texels: float) -> Image:
+	var src := FileAccess.get_file_as_string(path)
+	if src.is_empty():
+		push_error("ArtAtlas: cannot read %s" % path)
+		return null
+	var img := Image.new()
+	var err := img.load_svg_from_string(src, texels / AUTHOR_PX_PER_U)
+	if err != OK:
+		push_error("ArtAtlas: cannot raster %s (%s)" % [path, error_string(err)])
+		return null
+	img.convert(Image.FORMAT_RGBA8)
+	return img
+
+
+## Puts more pieces on the sheet, below what is there: [piece, Image at the sheet's density,
+## size in author px]. Pieces keep their places; the texture is made again on its next use.
+func add(images: Array) -> void:
+	if images.is_empty():
+		return
+	# Shelf packing, tallest first.
+	images.sort_custom(func(a: Array, b: Array) -> bool: return (a[1] as Image).get_height() > (b[1] as Image).get_height())
+	if _sheet == null:
+		var widest := 0
+		var area := 0.0
+		for e: Array in images:
+			var im: Image = e[1]
+			widest = maxi(widest, im.get_width() + PAD * 2)
+			area += (im.get_width() + PAD) * (im.get_height() + PAD)
+		# Near square: GPUs cap each side, not the area.
+		var w := maxi(widest, int(sqrt(area) * 1.15))
+		_width = clampi((maxi(w, 256) + 3) / 4 * 4, 256, MAX_WIDTH)
+	var x := PAD
+	var y := _bottom + PAD
+	var row := 0
+	var places: Array[Vector2i] = []
+	for e: Array in images:
+		var img: Image = e[1]
+		if x + img.get_width() + PAD > _width:
+			x = PAD
+			y += row + PAD
+			row = 0
+		places.append(Vector2i(x, y))
+		x += img.get_width() + PAD
+		row = maxi(row, img.get_height())
+	_bottom = y + row
+	var grown := Image.create_empty(_width, (_bottom + PAD + 3) / 4 * 4, false, Image.FORMAT_RGBA8)
+	if _sheet != null:
+		grown.blit_rect(_sheet, Rect2i(Vector2i.ZERO, _sheet.get_size()), Vector2i.ZERO)
+	_sheet = grown
+	for i in images.size():
+		var img: Image = images[i][1]
+		img.fix_alpha_edges()
+		_sheet.blit_rect(img, Rect2i(Vector2i.ZERO, img.get_size()), places[i])
+		_extrude(_sheet, img, places[i])
+		regions[images[i][0]] = Rect2(Vector2(places[i]), Vector2(img.get_size()))
+		sizes[images[i][0]] = images[i][2]
+	_stale = true
+
+
+func _commit() -> void:
+	_stale = false
+	var full: Image = _sheet.duplicate()
+	full.generate_mipmaps()
+	if _texture == null:
+		_texture = ImageTexture.create_from_image(full)
+	else:
+		_texture.set_image(full)
 
 
 ## Copies a piece's edge texels into the gap around it, so filtering and mipmaps at the edge

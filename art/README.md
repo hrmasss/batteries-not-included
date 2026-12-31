@@ -1,20 +1,16 @@
 # Art sources
 
-The game's art is drawn in code: small Python scripts write the SVGs in `assets/`. Python 3
-standard library only for the generators; previews also need `rsvg-convert` and Pillow, and the
+The game's art is drawn in code: small Python scripts write what is in `assets/`. The toys
+in `cast/` need Skia and numpy; the rest is Python 3 standard library only. The
 Godot checks need Godot 4.7 and `xvfb-run`.
 
 ```sh
 # regenerate every asset
-python3 art/src/soldier.py && python3 art/src/bedroom.py
+python3 art/src/bedroom.py
 uv run --no-project --python 3.12 --with skia-python --with numpy --with pillow python art/weapons/ship.py
 
 # checks: Godot-safe SVG features, json cross-references, Godot raster vs librsvg per file
 python3 art/tools/check.py
-
-# previews: contact sheets, then the mock battle frame rendered by librsvg and inside Godot
-python3 art/tools/sheets.py
-art/tools/godot_frame.sh
 ```
 
 | Path | What |
@@ -22,12 +18,9 @@ art/tools/godot_frame.sh
 | `lib/bni_svg.py` | The drawing kit: smooth shapes, gradients, and `molded()`, the shading every playable thing shares (rim light, shadow band, lit body, gloss, one outline weight) |
 | `src/` | One generator per asset family |
 | `weapons/` | Guns, throwables, pickups and effects, drawn with `cast/ink.py`. `kit.py` holds the shared parts, `look.py` draws props while you work, `ship.py` writes the game's files |
-| `tools/compose.py` | Places parts by `rig.json`, poses with two-bone arm IK, records each placement |
-| `tools/frame.py` | The 1280x720 mock battle frame; glow layers added the way the engine adds them |
-| `tools/godot_frame.gd` | Rebuilds that frame in Godot from the same assets: ThorVG rasters, additive glow, `CanvasGroup` team outline |
-| `tools/sheets.py` | Contact sheets in `previews/` |
 | `tools/check.py` | The asset checks |
-| `previews/` | Contact sheets and the two frame renders |
+| `cast/` | The six toys, drawn with Python and Skia, and `ship.py`, which writes `assets/toys/` ([how](../docs/art-in-game.md#toys-and-looks)) |
+| `previews/` | Contact sheets of the first kit |
 
 ## Art lab result (2026-10-15)
 
@@ -36,7 +29,7 @@ private workspace (`docs/art/`), 1 to 5.
 
 | Area | Score | Against | Gap |
 |---|---|---|---|
-| Soldier | 3 | refs 01, 09, 10 | Cel-shaded, not painted: less volume and light. Faces read big and at 2x; at 1x (90 px) the expression is a blur |
+| Soldier (the first one, since replaced) | 3 | refs 01, 09, 10 | Cel-shaded, not painted: less volume and light. Faces read big and at 2x; at 1x (90 px) the expression is a blur |
 | Weapons | 4 | ref 02 | Close to the reference. Relative sizes are set by the soldier's short arms |
 | Effects | 4 | refs 03, 11, 14 | Glow works on pale and dark ground. The pop is a still layout until the game animates it |
 | Bedroom kit | 3 | refs 16, 18 | Clear and saturated against a pale backdrop, so you know what you can stand on. Flat light; real furniture scale makes big props read as walls, so toy-sized clutter (blocks, books) carries the mid-height cover |

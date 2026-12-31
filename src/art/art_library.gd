@@ -1,15 +1,14 @@
 class_name ArtLibrary
 extends RefCounted
-## The art lab's metadata (rig.json, poses.json, weapons.json, fx.json, kit.json) and the sheets
-## built from its pictures. Pieces are named by their path under `assets/` without `.svg`, for
-## example `toys/soldier/head` or `fx/tracer`.
+## The art's metadata (weapons.json, fx.json, pickups.json, kit.json) and the sheets built from
+## it. Pieces are named by their path under `assets/` without `.svg`, for example `fx/tracer`.
+## Toys come from `ToyCast` and join the `actors` sheet when one is worn (`ToyRig`).
 
 const ASSETS := "res://assets/"
-const SOLDIER := "toys/soldier/"
 ## Our weapon art by the weapon table's id (T-50), where the two differ.
 const WEAPON_ART := {&"pump_shotgun": &"shotgun"}
-## Pattern overlay per team, on the batteries' wraps (US-26.2): teams differ by shape too.
-const TEAM_PATTERNS: PackedStringArray = ["", "stripes", "dots", "chevrons"]
+## Soft round shadow under a toy, made here rather than drawn as a shape so toys keep one batch.
+const SHADOW := &"shadow"
 
 static var _json: Dictionary = {}
 
@@ -19,14 +18,6 @@ static func data(path: String) -> Dictionary:
 		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ASSETS + path))
 		_json[path] = parsed if parsed is Dictionary else {}
 	return _json[path]
-
-
-static func rig() -> Dictionary:
-	return data(SOLDIER + "rig.json")
-
-
-static func poses() -> Dictionary:
-	return data(SOLDIER + "poses.json")
 
 
 static func weapons() -> Dictionary:
@@ -59,40 +50,39 @@ static func fx_piece(name: String) -> StringName:
 	return StringName("fx/" + name)
 
 
-## Every SVG the soldier rig names: parts, faces, baked team layers, team patterns.
-static func soldier_files() -> PackedStringArray:
-	var r := rig()
-	var out := PackedStringArray()
-	for p: Dictionary in r.get("parts", []):
-		if not out.has(p.file):
-			out.append(p.file)
-	for f: String in r.get("faces", {}).values():
-		if not out.has(f):
-			out.append(f)
-	var team: Dictionary = r.get("team", {})
-	for f: String in team.get("baked", {}).values():
-		out.append(f)
-	for f: String in team.get("pattern_files", {}).values():
-		out.append(f)
-	return out
-
-
-## Toys, weapons and effects: one sheet, so a fight draws from one texture.
+## Toys, weapons and effects: one sheet, so a fight draws from one texture. Toys are added to it
+## as they are worn.
 static func actors() -> ArtAtlas:
 	var files := {}
-	for f in soldier_files():
-		files[StringName(SOLDIER + f.get_basename())] = ASSETS + SOLDIER + f
 	for id: String in weapons():
-		files[StringName("weapons/" + String(weapons()[id].file).get_basename())] = _picture("weapons/", weapons()[id])
+		files[weapon_piece(StringName(id))] = weapon_source(weapons()[id])
 	for id: String in fx():
-		files[fx_piece(id)] = _picture("fx/", fx()[id])
+		files[fx_piece(id)] = _picture("fx", fx()[id])
 	for id: String in pickups():
-		files[StringName("pickups/" + id)] = _picture("pickups/", pickups()[id])
-	return ArtAtlas.sheet("actors", files)
+		files[StringName("pickups/" + id)] = _picture("pickups", pickups()[id])
+	var a := ArtAtlas.sheet("actors", files)
+	if not a.has(SHADOW):
+		a.add([[SHADOW, _shadow(), Vector2(64, 64)]])
+	return a
 
 
+## Where a weapon's picture comes from, as `ArtAtlas.raster` takes it.
+static func weapon_source(w: Dictionary) -> Variant:
+	return _picture("weapons", w)
+
+
+## A shipped picture and its size in author px, from its entry in the folder's json.
 static func _picture(folder: String, d: Dictionary) -> Array:
-	return [ASSETS + folder + String(d.file), _point(d, "size")]
+	return [ASSETS + folder + "/" + String(d.file), _point(d, "size")]
+
+
+static func _shadow() -> Image:
+	var img := Image.create_empty(32, 32, false, Image.FORMAT_RGBA8)
+	for y in 32:
+		for x in 32:
+			var d := Vector2(x - 15.5, y - 15.5).length() / 16.0
+			img.set_pixel(x, y, Color(1, 1, 1, smoothstep(1.0, 0.45, d)))
+	return img
 
 
 ## The bedroom's playable pieces (props, tiles) at full density, and its backdrop and light

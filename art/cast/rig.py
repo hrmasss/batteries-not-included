@@ -18,8 +18,8 @@ SPRINGS = {
     'hair_back': dict(freq=2.4, damp=.38, drag=9, limit=[-26, 34], bend=.8),
     'skirt_back': dict(freq=3.6, damp=.45, drag=5, limit=[-14, 30], bend=.5, leg='back'),
     'skirt_front': dict(freq=3.6, damp=.45, drag=5, limit=[-46, 12], bend=.5, leg='front'),
-    'ear_near': dict(freq=2.1, damp=.28, drag=9, limit=[-30, 30], bend=.9),
-    'ear_far': dict(freq=2.5, damp=.28, drag=8, limit=[-26, 26], bend=.9),
+    'ear_near': dict(freq=2.1, damp=.28, drag=9, limit=[-30, 30], bend=.6, up=True),
+    'ear_far': dict(freq=2.5, damp=.28, drag=8, limit=[-26, 26], bend=.6, up=True),
 }
 
 
@@ -95,7 +95,7 @@ def build(T, out):
                 def fore(p):
                     with p.bare(below(w[1] - 4)): arm(p)
             put(side + '_forearm', z + 2, side + '_upper_arm', e, fore, cl)
-        for kind in (('fist', 'trigger') if near else ('fist', 'fist_far', 'support')):
+        for kind in (('fist', 'trigger') if near else ('fist', 'fist_far', 'support', 'trigger')):
             q = put('h', z, '', w, lambda p: s.hand_kind(p, kind, near, w), alt=f'{side}_hand_{kind}'); swaps.setdefault(side + '_hand', {})[kind] = q
         q = swaps[side + '_hand']['fist']; pivots[side + '_hand'] = w
         parts.append(dict(name=side + '_hand', **q, parent=side + '_forearm', pos=[round((w[0] - e[0]) * K, 1), round((w[1] - e[1]) * K, 1)], rot=0, z=z))
