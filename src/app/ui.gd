@@ -127,6 +127,7 @@ static func button(text: String, on_press: Callable, main: bool = false, width: 
 		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 			b.add_theme_color_override(state, HudStyle.INK)
 		b.add_theme_constant_override("outline_size", 0)
+	b.pressed.connect(SoundPool.menu.bind(&"ui_go" if main else &"ui_tap"))
 	b.pressed.connect(on_press)
 	return b
 

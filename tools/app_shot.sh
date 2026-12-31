@@ -32,7 +32,7 @@ fi
 timeout 900 xvfb-run -a -s "-screen 0 ${SIZE}x24" "$GODOT" "${ARGS[@]}" res://tools/shot/app_run.tscn -- --plan "$RUN" --out "$OUT"
 if [ "$MOVIE" = 1 ]; then
   timeout 600 ffmpeg -y -loglevel error -i "$FRAMES/run.avi" \
-    -an -c:v libx264 -pix_fmt yuv420p -crf 22 -movflags +faststart "$OUT/run.mp4"
+    -c:a aac -b:a 160k -c:v libx264 -pix_fmt yuv420p -crf 22 -movflags +faststart "$OUT/run.mp4"
   rm -rf "$FRAMES"
   echo "movie $OUT/run.mp4"
 fi

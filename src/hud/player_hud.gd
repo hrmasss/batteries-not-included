@@ -7,6 +7,10 @@ extends Node
 ## The sim owns the zoom: a zoom tap goes to it as a button in the intent, and each frame the
 ## camera eases to the player's `Fighter.zoom_level` and looks ahead by the held weapon's factor.
 
+## Haptic lengths, ms.
+const TAP_MS := 12
+const POP_MS := 90
+
 var sim: MatchSim
 var toy_id: int = 0
 var camera: GameCamera
@@ -16,6 +20,8 @@ var hud: Hud
 var touch: TouchControls
 var layer: CanvasLayer
 var source: SimHudSource
+## What the match sounds like to this player (US-27).
+var sounds: MatchSounds
 
 
 ## `camera` is the match camera; its settings are shared with the touch controls.
@@ -41,9 +47,14 @@ func setup(match_sim: MatchSim, player_toy: int, game_camera: GameCamera) -> voi
 	touch.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	touch.setup(view_rules, settings)
 	touch.always_show = DisplayServer.is_touchscreen_available()
+	AudioBuses.ensure()
 	settings.apply_audio()
 	if sim.combat != null:
 		sim.combat.event.connect(_on_combat_event)
+		var map_id := sim.map.scene_file_path.get_base_dir().get_file() if sim.map != null else ""
+		sounds = MatchSounds.new(sim.combat, _fighter(), map_id)
+		add_child(sounds)
+	touch.haptic.connect(buzz.bind(TAP_MS))
 	_send_zoom_mode()
 	_sync_held()
 
@@ -51,6 +62,8 @@ func setup(match_sim: MatchSim, player_toy: int, game_camera: GameCamera) -> voi
 ## Every tick's intent for the player, whatever produced it.
 func on_intent(intent: InputIntent) -> void:
 	camera.rig.set_aim(intent.aim)
+	if sounds != null:
+		sounds.on_intent(intent)
 
 
 ## Re-reads the settings into the controls (after the settings screen).
@@ -63,6 +76,8 @@ func apply_settings() -> void:
 ## One drawn frame, after the camera moved.
 func frame() -> void:
 	_sync_held()
+	if sounds != null:
+		sounds.clock(source.clock)
 	hud.view_rect = camera.view_rect()
 	touch.zoom_label = "%dX" % camera.rig.level
 	touch.can_pick_up = hud.state.can_pick_up
@@ -88,8 +103,16 @@ func _send_zoom_mode() -> void:
 		sim.combat.set_zoom_mode(f, int(settings.zoom_mode) as Fighter.ZoomMode)
 
 
+## A short shake of the phone, when the player wants them (US-42.1).
+func buzz(ms: int) -> void:
+	if settings.haptics and OS.has_feature("mobile"):
+		Input.vibrate_handheld(ms)
+
+
 ## T-63: blasts within their reach shake this player's screen.
 func _on_combat_event(e: Dictionary) -> void:
+	if e.type == &"pop" and e.toy == toy_id:
+		buzz(POP_MS)
 	if e.type != &"blast":
 		return
 	var me := sim.toy(toy_id)
