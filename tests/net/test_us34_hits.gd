@@ -195,9 +195,9 @@ func test_us34_5_a_host_that_cheats_shows_in_everyones_log() -> void:
 	assert_eq(Array(room.phones[1].session.client.log_lines).filter(func(l: String) -> bool: return l.contains("who hosts")), [], "an honest host is left alone")
 	# The host's app moves its own toy as no toy can move.
 	var toy := server_fighter(room.phones[0]).toy
-	for k in 40:
-		toy.position.x = 400.0 + (k % 2) * 900.0
-		room.run(0.05)
+	for k in 240:
+		toy.position.x = 100.0 + pingpong(k * 80.0, 2300.0)
+		room.step()
 	for p in room.phones.slice(1):
 		assert_true(said.call(p, "who hosts, moved faster"), "speed")
 
