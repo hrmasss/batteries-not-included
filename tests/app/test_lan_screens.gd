@@ -65,6 +65,7 @@ func test_host_join_play_rematch() -> void:
 	for word in ["Ann", "Bob", "host", "2 teams", Ui.team_name(1), Ui.team_name(2)]:
 		assert_string_contains(text, word)
 	assert_null(b._screen.find_child("Start", true, false), "only the host starts")
+	assert_eq(b._screen.find_children("Face", "ToyPreview", true, false).size(), 2, "each player's toy beside the name")
 	# The host's rules, seen by the other.
 	_press(a, "Rules")
 	await wait_process_frames(2)

@@ -128,7 +128,7 @@
 		"title": "{who}'s game", "address": "Friends on this Wi-Fi or hotspot tap Join game, or type {at}", "wait_for": "Waiting for {who} to start.",
 		"hosts": "{who} hosts now.", "starting": "Starting in {n}", "loading": "Loading the map…",
 		"alone": "Waiting for another player.", "one_team": "Everyone is on one team. Balance the teams or switch.",
-		"host": "host", "away": "away", "slow": "slow", "very_slow": "very slow",
+		"host": "host", "away": "away",
 		"leave": "Leave", "switch": "Switch team", "balance": "Balance", "rules": "Rules", "cancel": "Cancel",
 		"remove": "Remove", "remove_who": "Remove {who}", "ask_remove": "Remove {who} from this game?", "keep": "Keep"
 	},
