@@ -27,6 +27,7 @@ def main():
     p.add_argument("--loss", type=float, default=0.05, help="share of packets lost, each way")
     p.add_argument("--delay", type=float, default=80, help="ms, each way")
     p.add_argument("--jitter", type=float, default=15, help="ms on top, at random")
+    p.add_argument("--stall", type=float, default=0, help="s a joiner's Wi-Fi goes deaf, every 6 to 16 s")
     p.add_argument("--length", type=float, default=60, help="match length, s (the rules allow 60 and up)")
     p.add_argument("--host-goes", choices=["stays", "leaves", "dies"], default="dies")
     p.add_argument("--at", type=float, default=25, help="s into the match when the host goes")
@@ -54,7 +55,7 @@ def main():
     start("P01", host)
     port = wait_for_port(a.out, a.port)
     for i in range(2, a.copies + 1):
-        start("P%02d" % i, ["--to", "127.0.0.1:%d" % port, "--loss", str(a.loss), "--delay", str(a.delay), "--jitter", str(a.jitter)]
+        start("P%02d" % i, ["--to", "127.0.0.1:%d" % port, "--loss", str(a.loss), "--delay", str(a.delay), "--jitter", str(a.jitter), "--stall", str(a.stall)]
               + (["--app"] if i <= a.apps + 1 else []))
     end = time.time() + limit
     while time.time() < end and any(x.poll() is None for x in procs):

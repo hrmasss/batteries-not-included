@@ -180,7 +180,7 @@ def frame(f):
 # Standing with a gun, low behind cover, and the two halves of a jump. Angles as in body.POSES.
 GAME = {
     'stand': dict(lean=3, head=0, near_arm=(60, 98), far_arm=(18, 112), near_leg=(-38, -22, 0), far_leg=(32, 5, 0), front=True, hips=.9),
-    'crouch': dict(lean=20, head=-12, near_arm=(60, 98), far_arm=(18, 112), near_leg=(22, -112, 78), far_leg=(112, -34, 0), hips=.7),
+    'crouch': dict(lean=94, head=-42, near_arm=(60, 98), far_arm=(18, 112), near_leg=(42, -97, 84), far_leg=(70, -84, 60), hips=.7),
     'rise': dict(lean=4, head=-3, near_arm=(-38, -8), far_arm=(34, 62), near_leg=(52, -34, 24), far_leg=(-14, -40, 44), hips=.6, hang=True, dy=0),
     'drop': dict(lean=-2, head=4, near_arm=(60, 30), far_arm=(74, 88), near_leg=(38, -8, 6), far_leg=(8, -30, 26), hips=.6, hang=True, dy=0),
 }

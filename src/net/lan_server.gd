@@ -210,7 +210,7 @@ static func clean_name(raw: String, pid: int) -> String:
 	for ch in raw.strip_edges().left(16):
 		if ch.unicode_at(0) >= 32:
 			out += ch
-	return out if out != "" else "Player %d" % pid
+	return out if out != "" else Say.line("net.player", {"n": pid})
 
 
 func seat_of(uid: String) -> LanSeat:
@@ -305,9 +305,9 @@ func _heard(s: LanSeat, data: PackedByteArray) -> void:
 			b.seek(1)
 			var before := s.skipped
 			if not s.take_inputs(b, sim.tick, _event_count):
-				note("%s sent an input that makes no sense; ignored" % s.name)
+				note(Say.line("net.bad_input", {"who": s.name}))
 			elif s.skipped / 120 > before / 120:
-				note("%s sent moves faster than the game's clock; the extra ones were ignored" % s.name)
+				note(Say.line("net.too_fast", {"who": s.name}))
 		NetProtocol.Msg.READY:
 			if int(NetProtocol.unpack(data).get("match", -1)) == match_id:
 				s.ready = true
@@ -318,7 +318,7 @@ func _heard(s: LanSeat, data: PackedByteArray) -> void:
 		NetProtocol.Msg.HERE, NetProtocol.Msg.HELLO:
 			pass
 		_:
-			note("%s sent something unknown; ignored" % s.name)
+			note(Say.line("net.unknown", {"who": s.name}))
 
 
 ## A player is gone: out of the lobby, or out of play with their score kept a while (US-32).
@@ -436,7 +436,7 @@ func _command(s: LanSeat, d: Dictionary) -> void:
 			_chat(s, int(d.get("line", -1)), bool(d.get("team", false)))
 			return
 	if not s.host:
-		note("%s asked for something only the host can do; ignored" % s.name)
+		note(Say.line("net.not_host", {"who": s.name}))
 		return
 	match what:
 		"config":
@@ -471,13 +471,13 @@ func set_config(d: Variant) -> void:
 ## Why the match cannot start, or "" when it can.
 func cannot_start() -> String:
 	if seats.size() < int(base_rules.players_min):
-		return "Waiting for another player."
+		return Say.line("lobby.alone")
 	if config.is_teams():
 		var used := {}
 		for s in seats:
 			used[s.team] = true
 		if used.size() < MatchConfig.SIDES:
-			return "Everyone is on one team. Balance the teams or switch."
+			return Say.line("lobby.one_team")
 	return ""
 
 
@@ -648,7 +648,7 @@ func _watch_idle() -> void:
 		if s.host or s.link == null:
 			continue
 		if s.still == roundi(_rules.idle_warn * SimClock.TICK_RATE):
-			s.link.send(NetProtocol.pack(NetProtocol.Msg.NOTE, {"line": "Still there? Move, or you leave the match soon."}))
+			s.link.send(NetProtocol.pack(NetProtocol.Msg.NOTE, {"line": Say.line("net.idle_soon")}))
 		elif s.still >= roundi(_rules.idle_remove * SimClock.TICK_RATE):
 			s.link.send(NetProtocol.pack(NetProtocol.Msg.GOODBYE, {"reason": NetProtocol.Reason.IDLE}))
 			drop(s)

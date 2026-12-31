@@ -1,13 +1,12 @@
 class_name QuickChat
 extends RefCounted
-## The quick-chat lines (US-30.5). A line travels as its number; there is no free text.
+## The quick-chat lines (US-30.5), `chat.0` and on in the text file. A line travels as its number, so
+## each player reads it in their own language; there is no free text.
 
-const LINES: PackedStringArray = [
-	"Hi!", "Ready!", "Wait for me", "Swap teams?", "Nice one!", "Oops", "Follow me", "Need help here", "One more!", "Good game",
-]
+const LINES := 10
 ## Least time between two lines from one player, s.
 const REST := 1.0
 
 
 static func line(i: int) -> String:
-	return LINES[i] if i >= 0 and i < LINES.size() else ""
+	return Say.line("chat." + str(i)) if i >= 0 and i < LINES else ""

@@ -4,6 +4,8 @@ extends MatchScreen
 ## bootcamp, with no pause (the others play on), the match log, quick chat, and a notice while
 ## hosting moves to another phone (US-31.3, US-31.4).
 
+## The whistle blows for whoever is in this soon after the start, s.
+const START_WINDOW := 5.0
 const NOTICE_TIME := 4.0
 const LOG_SHOWN := 8
 
@@ -32,10 +34,10 @@ func _ready() -> void:
 	client.match_ended.connect(_on_ended)
 	client.lobby_changed.connect(_show_wait)
 	client.chat.connect(func(line: String, from: Dictionary, team: bool) -> void:
-		_tell("%s%s: %s" % [str(from.get("name", "")), " (team)" if team else "", line]))
+		_tell("%s%s: %s" % [str(from.get("name", "")), " " + Say.line("chat.to_team") if team else "", line]))
 	client.noted.connect(_tell)
 	app.lan.moving.connect(func(text: String) -> void: _tell(text, INF))
-	app.lan.moved.connect(func(host: String) -> void: _tell("You host now. Play on!" if client.i_am_host() else "%s hosts now. Play on!" % host))
+	app.lan.moved.connect(func(host: String) -> void: _tell(Say.line("lan.you_host") if client.i_am_host() else Say.line("lan.hosts", {"who": host})))
 
 
 ## The first full copy of the match is in: draw it.
@@ -64,6 +66,9 @@ func _on_state() -> void:
 	_notice.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_notice.position.y = 58.0
 	_ui.add_child(_notice)
+	# Not for someone who comes in halfway.
+	if _time_left() > cfg.length - START_WINDOW:
+		view.player_hud.sounds.match_started()
 	print("bni: lan match on, %d players" % copy.combat.fighters.size())
 
 
@@ -108,13 +113,14 @@ func _toggle_pause() -> void:
 		return
 	_hold_scores = false
 	var heir: Array = client.lobby.get("next", [])
-	var children: Array = [Ui.label("The match goes on", Ui.FONT_BIG, Ui.ACCENT)]
+	var children: Array = [Ui.title(Say.line("lan.menu"))]
 	if client.i_am_host() and not heir.is_empty():
-		children.append(Ui.label("If you leave, %s hosts and they play on." % str(client.player(heir[0]).get("name", "the next player")), Ui.FONT_SMALL, Ui.TEXT_DIM))
-	children.append(Ui.row([Ui.button("Say", _open_chat, false, 100), Ui.button("Leave match", app.leave_lan, false, 130)]))
-	children.append(Ui.button("Back to the match", _toggle_pause, true, 238))
+		children.append(Ui.label(Say.line("lan.heir", {"who": str(client.player(heir[0]).get("name", "?"))}), Ui.FONT_SMALL, Ui.TEXT_DIM))
+	children.append(Ui.row([Ui.action("Say", Say.line("lan.say"), _open_chat, "blue", 101), Ui.action("Settings", Say.line("match.settings"), _open_settings, "blue", 101)]))
+	children.append(Ui.action("BackToTheMatch", Say.line("lan.play_on"), _toggle_pause, "green", 210, "play"))
+	children.append(Ui.action("LeaveMatch", Say.line("lan.leave"), app.leave_lan, "brown", 210, "home"))
 	if not client.log_lines.is_empty():
-		children.append(Ui.label("Match log", Ui.FONT_SMALL, Ui.TEXT_DIM))
+		children.append(Ui.label(Say.line("lan.log"), Ui.FONT_SMALL, Ui.TEXT_DIM))
 		children.append(Ui.label("\n".join(client.log_lines.slice(-LOG_SHOWN)), Ui.FONT_SMALL, Ui.TEXT))
 	_pause = _panel(children)
 	_pause.name = "MatchMenu"
@@ -145,11 +151,15 @@ func _what_next() -> Control:
 	_wait.name = "Wait"
 	col.add_child(_wait)
 	_hosted = client.i_am_host()
-	var row: Array = [Ui.button("Leave", app.leave_lan, false, 90)]
+	var row: Array = [Ui.square("Leave", "home", app.leave_lan, "brown", 52.0)]
 	if client.i_am_host():
-		row.append(Ui.button("Lobby", client.command.bind("lobby"), false, 90))
-		var again := Ui.button("Rematch", client.command.bind("rematch"), true, 150)
-		again.grab_focus.call_deferred()
+		row.append(Ui.square("Lobby", "wrench", client.command.bind("lobby"), "blue", 52.0))
+		var again := Ui.action("Rematch", Say.line("results.rematch"), client.command.bind("rematch"), "green", 186)
+		Ui.paint(again, "green", true)
+		Ui.icon(again, "replay", 38)
+		again.custom_minimum_size.y = 52.0
+		Ui.letters(again, 26, 7)
+		Ui.start_at(again)
 		row.append(again)
 	col.add_child(Ui.row(row))
 	_show_wait()
@@ -167,11 +177,11 @@ func _show_wait() -> void:
 		return
 	match client.phase():
 		LanServer.Phase.COUNTDOWN:
-			_wait.text = "Rematch in %d" % ceili(float(client.lobby.get("countdown", 0.0)))
+			_wait.text = Say.line("lan.rematch_in", {"n": ceili(float(client.lobby.get("countdown", 0.0)))})
 		LanServer.Phase.LOADING:
-			_wait.text = "Loading…"
+			_wait.text = Say.line("lan.loading")
 		_:
-			_wait.text = "" if client.i_am_host() else "Waiting for the host."
+			_wait.text = "" if client.i_am_host() else Say.line("lan.wait_host")
 
 
 ## US-31.5: no phone could take over.

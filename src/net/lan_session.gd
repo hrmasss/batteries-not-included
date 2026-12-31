@@ -24,6 +24,12 @@ const REACHED_WAIT := 2.5
 const LINGER := 0.6
 ## How long to keep trying the old host when others still hear it, s.
 const RETURN_FOR := 10.0
+## A next host that did not pick up while the old one was quiet gets only this much more, s.
+const UNANSWERED_TRY := 0.4
+## A phone that took over and finds nobody with it may be the one that dropped out: it calls the
+## old host this often, for this long, s.
+const LOOK_BACK_EVERY := 1.0
+const LOOK_BACK_FOR := 30.0
 
 var rules: Ruleset
 var mode: Mode = Mode.OFF
@@ -63,6 +69,10 @@ var _let_in: bool = false
 var _wifi := WifiLock.new()
 var _early: NetLink
 var _early_pid: int = 0
+var _early_time: float = 0.0
+var _back: NetLink
+var _back_time: float = 0.0
+var _look_left: float = 0.0
 
 
 func _init(ruleset: Ruleset, who: Dictionary = {}) -> void:
@@ -91,7 +101,7 @@ func _process(_delta: float) -> void:
 ## Opens a game with these rules; this phone's player joins it at once (US-28.1).
 func host(config: MatchConfig) -> bool:
 	if not _open_port():
-		closed.emit("This phone could not open a network port.")
+		closed.emit(Say.line("net.no_port"))
 		return false
 	server = LanServer.new(rules, config)
 	server.port = standby
@@ -165,6 +175,9 @@ func advance(dt: float) -> void:
 		_answer_door(dt)
 	client.advance(dt)
 	match mode:
+		Mode.HOSTING:
+			if _look_left > 0.0:
+				_look_back(dt)
 		Mode.JOINING:
 			_join_left -= dt
 			if client.link == null or client.link.state == NetLink.State.CLOSED or _join_left <= 0.0:
@@ -197,6 +210,7 @@ func advance(dt: float) -> void:
 func _knock_early(dt: float) -> void:
 	if _early != null:
 		_early.poll(dt)
+		_early_time += dt
 		if client.quiet < NetProtocol.BEAT:
 			_drop_early()
 	elif client.is_live() and client.quiet > NetProtocol.HOST_SILENCE * EARLY:
@@ -206,7 +220,50 @@ func _knock_early(dt: float) -> void:
 				if id != client.pid:
 					_early = dial.call(p.address, p.port)
 					_early_pid = id
+					_early_time = 0.0
 				return
+
+
+## This phone took over but nobody came along. When the old host answers after all, it was this
+## phone's line that broke: go back, or the two would play two matches.
+func _look_back(dt: float) -> void:
+	_look_left -= dt
+	if server.seats.any(func(s: LanSeat) -> bool: return not s.host and s.link != null):
+		_look_left = 0.0
+	_back_time += dt
+	if _back != null:
+		_back.poll(dt)
+		if _back.state == NetLink.State.OPEN and _look_left > 0.0:
+			_go_back()
+			return
+		if _back.state == NetLink.State.CLOSED or _back_time > NetProtocol.TAKEOVER_TRY or _look_left <= 0.0:
+			_back.close()
+			_back = null
+			_back_time = 0.0
+	elif _look_left > 0.0 and _back_time > LOOK_BACK_EVERY:
+		_back = dial.call(_old_host[0], _old_host[1])
+		_back_time = 0.0
+
+
+func _go_back() -> void:
+	var me := client.player(client.pid)
+	standby = null
+	server.port.close()
+	_drop_server(true)
+	_open_port()
+	mode = Mode.MOVING
+	_move_time = 0.0
+	_away = 0.0
+	_resuming = true
+	client.freeze()
+	_tries = [me]
+	_moving_to = client.pid
+	_reached = true
+	_let_in = false
+	_try_left = REACHED_WAIT
+	_look_left = 0.0
+	client.connect_over(_back)
+	_back = null
 
 
 func _drop_early() -> void:
@@ -244,6 +301,9 @@ func _open_port() -> bool:
 
 func _close_standby() -> void:
 	_drop_early()
+	if _back != null:
+		_back.close()
+	_back = null
 	for x: NetLink in _knocking:
 		x.close()
 	_knocking.clear()
@@ -383,13 +443,13 @@ func _lose_host(last: Dictionary) -> void:
 		if not p.is_empty() and id != int(known.get("host", 0)):
 			_tries.append(p)
 	var first: Dictionary = _tries[0] if not _tries.is_empty() else {}
-	moving.emit("The host left. %s" % ("Passing the game to %s." % first.name if not first.is_empty() else ""))
+	moving.emit(Say.line("net.moving", {"who": first.name}) if not first.is_empty() else Say.line("net.host_left"))
 	_try_next()
 
 
 func _try_next() -> void:
 	if _tries.is_empty():
-		_stop("The host left and nobody could take over.")
+		_stop(Say.line("net.nobody"))
 		return
 	var p: Dictionary = _tries.pop_front()
 	_moving_to = p.pid
@@ -400,6 +460,8 @@ func _try_next() -> void:
 		_become_host()
 		return
 	if _early != null and _early_pid == p.pid and _early.state != NetLink.State.CLOSED:
+		if _early.state == NetLink.State.CONNECTING and _early_time > NetProtocol.TAKEOVER_TRY:
+			_try_left = UNANSWERED_TRY
 		client.connect_over(_early)
 		_early = null
 	else:
@@ -434,4 +496,6 @@ func _on_carried_on() -> void:
 	_drop_early()
 	mode = Mode.HOSTING if server != null else Mode.JOINED
 	client.quiet = 0.0
+	_look_left = LOOK_BACK_FOR if server != null and _final.is_empty() and not _old_host.is_empty() else 0.0
+	_back_time = 0.0
 	moved.emit(str(client.player(int(client.lobby.get("host", 0))).get("name", "")))

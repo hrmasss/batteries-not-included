@@ -6,8 +6,6 @@ extends GutTest
 const SETTINGS := "user://test_screens.cfg"
 ## A 16:9 phone, a 20:9 phone and a tablet, UI units.
 const SHAPES: Array[Vector2] = [Vector2(640, 360), Vector2(800, 360), Vector2(640, 480)]
-## The network screens and the toy picker keep their own words until their owners move them.
-const NOT_YET: Array[String] = ["lan_", "quick_chat_panel", "toy_picker"]
 
 
 func after_each() -> void:
@@ -43,9 +41,7 @@ func test_us42_3_every_line_the_code_asks_for_is_in_the_text_file() -> void:
 
 func test_us42_3_the_screens_hold_no_words_of_their_own() -> void:
 	var literal := RegEx.create_from_string("Ui\\.(label|button|ink|title)\\(\"[^\"]*[A-Za-z]{2}|Ui\\.action\\(\"[^\"]*\", \"[^\"]*[A-Za-z]{2}")
-	for path in _scripts("res://src/app") + _scripts("res://src/hud") + _scripts("res://src/lessons"):
-		if NOT_YET.any(func(n: String) -> bool: return path.get_file().begins_with(n)):
-			continue
+	for path in _scripts("res://src/app") + _scripts("res://src/hud") + _scripts("res://src/lessons") + _scripts("res://src/net"):
 		var hit := literal.search(FileAccess.get_file_as_string(path))
 		assert_null(hit, "%s: %s" % [path, hit.get_string() if hit != null else ""])
 

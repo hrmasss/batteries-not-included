@@ -50,15 +50,17 @@ enum Reason { NONE, VERSION, FULL, IN_RESULTS, KICKED, BAD_HELLO, HOST_LEFT, HOS
 
 ## A joiner is told why within these many seconds, or it gives up.
 const JOIN_PATIENCE := 6.0
-## No word from the host for this long means it is gone (US-31.2 leaves 5 s for everything).
-const HOST_SILENCE := 1.8
+## No word from the host for this long means it is gone. US-31.2 leaves 5 s for everything and the
+## move itself takes about 1.6 s. A phone's Wi-Fi goes deaf for a second or two when it looks for
+## other networks, and that must not throw anyone out of a match that is still running.
+const HOST_SILENCE := 2.6
 ## Outside a running match the host says it is there this often. These are the packets that may
 ## get lost: orders wait in line behind a lost one and would look like silence.
 const BEAT := 0.1
 ## How long a phone tries the next host before it goes on to the one after.
 const TAKEOVER_TRY := 1.2
 ## How long a new host waits for the others before play goes on.
-const TAKEOVER_WAIT := 1.5
+const TAKEOVER_WAIT := 1.3
 ## A phone still on its way to the new host by then, or one whose line just broke, keeps its
 ## seat and toy this much longer.
 const LATE_WAIT := 3.0
@@ -92,28 +94,28 @@ static func unpack(data: PackedByteArray) -> Dictionary:
 ## Says who has to update (US-29.4).
 static func version_text(host: int, host_game: String, joiner: int, joiner_game: String) -> String:
 	if host > joiner:
-		return "The host has a newer game (%s). Update yours (%s) to join." % [host_game, joiner_game]
-	return "The host has an older game (%s). The host needs to update to %s." % [host_game, joiner_game]
+		return Say.line("net.update_yours", {"host": host_game, "mine": joiner_game})
+	return Say.line("net.update_host", {"host": host_game, "mine": joiner_game})
 
 
 static func reason_text(reason: int) -> String:
 	match reason:
 		Reason.FULL:
-			return "That game is full."
+			return Say.line("net.full")
 		Reason.IN_RESULTS:
-			return "That match is just ending. Try again in a moment."
+			return Say.line("net.ending")
 		Reason.KICKED:
-			return "The host removed you from the game."
+			return Say.line("net.kicked")
 		Reason.HOST_LEFT:
-			return "The host closed the game."
+			return Say.line("net.closed")
 		Reason.RULES:
-			return "The host's rules do not work on this version of the game."
+			return Say.line("net.rules")
 		Reason.MAP:
-			return "The host is playing a map this phone does not have."
+			return Say.line("net.map")
 		Reason.IDLE:
-			return "You were away from the controls, so you left the match."
+			return Say.line("net.idle")
 		Reason.LOST:
-			return "The connection was lost."
+			return Say.line("net.lost")
 		Reason.NO_ANSWER:
-			return "No answer from that address."
-	return "Could not join that game."
+			return Say.line("net.no_answer")
+	return Say.line("net.no_join")

@@ -200,6 +200,19 @@ func test_t18_the_drawn_head_sits_on_the_head_circle() -> void:
 			sim.free()
 
 
+func test_t18_a_crouched_head_sits_on_the_crouch_box() -> void:
+	# A shot at the head you see has to hit: hats, hair and ears may stand over the box, the head may not.
+	for toy in ToyCast.toys():
+		for look in ToyCast.looks(toy):
+			var f := _fighter()
+			f.toy.crouched = true
+			f.toy.foot_contact = true
+			var fr := _settle(ToyAnimator.new(ToyRig.of(toy, look), rules), f, 90)
+			assert_lt(-fr.head.y + rules.head_radius, rules.crouch_top + 4.5, "%s %s head top against the box" % [toy, look])
+			assert_lt(absf(fr.head.x), rules.crouch_width * 0.5, "%s %s head stays over the box" % [toy, look])
+			sim.free()
+
+
 func test_t18_the_art_never_changes_the_hitbox() -> void:
 	make()
 	var f := add(400.0, 1)

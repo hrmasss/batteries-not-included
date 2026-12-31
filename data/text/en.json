@@ -93,5 +93,48 @@
 			"swing": "Tap the hit button to swing.", "swing_keys": "F swings",
 			"hit": "Walk right up to the target and hit it.", "hit_keys": "Walk close, then F"
 		}
+	},
+	"toy": {"title": "MY TOY", "name": "Name", "look": "Look"},
+	"join": {
+		"title": "JOIN A GAME", "go": "Join address", "hint": "Host's address, like 192.168.1.20", "here": "{n}/{most}", "joining": "Joining…",
+		"looking": "Looking for games on this Wi-Fi…",
+		"none": "No games found yet. Be on the same Wi-Fi or hotspot as the host,\nor type the address shown on the host's screen.",
+		"no_search": "This phone could not look for games. Type the host's address.",
+		"bad_address": "Type the numbers shown on the host's screen, like 192.168.1.20."
+	},
+	"rules": {
+		"title": "GAME RULES", "limit": "first to {n}", "no_pickups": "no pickups", "pickups": "pickups {n} s", "batteries": "Batteries Included",
+		"custom": "rules: {name}", "playing": "playing now"
+	},
+	"lobby": {
+		"title": "{who}'s game", "address": "Friends on this Wi-Fi or hotspot tap Join game, or type {at}", "wait_for": "Waiting for {who} to start.",
+		"hosts": "{who} hosts now.", "starting": "Starting in {n}", "loading": "Loading the map…",
+		"alone": "Waiting for another player.", "one_team": "Everyone is on one team. Balance the teams or switch.",
+		"host": "host", "away": "away", "slow": "slow", "very_slow": "very slow",
+		"leave": "Leave", "switch": "Switch team", "balance": "Balance", "rules": "Rules", "cancel": "Cancel",
+		"remove": "Remove", "remove_who": "Remove {who}", "ask_remove": "Remove {who} from this game?", "keep": "Keep"
+	},
+	"lan": {
+		"menu": "THE MATCH GOES ON", "heir": "If you leave, {who} hosts and they play on.", "say": "Say", "leave": "Leave match", "play_on": "Play on",
+		"log": "Match log", "you_host": "You host now. Play on!", "hosts": "{who} hosts now. Play on!",
+		"rematch_in": "Rematch in {n}", "loading": "Loading…", "wait_host": "Waiting for the host."
+	},
+	"chat": {
+		"0": "Hi!", "1": "Ready!", "2": "Wait for me", "3": "Swap teams?", "4": "Nice one!", "5": "Oops", "6": "Follow me", "7": "Need help here",
+		"8": "One more!", "9": "Good game", "team_only": "Only my team", "to_team": "(team)"
+	},
+	"net": {
+		"player": "Player {n}", "no_port": "This phone could not open a network port.", "host_left": "The host left.",
+		"moving": "The host left. Passing the game to {who}.", "nobody": "The host left and nobody could take over.",
+		"update_yours": "The host has a newer game ({host}). Update yours ({mine}) to join.",
+		"update_host": "The host has an older game ({host}). The host needs to update to {mine}.",
+		"full": "That game is full.", "ending": "That match is just ending. Try again in a moment.", "kicked": "The host removed you from the game.",
+		"closed": "The host closed the game.", "rules": "The host's rules do not work on this version of the game.",
+		"map": "The host is playing a map this phone does not have.", "idle": "You were away from the controls, so you left the match.",
+		"lost": "The connection was lost.", "no_answer": "No answer from that address.", "no_join": "Could not join that game.",
+		"idle_soon": "Still there? Move, or you leave the match soon.",
+		"bad_input": "{who} sent an input that makes no sense; ignored", "too_fast": "{who} sent moves faster than the game's clock; the extra ones were ignored",
+		"unknown": "{who} sent something unknown; ignored", "not_host": "{who} asked for something only the host can do; ignored",
+		"host": {"speed": "{who}, who hosts, moved faster than the rules allow", "fire": "{who}, who hosts, fired faster than the weapon allows"}
 	}
 }
