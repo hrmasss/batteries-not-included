@@ -4,6 +4,7 @@
 	"collision": "polygons in px from the picture's top-left. All are solid. Parts drawn darker, like table legs, stand behind and do not block",
 	"kinds": "prop and tile are playable: crisp, strong in colour, outlined; what you see is what you stand on. backdrop is muted, soft and never collides. light is added",
 	"texels": "texture px per author px in the file",
+	"detail": "how much of the sheet's density the piece gets in the game, 1 when missing",
 	"layers": {
 		"far": {
 			"scroll": [
@@ -26,10 +27,10 @@
 	},
 	"back_density": 0.5,
 	"memory_mb": {
-		"front": 3.4,
-		"back": 1.1,
-		"total": 4.5,
-		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 without mipmaps"
+		"front": 6.2,
+		"back": 0.9,
+		"total": 7.1,
+		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 with mipmaps"
 	},
 	"pieces": {
 		"shelf_tile_small": {
@@ -1859,6 +1860,7 @@
 			"layer": "far",
 			"blend": "add",
 			"collision": [],
+			"detail": 0.25,
 			"note": "daylight falling in; origin on the window's top-left"
 		},
 		"lamp_glow": {
@@ -1875,6 +1877,7 @@
 			],
 			"blend": "add",
 			"collision": [],
+			"detail": 0.25,
 			"note": "centre it on a lamp: pendant 0, 380"
 		},
 		"hood": {

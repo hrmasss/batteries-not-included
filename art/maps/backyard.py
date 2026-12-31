@@ -315,7 +315,7 @@ def _(pen):
 def _(pen):
     s = box(-9, -300, 530, 30, 0); sh = skia.GradientShader.MakeLinear([skia.Point(0, -300), skia.Point(0, 0)], [hexc('#8fb77a', 0).toColor(), hexc('#8fb77a', 1).toColor(), hexc('#9cbf62').toColor()], [0, .3, 1]); pen.c.drawPath(s, skia.Paint(Shader=sh))
 
-@piece('chair_back', kind='backdrop', layer='mid', haze=('#a89a80', .27), blur=3, note='a giant garden chair; origin is under its front leg, on the ground')
+@piece('chair_back', kind='backdrop', layer='mid', haze=('#a5a591', .44), blur=4, note='a giant garden chair; origin is under its front leg, on the ground')
 def _(pen):
     q = lambda *p: [((x - 60) * 1.72, (y - 826) * 1.72, *r) for x, y, *r in p]; W = Mat(LN, '#90501a', '#c27a34', '#dd9a50', '#f8cd8e'); Dk = W.far(.24, '#5a2a10')
     shape(pen, rpoly(q((640, 540), (720, 540), (740, 700), (690, 700)), 8), Dk, 'y', 16); shape(pen, rpoly(q((160, 600), (400, 470), (430, 520), (190, 660)), 10), Dk, 'x', 16)
@@ -372,4 +372,4 @@ _rep = lambda n, w, y, x0=-60, k=1.0: [(n, x0 + i * (w * k / K - .6), y, dict(k=
 SCENE = dict(w=1672, h=941, k=K, bg='#a9cbe6', back=_rep('sky', 512, 560) + [('cloud', 590, 190), ('cloud', 886, 140, dict(k=.8)), ('house', 672, 400, dict(k=.9))] + _rep('trees_far', 1440, 480, -200) + _rep('fence', 1140, 604, -165) + _rep('shrubs', 1440, 706, -330) + _rep('lawn', 512, 832) + [('chair_back', 60, 826), ('sun_light', -60, -60), ('ladder', 1372, 660), ('fern', 1545, 690), ('fern', -30, 830), ('flowers', 1590, 826, dict(k=.8)), ('branch', -20, -30)],
     props=[('umbrella', 1068, 628), ('picnic_table', 1104, 836), ('pot_giant', -190, 826, dict(k=1.02)), ('soil_hill', 1258, 824), ('soil_wide', 1152, 824), ('soil_step', 1168, 824), ('soil_wide', 752, 824), ('soil_low', 940, 824), ('soil_tall', 498, 824), ('soil_step', 584, 824, dict(k=1.0)), ('slab', 356, 577), ('slab', 598, 467), ('ramp', 1040, 746), ('bridge_short', 968, 552), ('pipe_end', 700, 824), ('pot_blue', 822, 540), ('pot_clay', 1452, 262), ('cup', 1228, 274),
            ('crate', 550, 824, dict(k=1.05)), ('crate', 578, 721, dict(k=.76)), ('rock', 884, 824, dict(k=.8)), ('rock_small', 680, 824), ('rock_small', 494, 824), ('rock', 1148, 824), ('rock', 1342, 824, dict(k=.9)), ('rock_small', 1114, 824, dict(k=.6)), ('watering_can', 1408, 824), ('duck', 366, 824), *[(n, x, y) for n, x, y, _ in _rep('ground', 1404, 828)]],
-    toys=[('soldier', 'idle', 'happy', 168, 826), ('wooden', 'idle', 'happy', 290, 826), ('robot', 'idle', 'happy', 1230, 534)], front=[('flowers', 1262, 824), ('ivy', 800, 640), ('tuft', 900, 826), ('tuft', 1020, 826), ('tuft', 640, 826), ('tuft', 1560, 826), ('fern', -40, 941), ('fern', 1570, 941)])
+    toys=[('soldier', 'idle', 'happy', 204, 826), ('wooden', 'idle', 'happy', 304, 826), ('robot', 'idle', 'happy', 1212, 540)], front=[('flowers', 1262, 824), ('ivy', 800, 640), ('tuft', 900, 826), ('tuft', 1020, 826), ('tuft', 640, 826), ('tuft', 1560, 826), ('fern', -40, 941), ('fern', 1570, 941)])

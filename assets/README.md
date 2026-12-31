@@ -65,9 +65,9 @@ Texture memory with every piece loaded, front sheet plus backdrop sheet, on a 10
 
 | Map | Pieces | MB |
 |---|---|---|
-| bedroom | 36 | 20.3 |
-| kitchen | 50 | 4.5 |
-| backyard | 45 | 7.9 |
+| bedroom | 36 | 26.5 |
+| kitchen | 50 | 7.1 |
+| backyard | 45 | 13.2 |
 
 ## In the game
 

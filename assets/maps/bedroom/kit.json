@@ -4,6 +4,7 @@
 	"collision": "polygons in px from the picture's top-left. All are solid. Parts drawn darker, like table legs, stand behind and do not block",
 	"kinds": "prop and tile are playable: crisp, strong in colour, outlined; what you see is what you stand on. backdrop is muted, soft and never collides. light is added",
 	"texels": "texture px per author px in the file",
+	"detail": "how much of the sheet's density the piece gets in the game, 1 when missing",
 	"layers": {
 		"far": {
 			"scroll": [
@@ -26,10 +27,10 @@
 	},
 	"back_density": 0.5,
 	"memory_mb": {
-		"front": 18.2,
-		"back": 2.2,
-		"total": 20.3,
-		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 without mipmaps"
+		"front": 24.1,
+		"back": 2.4,
+		"total": 26.5,
+		"at": "3 texels per unit, a 1080 px tall screen, RGBA8 with mipmaps"
 	},
 	"pieces": {
 		"shelf_small": {
@@ -1101,6 +1102,7 @@
 					]
 				}
 			],
+			"detail": 0.82,
 			"note": "open under the rail: toys walk underneath, past the feet. The head board, darker, stands behind"
 		},
 		"nightstand": {
@@ -1302,7 +1304,8 @@
 						]
 					]
 				}
-			]
+			],
+			"detail": 0.82
 		},
 		"bookshelf": {
 			"file": "bookshelf.webp",
@@ -1507,6 +1510,7 @@
 					]
 				}
 			],
+			"detail": 0.82,
 			"note": "shelves are floors; the dark back is not solid, nor are the feet: toys walk in under the lowest shelf"
 		},
 		"desk": {
@@ -1565,6 +1569,7 @@
 					]
 				}
 			],
+			"detail": 0.82,
 			"note": "the right leg stands behind: toys walk in under the top"
 		},
 		"ceiling_fan": {
@@ -1644,6 +1649,7 @@
 					]
 				}
 			],
+			"detail": 0.82,
 			"note": "hangs from its origin at the ceiling; the blades are floors"
 		},
 		"floor": {
@@ -1787,6 +1793,7 @@
 			"layer": "far",
 			"blend": "add",
 			"collision": [],
+			"detail": 0.25,
 			"note": "daylight falling in; origin on the window's top-left"
 		},
 		"lamp_glow": {
@@ -1803,6 +1810,7 @@
 			],
 			"blend": "add",
 			"collision": [],
+			"detail": 0.25,
 			"note": "centre it on a lamp: lamp 215, -440; ceiling_fan 0, 620"
 		},
 		"poster": {

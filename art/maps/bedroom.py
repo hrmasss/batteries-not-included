@@ -504,4 +504,4 @@ SCENE = dict(w=1672, h=941, k=1.38, back=[('wall_tile', x, y) for x in range(0, 
     toys=[('soldier', 'idle', 'happy', 140, 818), ('heroine', 'idle', 'happy', 620, 818), ('robot', 'idle', 'happy', 1240, 443)], front=[('rug', 170, 818)])
 
 # The biggest furniture is drawn a little coarser in the game, so the whole kit stays under its texture budget.
-for n in ('bed', 'desk', 'bookshelf', 'toy_chest', 'ceiling_fan'): PIECES[n]['detail'] = .84
+for n in ('bed', 'desk', 'bookshelf', 'toy_chest', 'ceiling_fan'): PIECES[n]['detail'] = .82

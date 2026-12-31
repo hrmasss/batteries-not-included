@@ -30,7 +30,7 @@ const PROPS := [
 	["block_heart", Vector2(1410, 0), false],
 	["desk", Vector2(1560, 0), false],
 	["block_moon", Vector2(2015, 0), false],
-	["book_stack", Vector2(2140, 0), true],
+	["book_stack", Vector2(2106, 0), true],
 	["bookshelf", Vector2(2320, 0), true],
 	["wall_shelf", Vector2(420, -470), false],
 	["wall_shelf", Vector2(80, -640), true],
@@ -44,12 +44,12 @@ const PROPS := [
 	["lamp", Vector2(1600, -262.5), false],
 	["globe", Vector2(560, -470), false],
 	["books_row", Vector2(230, -640), false],
-	["castle", Vector2(900, -720), false],
+	["castle", Vector2(764, -720), false],
 	["bear", Vector2(1330, -820), false],
 	["books_small", Vector2(1700, -600), false],
-	["duck", Vector2(1920, -780), false],
+	["duck", Vector2(1894, -780), false],
 	["books_row", Vector2(2230, -470), false],
-	["ball", Vector2(1470, 0), false],
+	["ball", Vector2(1362, 0), false],
 ]
 
 ## Collision polygons (prop name and its number) lifted off the floor to this height, u, so toys
