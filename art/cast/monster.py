@@ -35,7 +35,7 @@ class Monster(Fig):
     P = (632, 905); NECK = (592, 560); SN, SF = (512, 668), (738, 686); HN, HF = (556, 928), (698, 928)
     ARM_N, ARM_F = (132, 84), (112, 76); LEG_N, LEG_F = (148, 138), (145, 125)
     REST = dict(near_arm=(-28, -5), far_arm=(26, 17), near_leg=(-12, -20, 0), far_leg=(-4, -5, 0))
-    SOLE = 110; FOOT_K = 1.15; KNEE_R = 60; MERGE = BARE_WRIST = True; HIP_R = 94; HAIR_SWING = False; HEADS = 2.7
+    SOLE = 110; FOOT_K = 1.15; KNEE_R = 60; MERGE = BARE_WRIST = True; HIP_R = 94; HAIR_SWING = False; HEADS = 2.7; HAND_K = (1.36, 1.28)
     ARM_LINE = LEG_LINE = BOOT_LINE = LN; FACE_BOX = (220, 90, 660, 740)
     PACK = dict(far=(343, 566), near=(426, 578), deg=5, noz=(345, 778), L=200, w=87, mark='+')
     PACK_CUT = [(230, 500), (480, 500), (474, 580), (456, 780), (450, 880), (230, 880)]

@@ -148,7 +148,7 @@ func join(toy: SimToy, team: int = Fighter.NO_TEAM, protect: bool = true) -> Fig
 
 
 ## Spawns a new toy at a fair spawn point (US-22.1) and makes it a fighter.
-func spawn(team: int = Fighter.NO_TEAM, toy_type: StringName = &"plastic_soldier") -> Fighter:
+func spawn(team: int = Fighter.NO_TEAM, toy_type: StringName = &"soldier") -> Fighter:
 	var f := Fighter.new()
 	f.team = team
 	var p := choose_spawn(f)

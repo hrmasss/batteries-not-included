@@ -1,0 +1,12 @@
+{
+	"note": "Every toy a player can pick, in picker order. Each has a folder here with a toy.json.",
+	"default": "soldier",
+	"toys": [
+		"soldier",
+		"heroine",
+		"bunny",
+		"robot",
+		"monster",
+		"wooden"
+	]
+}

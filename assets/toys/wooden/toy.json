@@ -1,0 +1,11 @@
+{
+	"id": "wooden",
+	"title": "Wooden boy",
+	"scale": 0.92,
+	"looks": [
+		{
+			"id": "base",
+			"title": "Classic"
+		}
+	]
+}

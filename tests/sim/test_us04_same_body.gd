@@ -22,7 +22,7 @@ static func script() -> ScriptedInput:
 
 ## Runs the script with frames of `fps`, the way the view does: the clock turns frames into
 ## ticks and each tick reads the input the frame sampled.
-func run_at(fps: float, toy_type: StringName = &"plastic_soldier") -> Array[Vector2]:
+func run_at(fps: float, toy_type: StringName = &"soldier") -> Array[Vector2]:
 	var s := TestWorld.sim(self)
 	var t := s.spawn_toy(0, toy_type)
 	var clock := SimClock.new()
@@ -82,7 +82,7 @@ func test_nf12_uneven_frames_give_the_same_path() -> void:
 
 
 func test_us04_1_every_toy_type_moves_the_same() -> void:
-	var soldier := run_at(60.0, &"plastic_soldier")
+	var soldier := run_at(60.0, &"soldier")
 	var plush := run_at(60.0, &"plush")
 	var robot := run_at(60.0, &"tin_robot")
 	for i in soldier.size():
@@ -93,7 +93,7 @@ func test_us04_1_every_toy_type_moves_the_same() -> void:
 func test_us04_1_every_toy_type_has_the_same_hitbox() -> void:
 	var s := TestWorld.sim(self)
 	autofree(s)
-	var a := s.spawn_toy(0, &"plastic_soldier")
+	var a := s.spawn_toy(0, &"soldier")
 	var b := s.spawn_toy(0, &"plush")
 	assert_eq(a.hit_bounds().size, b.hit_bounds().size)
 	assert_eq(a.weight_factor(s.rules), b.weight_factor(s.rules))

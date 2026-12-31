@@ -43,7 +43,7 @@ func battery_full() -> float:
 
 
 ## Spawns a toy at spawn point `index` (wrapping), or at `at` when given (feet position).
-func spawn_toy(index: int = 0, toy_type: StringName = &"plastic_soldier", at: Variant = null) -> SimToy:
+func spawn_toy(index: int = 0, toy_type: StringName = &"soldier", at: Variant = null) -> SimToy:
 	var toy := SimToy.new()
 	toy.toy_id = _next_id
 	_next_id += 1

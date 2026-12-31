@@ -2,7 +2,7 @@
 
 The whole limb is painted straight, then cut at its joints. The upper piece ends in a disc with the
 outline round it, the lower piece starts with the same disc without outline, so a bend shows no seam.
-rig.json follows code/game/assets/toys/soldier/rig.json: author px, toy about 360 tall, rot clockwise."""
+Author px, toy about 360 tall, rot clockwise. ship.py packs the pieces for the game (docs/art-in-game.md)."""
 import json, os, sys, numpy as np
 from body import *
 
@@ -10,6 +10,17 @@ K = 360 / 1255          # picture px to author px
 TEX = 2                 # texture px per author px
 STRAIGHT = dict(lean=0, head=0, near_arm=(0, 0), far_arm=(0, 0), near_leg=(0, 0, 0), far_leg=(0, 0, 0), hair=0)
 CW, CH, OX, OY = 1500, 1700, 200, 150
+
+
+# How a hanging piece moves. freq: swings per second. damp: 1 stops dead, .2 swings on. drag: degrees per 100 u/s of
+# wind. limit: degrees either way. bend: 0 turns as one stiff piece, 1 bends all along its length.
+SPRINGS = {
+    'hair_back': dict(freq=2.4, damp=.38, drag=9, limit=[-26, 34], bend=.8),
+    'skirt_back': dict(freq=3.6, damp=.45, drag=5, limit=[-14, 30], bend=.5, leg='back'),
+    'skirt_front': dict(freq=3.6, damp=.45, drag=5, limit=[-46, 12], bend=.5, leg='front'),
+    'ear_near': dict(freq=2.1, damp=.28, drag=9, limit=[-30, 30], bend=.9),
+    'ear_far': dict(freq=2.5, damp=.28, drag=8, limit=[-26, 26], bend=.9),
+}
 
 
 def grab(fn, clip=None, ring=None, scale=K * TEX):
@@ -64,6 +75,10 @@ def build(T, out):
     put('pack', 1, 'torso', P, B(lambda p: pack(p, **s.PACK))); put('strap_far', 5, 'torso', P, B(s.strap_far))
     put('pelvis', 9 if not s.MERGE else 5.5, 'torso', P, s.pelvis, None if s.MERGE else above(s.of[1] + 34))
     if s.MERGE: put('hip_lines', 12.5, 'torso', P, s.hip_detail)
+    # an outfit's own hanging things: a cape, a scarf, a ponytail
+    for e in s.EXTRA: put(e['name'], e['z'], e.get('parent', 'torso'), j(e['pivot']), (H if e.get('parent') == 'head' else B)(getattr(s, e['draw'])))
+    team = {}
+    for k_ in ('team', 'stripes', 'dots', 'chevrons'): team[k_] = put('t', 0, '', P, B(lambda p: pack(p, skin=k_, **s.PACK)), alt='pack_' + k_)
     if hasattr(s, 'skirt'):
         put('skirt_back', 13, 'torso', j(s.SKIRT[0]), B(lambda p: s.skirt(p, 'back'))); put('skirt_front', 14, 'torso', j(s.SKIRT[1]), B(lambda p: s.skirt(p, 'front')))
     for near, side in ((False, 'far'), (True, 'near')):
@@ -108,13 +123,16 @@ def build(T, out):
                 s.p['front'] = True; fr = put('f', z_, '', piv, fn, cl or below(a[1] - 12), ri, alt=n_ + '_front'); s.p['front'] = False
                 swaps[n_] = {'side': {k_: q[k_] for k_ in ('file', 'pivot', 'size')}, 'front': fr}
     parts.sort(key=lambda q: q['z'])
-    grip, sup = s.wn, s.wf
+    pk = dict(far=(388, 552), near=(454, 556), deg=4.5, noz=(377, 742), L=172); pk.update({k_: v for k_, v in s.PACK.items() if k_ in pk})
+    jets = [add(pk['noz'], turn((0, 60), pk['deg'])), add(pk['near'], turn((0, pk['L'] + 40), pk['deg']))]
+    hand_at = lambda k_: [round(2 * k_, 1), round(22 * k_, 1)]
     rig = dict(toy=T.name, units='author px, 4 per game px at 720p; the toy stands about 360 tall; textures are %d px per author px' % TEX, texture_scale=TEX,
                facing='right; mirror the root on x to face left', root='ground contact point, between the feet', rot='degrees, clockwise, applied about the pivot',
                pivot="the joint, in author px from the file's top-left", pos="where the pivot sits in the parent's frame", z='draw order, low first; the weapon goes in at 16',
                heads_tall=T.HEADS, parts=parts, swaps=swaps, faces={k: v['file'] for k, v in swaps.get('face', {}).items()},
-               sockets=dict(weapon_grip=dict(parent='near_hand', pos=[2, 22], note='trigger hand, drawn over the weapon'), weapon_support=dict(parent='far_hand', pos=[2, 22], note='support hand'),
-                            thrust=[dict(parent='pack', pos=[round((372 - 632) * K, 1), round((806 - 850) * K, 1)], dir=[-.08, 1])], name_tag=dict(parent='root', pos=[0, -400])))
+               sockets=dict(weapon_grip=dict(parent='near_hand', pos=hand_at(s.HAND_K[0]), note='centre of the trigger hand'), weapon_support=dict(parent='far_hand', pos=hand_at(s.HAND_K[1]), note='centre of the other hand'),
+                            thrust=[dict(parent='pack', pos=[round((x - T.P[0]) * K, 1), round((y - T.P[1]) * K, 1)]) for x, y in jets]),
+               team=team, springs={n: v for n, v in {**SPRINGS, **s.SPRINGS, **{e['name']: e['spring'] for e in s.EXTRA if e.get('spring')}}.items() if v and any(q['name'] == n for q in parts)})
     atlas(rig, img, out)
     T.RIG_Y = s.shift[1]
     poses = {p: pose_of(T(p)) for p in POSES}
