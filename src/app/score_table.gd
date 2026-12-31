@@ -11,7 +11,7 @@ const WIDTH := 556.0
 const WIDTH_BRIEF := 214.0
 const NAME_AT := 60.0
 ## The numbers: key in the text file, where its column is centred.
-const COLUMNS: Array = [["kills", 226.0], ["deaths", 276.0], ["suicides", 334.0], ["team_kills", 400.0], ["damage", 462.0], ["streak", 519.0]]
+const COLUMNS: Array = [["kills", 216.0], ["deaths", 262.0], ["suicides", 318.0], ["team_kills", 384.0], ["damage", 446.0], ["streak", 513.0]]
 
 var scores: Scoreboard
 var me_id: int = 0

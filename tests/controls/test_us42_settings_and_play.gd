@@ -21,6 +21,10 @@ func test_us42_2_settings_survive_a_save_and_load() -> void:
 	s.zoom_mode = ControlSettings.ZoomMode.WIDEST
 	s.shake = 0.3
 	s.volume_music = 0.2
+	s.stick_in = 20.0
+	s.stick_up = 15.0
+	s.graphics = ControlSettings.Graphics.LOW
+	s.colour_vision = true
 	assert_eq(s.save(PATH), OK)
 	var back := ControlSettings.load_or_default(PATH)
 	assert_almost_eq(back.stick_size, 1.4, 1e-6)
@@ -32,6 +36,10 @@ func test_us42_2_settings_survive_a_save_and_load() -> void:
 	assert_eq(back.zoom_mode, ControlSettings.ZoomMode.WIDEST)
 	assert_almost_eq(back.shake, 0.3, 1e-6)
 	assert_almost_eq(back.volume_music, 0.2, 1e-6)
+	assert_almost_eq(back.stick_in, 20.0, 1e-6)
+	assert_almost_eq(back.stick_up, 15.0, 1e-6)
+	assert_eq(back.graphics, ControlSettings.Graphics.LOW)
+	assert_true(back.colour_vision)
 
 
 func test_us42_2_an_old_or_odd_file_still_loads() -> void:

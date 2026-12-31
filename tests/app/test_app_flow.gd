@@ -65,7 +65,12 @@ func test_us20_3_to_5_results_then_rematch_in_one_tap() -> void:
 	await wait_process_frames(2)
 	var results := m.find_child("Results", true, false)
 	assert_not_null(results, "results show")
-	assert_not_null(results.find_child("ScoreTable", true, false), "with the full scoreboard")
+	assert_not_null(results.find_child("ScoreTable", true, false), "with the scoreboard")
+	assert_not_null(results.find_child("Winner", true, false), "the winner")
+	assert_not_null(results.find_child("Best", true, false), "and the best player")
+	assert_false((results.find_child("AllNumbers", true, false) as Control).visible)
+	await _press("OpenRankings")
+	assert_true((results.find_child("AllNumbers", true, false) as Control).visible, "every number is one tap away")
 	var seats := m.runner.scores.order.map(func(id: int) -> int: return m.runner.scores.row(id).team)
 	var before := m.cfg.to_dict()
 	await _press("Rematch")
@@ -117,9 +122,9 @@ func test_ui_wears_the_hud_look() -> void:
 	# Menus and HUD share one look (HudStyle): ink rims, cream text, the ammo yellow.
 	assert_eq(Ui.TEXT, HudStyle.TEXT)
 	assert_eq(Ui.ACCENT, HudStyle.AMMO)
-	var box := Ui.theme().get_stylebox("normal", "Button") as StyleBoxFlat
-	assert_eq(box.border_color, HudStyle.INK)
-	assert_gt(box.border_width_top, 0)
+	assert_true(Ui.theme().get_stylebox("normal", "Button") is SkinBox, "drawn from the screens' sheet")
+	assert_true(Ui.theme().get_stylebox("panel", "PanelContainer") is SkinBox)
+	assert_true(UiSkin.has("frame/meter"), "and the HUD's plates come from the same one")
 
 
 func test_us41_1_toy_look_and_name_are_picked_and_remembered() -> void:

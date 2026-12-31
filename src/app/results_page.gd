@@ -8,6 +8,8 @@ extends Control
 const MOODS := {&"win": "win", &"lose": "lose", &"tie": "tie"}
 ## The page's own size; wider phones get more camp at the sides.
 const PAGE := Vector2(640, 360)
+## The toy stands most of the screen tall, so its sheet is as fine as the shipped pictures.
+const TOY_TEXELS := 16.0
 
 var result: MatchRules.Result
 var scores: Scoreboard
@@ -52,13 +54,11 @@ func _ready() -> void:
 	add_child(_page)
 	var me := _sim.toy(me_id)
 	if me != null:
-		var toy := ToyPreview.new(_sim.rules)
-		toy.size = Vector2(232, 282)
-		toy.position = Vector2(-14, 62)
+		var toy := ToyPreview.new(_sim.rules, false, TOY_TEXELS)
+		toy.size = Vector2(330, 402)
+		toy.position = Vector2(-72, -58)
 		_page.add_child(toy)
 		toy.show_toy(me.toy_type, me.toy_look)
-		if mood == &"win":
-			toy.next_move()
 	_page.add_child(_card())
 	_brief = _rankings()
 	_page.add_child(_brief)
@@ -104,9 +104,14 @@ func _draw_page() -> void:
 	_page.draw_set_transform(Vector2.ZERO)
 	# A flat spot of shade for the toy to stand on.
 	for k: float in [1.0, 0.8, 0.6]:
-		_page.draw_set_transform(Vector2(102, 332), 0.0, Vector2(1.0, 0.16))
-		_page.draw_circle(Vector2.ZERO, 78.0 * k, Color(HudStyle.INK, 0.17))
+		_page.draw_set_transform(Vector2(98, 334), 0.0, Vector2(1.0, 0.16))
+		_page.draw_circle(Vector2.ZERO, 92.0 * k, Color(HudStyle.INK, 0.17))
 	_page.draw_set_transform(Vector2.ZERO)
+	if _brief != null and _brief.visible:
+		UiSkin.put(_page, "icon/sprig", Vector2(432, 66), 34.0)
+		_page.draw_set_transform(Vector2(592, 66), 0.0, Vector2(-1, 1))
+		UiSkin.put(_page, "icon/sprig", Vector2.ZERO, 34.0)
+		_page.draw_set_transform(Vector2.ZERO)
 
 
 func _picture(which: String, c: Vector2, k: float, tint: Color = Color.WHITE) -> void:
@@ -141,51 +146,53 @@ func _bow(words: String, c: Vector2, font_size: int, rise: float) -> void:
 	_page.draw_set_transform(Vector2.ZERO)
 
 
-## The player's own numbers.
+## Who won, the player's own kills, and each team's total or the player's deaths and streak.
 func _card() -> Control:
 	var row := scores.row(me_id)
 	var card := PanelContainer.new()
 	card.name = "Card"
-	card.add_theme_stylebox_override("panel", UiSkin.box("card", Vector4(14, 20, 14, 13)))
-	card.position = Vector2(190, 168)
-	card.custom_minimum_size = Vector2(192, 118)
+	card.add_theme_stylebox_override("panel", UiSkin.box("card", Vector4(12, 19, 12, 10)))
+	card.position = Vector2(190, 166)
+	card.custom_minimum_size = Vector2(192, 122)
 	card.show_behind_parent = true
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 1)
+	col.add_theme_constant_override("separation", 0)
 	card.add_child(col)
-	col.add_child(Ui.ink(line, Ui.FONT))
-	if not team_scores.is_empty():
-		col.add_child(_teams())
-	else:
-		col.add_child(Ui.ink(Say.line("results.my_kills"), Ui.FONT_SMALL))
-	var big := Ui.label(str(row.kills if row != null else 0), 32, Ui.ACCENT)
+	var won := Ui.ink(line, Ui.FONT)
+	won.name = "Winner"
+	won.clip_text = true
+	col.add_child(won)
+	var mine := Ui.row([Ui.ink(Say.line("results.my_kills"), Ui.FONT_SMALL)])
+	mine.add_theme_constant_override("separation", 8)
+	var big := Ui.label(str(row.kills if row != null else 0), 30, Ui.ACCENT)
+	big.name = "MyKills"
 	big.add_theme_constant_override("outline_size", 9)
-	big.add_theme_constant_override("line_spacing", 0)
-	big.custom_minimum_size.y = 32.0
-	if team_scores.is_empty():
-		col.add_child(big)
+	mine.add_child(big)
+	col.add_child(mine)
+	if not team_scores.is_empty():
+		col.add_child(_slots(team_scores.keys().map(func(t: int) -> Array: return ["%s %d" % [Ui.team_glyph(t), team_scores[t]], Ui.team_color(t).lightened(0.3)])))
+	elif row != null:
+		col.add_child(_slots([[Say.line("results.deaths", {"n": row.deaths}), Ui.TEXT], [Say.line("results.streak", {"n": row.best_streak}), Ui.TEXT]]))
 	var best := result.best
 	if best != null:
-		var mine: bool = best.id == me_id
 		var l := Ui.ink(Say.line("results.best", {"who": best.name}), Ui.FONT_SMALL)
 		l.name = "Best"
 		l.clip_text = true
 		col.add_child(l)
-		if mine:
+		if best.id == me_id:
 			card.add_child(_seal())
 	return card
 
 
-## Each team's shape and total.
-func _teams() -> Control:
+## Dark plates side by side: words and their colour.
+func _slots(what: Array) -> Control:
 	var row := Ui.row([])
 	row.add_theme_constant_override("separation", 5)
-	for t: int in team_scores:
+	for w: Array in what:
 		var slot := PanelContainer.new()
-		slot.add_theme_stylebox_override("panel", UiSkin.box("slot", Vector4(6, 2, 8, 4)))
-		var l := Ui.label("%s %d" % [Ui.team_glyph(t), team_scores[t]], 18, Ui.team_color(t).lightened(0.3))
-		slot.add_child(l)
+		slot.add_theme_stylebox_override("panel", UiSkin.box("slot", Vector4(8, 0, 8, 2)))
+		slot.add_child(Ui.label(w[0], Ui.FONT, w[1]))
 		row.add_child(slot)
 	return row
 
@@ -195,13 +202,13 @@ func _seal() -> Control:
 	var hold := Control.new()
 	hold.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hold.draw.connect(func() -> void:
-		var s := Vector2(56, 56)
-		var at := Vector2(hold.size.x - 24.0, 14.0)
+		var s := Vector2(54, 54)
+		var at := Vector2(hold.size.x - 13.0, 28.0)
 		hold.draw_set_transform(at, 0.14)
 		hold.draw_texture_rect(_pictures.badge, Rect2(-s * 0.5, s), false)
 		var lines := Say.line("results.best_me").split("\n")
 		for i in lines.size():
-			HudStyle.text(hold, Vector2(-28.0, 1.0 + (i - (lines.size() - 2) * 0.5) * 12.0 - 1.0), lines[i], 11, HudStyle.TEXT, HORIZONTAL_ALIGNMENT_CENTER, 56.0))
+			HudStyle.text(hold, Vector2(-28.0, 1.0 + (i - (lines.size() - 2) * 0.5) * 12.0 - 1.0), lines[i], Ui.FONT_SMALL, HudStyle.TEXT, HORIZONTAL_ALIGNMENT_CENTER, 56.0))
 	return hold
 
 
@@ -225,10 +232,10 @@ func _all_numbers() -> Control:
 	panel.add_theme_stylebox_override("panel", UiSkin.box("panel", Vector4(16, 20, 16, 14)))
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.custom_minimum_size = Vector2(ScoreTable.WIDTH + 10.0, minf(ScoreTable.HEAD + scores.rows.size() * ScoreTable.ROW, 240.0))
+	scroll.custom_minimum_size = Vector2(ScoreTable.WIDTH + 10.0, minf(ScoreTable.HEAD + scores.rows.size() * ScoreTable.ROW, 226.0))
 	panel.add_child(scroll)
 	scroll.add_child(ScoreTable.new(scores, me_id, _sim))
-	panel.position = Vector2((PAGE.x - ScoreTable.WIDTH - 42.0) * 0.5, 12)
+	panel.position = Vector2((PAGE.x - ScoreTable.WIDTH - 42.0) * 0.5, 24)
 	_head(panel, Say.line("results.rankings"), (ScoreTable.WIDTH + 42.0) * 0.5)
 	return panel
 
@@ -245,7 +252,7 @@ func _head(panel: Control, words: String, middle: float) -> void:
 	var icon_name := "zoom" if panel.name == "Rankings" else "close"
 	b.custom_minimum_size = Vector2.ZERO
 	b.size = Vector2(140, 32)
-	b.position = Vector2(middle - 70.0 - 11.0 if panel.name == "Rankings" else middle - 86.0, -38)
+	b.position = Vector2(middle - 70.0 - 11.0 if panel.name == "Rankings" else middle - 86.0, -36)
 	Ui.icon(b, icon_name, 22)
 	var words_label := b.get_node("Face/Words") as Label
 	words_label.add_theme_color_override("font_color", Ui.TEXT_DARK)

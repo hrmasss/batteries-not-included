@@ -41,7 +41,7 @@ func _ready() -> void:
 	_teams_row = _add(col, "Teams", "teams", team_counts, PackedStringArray(team_counts.map(func(n: int) -> String: return Say.count("setup.team_count", n))), cfg.teams, func(v: Variant) -> void: cfg.teams = v)
 	_teams_row.visible = cfg.is_teams()
 	var map_paths: Array = app.maps.map(func(m: Dictionary) -> String: return m.path)
-	var map_names := PackedStringArray(app.maps.map(func(m: Dictionary) -> String: return m.name))
+	var map_names := PackedStringArray(app.maps.map(map_name))
 	if not map_paths.is_empty():
 		_add(col, "Map", "map", map_paths, map_names, cfg.map_path, func(v: Variant) -> void: cfg.map_path = v)
 	_who_plays(col)
@@ -107,3 +107,9 @@ func _add(col: VBoxContainer, id: String, text: String, values: Array, texts: Pa
 func _start() -> void:
 	cfg.clamp_to(app.rules)
 	app.start_match(cfg)
+
+
+## A map's name in the player's language, or the one in its scene for a map without a line.
+static func map_name(m: Dictionary) -> String:
+	var key := "map." + str(m.path).get_file().get_basename()
+	return Say.line(key) if Say.has(key) else str(m.name)

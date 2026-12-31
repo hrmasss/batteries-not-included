@@ -2,8 +2,10 @@
 	"language": "English",
 	"common": {
 		"back": "Back", "done": "Done", "close": "Close", "off": "Off", "on": "On", "start": "Start", "skip": "Skip",
-		"me": "Player", "percent": "{n}%", "seconds": "{n} s"
+		"me": "Player", "percent": "{n}%", "seconds": "{n} s",
+		"bad_rules": "The rules file is broken:\n{why}"
 	},
+	"map": {"bedroom": "Bedroom", "bedroom_blockout": "Plain bedroom"},
 	"menu": {
 		"play": "PLAY", "against_bots": "against bots", "host": "Host game", "join": "Join game", "toy": "My toy",
 		"offer": "New here? The lessons teach the controls in a few minutes.", "offer_yes": "Teach me", "offer_no": "Not now"
@@ -24,12 +26,12 @@
 		"stick_size": "Stick size", "button_size": "Button size", "opacity": "See-through", "stick_in": "Sticks inward", "stick_up": "Sticks up",
 		"floating_sticks": "Floating sticks", "left_handed": "Left-handed", "fire_button": "Fire button", "invert_move": "Flip moving",
 		"invert_aim": "Flip aiming", "haptics": "Vibration",
-		"look_ahead": "Look ahead", "look_ahead_mode": "Look by gun", "panning_speed": "Look speed", "zoom_speed": "Zoom speed", "zoom_mode": "On gun change",
+		"look_ahead": "Look ahead", "look_ahead_mode": "Long gun", "panning_speed": "Look speed", "zoom_speed": "Zoom speed", "zoom_mode": "On gun change",
 		"shake": "Screen shake",
 		"volume_master": "Everything", "volume_effects": "Fighting", "volume_music": "Music", "volume_voice": "Toy voices",
 		"graphics": "Graphics", "colour_vision": "Clearer colours", "language": "Language", "tuning_overlay": "Tuning panel",
 		"fire_edge": "Off: stick edge", "fire_on": "On", "flip": {"0": "Off", "1": "Left-right", "2": "Up-down", "3": "Both"},
-		"zoom": {"0": "Last used", "1": "Keep zoom", "2": "Widest"}, "look": {"0": "Further on long guns", "1": "Always the same"},
+		"zoom": {"0": "Last used", "1": "Keep zoom", "2": "Widest"}, "look": {"0": "Looks further", "1": "Same as any"},
 		"quality": {"0": "Low", "1": "Standard", "2": "High"}, "units": "{n} pt"
 	},
 	"hud": {
@@ -47,7 +49,7 @@
 	"results": {
 		"title": "MATCH RESULTS", "win": "VICTORY!", "lose": "DEFEAT", "tie": "TIE GAME",
 		"line_tie": "Tie game!", "line_team": "{team} team wins!", "line_me": "You win!", "line_player": "{who} wins!", "line_over": "Match over",
-		"my_kills": "YOUR KILLS", "deaths": "Deaths", "streak": "Streak", "best": "Best player: {who}", "best_me": "BEST\nPLAYER!", "rankings": "RANKINGS",
+		"my_kills": "YOUR KILLS", "deaths": "Deaths {n}", "streak": "Streak {n}", "best": "Best player: {who}", "best_me": "BEST\nTOY!", "rankings": "RANKINGS",
 		"rematch": "Rematch", "menu": "Main menu", "setup": "Change setup", "all": "All numbers", "less": "Fewer numbers"
 	},
 	"lessons": {

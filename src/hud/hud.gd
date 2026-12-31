@@ -71,7 +71,7 @@ static func plates(area: Vector2, scores: int = 2, grenade_kinds: int = 1) -> Di
 		"scores": Rect2(w * 0.5 - (scores * 34.0 + 16.0) * 0.5, 3, scores * 34.0 + 16.0, 47),
 		"clock": Rect2(w - 232, 9, 88, 28), "kills": Rect2(w - 130, 9, 74, 28),
 		"ammo": Rect2(w * 0.5 - row * 0.5, area.y - BOX.y - 5.0, AMMO_WIDTH, BOX.y),
-		"feed": Rect2(w - 270, 46, 206, HudState.FEED_MAX * 20.0),
+		"feed": Rect2(w - 270, 51, 206, HudState.FEED_MAX * 20.0),
 	}
 	for i in kinds:
 		out["grenade%d" % i] = Rect2(w * 0.5 - row * 0.5 + AMMO_WIDTH + GAP + (box + GAP) * i, area.y - BOX.y - 5.0, box, BOX.y)
@@ -257,7 +257,7 @@ func _name_color(team: int) -> Color:
 # --- respawn countdown ---
 
 func _draw_respawn() -> void:
-	var r := Rect2(size * 0.5 + Vector2(-140.0, -72.0), Vector2(280.0, 104.0))
+	var r := Rect2(size * 0.5 + Vector2(-130.0, -46.0), Vector2(260.0, 104.0))
 	_plate("meter_gold", r)
 	UiSkin.put(self, "icon/burst", r.position + Vector2(34, 26), 52.0)
 	UiSkin.put(self, "icon/burst", Vector2(r.end.x - 34, r.position.y + 26), 52.0)

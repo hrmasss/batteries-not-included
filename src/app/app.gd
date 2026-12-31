@@ -47,7 +47,7 @@ func _ready() -> void:
 		push_error("ruleset refused: %s" % "; ".join(loaded.errors))
 		var c := Control.new()
 		var col := Ui.screen(c)
-		col.add_child(Ui.label("Ruleset refused:\n" + "\n".join(loaded.errors), Ui.FONT_SMALL, Color(1, 0.5, 0.5)))
+		col.add_child(Ui.label(Say.line("common.bad_rules", {"why": "\n".join(loaded.errors)}), Ui.FONT_SMALL, Color(1, 0.5, 0.5)))
 		_show(c)
 		return
 	rules = loaded.ruleset
