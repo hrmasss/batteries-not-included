@@ -259,7 +259,8 @@ func blast(pos: Vector2, radius: float) -> void:
 	var fire := spawn(ArtLibrary.fx_piece("frag_blast"), pos, randf_range(-0.3, 0.3), 1.15 * s, 0.36)
 	fire.grow = 1.5
 	fire.fade = 0.45
-	var glow := spawn(ArtLibrary.fx_piece("frag_blast_glow"), pos, 0.0, 2.4 * s, 0.45)
+	var glow := spawn(ArtLibrary.fx_piece("frag_blast_glow"), pos, 0.0, 1.7 * s, 0.45)
+	glow.alpha = 0.85
 	glow.grow = 0.8
 	glow.fade = 0.85
 	for i in 16:

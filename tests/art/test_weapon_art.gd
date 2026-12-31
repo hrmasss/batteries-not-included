@@ -102,3 +102,9 @@ func test_a_blast_and_a_hit_use_light_on_top() -> void:
 	for i in 200:
 		field.step(1.0 / 60.0)
 	assert_eq(field.particles.size(), 0, "nothing stays")
+
+
+func test_us16_6_a_grenade_on_the_floor_shows_its_own_kind() -> void:
+	assert_eq(CombatView._grenade_art(&"frag"), &"frag_grenade")
+	assert_eq(CombatView._grenade_art(&"emp"), &"emp_grenade")
+	assert_eq(CombatView._grenade_art(&"smg"), &"smg", "a gun is itself")
