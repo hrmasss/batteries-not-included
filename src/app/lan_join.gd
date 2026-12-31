@@ -140,7 +140,9 @@ static func rules_line(g: Dictionary, maps: Array[Dictionary]) -> String:
 	parts.append(Say.line("rules.no_pickups") if float(g.get("pickups", 0.0)) <= 0.0 else Say.line("rules.pickups", {"n": int(g.pickups)}))
 	if bool(g.get("batteries", false)):
 		parts.append(Say.line("rules.batteries"))
-	if not bool(g.get("standard", true)):
+	if bool(g.get("standard", true)):
+		parts.append(Say.line("rules.standard"))
+	else:
 		parts.append(Say.line("rules.custom", {"name": str(g.get("rules", "?"))}))
 	if bool(g.get("playing", false)):
 		parts.append(Say.line("rules.playing"))

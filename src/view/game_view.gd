@@ -45,6 +45,7 @@ var stepper: Callable = Callable()
 ## F1 to F7 for whoever builds or tunes the game; the app turns them off for players (US-37.7).
 var debug_keys: bool = true
 var marks: DebugMarks
+var aim_mark: AimMark
 ## The player's intents go in here while it is set (US-37.4).
 var recording: InputTake = null
 
@@ -99,6 +100,8 @@ func _build_view() -> void:
 		_add_toy_view(t)
 	combat_view = CombatView.new(combat, me)
 	add_child(combat_view)
+	aim_mark = AimMark.new(combat, me)
+	add_child(aim_mark)
 	marks = DebugMarks.new(combat, me)
 	add_child(marks)
 	combat.event.connect(_note_hit)
@@ -186,6 +189,7 @@ func _sync_views(delta: float) -> void:
 		v.visible = v.toy.active
 		v.sync(alpha, delta)
 	combat_view.sync(delta)
+	aim_mark.sync(player_view_position(), delta)
 	marks.on = show_hitboxes
 	marks.sync(delta)
 	camera.follow(player_view_position(), delta)
