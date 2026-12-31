@@ -3,9 +3,16 @@
 	"title": "Green soldier",
 	"scale": 0.92,
 	"looks": [
-		{
-			"id": "base",
-			"title": "Classic"
-		}
-	]
+		{"id": "base", "title": "Classic"}
+	],
+	"pop": {
+		"parts": {"speed": [120, 240], "up": [140, 260], "spin": 12, "gravity": 520, "bounce": 0.4, "life": [1.6, 2.1]},
+		"high": "hair_front",
+		"bits": [
+			{"piece": "badge", "count": 1, "speed": [60, 120], "up": [260, 340], "spin": 10, "gravity": 520, "bounce": 0.5, "life": [1.6, 2]},
+			{"piece": "tag", "count": 2, "speed": [90, 200], "up": [160, 280], "spin": 14, "gravity": 560, "bounce": 0.5, "life": [1.4, 1.9]},
+			{"piece": "chip_a", "count": 6, "speed": [140, 320], "up": [60, 240], "spin": 16, "gravity": 560, "bounce": 0.45, "life": [0.9, 1.5]},
+			{"piece": "chip_b", "count": 3, "speed": [140, 300], "up": [60, 240], "spin": 16, "gravity": 560, "bounce": 0.45, "life": [0.9, 1.5]}
+		]
+	}
 }

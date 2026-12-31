@@ -3,9 +3,18 @@
 	"title": "Retro robot",
 	"scale": 0.92,
 	"looks": [
-		{
-			"id": "base",
-			"title": "Classic"
-		}
-	]
+		{"id": "base", "title": "Classic"}
+	],
+	"pop": {
+		"parts": {"speed": [130, 260], "up": [140, 270], "spin": 11, "gravity": 640, "bounce": 0.5, "life": [1.6, 2.1]},
+		"high": "head",
+		"sparks": 12,
+		"bits": [
+			{"piece": "gear", "count": 3, "speed": [120, 280], "up": [140, 300], "spin": 16, "gravity": 620, "bounce": 0.6, "life": [1.5, 2.1]},
+			{"piece": "cog", "count": 3, "speed": [120, 300], "up": [120, 300], "spin": 18, "gravity": 620, "bounce": 0.6, "life": [1.5, 2.1]},
+			{"piece": "spring", "count": 3, "speed": [80, 200], "up": [260, 400], "spin": 12, "gravity": 560, "bounce": 0.8, "life": [1.6, 2.2]},
+			{"piece": "nut", "count": 4, "speed": [160, 340], "up": [80, 260], "spin": 18, "gravity": 640, "bounce": 0.6, "life": [1.2, 1.8]},
+			{"piece": "bolt", "count": 3, "speed": [160, 320], "up": [80, 260], "spin": 18, "gravity": 640, "bounce": 0.55, "life": [1.2, 1.8]}
+		]
+	}
 }
