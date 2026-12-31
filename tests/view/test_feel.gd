@@ -48,3 +48,23 @@ func test_us15_4_the_picture_stops_for_a_blink_on_my_own_pop_only() -> void:
 	assert_gt(view.sim.tick, tick, "the match runs on")
 	view._process(1.0 / 30.0)
 	assert_eq(view._hold, 0.0)
+
+
+func test_us05_6_a_shot_kicks_the_aim_mark_and_it_settles() -> void:
+	make()
+	var f := add(400.0)
+	arm(f, &"uzi")
+	var m := AimMark.new(combat, f)
+	add_child_autofree(m)
+	set_intent(f, AIM_RIGHT, false)
+	run(0.2)
+	m.sync(f.toy.position, TICK)
+	assert_almost_eq(m.position.y, f.toy.position.y, 1.0, "out along the aim")
+	assert_gt(m.position.x, f.toy.position.x + 50.0)
+	set_intent(f, AIM_RIGHT, true)
+	run(0.2)
+	m.sync(f.toy.position, TICK)
+	assert_gt(m.kick, 0.2)
+	assert_lt(m.position.y, f.toy.position.y - 1.0, "it jumps up")
+	m.sync(f.toy.position, 1.0)
+	assert_lt(m.kick, 0.01, "and comes back")

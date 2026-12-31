@@ -35,6 +35,7 @@
 		"quality": {"0": "Low", "1": "Standard", "2": "High"}, "units": "{n} pt"
 	},
 	"hud": {
+		"too_late": "Too late, somebody took it",
 		"popped": "POPPED!", "by": "by {who}", "by_with": "by {who} with {what}", "by_floor": "by the floor", "back_in": "Back in {n}",
 		"yourself": "yourself", "toy": "Toy {n}", "bare_hands": "bare hands", "no_gun": "Bare hands", "edge": "the edge of the map",
 		"frag": "a frag", "the_gun": "the {gun}", "count": "x{n}"
@@ -121,7 +122,7 @@
 	},
 	"rules": {
 		"title": "GAME RULES", "limit": "first to {n}", "no_pickups": "no pickups", "pickups": "pickups {n} s", "batteries": "Batteries Included",
-		"custom": "rules: {name}", "playing": "playing now"
+		"standard": "standard rules", "custom": "own rules: {name}", "playing": "playing now"
 	},
 	"lobby": {
 		"title": "{who}'s game", "address": "Friends on this Wi-Fi or hotspot tap Join game, or type {at}", "wait_for": "Waiting for {who} to start.",

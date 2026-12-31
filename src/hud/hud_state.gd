@@ -7,6 +7,9 @@ extends RefCounted
 ## layer was not read.
 const FEED_LIFE := 6.0
 const FEED_MAX := 4
+## How long after a press the match may still say who got the pickup, s: longer than any lag.
+const REACH_MEMORY := 1.0
+const MISSED_LIFE := 1.4
 
 class Grenade:
 	extends RefCounted
@@ -60,6 +63,10 @@ var weapon: StringName = &""
 var other_weapon: StringName = &""
 var magazine: int = 0
 var reserve: int = 0
+## Rounds in the other gun while both fire, one in each hand (US-08.2); -1 otherwise.
+var off_magazine: int = -1
+## Someone else took the pickup the player reached for: seconds the note still shows (US-07.5).
+var missed_pickup: float = 0.0
 ## Infinite ammo under Batteries Included.
 var ammo_infinite: bool = false
 var reloading: bool = false

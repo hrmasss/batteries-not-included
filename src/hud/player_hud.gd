@@ -65,6 +65,9 @@ func setup(match_sim: MatchSim, player_toy: int, game_camera: GameCamera) -> voi
 ## Every tick's intent for the player, whatever produced it.
 func on_intent(intent: InputIntent) -> void:
 	camera.rig.set_aim(intent.aim)
+	var f := _fighter()
+	if f != null and f.offer >= 0 and intent.is_down(InputIntent.Act.PICK_UP):
+		source.reach_for(f.offer)
 	if sounds != null:
 		sounds.on_intent(intent)
 

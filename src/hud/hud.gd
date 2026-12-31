@@ -91,6 +91,8 @@ func _draw() -> void:
 	_draw_feed()
 	if state.popped:
 		_draw_respawn()
+	elif state.missed_pickup > 0.0:
+		_words(Rect2(size.x * 0.5 - 120.0, size.y * 0.5 + 34.0, 240.0, 20.0), Say.line("hud.too_late"), 16, Color(HudStyle.AMMO, minf(1.0, state.missed_pickup * 3.0)))
 
 
 ## The player's own face in the ring beside the meters.
@@ -203,8 +205,8 @@ func _draw_ammo() -> void:
 	elif state.ammo_infinite:
 		UiSkin.put(self, "icon/infinity", right.get_center(), 36.0)
 	else:
-		var empty := state.magazine <= 0
-		_words(Rect2(right.position + Vector2(0, 4), Vector2(right.size.x, 19)), str(state.magazine), 20, HudStyle.danger().lightened(0.2) if empty else HudStyle.TEXT)
+		var empty := state.magazine <= 0 and state.off_magazine <= 0
+		_words(Rect2(right.position + Vector2(0, 4), Vector2(right.size.x, 19)), str(state.magazine) if state.off_magazine < 0 else "%d+%d" % [state.magazine, state.off_magazine], 20 if state.off_magazine < 0 else 18, HudStyle.danger().lightened(0.2) if empty else HudStyle.TEXT)
 		_words(Rect2(right.position + Vector2(0, 21), Vector2(right.size.x, 14)), "/ %d" % state.reserve, 13, HudStyle.PLASTIC_SHADE)
 	# Grenades by type with their counts, the one thrown next first and lit (US-12.4).
 	for i in state.grenades.size():

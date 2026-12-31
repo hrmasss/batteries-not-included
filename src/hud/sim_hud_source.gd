@@ -19,6 +19,10 @@ var _feed: Array[HudState.FeedLine] = []
 var _hits: Array[Vector2] = []
 var _fired: Dictionary = {}
 var _combat: CombatSim = null
+## The pickup the player last pressed for, and how long ago.
+var _reached: int = -1
+var _reached_ago: float = 0.0
+var _missed: float = 0.0
 
 
 func _init(match_sim: MatchSim, toy_id: int) -> void:
@@ -72,6 +76,9 @@ func read(into: HudState, dt: float) -> void:
 		l.age += dt
 	_feed = _feed.filter(func(l: HudState.FeedLine) -> bool: return l.age < HudState.FEED_LIFE)
 	into.feed = _feed
+	_reached_ago += dt
+	_missed = maxf(0.0, _missed - dt)
+	into.missed_pickup = _missed
 	into.hits_from = _hits.duplicate()
 	_hits.clear()
 
@@ -84,6 +91,8 @@ func _read_fighter(into: HudState, f: Fighter) -> void:
 	into.my_kills = f.kills if f != null else 0
 	into.magazine = w.mag if w != null else 0
 	into.reserve = w.reserve if w != null else 0
+	var off := f.off_weapon() if f != null else null
+	into.off_magazine = off.mag if off != null else -1
 	into.ammo_infinite = into.batteries_included or w == null
 	into.reloading = w != null and w.reloading()
 	var nades: Array[HudState.Grenade] = []
@@ -154,8 +163,19 @@ func _watch() -> void:
 	_combat.event.connect(_on_event)
 
 
+## The player pressed pick up on the pickup `uid`.
+func reach_for(uid: int) -> void:
+	_reached = uid
+	_reached_ago = 0.0
+
+
 func _on_event(e: Dictionary) -> void:
 	match e.type:
+		&"pickup":
+			if int(e.uid) == _reached and _reached >= 0:
+				if e.toy != me_id and _reached_ago < HudState.REACH_MEMORY:
+					_missed = HudState.MISSED_LIFE
+				_reached = -1
 		&"shot", &"throw":
 			# T-87: a toy that fired lights its radar arrow.
 			_fired[e.toy] = true
