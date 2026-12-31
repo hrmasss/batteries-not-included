@@ -11,8 +11,10 @@ config_version=5
 [application]
 
 config/name="Batteries Not Included"
+config/version="0.1.0"
 config/description="A 2D jetpack shooter where toys fight on giant household maps."
 run/main_scene="res://src/app/main.tscn"
+config/icon="res://assets/ui/icon.png"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

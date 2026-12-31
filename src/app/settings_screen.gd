@@ -51,6 +51,11 @@ func _ready() -> void:
 	var back := Ui.square("Back", "back", close, "brown")
 	back.position = Vector2(8, 6)
 	add_child(back)
+	if not _over_match:
+		var about := Ui.action("About", Say.line("about.open"), app.show_about, "brown", 84)
+		add_child(about)
+		about.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		about.position = Vector2(-92, 6)
 	show_tab(_last_tab)
 
 

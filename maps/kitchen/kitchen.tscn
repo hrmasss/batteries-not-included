@@ -938,8 +938,8 @@ cast_shadow = false
 position = Vector2(152, 0)
 script = ExtResource("5_270x6")
 
-[node name="Crates" type="Marker2D" parent="Spawns" unique_id=614023036]
-position = Vector2(300, -30)
+[node name="ShelfPots" type="Marker2D" parent="Spawns" unique_id=614023036]
+position = Vector2(1262, -470)
 script = ExtResource("5_270x6")
 
 [node name="FloorMid" type="Marker2D" parent="Spawns" unique_id=641258080]
@@ -954,8 +954,8 @@ script = ExtResource("5_270x6")
 position = Vector2(960, 0)
 script = ExtResource("5_270x6")
 
-[node name="FloorRight" type="Marker2D" parent="Spawns" unique_id=578346813]
-position = Vector2(1180, 0)
+[node name="Cupboard" type="Marker2D" parent="Spawns" unique_id=578346813]
+position = Vector2(1290, -168.75)
 script = ExtResource("5_270x6")
 
 [node name="Counter" type="Marker2D" parent="Spawns" unique_id=869304688]
@@ -987,7 +987,7 @@ position = Vector2(1380, -290)
 script = ExtResource("5_270x6")
 
 [node name="ShelfLeft" type="Marker2D" parent="Spawns" unique_id=1703039030]
-position = Vector2(130, -330)
+position = Vector2(95, -330)
 script = ExtResource("5_270x6")
 
 [node name="ShelfHigh" type="Marker2D" parent="Spawns" unique_id=1955183383]
@@ -1046,7 +1046,7 @@ script = ExtResource("6_8nc0s")
 items = PackedStringArray("battery_pack", "health_pack")
 
 [node name="ShelfLeft" type="Marker2D" parent="Pickups" unique_id=1029780621]
-position = Vector2(100, -330)
+position = Vector2(135, -330)
 script = ExtResource("6_8nc0s")
 items = PackedStringArray("health_pack", "battery_pack")
 

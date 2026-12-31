@@ -27,6 +27,9 @@ var bad: Array[String] = []
 var unsafe := 0
 var spawn_count := 0
 var trapped := 0
+## Which spawn the ones popped within 3 s had.
+var trapped_at := {}
+var born_at := {}
 var kills := 0
 var stuck := 0
 var longest := 0.0
@@ -48,7 +51,7 @@ func _run() -> void:
 		await _match("res://maps/%s/%s.tscn" % [map, map], s, length, mode)
 	var out := {
 		"map": map, "matches": n, "cell": CELL, "went": went, "hits": hits, "pops": pops, "spawns": spawns, "taken": taken,
-		"bad": bad, "unsafe": unsafe, "spawn_count": spawn_count, "trapped": trapped, "kills": kills, "stuck": stuck, "longest": longest, "unstick": unstick,
+		"bad": bad, "unsafe": unsafe, "spawn_count": spawn_count, "trapped": trapped, "trapped_at": trapped_at, "kills": kills, "stuck": stuck, "longest": longest, "unstick": unstick,
 	}
 	if a.size() > 4:
 		var f := FileAccess.open(a[4], FileAccess.WRITE)
@@ -114,6 +117,7 @@ func _event(e: Dictionary, sim: MatchSim, runner: MatchRunner, born: Dictionary)
 	var now := sim.combat.time
 	if e.type == &"spawn":
 		born[e.toy] = now
+		born_at[e.toy] = e.pos
 		if not runner.bots.is_empty():
 			_spawned(sim, e)
 	elif e.type == &"hit":
@@ -123,6 +127,8 @@ func _event(e: Dictionary, sim: MatchSim, runner: MatchRunner, born: Dictionary)
 		_add(pops, e.pos)
 		if now - float(born.get(e.toy, -99.0)) < 3.0:
 			trapped += 1
+			var point := _spawn_name(sim, born_at.get(e.toy, e.pos))
+			trapped_at[point] = int(trapped_at.get(point, 0)) + 1
 	elif e.type == &"pickup":
 		var at := sim.combat.fighter(e.toy).toy.position
 		var near := "dropped"
@@ -133,6 +139,14 @@ func _event(e: Dictionary, sim: MatchSim, runner: MatchRunner, born: Dictionary)
 				best = d
 				near = p.name
 		taken[near] = int(taken.get(near, 0)) + 1
+
+
+func _spawn_name(sim: MatchSim, at: Vector2) -> String:
+	var near: SpawnPoint = null
+	for p in sim.map.spawn_points():
+		if near == null or p.position.distance_to(at) < near.position.distance_to(at):
+			near = p
+	return String(near.name)
 
 
 ## Beside an enemy, while another point the match could have used had none near it.
