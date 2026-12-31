@@ -179,14 +179,19 @@ func _draw_layer(additive: bool) -> void:
 
 ## Muzzle flash at a muzzle frame (x along the barrel, unscaled). Each kind of gun has its
 ## own flash (`flash` in weapons.json); `big` scales it. Guns that spend cases throw one out.
-func muzzle_flash(m: Transform2D, big: float = 1.0, weapon: StringName = &"") -> void:
+func muzzle_flash(m: Transform2D, big: float = 1.0, weapon: StringName = &"", ride := Vector2.ZERO) -> void:
 	var w := ArtLibrary.weapon(weapon)
 	var kind: String = w.get("flash", "flash_small")
 	var cold := kind == "flash_beam"
 	# Facing left, the gun is mirrored: so are its flash and its case.
 	var up := -1.0 if m.x.x < 0.0 else 1.0
-	_at_muzzle(ArtLibrary.fx_piece(kind), m, big * randf_range(0.9, 1.1), up * (1.0 if randf() < 0.5 else -1.0), 0.075).fade = 0.35
-	_at_muzzle(ArtLibrary.fx_piece("flash_ice_glow" if cold else "muzzle_flash_glow"), m, big, 1.0, 0.11).fade = 0.75
+	var flash := _at_muzzle(ArtLibrary.fx_piece(kind), m, big * randf_range(0.9, 1.1), up * (1.0 if randf() < 0.5 else -1.0), 0.075)
+	flash.fade = 0.35
+	var light := _at_muzzle(ArtLibrary.fx_piece("flash_ice_glow" if cold else "muzzle_flash_glow"), m, big, 1.0, 0.11)
+	light.fade = 0.75
+	# `ride` is the shooter's velocity: the flash stays on the barrel of a toy that moves.
+	flash.vel = ride
+	light.vel = ride
 	if kind == "flash_boom":
 		var back := -m.x.normalized()
 		for i in 5:

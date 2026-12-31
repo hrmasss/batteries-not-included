@@ -108,3 +108,13 @@ func test_us16_6_a_grenade_on_the_floor_shows_its_own_kind() -> void:
 	assert_eq(CombatView._grenade_art(&"frag"), &"frag_grenade")
 	assert_eq(CombatView._grenade_art(&"emp"), &"emp_grenade")
 	assert_eq(CombatView._grenade_art(&"smg"), &"smg", "a gun is itself")
+
+
+func test_the_flash_rides_with_a_moving_shooter() -> void:
+	var field := FxField.new()
+	add_child_autofree(field)
+	field.muzzle_flash(Transform2D.IDENTITY, 1.0, &"pistol", Vector2(0, 200))
+	var flash := field.particles[0]
+	var from := flash.xf.origin
+	field._process(0.03)
+	assert_almost_eq(flash.xf.origin - from, Vector2(0, 6), Vector2(0.05, 0.05), "200 u/s for 0.03 s")
