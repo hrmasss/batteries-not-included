@@ -12,7 +12,7 @@ def dress(base, **new):
         q = types.FunctionType(f.__code__, g, f.__name__, f.__defaults__, f.__closure__); q.__kwdefaults__ = f.__kwdefaults__; return q
     for k, v in mod.items():
         if isinstance(v, types.FunctionType) and v.__module__ == base.__module__: g[k] = again(v)
-    same = {id(mod[k]): v for k, v in new.items()}; line = {mod[k].line: v.line for k, v in new.items() if isinstance(v, Mat)}
+    same = {id(mod[k]): v for k, v in new.items() if mod[k] is not None}; line = {mod[k].line: v.line for k, v in new.items() if isinstance(mod[k], Mat)}
     d = {}
     for k, v in vars(base).items():
         if isinstance(v, types.FunctionType): d[k] = again(v)

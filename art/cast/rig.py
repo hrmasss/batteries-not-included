@@ -79,7 +79,7 @@ def build(T, out):
     for e in s.EXTRA: put(e['name'], e['z'], e.get('parent', 'torso'), j(e['pivot']), (H if e.get('parent') == 'head' else B)(getattr(s, e['draw'])))
     team = {}
     for k_ in ('team', 'stripes', 'dots', 'chevrons'): team[k_] = put('t', 0, '', P, B(lambda p: pack(p, skin=k_, **s.PACK)), alt='pack_' + k_)
-    if hasattr(s, 'skirt'):
+    if getattr(s, 'skirt', None):
         put('skirt_back', 13, 'torso', j(s.SKIRT[0]), B(lambda p: s.skirt(p, 'back'))); put('skirt_front', 14, 'torso', j(s.SKIRT[1]), B(lambda p: s.skirt(p, 'front')))
     for near, side in ((False, 'far'), (True, 'near')):
         z = 17 if near else 2; L = s.arm(near); e, r = L.pt(.5), L.r(.5); w = s.wn if near else s.wf; sh = s.sn if near else s.sf
@@ -142,7 +142,7 @@ def build(T, out):
 
 def pose_of(f):
     """The pose of a full figure as turns of the pieces."""
-    p = f.p; L = f.lean; b, fr = f.swing() if hasattr(f, 'skirt') else (0, 0); hd = L * .55 + p.get('head', 0) - L
+    p = f.p; L = f.lean; b, fr = f.swing() if getattr(f, 'skirt', None) else (0, 0); hd = L * .55 + p.get('head', 0) - L
     na, fa, nl, fl = p['near_arm'], p['far_arm'], p['near_leg'], p['far_leg']
     rot = dict(torso=L, head=hd, hair_back=f.sway * .8 if f.HAIR_SWING else 0, near_upper_arm=-na[0] - L, near_forearm=na[0] - na[1], far_upper_arm=-fa[0] - L, far_forearm=fa[0] - fa[1],
                near_thigh=-nl[0] - L, near_shin=nl[0] - nl[1], near_foot=nl[1] + nl[2], far_thigh=-fl[0] - L, far_shin=fl[0] - fl[1], far_foot=fl[1] + fl[2], pelvis=-L, skirt_back=-b * .75, skirt_front=-fr * .75, ear_near=-f.sway * .55, ear_far=-f.sway * .45)

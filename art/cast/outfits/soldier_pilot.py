@@ -44,7 +44,7 @@ class Look(dress(S.Soldier, GRN=BLU, BT=BRN, SO=SOL, STRAP=LTH, LOOP=BLU)):
         band = [(338, 296), (362, 252), (404, 216), (456, 190), (500, 178)]
         with pen.clip(cap): strap(pen, band, 23, LTH, 6)
         if pen.phase != 'line':
-            fr = curve([(478, 268), (560, 222), (640, 206), (650, 226), (600, 246), (556, 262), (520, 272), (498, 292), (489, 336), (470, 316)]); pen.fill(fr, S.BROWN.dark); pen.edge(fr, S.BROWN.light, 0, -9, 5, .5); pen.line(curve([(489, 334), (498, 292), (520, 273), (556, 263)], False), S.BROWN.line, 5)
+            fr = curve([(478, 268), (560, 222), (640, 206), (650, 226), (600, 246), (556, 262), (520, 272), (498, 292), (491, 314), (474, 298)]); pen.fill(fr, S.BROWN.dark); pen.edge(fr, S.BROWN.light, 0, -9, 5, .5); pen.line(curve([(491, 312), (498, 292), (520, 273), (556, 263)], False), S.BROWN.line, 5)
         s.goggles(pen)
         if pen.phase == 'line': return
         pen.line(visor, m.line, 11); pen.fill(moved(visor, 4, 9), '#0a0508', .0)

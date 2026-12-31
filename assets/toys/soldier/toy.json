@@ -6,8 +6,8 @@
 		{"id": "base", "title": "Classic"},
 		{"id": "pilot", "title": "Pilot"},
 		{"id": "firefighter", "title": "Firefighter"},
-		{"id": "desert", "title": "Desert", "of": "base", "recolour": [{"hue": [48, 86], "to": 36, "sat_x": 0.62, "val_x": 1.28}]},
-		{"id": "arctic", "title": "Arctic", "of": "base", "recolour": [{"hue": [48, 86], "to": 205, "sat_x": 0.22, "val_x": 1.5}]},
-		{"id": "night", "title": "Night", "of": "base", "recolour": [{"hue": [48, 86], "to": 262, "sat_x": 0.5, "val_x": 0.72}]}
+		{"id": "desert", "title": "Desert", "of": "base", "recolour": [{"hue": [55, 86], "to": 36, "sat_x": 0.62, "val_x": 1.28}]},
+		{"id": "arctic", "title": "Arctic", "of": "base", "recolour": [{"hue": [55, 86], "to": 205, "sat_x": 0.22, "val_x": 1.5}]},
+		{"id": "night", "title": "Night", "of": "base", "recolour": [{"hue": [55, 86], "to": 262, "sat_x": 0.5, "val_x": 0.72}]}
 	]
 }

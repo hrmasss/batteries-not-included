@@ -35,7 +35,7 @@ class Look(dress(S.Soldier, GRN=RED, BT=BLK, SO=SOL, STRAP=LTH, BELT=BLT, LOOP=M
         lip = curve([(297, 406), (304, 364), (342, 314), (436, 250), (560, 207), (680, 191), (752, 202), (798, 239), (809, 284, 0), (799, 300), (788, 268), (752, 230), (690, 213), (600, 217), (520, 237), (440, 268), (370, 311), (334, 350), (313, 384), (308, 412)])
         with pen.bare(union(oval(805, 296, 14, 14), oval(302, 410, 14, 14))): pen.ink(union(dome, comb), m.line); pen.ink(lip, m.line)
         if pen.phase == 'line': return
-        fr = curve([(478, 268), (560, 226), (650, 212), (650, 232), (600, 248), (556, 262), (520, 272), (498, 292), (489, 336), (468, 316)]); pen.fill(fr, S.BROWN.dark); pen.edge(fr, S.BROWN.light, 0, -9, 5, .5); pen.line(curve([(489, 334), (498, 292), (520, 273), (556, 263)], False), S.BROWN.line, 5)
+        fr = curve([(478, 268), (560, 226), (650, 212), (650, 232), (600, 248), (556, 262), (520, 272), (498, 292), (491, 314), (474, 298)]); pen.fill(fr, S.BROWN.dark); pen.edge(fr, S.BROWN.light, 0, -9, 5, .5); pen.line(curve([(491, 312), (498, 292), (520, 273), (556, 263)], False), S.BROWN.line, 5)
         pen.fill(dome, m.mid)
         with pen.clip(dome):
             pen.edge(dome, m.dark, 0, -26, 18, .7); pen.fill(curve([(376, 170), (450, 110), (470, 110), (450, 180), (448, 270), (370, 300), (366, 240)]), m.dark, .4, 6); pen.glow(505, 160, 36, 70, m.light, .9, 8)
