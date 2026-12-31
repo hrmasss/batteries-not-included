@@ -158,28 +158,54 @@ static func save_dir(r: Ruleset, dir: String) -> Error:
 	var err := DirAccess.make_dir_recursive_absolute(dir)
 	if err != OK:
 		return err
-	var manifest := "[ruleset]\n\nid=%s\nname=%s\nversion=%d\n" % [var_to_str(r.id), var_to_str(r.name), r.version]
-	err = _write(dir.path_join(MANIFEST), manifest)
-	if err != OK:
-		return err
+	var texts := to_texts(r)
+	for file: String in texts:
+		err = _write(dir.path_join(file), texts[file])
+		if err != OK:
+			return err
+	return OK
+
+
+## The ruleset as its files' text by file name: what a host sends to joiners (US-44.1).
+static func to_texts(r: Ruleset) -> Dictionary:
+	var out := {MANIFEST: "[ruleset]\n\nid=%s\nname=%s\nversion=%d\n" % [var_to_str(r.id), var_to_str(r.name), r.version]}
 	if r.weapons != null:
-		err = _write(dir.path_join(WeaponTable.FILE), r.weapons.to_cfg_text())
-		if err != OK:
-			return err
+		out[WeaponTable.FILE] = r.weapons.to_cfg_text()
 	if r.bots != null:
-		err = _write(dir.path_join(BotSkills.FILE), r.bots.to_cfg_text())
-		if err != OK:
-			return err
+		out[BotSkills.FILE] = r.bots.to_cfg_text()
 	for group: String in RulesetSchema.GROUPS:
 		var lines: PackedStringArray = ["[%s]" % group, ""]
 		for f: Dictionary in RulesetSchema.fields_in(group):
 			var tid: String = f.tid if f.tid != "" else "no T-ID yet"
 			lines.append("; %s. %s, %s" % [tid, f.what, f.unit])
 			lines.append("%s=%s" % [f.key, var_to_str(r.get(f.key))])
-		err = _write(dir.path_join("%s.cfg" % group), "\n".join(lines) + "\n")
-		if err != OK:
-			return err
-	return OK
+		out["%s.cfg" % group] = "\n".join(lines) + "\n"
+	return out
+
+
+## Checks a ruleset sent as text. The same checks as one on disk: a phone never runs a ruleset
+## that fails them.
+static func from_texts(texts: Dictionary) -> Result:
+	var sources := {}
+	var bad := Result.new()
+	for file: String in texts:
+		var cfg := ConfigFile.new()
+		if not file.ends_with(".cfg") or typeof(texts[file]) != TYPE_STRING or cfg.parse(texts[file]) != OK:
+			bad.errors.append("%s: cannot read" % file)
+			continue
+		sources[file.trim_suffix(".cfg")] = cfg
+	for group in ["weapons", "bots"]:
+		if not sources.has(group):
+			bad.errors.append("%s.cfg: missing" % group)
+	return bad if not bad.errors.is_empty() else from_configs(sources)
+
+
+## A short name for a ruleset's exact values: two phones with the same one play the same rules.
+static func fingerprint(r: Ruleset) -> String:
+	var texts := to_texts(r)
+	var names := texts.keys()
+	names.sort()
+	return "\n".join(names.map(func(n: String) -> String: return texts[n])).sha256_text().left(16)
 
 
 static func _write(path: String, text: String) -> Error:

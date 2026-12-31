@@ -7,7 +7,7 @@ const DIR := "res://src/sim/combat"
 const SCHEMA := ["weapon_table.gd"]
 const ALLOWED := {
 	"fighter.gd": ["SLOTS := 2"],
-	"combat_sim.gd": ["SURFACE_GAP := 0.5", "REST_SPEED := 1.0", "TIME_EPSILON := 0.000001"],
+	"combat_sim.gd": ["SURFACE_GAP := 0.5", "REST_SPEED := 1.0", "TIME_EPSILON := 0.000001", "BLAST_PATIENCE := 0.6", "PAST_SPARE := 2"],
 }
 
 
