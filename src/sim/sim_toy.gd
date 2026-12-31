@@ -104,13 +104,24 @@ func hit_shapes() -> Array[CollisionShape2D]:
 	return out
 
 
+## The shapes that take hits when the toy is crouched or not, whatever it is right now: the
+## match server judges a late shot against where the toy was (US-34.2).
+func hit_shapes_when(is_crouched: bool) -> Array[CollisionShape2D]:
+	return [_body_shape, _crouch_shape if is_crouched else _head_shape]
+
+
 ## World-space box around every live hit shape.
 func hit_bounds() -> Rect2:
+	return hit_bounds_at(position, crouched)
+
+
+## The same box with the toy at `at`, crouched or not.
+func hit_bounds_at(at: Vector2, is_crouched: bool) -> Rect2:
 	var box := Rect2()
 	var first := true
-	for cs: CollisionShape2D in hit_shapes():
+	for cs: CollisionShape2D in hit_shapes_when(is_crouched):
 		var r := cs.shape.get_rect()
-		r.position += cs.position + position
+		r.position += cs.position + at
 		box = r if first else box.merge(r)
 		first = false
 	return box

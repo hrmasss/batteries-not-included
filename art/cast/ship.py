@@ -193,13 +193,16 @@ def ship_poses(toy):
     dump(out, f'{TOYS}/{toy}/clips.json')
 
 
+BIT = 2.0      # the pieces are drawn this much over life size, or nobody sees them at 90 px
+
+
 def ship_bits(toy):
     """What flies out of this toy when it pops."""
     pics, pieces = {}, {}
     for n, fn in BITS[toy].items():
-        p = Pen(240, 240, R.K * TEX, (-120, -120)); fn(p); a = p.image().toarray(colorType=skia.kRGBA_8888_ColorType); ys, xs = np.nonzero(a[..., 3] > 2)
+        p = Pen(240, 240, R.K * TEX * BIT, (-120, -120)); fn(p); a = p.image().toarray(colorType=skia.kRGBA_8888_ColorType); ys, xs = np.nonzero(a[..., 3] > 2)
         pics[n] = p.image().makeSubset(skia.IRect.MakeLTRB(int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
-    at, size = pack_rects({k: (v.width(), v.height()) for k, v in pics.items()}, 160); s = skia.Surface(*size); c = s.getCanvas(); c.clear(0)
+    at, size = pack_rects({k: (v.width(), v.height()) for k, v in pics.items()}, 300); s = skia.Surface(*size); c = s.getCanvas(); c.clear(0)
     for k, r in at.items(): c.drawImage(pics[k], r[0], r[1]); pieces[k] = dict(size=[r[2] / TEX, r[3] / TEX], rect=r)
     save(s.makeImageSnapshot(), f'{TOYS}/{toy}/bits.webp'); dump(dict(toy=toy, pieces=pieces), f'{TOYS}/{toy}/bits.json')
 

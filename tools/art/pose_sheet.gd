@@ -18,6 +18,9 @@ var CELLS := {
 	"crouch": {"crouch": true},
 	"up": {"aim": Vector2(0.3, -0.95)},
 	"upfwd": {"aim": Vector2(0.75, -0.65)},
+	"up30": {"aim": Vector2(0.87, -0.5)},
+	"up pistol": {"aim": Vector2(0.3, -0.95), "weapons": [&"pistol"]},
+	"up rifle": {"aim": Vector2(0.5, -0.87), "weapons": [&"assault_rifle"]},
 	"down": {"aim": Vector2(0.6, 0.8)},
 	"left": {"aim": Vector2(-1, -0.15)},
 	"recoil": {"kick": true},
@@ -45,7 +48,7 @@ var _table: WeaponTable
 func _initialize() -> void:
 	var args := OS.get_cmdline_user_args()
 	_out = args[0] if args.size() > 0 else "user://pose_sheet.png"
-	var cells: Array = CELLS.keys().slice(0, 14) if args.size() < 2 else (CELLS.keys() if args[1] == "all" else Array(args[1].split(",")))
+	var cells: Array = CELLS.keys().slice(0, 17) if args.size() < 2 else (CELLS.keys() if args[1] == "all" else Array(args[1].split(",")))
 	var toys: Array = ToyCast.toys() if args.size() < 3 or args[2] == "all" else Array(args[2].split(","))
 	var rows := []
 	for t: String in toys:

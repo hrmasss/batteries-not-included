@@ -5,7 +5,7 @@ extends RefCounted
 ## free-for-all or one team in team deathmatch. Winner: the most kills or the top team score,
 ## or a tie.
 
-enum End { NONE, TIME, KILL_LIMIT, LAST_PLAYER, LAST_TEAM }
+enum End { NONE, TIME, KILL_LIMIT, LAST_PLAYER, LAST_TEAM, NO_HOST }
 
 class Result:
 	extends RefCounted
@@ -62,6 +62,13 @@ func check(now: float) -> bool:
 	over = true
 	result = _result(reason, now)
 	return true
+
+
+## Ends the match now with the scores so far: nobody is left to run it (US-31.5).
+func stop(reason: End, now: float) -> void:
+	if not over:
+		over = true
+		result = _result(reason, now)
 
 
 func _top_team_score() -> int:

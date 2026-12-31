@@ -60,7 +60,7 @@ static func actors() -> ArtAtlas:
 		files[fx_piece(id)] = _picture("fx", fx()[id])
 	for id: String in pickups():
 		files[StringName("pickups/" + id)] = _picture("pickups", pickups()[id])
-	var a := ArtAtlas.sheet("actors", files)
+	var a := ArtAtlas.sheet("actors", files, 1.0, true)
 	if not a.has(SHADOW):
 		a.add([[SHADOW, _shadow(), Vector2(64, 64)]])
 	return a

@@ -17,6 +17,10 @@ const SURFACE_GAP := 0.5
 const REST_SPEED := 1.0
 ## Slack when comparing match times. Solver detail, not tuning.
 const TIME_EPSILON := 0.000001
+## How long a copy's grenade or rocket waits for the match server's blast, s. Solver detail.
+const BLAST_PATIENCE := 0.6
+## Ticks of history kept past the lag limit, so a share of a tick has both its ends.
+const PAST_SPARE := 2
 
 enum Hurt { BULLET, MELEE, BLAST, DIRECT, WORLD }
 
@@ -37,10 +41,16 @@ class Bullet:
 	var damage: float = 0.0
 	var range: float = 0.0
 	var travelled: float = 0.0
+	## The shooter's view lag when it left, ticks (US-34.2).
+	var lag: float = 0.0
 
 
 class Rocket:
 	extends RefCounted
+	var uid: int = 0
+	var lag: float = 0.0
+	## A copy's rocket that is done moving and waits for the match server's blast, s.
+	var spent: float = -1.0
 	var owner: int = 0
 	var weapon: StringName = &""
 	var pos: Vector2
@@ -50,6 +60,8 @@ class Rocket:
 
 class Grenade:
 	extends RefCounted
+	var uid: int = 0
+	var spent: float = -1.0
 	var owner: int = 0
 	var type: StringName = &"frag"
 	var pos: Vector2
@@ -91,6 +103,11 @@ var rng := RandomNumberGenerator.new()
 var time: float = 0.0
 ## Team spawn groups in use (US-22.6). Set by the mode.
 var team_spawns: bool = false
+## False on a phone's copy of the match: it moves bullets and items for the eye, but hurts
+## nobody, spawns nothing and hands out nothing. Only the match server decides (rule A1).
+var authority: bool = true
+## The longest a shot may be judged in the past, ticks; 0 keeps no history (US-34.2, NF-6).
+var lag_limit: int = 0
 
 var fighters: Array[Fighter] = []
 var bullets: Array[Bullet] = []
@@ -101,6 +118,8 @@ var points: Array[PointState] = []
 ## This tick's events, for tests and for a view that polls.
 var events: Array[Dictionary] = []
 
+## Where every toy was after each of the last ticks: [tick, {toy id: [position, crouched, deaths]}].
+var _past: Array = []
 var _next_uid: int = 1
 var _spawn_used: Dictionary = {}
 
@@ -138,6 +157,18 @@ func spawn(team: int = Fighter.NO_TEAM, toy_type: StringName = &"soldier") -> Fi
 	fighters.append(f)
 	_equip(f, true)
 	_emit({"type": &"spawn", "toy": f.id(), "pos": f.toy.position})
+	return f
+
+
+## A player who joins a match in progress: on the field after the respawn wait (US-29.6).
+func join_waiting(team: int = Fighter.NO_TEAM, toy_type: StringName = &"plastic_soldier") -> Fighter:
+	var f := Fighter.new()
+	f.team = team
+	f.toy = sim.spawn_toy(0, toy_type)
+	f.toy.active = false
+	f.alive = false
+	f.respawn_left = rules.respawn_wait
+	fighters.append(f)
 	return f
 
 
@@ -282,7 +313,58 @@ func step(intents: Dictionary, dt: float) -> void:
 	for f in fighters:
 		var i: InputIntent = intents.get(f.id(), null)
 		f.prev_buttons = i.buttons if i != null else 0
+	if lag_limit > 0:
+		_remember()
 
+
+## One tick of a phone's copy: things in the air and on the floor keep moving for the eye.
+func step_copy(dt: float) -> void:
+	events.clear()
+	_step_bullets(dt)
+	_step_rockets(dt)
+	_step_grenades(dt)
+	_step_items(dt)
+
+
+## One tick of a phone's prediction of its own toy (US-33.1), after the motor moved it: the
+## same hands, guns and meters as on the match server; nobody is hurt.
+func predict(f: Fighter, intent: InputIntent, dt: float) -> void:
+	events.clear()
+	if f.alive:
+		_act(f, intent, dt)
+		f.protect_left = maxf(0.0, f.protect_left - dt)
+		if f.battery_pack_left > 0.0:
+			f.battery_pack_left = maxf(0.0, f.battery_pack_left - dt)
+			f.toy.battery = f.toy.battery_max
+	f.prev_buttons = intent.buttons
+
+
+## Notes where every toy is after this tick, for shots judged later.
+func _remember() -> void:
+	var now := {}
+	for f in fighters:
+		if f.alive:
+			now[f.id()] = [f.toy.position, f.toy.crouched, f.deaths]
+	_past.append([sim.tick + 1, now])
+	while _past.size() > lag_limit + PAST_SPARE:
+		_past.pop_front()
+
+
+## Where `f` was `lag` ticks before the tick being worked out: [position, crouched], or [] when
+## it was not on the field then, in this life.
+func _seen(f: Fighter, lag: float) -> Array:
+	if lag <= 0.0 or _past.is_empty():
+		return [f.toy.position, f.toy.crouched]
+	var at := sim.tick + 1 - lag
+	var first: int = _past[0][0]
+	var i := clampi(floori(at) - first, 0, _past.size() - 1)
+	var a: Array = _past[i][1].get(f.id(), [])
+	if a.is_empty() or a.back() != f.deaths:
+		return []
+	var b: Array = [f.toy.position, f.toy.crouched, f.deaths]
+	if i + 1 < _past.size():
+		b = _past[i + 1][1].get(f.id(), a)
+	return [(a[0] as Vector2).lerp(b[0], clampf(at - (first + i), 0.0, 1.0)), a[1]]
 
 func _pressed(f: Fighter, intent: InputIntent, button: InputIntent.Act) -> bool:
 	return intent.is_down(button) and f.prev_buttons & int(button) == 0
@@ -405,15 +487,21 @@ func _shoot(f: Fighter, w: WeaponItem) -> void:
 	_attacked(f)
 	var d := w.def
 	var origin := f.toy.position
+	var vels: PackedVector2Array = []
+	var uid := 0
 	for p in d.pellets:
 		var dir := f.aim.rotated(deg_to_rad(rng.randf_range(-d.spread, d.spread)))
 		if d.kind == WeaponDef.ROCKET:
 			var r := Rocket.new()
+			r.uid = _uid()
+			uid = r.uid
 			r.owner = f.id()
+			r.lag = f.view_lag
 			r.weapon = d.id
 			r.pos = origin
 			r.vel = (dir * d.bullet_speed + f.toy.velocity * rules.inherit_velocity).limit_length(rules.rocket_speed_cap)
 			rockets.append(r)
+			vels.append(r.vel)
 		else:
 			var b := Bullet.new()
 			b.owner = f.id()
@@ -422,8 +510,10 @@ func _shoot(f: Fighter, w: WeaponItem) -> void:
 			b.vel = dir * d.bullet_speed + f.toy.velocity * rules.inherit_velocity
 			b.damage = d.damage
 			b.range = d.range
+			b.lag = f.view_lag
 			bullets.append(b)
-	_emit({"type": &"shot", "toy": f.id(), "weapon": d.id, "dir": f.aim, "off_hand": w == f.off_weapon()})
+			vels.append(b.vel)
+	_emit({"type": &"shot", "toy": f.id(), "weapon": d.id, "dir": f.aim, "off_hand": w == f.off_weapon(), "pos": origin, "vels": vels, "uid": uid})
 
 
 ## T-41: full damage to the falloff start, then falling to half at max range.
@@ -444,12 +534,12 @@ func _step_bullets(dt: float) -> void:
 		var to := b.pos + dir * length
 		var wall := _terrain_hit(b.pos, to)
 		var wall_t: float = wall.t if not wall.is_empty() else INF
-		var hit := _toy_hit(b.pos, to, fighter(b.owner))
+		var hit := _toy_hit(b.pos, to, fighter(b.owner), b.lag)
 		if not hit.is_empty() and hit.t <= wall_t:
 			var victim: Fighter = hit.fighter
 			var travelled: float = b.travelled + length * float(hit.t)
 			var dmg := b.damage * falloff(travelled, b.range)
-			var head: bool = hit.head and not victim.toy.crouched
+			var head: bool = hit.head
 			if head:
 				dmg *= rules.headshot_factor
 			hurt(victim, dmg, b.owner, b.weapon, Hurt.BULLET, _knockback(dir, dmg), head)
@@ -503,10 +593,13 @@ func _land_swing(f: Fighter) -> void:
 	for other in fighters:
 		if other == f or not other.alive or f.is_teammate(other):
 			continue
-		var box := other.toy.hit_bounds()
+		var seen := _seen(other, f.view_lag)
+		if seen.is_empty():
+			continue
+		var box := other.toy.hit_bounds_at(seen[0], seen[1])
 		var nearest := Vector2(clampf(f.toy.position.x, box.position.x, box.end.x), clampf(f.toy.position.y, box.position.y, box.end.y))
 		var d := f.toy.position.distance_to(nearest)
-		if d > reach or (other.toy.position - f.toy.position).dot(f.swing_dir) < 0.0:
+		if d > reach or ((seen[0] as Vector2) - f.toy.position).dot(f.swing_dir) < 0.0:
 			continue
 		if d < best_d:
 			best = other
@@ -533,12 +626,13 @@ func _throw(f: Fighter) -> void:
 	if not wall.is_empty():
 		at = (wall.pos as Vector2) - f.aim * SURFACE_GAP
 	var g := Grenade.new()
+	g.uid = _uid()
 	g.owner = f.id()
 	g.type = type
 	g.pos = at
 	g.vel = f.toy.velocity + f.aim * rules.throw_speed
 	grenades.append(g)
-	_emit({"type": &"throw", "toy": f.id(), "grenade": type, "pos": at})
+	_emit({"type": &"throw", "toy": f.id(), "grenade": type, "pos": at, "vel": g.vel, "uid": g.uid})
 
 
 ## US-12.4: move to the next grenade type the toy holds.
@@ -559,7 +653,10 @@ func _step_grenades(dt: float) -> void:
 	for g in grenades:
 		g.age += dt
 		if g.age >= rules.frag_fuse:
-			blast(g.pos, rules.frag_power, g.owner, g.type)
+			if authority:
+				blast(g.pos, rules.frag_power, g.owner, g.type, g.uid)
+			elif _wait_for_blast(g, dt):
+				keep.append(g)
 			continue
 		g.vel = g.vel * pow(rules.frag_speed_kept, dt) + gravity * dt
 		g.pos = _bounce_move(g.pos, g, dt, rules.frag_bounce, rules.frag_friction)
@@ -595,23 +692,30 @@ func _step_rockets(dt: float) -> void:
 	var keep: Array[Rocket] = []
 	for r in rockets:
 		r.age += dt
+		if r.spent >= 0.0:
+			if _wait_for_blast(r, dt):
+				keep.append(r)
+			continue
 		if r.age >= rules.rocket_life:
-			blast(r.pos, rules.rocket_power, r.owner, r.weapon)
+			if _rocket_ends(r, r.pos):
+				keep.append(r)
 			continue
 		var to := r.pos + r.vel * dt
 		var wall := _terrain_hit(r.pos, to)
 		var wall_t: float = wall.t if not wall.is_empty() else INF
-		var hit := _toy_hit(r.pos, to, fighter(r.owner))
+		var hit := _toy_hit(r.pos, to, fighter(r.owner), r.lag)
 		if not hit.is_empty() and hit.t <= wall_t:
 			var at := r.pos.lerp(to, hit.t)
 			var victim: Fighter = hit.fighter
 			var dir := r.vel.normalized()
 			hurt(victim, rules.rocket_direct_damage, r.owner, r.weapon, Hurt.DIRECT, _knockback(dir, rules.rocket_direct_damage))
-			blast(at, rules.rocket_power, r.owner, r.weapon)
+			if _rocket_ends(r, at):
+				keep.append(r)
 			continue
 		if not wall.is_empty():
 			if r.age >= rules.rocket_arm_time:
-				blast((wall.pos as Vector2) + (wall.normal as Vector2) * SURFACE_GAP, rules.rocket_power, r.owner, r.weapon)
+				if _rocket_ends(r, (wall.pos as Vector2) + (wall.normal as Vector2) * SURFACE_GAP):
+					keep.append(r)
 				continue
 			r.pos = _bounce_move(r.pos, r, dt, rules.rocket_bounce, 0.0)
 		else:
@@ -620,11 +724,30 @@ func _step_rockets(dt: float) -> void:
 	rockets = keep
 
 
+## The match server blasts and the rocket is gone; a copy's rocket stops there and waits.
+## Returns whether to keep it.
+func _rocket_ends(r: Rocket, at: Vector2) -> bool:
+	if authority:
+		blast(at, rules.rocket_power, r.owner, r.weapon, r.uid)
+		return false
+	r.pos = at
+	return _wait_for_blast(r, 0.0)
+
+
+## A copy's grenade or rocket holds still for the match server's word, not forever.
+func _wait_for_blast(body: Object, dt: float) -> bool:
+	var waited: float = maxf(body.get("spent"), 0.0) + dt
+	body.set("spent", waited)
+	return waited < BLAST_PATIENCE
+
+
 ## US-13.1 to US-13.4: a blast hurts every toy inside its radius by distance, the thrower and
 ## teammates included; behind a wall only the minimum; knocks toys back. T-63.
-func blast(at: Vector2, power: float, owner: int, weapon: StringName) -> void:
+func blast(at: Vector2, power: float, owner: int, weapon: StringName, uid: int = 0) -> void:
+	if not authority:
+		return
 	var radius := rules.blast_radius * power
-	_emit({"type": &"blast", "pos": at, "radius": radius, "power": power, "owner": owner, "weapon": weapon, "shake_reach": rules.blast_shake_reach * power})
+	_emit({"type": &"blast", "pos": at, "radius": radius, "power": power, "owner": owner, "weapon": weapon, "shake_reach": rules.blast_shake_reach * power, "uid": uid})
 	for f: Fighter in fighters.duplicate():
 		if not f.alive:
 			continue
@@ -646,7 +769,7 @@ func blast(at: Vector2, power: float, owner: int, weapon: StringName) -> void:
 ## The one way a toy loses health. Spawn protection blocks everything (US-13.3, US-22.4).
 ## `attacker` 0 means no attacker (out of bounds); the kill then goes to the last damager.
 func hurt(f: Fighter, amount: float, attacker: int, weapon: StringName, kind: Hurt, push: Vector2 = Vector2.ZERO, head: bool = false) -> void:
-	if not f.alive or amount <= 0.0:
+	if not authority or not f.alive or amount <= 0.0:
 		return
 	if f.is_protected():
 		_emit({"type": &"blocked", "toy": f.id(), "attacker": attacker, "weapon": weapon})
@@ -721,14 +844,18 @@ func _drop(w: WeaponItem, at: Vector2, vel: Vector2) -> FloorItem:
 	it.weapon = w
 	it.vel = vel
 	it.lifetime = rules.empty_gun_lifetime if w.is_empty() else rules.dropped_gun_lifetime
-	_emit({"type": &"drop", "item": it.uid, "weapon": w.id(), "pos": at})
+	_emit({"type": &"drop", "item": it.uid, "weapon": w.id(), "pos": at, "vel": vel, "mag": w.mag, "reserve": w.reserve})
 	return it
+
+
+func _uid() -> int:
+	_next_uid += 1
+	return _next_uid - 1
 
 
 func _add_item(item: StringName, at: Vector2, point: int) -> FloorItem:
 	var it := FloorItem.new()
-	it.uid = _next_uid
-	_next_uid += 1
+	it.uid = _uid()
 	it.item = item
 	it.pos = at
 	it.point = point
@@ -814,6 +941,8 @@ func _step_items(dt: float) -> void:
 ## Packs and grenades are taken by touch when they help: a grenade under the cap (US-12.3),
 ## a health pack below full (US-14.3), a battery pack always (US-14.4).
 func _auto_take(f: Fighter, it: FloorItem) -> bool:
+	if not authority:
+		return false
 	var t := f.toy
 	if WeaponTable.GRENADES.has(it.item):
 		if f.grenade_count() >= rules.grenade_cap:
@@ -838,7 +967,7 @@ func _auto_take(f: Fighter, it: FloorItem) -> bool:
 ## US-07.3: take the offered weapon; with both hands full, it replaces the held one, which drops.
 func _pick_up(f: Fighter) -> void:
 	var it := item(f.offer)
-	if it == null or it.weapon == null:
+	if not authority or it == null or it.weapon == null:
 		return
 	if _reach_point(f).distance_to(it.pos) > rules.pickup_reach:
 		return
@@ -882,7 +1011,7 @@ func _step_points() -> void:
 		it.resting = true
 		it.point = i
 		s.item_uid = it.uid
-		_emit({"type": &"item_spawn", "item": pick, "uid": it.uid, "pos": it.pos})
+		_emit({"type": &"item_spawn", "item": pick, "uid": it.uid, "pos": it.pos, "lifetime": it.lifetime, "point": i})
 
 
 # --- geometry -----------------------------------------------------------------------------
@@ -901,15 +1030,18 @@ func _terrain_hit(from: Vector2, to: Vector2) -> Dictionary:
 
 
 ## First toy hit on the segment, skipping `shooter` and its teammates (US-06.4):
-## {fighter, t, head}, or {} for none.
-func _toy_hit(from: Vector2, to: Vector2, shooter: Fighter) -> Dictionary:
+## {fighter, t, head}, or {} for none. `lag` ticks back, for a shooter who saw it late (US-34.2).
+func _toy_hit(from: Vector2, to: Vector2, shooter: Fighter, lag: float = 0.0) -> Dictionary:
 	var best := {}
 	var best_t := INF
 	for f in fighters:
 		if not f.alive or f == shooter or (shooter != null and shooter.is_teammate(f)):
 			continue
-		for cs: CollisionShape2D in f.toy.hit_shapes():
-			var centre := f.toy.position + cs.position
+		var seen := _seen(f, lag)
+		if seen.is_empty():
+			continue
+		for cs: CollisionShape2D in f.toy.hit_shapes_when(seen[1]):
+			var centre: Vector2 = (seen[0] as Vector2) + cs.position
 			var t := -1.0
 			if cs.shape is CircleShape2D:
 				t = segment_circle(from, to, centre, (cs.shape as CircleShape2D).radius)
