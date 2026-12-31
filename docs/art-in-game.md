@@ -8,8 +8,8 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 
 | Step | What |
 |---|---|
-| Source | `assets/**/*.svg`, imported as **keep**: they ship as SVG, Godot makes no texture of its own |
-| Raster | On first use, `ArtAtlas` rasters each SVG with Godot's ThorVG at `texels_per_u` (2 to 4, picked from the screen height: 3 on a 1080 px phone) |
+| Source | `assets/**/*.svg` and `.webp`, imported as **keep**: they ship as they are, Godot makes no texture of its own |
+| Raster | On first use, `ArtAtlas` shrinks each picture and rasters each SVG with Godot's ThorVG at `texels_per_u` (2 to 4, picked from the screen height: 3 on a 1080 px phone) |
 | Pack | One sheet per family: `actors` (soldier, weapons, effects, pickups), `bedroom` (props) and `bedroom_back` (backdrop, at 0.75 density). Edges are extruded into the gaps, then mipmaps |
 | Draw | Callers draw pieces in author px (8 per u) with `ArtAtlas.draw()`; a toy, its gun and its flash share one texture, so they batch |
 
@@ -105,6 +105,10 @@ py ship.py --sheet /tmp/heroine.png heroine         # every look: poses, faces, 
 | Hitbox | The sim's T-18 shapes; the art never touches them (tested) |
 
 ## Effects
+
+Each kind of gun has its own flash (`flash` in `weapons.json`): a star for the pistol and Uzi, a long jet for
+the rifle, a fan for the shotgun, a cold beam for the sniper, goo for the SMG, a burst with smoke at both ends
+for the launcher. Guns that spend cases throw one out at `shell`.
 
 `FxField` holds world effects as plain data in two canvas items: shapes drawn as they are, and
 light (`blend: add` in `fx.json`) added on top. Muzzle flashes, sparks on impact, hit flashes,

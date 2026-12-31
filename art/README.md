@@ -6,7 +6,8 @@ Godot checks need Godot 4.7 and `xvfb-run`.
 
 ```sh
 # regenerate every asset
-python3 art/src/soldier.py && python3 art/src/weapons.py && python3 art/src/fx.py && python3 art/src/bedroom.py && python3 art/src/pickups.py
+python3 art/src/soldier.py && python3 art/src/bedroom.py
+uv run --no-project --python 3.12 --with skia-python --with numpy --with pillow python art/weapons/ship.py
 
 # checks: Godot-safe SVG features, json cross-references, Godot raster vs librsvg per file
 python3 art/tools/check.py
@@ -20,6 +21,7 @@ art/tools/godot_frame.sh
 |---|---|
 | `lib/bni_svg.py` | The drawing kit: smooth shapes, gradients, and `molded()`, the shading every playable thing shares (rim light, shadow band, lit body, gloss, one outline weight) |
 | `src/` | One generator per asset family |
+| `weapons/` | Guns, throwables, pickups and effects, drawn with `cast/ink.py`. `kit.py` holds the shared parts, `look.py` draws props while you work, `ship.py` writes the game's files |
 | `tools/compose.py` | Places parts by `rig.json`, poses with two-bone arm IK, records each placement |
 | `tools/frame.py` | The 1280x720 mock battle frame; glow layers added the way the engine adds them |
 | `tools/godot_frame.gd` | Rebuilds that frame in Godot from the same assets: ThorVG rasters, additive glow, `CanvasGroup` team outline |

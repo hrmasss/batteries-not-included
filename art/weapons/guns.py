@@ -86,7 +86,7 @@ def smg(pen):
     screw(pen, 84, Y + 6, 13); inset(pen, rbox(94, Y - 54, 60, 26, 7), VIO)
     hoop(pen, 318, 360, Y - 58, Y + 62, CORAL, 16); hoop(pen, 350, 396, Y - 72, Y + 76, CORAL, 19); cone(pen, 392, 430, 48, 34, Y + 2, GOLD, 12, 9)
     tube(pen, 424, 470, Y - 38, Y + 42, GOLD, 11); mouth(pen, 481, Y + 2, 20, 40, GOLD)
-smg.meta = dict(support=(214, -34), muzzle=(498, -110), shell=(120, -160), hands=2, label='SMG')
+smg.meta = dict(support=(214, -62), muzzle=(498, -110), shell=(120, -160), hands=2, label='SMG')
 
 
 def assault_rifle(pen):
@@ -126,7 +126,7 @@ def assault_rifle(pen):
         for i in range(4): bulge(pen, rbox(246 + i * 40, Y + 10, 32, 48, 8), OLIVE, 7)
     hoop(pen, 204, 246, Y - 66, Y + 70, GOLD, 15); hoop(pen, 402, 438, Y - 48, Y + 52, GOLD, 12)
     hoop(pen, 478, 512, Y - 42, Y + 42, GOLD, 11); tube(pen, 504, 568, Y - 36, Y + 36, GOLD, 10); slots(pen, (532,), Y - 13, 40, 12, GOLD); slots(pen, (532,), Y + 13, 40, 12, GOLD); mouth(pen, 578, Y, 18, 36, GOLD, CYAN)
-assault_rifle.meta = dict(support=(300, -48), muzzle=(594, -118), shell=(110, -152), hands=2, label='assault rifle')
+assault_rifle.meta = dict(support=(300, -66), muzzle=(594, -118), shell=(110, -152), hands=2, label='assault rifle')
 
 
 def shotgun(pen):
@@ -208,7 +208,7 @@ def sniper_rifle(pen):
     hoop(pen, -130, -92, S - 40, S + 40, ORG, 11)
     # muzzle
     hoop(pen, 712, 750, Y - 52, Y + 52, STEEL, 13); hoop(pen, 744, 800, Y - 72, Y + 72, ORG, 19, open_=False); mouth(pen, 817, Y, 33, 72, ORG, AMBER)
-sniper_rifle.meta = dict(support=(262, -28), muzzle=(846, -112), shell=(110, -150), hands=2, label='sniper rifle')
+sniper_rifle.meta = dict(support=(262, -64), muzzle=(846, -112), shell=(110, -150), hands=2, label='sniper rifle')
 
 
 def rocket_launcher(pen, loaded=True):

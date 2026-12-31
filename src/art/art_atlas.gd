@@ -37,7 +37,8 @@ static func set_density_for_screen(screen_height: float) -> void:
 	texels_per_u = clampf(roundf(screen_height / 360.0 * 2.0) / 2.0, 2.0, 4.0)
 
 
-## The sheet for `key`, built from `files` (piece name -> res:// path of an SVG) on first use.
+## The sheet for `key`, built from `files` on first use: piece name -> res:// path of an SVG, or
+## [path of a .webp, its size in author px].
 ## `scale` multiplies the density, for art that may be softer (a muted backdrop).
 static func sheet(sheet_key: String, files: Dictionary, scale: float = 1.0) -> ArtAtlas:
 	if _sheets.has(sheet_key):
@@ -78,6 +79,12 @@ func _build(files: Dictionary) -> void:
 	var raster_scale := density / AUTHOR_PX_PER_U
 	var images: Array = []
 	for piece: StringName in files:
+		if files[piece] is Array:
+			var pic := raster_picture(files[piece][0], files[piece][1], density)
+			if pic != null:
+				images.append([piece, pic])
+				sizes[piece] = files[piece][1]
+			continue
 		var src := FileAccess.get_file_as_string(files[piece])
 		if src.is_empty():
 			push_error("ArtAtlas: cannot read %s" % files[piece])
@@ -126,6 +133,24 @@ func _build(files: Dictionary) -> void:
 	sheet_img.generate_mipmaps()
 	texture = ImageTexture.create_from_image(sheet_img)
 	build_ms = Time.get_ticks_msec() - t0
+
+
+## A .webp prop at `texels` per u. `size` is its size in author px, from its json.
+static func raster_picture(path: String, size: Vector2, texels: float) -> Image:
+	var img := Image.new()
+	var err := img.load_webp_from_buffer(FileAccess.get_file_as_bytes(path))
+	if err != OK:
+		push_error("ArtAtlas: cannot read %s (%s)" % [path, error_string(err)])
+		return null
+	img.convert(Image.FORMAT_RGBA8)
+	img.fix_alpha_edges()
+	var to := Vector2i((size * texels / AUTHOR_PX_PER_U).ceil())
+	if to != img.get_size():
+		# Halve first: a plain resize skips texels when it shrinks this much.
+		while img.get_width() >= to.x * 2 and img.get_height() >= to.y * 2:
+			img.shrink_x2()
+		img.resize(to.x, to.y, Image.INTERPOLATE_CUBIC)
+	return img
 
 
 ## Copies a piece's edge texels into the gap around it, so filtering and mipmaps at the edge

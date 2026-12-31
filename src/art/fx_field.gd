@@ -10,6 +10,8 @@ extends Node2D
 const GROUP := &"bni_fx_field"
 const MAX_PARTICLES := 600
 const PX := 1.0 / ArtAtlas.AUTHOR_PX_PER_U
+## Flashes of the guns that throw out a spent case.
+const CASES: Array[String] = ["flash_small", "flash_long", "flash_wide"]
 
 ## One drawn piece. `xf` draws its image (author px) in world space; it moves by `vel` and
 ## turns by `spin` (radians/s) about its centre, grows by `grow` (per second, multiplicative).
@@ -175,64 +177,93 @@ func _draw_layer(additive: bool) -> void:
 
 # ---------------------------------------------------------------- effect recipes
 
-## Muzzle flash at a muzzle frame (x along the barrel). `big` for heavy guns.
-func muzzle_flash(m: Transform2D, big: float = 1.0) -> void:
-	var piece := ArtLibrary.fx_piece("muzzle_flash" if randf() < 0.5 else "muzzle_flash_b")
-	var s := 0.85 * big
-	var p := spawn_xf(piece, m * Transform2D(0.0, Vector2(s, s * (0.8 + randf() * 0.4)) * PX, 0.0, Vector2.ZERO) * Transform2D(0.0, -_origin(piece)), 0.06)
-	p.fade = 0.4
-	var g := spawn_xf(ArtLibrary.fx_piece("muzzle_flash_glow"), m * Transform2D(0.0, Vector2(s, s) * PX, 0.0, Vector2.ZERO) * Transform2D(0.0, -_origin(ArtLibrary.fx_piece("muzzle_flash_glow"))), 0.09)
-	g.fade = 0.7
+## Muzzle flash at a muzzle frame (x along the barrel, unscaled). Each kind of gun has its
+## own flash (`flash` in weapons.json); `big` scales it. Guns that spend cases throw one out.
+func muzzle_flash(m: Transform2D, big: float = 1.0, weapon: StringName = &"") -> void:
+	var w := ArtLibrary.weapon(weapon)
+	var kind: String = w.get("flash", "flash_small")
+	var cold := kind == "flash_beam"
+	# Facing left, the gun is mirrored: so are its flash and its case.
+	var up := -1.0 if m.x.x < 0.0 else 1.0
+	_at_muzzle(ArtLibrary.fx_piece(kind), m, big * randf_range(0.9, 1.1), up * (1.0 if randf() < 0.5 else -1.0), 0.075).fade = 0.35
+	_at_muzzle(ArtLibrary.fx_piece("flash_ice_glow" if cold else "muzzle_flash_glow"), m, big, 1.0, 0.11).fade = 0.75
+	if kind == "flash_boom":
+		var back := -m.x.normalized()
+		for i in 5:
+			thrust_puff(m.origin + back * (12.0 + 5.0 * i), (back if i > 1 else -back).rotated(randf_range(-0.5, 0.5)), Vector2.ZERO, 1.0)
+	elif kind == "flash_wide":
+		thrust_puff(m.origin, m.x.normalized(), Vector2.ZERO, 0.5)
+	if CASES.has(kind) and w.has("shell"):
+		var off := (ArtLibrary._point(w, "shell") - ArtLibrary.weapon_muzzle(w)) * PX
+		_case(m * Vector2(off.x, off.y * up), -m.x.normalized(), Vector2(m.x.y, -m.x.x).normalized() * up)
 
 
-## Sparks where a bullet stops: short streaks of light thrown back along the normal.
+func _at_muzzle(piece: StringName, m: Transform2D, s: float, flip: float, life: float) -> P:
+	return spawn_xf(piece, m * Transform2D(0.0, Vector2(s, s * flip) * PX, 0.0, Vector2.ZERO) * Transform2D(0.0, -_origin(piece)), life)
+
+
+## A spent case tumbles up and back out of the gun and bounces on the floor.
+func _case(pos: Vector2, back: Vector2, up: Vector2) -> void:
+	var p := spawn(ArtLibrary.fx_piece("shell"), pos, randf() * TAU, 0.9, 0.9)
+	p.vel = up * randf_range(90.0, 150.0) + back * randf_range(20.0, 70.0)
+	p.spin = randf_range(-18.0, 18.0)
+	p.gravity = 560.0
+	p.collide = true
+	p.fade = 0.25
+
+
+## Sparks where a bullet stops: hot chips thrown back along the normal, a glint and dust.
 func sparks(pos: Vector2, normal: Vector2, count: int = 5, heat: float = 1.0) -> void:
 	for i in count:
-		var dir := normal.rotated(randf_range(-1.1, 1.1))
-		var p := spawn(ArtLibrary.fx_piece("tracer"), pos, dir.angle() + PI, 0.22 + randf() * 0.12, 0.12 + randf() * 0.12)
-		p.vel = dir * randf_range(80.0, 220.0) * heat
-		p.gravity = 300.0
-		p.drag = 4.0
-		p.fade = 0.6
-	var puff := spawn(ArtLibrary.fx_piece("smoke_puff"), pos, randf() * TAU, 0.3, 0.35)
+		_chip(pos, normal.rotated(randf_range(-1.1, 1.1)), randf_range(90.0, 230.0) * heat, randf_range(0.6, 1.1), 0.14 + randf() * 0.14)
+	var g := spawn(ArtLibrary.fx_piece("spark_glow"), pos, 0.0, 1.1 * heat, 0.12)
+	g.fade = 0.8
+	var puff := spawn(ArtLibrary.fx_piece("smoke_puff"), pos, randf_range(-0.6, 0.6), 0.28, 0.35)
 	puff.vel = normal * 20.0
 	puff.grow = 1.5
 	puff.alpha = 0.5
 	puff.fade = 0.8
 
 
-## A hit on a toy: a white pop of light and plastic-coloured chips.
+func _chip(pos: Vector2, dir: Vector2, speed: float, size: float, life: float) -> void:
+	var p := spawn(ArtLibrary.fx_piece("spark"), pos, dir.angle(), size, life)
+	p.vel = dir * speed
+	p.gravity = 300.0
+	p.drag = 4.0
+	p.fade = 0.5
+
+
+## A hit on a toy: a comic star, light and chips. Bigger on the head.
 func hit_flash(pos: Vector2, head: bool) -> void:
-	var g := spawn(ArtLibrary.fx_piece("muzzle_flash_glow"), pos, randf() * TAU, 0.6 if head else 0.45, 0.1)
+	var star := spawn(ArtLibrary.fx_piece("hit_star"), pos, randf_range(-0.4, 0.4), 0.75 if head else 0.5, 0.1)
+	star.grow = 3.0
+	star.fade = 0.4
+	var g := spawn(ArtLibrary.fx_piece("muzzle_flash_glow"), pos, 0.0, 0.6 if head else 0.45, 0.12)
 	g.fade = 0.8
-	sparks(pos, Vector2.UP, 4 if head else 3, 0.8)
+	for i in 5 if head else 3:
+		_chip(pos, Vector2.from_angle(randf() * TAU), randf_range(90.0, 200.0), randf_range(0.6, 1.0), 0.16 + randf() * 0.1)
 
 
-## A frag or rocket blast (T-63 radius): fireball, light, smoke, sparks.
+## A frag or rocket blast (T-63 radius): smoke behind, fireball, light added on top, chips.
 func blast(pos: Vector2, radius: float) -> void:
 	var s := radius / 125.0
-	var fire := spawn(ArtLibrary.fx_piece("frag_blast"), pos, randf_range(-0.3, 0.3), 1.2 * s, 0.42)
-	fire.grow = 1.4
-	fire.fade = 0.55
-	var glow := spawn(ArtLibrary.fx_piece("frag_blast_glow"), pos, 0.0, 2.6 * s, 0.5)
-	glow.grow = 0.8
-	glow.fade = 0.8
-	for i in 6:
-		var dir := Vector2.from_angle(randf() * TAU)
-		var sm := spawn(ArtLibrary.fx_piece("blast_smoke"), pos + dir * 12.0 * s, randf() * TAU, (0.8 + randf() * 0.5) * s, 1.4 + randf() * 0.6)
-		sm.vel = dir * 70.0 * s + Vector2(0, -25)
+	for i in 7:
+		var dir := Vector2.from_angle(TAU * i / 7.0 + randf_range(-0.4, 0.4))
+		var sm := spawn(ArtLibrary.fx_piece("blast_smoke"), pos + dir * 14.0 * s, randf_range(-0.7, 0.7), (0.8 + randf() * 0.5) * s, 1.2 + randf() * 0.6)
+		sm.vel = dir * 78.0 * s + Vector2(0, -25)
 		sm.drag = 2.2
 		sm.grow = 0.35
-		sm.alpha = 0.85
+		sm.alpha = 0.9
 		sm.fade = 0.6
-		sm.fade_in = 0.12
-	for i in 14:
-		var dir := Vector2.from_angle(randf() * TAU)
-		var sp := spawn(ArtLibrary.fx_piece("tracer"), pos, dir.angle() + PI, 0.3 + randf() * 0.2, 0.25 + randf() * 0.2)
-		sp.vel = dir * randf_range(200.0, 420.0) * s
-		sp.gravity = 260.0
-		sp.drag = 3.0
-		sp.fade = 0.5
+		sm.fade_in = 0.1
+	var fire := spawn(ArtLibrary.fx_piece("frag_blast"), pos, randf_range(-0.3, 0.3), 1.15 * s, 0.36)
+	fire.grow = 1.5
+	fire.fade = 0.45
+	var glow := spawn(ArtLibrary.fx_piece("frag_blast_glow"), pos, 0.0, 2.4 * s, 0.45)
+	glow.grow = 0.8
+	glow.fade = 0.85
+	for i in 16:
+		_chip(pos, Vector2.from_angle(randf() * TAU), randf_range(220.0, 460.0) * s, randf_range(0.9, 1.7), 0.3 + randf() * 0.25)
 
 
 ## Thrust smoke: a puff that drifts out of the nozzle along the thrust and rises.

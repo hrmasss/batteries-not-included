@@ -98,7 +98,12 @@ def check_json():
                 fail(f"poses.json {pn}: unknown part {part}")
         if pose.get("weapon") and pose["weapon"] not in weapons:
             fail(f"poses.json {pn}: unknown weapon {pose['weapon']}")
-    # weapons
+    # weapons, effects and pickups ship as pictures: their size is in the json
+    for folder in ("weapons", "fx", "pickups"):
+        for e in json.load(open(os.path.join(ASSETS, folder, folder + ".json")))[folder].values():
+            f = os.path.join(ASSETS, folder, e["file"])
+            if os.path.exists(f):
+                sizes[f] = tuple(e["size"])
     for wn, w in weapons.items():
         f = os.path.join(ASSETS, "weapons", w["file"])
         if f not in sizes:

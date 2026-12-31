@@ -1,193 +1,330 @@
 {
-  "units": "author px, 4 per game px at 720p; origin is px from the file's top-left",
-  "blend": "normal: draw as is; add: additive blending (CanvasItemMaterial BLEND_MODE_ADD)",
-  "fx": {
-    "muzzle_flash": {
-      "file": "muzzle_flash.svg",
-      "size": [
-        136.0,
-        108.80000000000001
-      ],
-      "origin": [
-        16,
-        54.400000000000006
-      ],
-      "blend": "normal",
-      "note": "starts at the muzzle, points right"
-    },
-    "muzzle_flash_b": {
-      "file": "muzzle_flash_b.svg",
-      "size": [
-        121.0,
-        128.0
-      ],
-      "origin": [
-        16,
-        64.0
-      ],
-      "blend": "normal",
-      "note": "starts at the muzzle, points right"
-    },
-    "muzzle_flash_glow": {
-      "file": "muzzle_flash_glow.svg",
-      "size": [
-        220,
-        140
-      ],
-      "origin": [
-        60,
-        70
-      ],
-      "blend": "add"
-    },
-    "thrust_flame": {
-      "file": "thrust_flame.svg",
-      "size": [
-        106.39999999999999,
-        200
-      ],
-      "origin": [
-        53.199999999999996,
-        10
-      ],
-      "blend": "normal",
-      "note": "starts at the nozzle exit, points down (+y)"
-    },
-    "thrust_flame_b": {
-      "file": "thrust_flame_b.svg",
-      "size": [
-        95.19999999999999,
-        180
-      ],
-      "origin": [
-        47.599999999999994,
-        10
-      ],
-      "blend": "normal",
-      "note": "starts at the nozzle exit, points down (+y)"
-    },
-    "thrust_glow": {
-      "file": "thrust_glow.svg",
-      "size": [
-        200,
-        280
-      ],
-      "origin": [
-        100,
-        50
-      ],
-      "blend": "add"
-    },
-    "smoke_ring": {
-      "file": "smoke_ring.svg",
-      "size": [
-        192,
-        92
-      ],
-      "origin": [
-        96,
-        46
-      ],
-      "blend": "normal",
-      "note": "centred; spawn it at the nozzles on take-off"
-    },
-    "smoke_puff": {
-      "file": "smoke_puff.svg",
-      "size": [
-        144.0,
-        120.0
-      ],
-      "origin": [
-        72.0,
-        64.0
-      ],
-      "blend": "normal"
-    },
-    "tracer": {
-      "file": "tracer.svg",
-      "size": [
-        252,
-        28
-      ],
-      "origin": [
-        240,
-        14
-      ],
-      "blend": "add",
-      "note": "origin is the head; stretch along x with speed"
-    },
-    "frag_blast": {
-      "file": "frag_blast.svg",
-      "size": [
-        440,
-        440
-      ],
-      "origin": [
-        220,
-        220
-      ],
-      "blend": "normal",
-      "note": "centred on the grenade"
-    },
-    "blast_smoke": {
-      "file": "blast_smoke.svg",
-      "size": [
-        252.0,
-        210.0
-      ],
-      "origin": [
-        126.0,
-        112.0
-      ],
-      "blend": "normal"
-    },
-    "frag_blast_glow": {
-      "file": "frag_blast_glow.svg",
-      "size": [
-        640,
-        640
-      ],
-      "origin": [
-        320,
-        320
-      ],
-      "blend": "add"
-    },
-    "pop_burst": {
-      "file": "pop_burst.svg",
-      "size": [
-        340,
-        260
-      ],
-      "origin": [
-        170,
-        130
-      ],
-      "blend": "normal"
-    },
-    "pop_text": {
-      "file": "pop_text.svg",
-      "size": [
-        340,
-        180
-      ],
-      "origin": [
-        170,
-        90
-      ],
-      "blend": "normal"
-    },
-    "pop_snap": {
-      "file": "pop_snap.svg",
-      "size": [
-        80,
-        80
-      ],
-      "origin": [
-        40,
-        40
-      ],
-      "blend": "normal"
-    }
-  }
+	"units": "author px, 8 per u; origin is px from the picture's top-left",
+	"blend": "normal: draw as is; add: additive blending (CanvasItemMaterial BLEND_MODE_ADD)",
+	"fx": {
+		"flash_small": {
+			"file": "flash_small.webp",
+			"texels": 1,
+			"size": [
+				132,
+				98
+			],
+			"origin": [
+				39,
+				50
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"flash_long": {
+			"file": "flash_long.webp",
+			"texels": 1,
+			"size": [
+				138,
+				114
+			],
+			"origin": [
+				6,
+				57
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"flash_spark": {
+			"file": "flash_spark.webp",
+			"texels": 1,
+			"size": [
+				128,
+				98
+			],
+			"origin": [
+				41,
+				47
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"flash_wide": {
+			"file": "flash_wide.webp",
+			"texels": 1,
+			"size": [
+				132,
+				170
+			],
+			"origin": [
+				6,
+				85
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"flash_beam": {
+			"file": "flash_beam.webp",
+			"texels": 1,
+			"size": [
+				182,
+				110
+			],
+			"origin": [
+				19,
+				53
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"flash_boom": {
+			"file": "flash_boom.webp",
+			"texels": 1,
+			"size": [
+				168,
+				152
+			],
+			"origin": [
+				54,
+				75
+			],
+			"blend": "normal",
+			"note": "starts at the muzzle, points right"
+		},
+		"muzzle_flash_glow": {
+			"file": "muzzle_flash_glow.webp",
+			"texels": 0.5,
+			"size": [
+				230,
+				162
+			],
+			"origin": [
+				92,
+				81
+			],
+			"blend": "add"
+		},
+		"flash_ice_glow": {
+			"file": "flash_ice_glow.webp",
+			"texels": 0.5,
+			"size": [
+				256,
+				148
+			],
+			"origin": [
+				94,
+				74
+			],
+			"blend": "add"
+		},
+		"thrust_flame": {
+			"file": "thrust_flame.webp",
+			"texels": 1,
+			"size": [
+				92,
+				206
+			],
+			"origin": [
+				46,
+				7
+			],
+			"blend": "normal",
+			"note": "starts at the nozzle exit, points down (+y)"
+		},
+		"thrust_flame_b": {
+			"file": "thrust_flame_b.webp",
+			"texels": 1,
+			"size": [
+				84,
+				188
+			],
+			"origin": [
+				42,
+				7
+			],
+			"blend": "normal",
+			"note": "starts at the nozzle exit, points down (+y)"
+		},
+		"thrust_glow": {
+			"file": "thrust_glow.webp",
+			"texels": 0.5,
+			"size": [
+				182,
+				294
+			],
+			"origin": [
+				91,
+				63
+			],
+			"blend": "add"
+		},
+		"smoke_ring": {
+			"file": "smoke_ring.webp",
+			"texels": 1,
+			"size": [
+				216,
+				102
+			],
+			"origin": [
+				108,
+				45
+			],
+			"blend": "normal",
+			"note": "centred; spawn it at the nozzles on take-off"
+		},
+		"smoke_puff": {
+			"file": "smoke_puff.webp",
+			"texels": 1,
+			"size": [
+				156,
+				142
+			],
+			"origin": [
+				79,
+				66
+			],
+			"blend": "normal"
+		},
+		"tracer": {
+			"file": "tracer.webp",
+			"texels": 1,
+			"size": [
+				266,
+				58
+			],
+			"origin": [
+				247,
+				29
+			],
+			"blend": "add",
+			"note": "origin is the head; stretch along x with speed"
+		},
+		"spark": {
+			"file": "spark.webp",
+			"texels": 1,
+			"size": [
+				44,
+				18
+			],
+			"origin": [
+				24,
+				9
+			],
+			"blend": "normal"
+		},
+		"spark_glow": {
+			"file": "spark_glow.webp",
+			"texels": 0.5,
+			"size": [
+				104,
+				104
+			],
+			"origin": [
+				52,
+				52
+			],
+			"blend": "add"
+		},
+		"hit_star": {
+			"file": "hit_star.webp",
+			"texels": 1,
+			"size": [
+				120,
+				110
+			],
+			"origin": [
+				58,
+				55
+			],
+			"blend": "normal"
+		},
+		"shell": {
+			"file": "shell.webp",
+			"texels": 1,
+			"size": [
+				30,
+				18
+			],
+			"origin": [
+				15,
+				9
+			],
+			"blend": "normal",
+			"note": "the spent case, thrown out at a weapon's shell point"
+		},
+		"frag_blast": {
+			"file": "frag_blast.webp",
+			"texels": 1,
+			"size": [
+				454,
+				458
+			],
+			"origin": [
+				227,
+				233
+			],
+			"blend": "normal",
+			"note": "centred on the blast"
+		},
+		"blast_smoke": {
+			"file": "blast_smoke.webp",
+			"texels": 1,
+			"size": [
+				264,
+				218
+			],
+			"origin": [
+				132,
+				106
+			],
+			"blend": "normal"
+		},
+		"frag_blast_glow": {
+			"file": "frag_blast_glow.webp",
+			"texels": 0.5,
+			"size": [
+				644,
+				644
+			],
+			"origin": [
+				322,
+				322
+			],
+			"blend": "add"
+		},
+		"pop_burst": {
+			"file": "pop_burst.webp",
+			"texels": 1,
+			"size": [
+				356,
+				278
+			],
+			"origin": [
+				166,
+				140
+			],
+			"blend": "normal"
+		},
+		"pop_text": {
+			"file": "pop_text.webp",
+			"texels": 1,
+			"size": [
+				326,
+				150
+			],
+			"origin": [
+				174,
+				74
+			],
+			"blend": "normal"
+		},
+		"pop_snap": {
+			"file": "pop_snap.webp",
+			"texels": 1,
+			"size": [
+				98,
+				90
+			],
+			"origin": [
+				51,
+				47
+			],
+			"blend": "normal"
+		}
+	}
 }

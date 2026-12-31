@@ -1,7 +1,7 @@
 class_name ArtLibrary
 extends RefCounted
 ## The art lab's metadata (rig.json, poses.json, weapons.json, fx.json, kit.json) and the sheets
-## built from its SVGs. Pieces are named by their path under `assets/` without `.svg`, for
+## built from its pictures. Pieces are named by their path under `assets/` without `.svg`, for
 ## example `toys/soldier/head` or `fx/tracer`.
 
 const ASSETS := "res://assets/"
@@ -83,12 +83,16 @@ static func actors() -> ArtAtlas:
 	for f in soldier_files():
 		files[StringName(SOLDIER + f.get_basename())] = ASSETS + SOLDIER + f
 	for id: String in weapons():
-		files[StringName("weapons/" + String(weapons()[id].file).get_basename())] = ASSETS + "weapons/" + weapons()[id].file
+		files[StringName("weapons/" + String(weapons()[id].file).get_basename())] = _picture("weapons/", weapons()[id])
 	for id: String in fx():
-		files[fx_piece(id)] = ASSETS + "fx/" + fx()[id].file
+		files[fx_piece(id)] = _picture("fx/", fx()[id])
 	for id: String in pickups():
-		files[StringName("pickups/" + id)] = ASSETS + "pickups/" + pickups()[id].file
+		files[StringName("pickups/" + id)] = _picture("pickups/", pickups()[id])
 	return ArtAtlas.sheet("actors", files)
+
+
+static func _picture(folder: String, d: Dictionary) -> Array:
+	return [ASSETS + folder + String(d.file), _point(d, "size")]
 
 
 ## The bedroom's playable pieces (props, tiles) at full density, and its backdrop and light
