@@ -173,7 +173,7 @@ const FIELDS: Array[Dictionary] = [
 	{"group": "modifiers", "key": "batteries_included", "tid": "", "type": BOOL, "min": 0.0, "max": 1.0, "unit": "flag", "what": "Batteries Included: every toy's battery stays full (US-02.10)"},
 	{"group": "modifiers", "key": "battery_size", "tid": "T-20", "type": FLOAT, "min": -1.0, "max": 10000.0, "unit": "charge", "what": "Battery size for this match; -1 keeps the map's or the ruleset's"},
 
-	{"group": "network", "key": "lag_limit", "tid": "NF-6", "type": FLOAT, "min": 0.0, "max": 1.0, "unit": "s", "what": "A shot is judged at most this long in the past, where the shooter saw the target"},
+	{"group": "network", "key": "lag_limit", "tid": "NF-6", "type": FLOAT, "min": 0.0, "max": 1.0, "unit": "s", "what": "A shot is judged where the shooter saw the target, for networks up to this slow"},
 	{"group": "network", "key": "near_range", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 100000.0, "unit": "u", "what": "Toys within this distance of the player are sent at the full rate"},
 	{"group": "network", "key": "far_range", "tid": "T-93", "type": FLOAT, "min": 1.0, "max": 100000.0, "unit": "u", "what": "Toys at this distance and beyond are sent at the slowest rate"},
 	{"group": "network", "key": "far_interval", "tid": "T-93", "type": FLOAT, "min": 0.0, "max": 10.0, "unit": "s", "what": "The slowest rate: one update per this long"},

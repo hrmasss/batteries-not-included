@@ -26,10 +26,10 @@ func _host(n: int) -> Dictionary:
 
 
 func _run(seconds: float, live: int) -> void:
-	for k in roundi(seconds / 0.02):
+	for k in roundi(seconds / 0.05):
 		for i in live:
 			(beacons[i] as LanFinder.Beacon).poll(_host.bind(i + 1), 5000 + i)
-		finder.advance(0.02)
+		finder.advance(0.05)
 		OS.delay_msec(1)
 
 
@@ -47,6 +47,18 @@ func test_ten_hosts_at_once_are_all_listed_and_drop_off() -> void:
 		assert_true(g.has(k), "the listing says its %s" % k)
 	_run(LanFinder.GONE_AFTER + 1.0, 4)
 	assert_eq(finder.games.size(), 4, "six stopped answering and are gone within 11 s")
+
+
+func test_looking_never_holds_up_the_game() -> void:
+	# In real time: unanswered questions wait in the socket for about 3 s.
+	finder._knock_due = 0.0
+	var worst := 0
+	for k in 250:
+		var t := Time.get_ticks_usec()
+		finder.advance(0.02)
+		worst = maxi(worst, Time.get_ticks_usec() - t)
+		OS.delay_msec(20)
+	assert_lt(worst, 50000, "5 s of asking every address with nobody there, no long stop")
 
 
 func test_local_addresses() -> void:

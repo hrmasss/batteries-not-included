@@ -16,8 +16,9 @@ func after_each() -> void:
 	room = null
 
 
-func _two(delay: float, loss: float, jitter: float = 0.0) -> void:
+func _two(delay: float, loss: float, jitter: float = 0.0, start: int = 7) -> void:
 	room = NetRoom.new(self, rules, delay, loss, jitter)
+	room.match_seed = start
 	room.gather(2)
 	room.start()
 
@@ -71,7 +72,8 @@ func test_us33_2_corrections_are_blended_never_snapped() -> void:
 
 
 func test_us33_3_others_move_smoothly_and_never_through_walls() -> void:
-	_two(0.075, 0.05, 0.02)
+	# This start puts the toys far apart, where updates are rare (T-93).
+	_two(0.075, 0.05, 0.02, 1)
 	var a := room.phones[0]
 	var b := room.phones[1]
 	var rng := RandomNumberGenerator.new()

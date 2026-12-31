@@ -58,6 +58,7 @@ var delay: float = 0.0
 var loss: float = 0.0
 var jitter: float = 0.0
 var time: float = 0.0
+var match_seed: int = 7
 var _seed: int = 11
 var _dialler: Phone
 
@@ -139,6 +140,7 @@ func gather(n: int, cfg: MatchConfig = null) -> void:
 
 ## Starts the match and runs until every phone plays.
 func start() -> void:
+	server().match_seed = match_seed
 	server().start_countdown()
 	run_until(func() -> bool: return phones.all(func(p: Phone) -> bool: return p.session.client.is_live() or p.session.mode == LanSession.Mode.OFF), rules.lobby_countdown + 6.0)
 

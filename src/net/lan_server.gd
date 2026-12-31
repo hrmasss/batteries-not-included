@@ -11,6 +11,8 @@ signal ended(result: MatchRules.Result)
 
 enum Phase { LOBBY, COUNTDOWN, LOADING, PLAYING, RESULTS, HOLD }
 
+## The most the game itself makes a player see late, ticks: drawing others and queueing inputs.
+const OWN_DELAY := 8
 ## Teams a player can be on, from 1.
 const FIRST_TEAM := 1
 const LOBBY_EVERY := 0.5
@@ -40,6 +42,8 @@ var _texts: PackedByteArray
 var _world: SubViewport
 var _clock := SimClock.new()
 var _strangers: Array = []
+## Fixes where toys and items land, for tests; 0 is a new match every time.
+var match_seed: int = 0
 ## Tells this game from others in a seeker's list.
 var _id: int = randi()
 var _next_pid: int = 1
@@ -501,8 +505,10 @@ func _make_world() -> void:
 	sim = MatchSim.new()
 	sim.setup(_rules, (load(config.map_path) as PackedScene).instantiate())
 	_world.add_child(sim)
-	var c := sim.start_combat(randi())
-	c.lag_limit = roundi(_rules.lag_limit * SimClock.TICK_RATE)
+	var c := sim.start_combat(match_seed if match_seed != 0 else randi())
+	# The limit is for the network's delay (NF-6). What the game adds itself, by drawing the
+	# others a little late and keeping an input in hand, comes on top.
+	c.lag_limit = roundi(_rules.lag_limit * SimClock.TICK_RATE) + OWN_DELAY if _rules.lag_limit > 0.0 else 0
 	runner = MatchRunner.new(sim, config)
 	runner.ended.connect(_on_ended)
 	c.event.connect(_on_event)
@@ -615,7 +621,7 @@ func _send_snapshots() -> void:
 		var send: Array = []
 		for t: Array in toys:
 			var f: Fighter = t[0]
-			if f != me and sim.tick - int(s.sent_at.get(f.id(), -1000)) >= _wait_for(me.toy.position.distance_to(f.toy.position)):
+			if f != me and sim.tick - int(s.sent_at.get(f.id(), -1000)) >= _wait_for(me, f):
 				send.append(t[1])
 				s.sent_at[f.id()] = sim.tick
 		b.put_u8(send.size())
@@ -629,8 +635,10 @@ func _send_snapshots() -> void:
 		_events = _events.slice(EVENTS_KEPT / 2)
 
 
-## Ticks between updates of a toy this far away.
-func _wait_for(distance: float) -> int:
+## Ticks between updates of a toy for one player: the further away, the longer. Through a
+## scope nothing is far.
+func _wait_for(me: Fighter, f: Fighter) -> int:
+	var distance := me.toy.position.distance_to(f.toy.position) / maxf(me.zoom_level, 1.0)
 	var far := clampf((distance - _rules.near_range) / maxf(_rules.far_range - _rules.near_range, 1.0), 0.0, 1.0)
 	return roundi(lerpf(NetProtocol.SNAPSHOT_EVERY, maxf(_rules.far_interval * SimClock.TICK_RATE, NetProtocol.SNAPSHOT_EVERY), far))
 

@@ -39,6 +39,11 @@ var last_move_took: float = -1.0
 
 var _beacon: LanFinder.Beacon
 var _tries: Array = []
+## Knocking phones already told to hold on.
+var _told: Dictionary = {}
+## Time without a match server since the last word of the old one, until play goes on.
+var _away: float = 0.0
+var _resuming: bool = false
 var _try_left: float = 0.0
 var _move_time: float = 0.0
 var _final: Dictionary = {}
@@ -156,8 +161,13 @@ func advance(dt: float) -> void:
 		Mode.MOVING:
 			_move_time += dt
 			_try_left -= dt
-			if _try_left <= 0.0 or client.link == null or client.link.state == NetLink.State.CLOSED and client.link != null:
+			if _try_left <= 0.0 or client.link == null or client.link.state == NetLink.State.CLOSED:
 				_try_next()
+	if _resuming:
+		_away += dt
+		if client.is_live() or client.copy == null or client.result != null:
+			_resuming = false
+			last_move_took = _away
 
 
 ## Answers whoever looks for games nearby (US-28.4).
@@ -194,13 +204,19 @@ func _answer_door(_dt: float) -> void:
 	standby.poll()
 	for l in standby.take_arrived():
 		_knocking.append(l)
+	if _knocking.is_empty():
+		_told.clear()
 	for l: NetLink in _knocking.duplicate():
 		if l.state == NetLink.State.CLOSED:
 			_knocking.erase(l)
 		elif not l._in.is_empty() and mode == Mode.JOINED and client.quiet < NetProtocol.HOST_SILENCE * 0.4:
-			l.send(NetProtocol.pack(NetProtocol.Msg.REFUSED, {"reason": NetProtocol.Reason.HOST_ALIVE}))
+			l.send(NetProtocol.pack(NetProtocol.Msg.REFUSED, {"reason": NetProtocol.Reason.HOST_ALIVE,
+				"address": client.link.address, "port": client.link.port}))
 			l.close()
 			_knocking.erase(l)
+		elif not l._in.is_empty() and not _told.has(l):
+			_told[l] = true
+			l.send(PackedByteArray([NetProtocol.Msg.WAIT]))
 
 
 # --- joining --------------------------------------------------------------------------------
@@ -223,9 +239,8 @@ func _on_turned_away(reason: int, text: String, d: Dictionary) -> void:
 		NetProtocol.Reason.HOST_LEFT:
 			_lose_host(d)
 		NetProtocol.Reason.HOST_ALIVE:
-			if mode == Mode.MOVING and not _old_host.is_empty() and _move_time < RETURN_FOR:
-				_try_left = NetProtocol.TAKEOVER_TRY
-				client.connect_over(dial.call(_old_host[0], _old_host[1]))
+			if mode == Mode.MOVING and _move_time < RETURN_FOR:
+				_told_alive(d)
 			else:
 				_stop(NetProtocol.reason_text(NetProtocol.Reason.LOST))
 		_:
@@ -233,6 +248,25 @@ func _on_turned_away(reason: int, text: String, d: Dictionary) -> void:
 				_try_next()
 			else:
 				_stop(text)
+
+
+## The phone that should take over still hears a host. When that is another host than the one
+## lost, go there. When it is the same and it said goodbye, the news has not reached that phone
+## yet: ask again. Otherwise only this phone's line broke: go back.
+func _told_alive(d: Dictionary) -> void:
+	var there := client.player(_moving_to)
+	if not there.is_empty():
+		_tries.push_front(there)
+	var host: Array = [str(d.get("address", "")), int(d.get("port", 0))]
+	if host[0] != "" and host != _old_host:
+		pass
+	elif not _final.is_empty() or _old_host.is_empty():
+		_try_next()
+		return
+	else:
+		host = _old_host
+	_try_left = NetProtocol.TAKEOVER_TRY
+	client.connect_over(dial.call(host[0], host[1]))
 
 
 func _stop(text: String) -> void:
@@ -281,6 +315,8 @@ func _lose_host(last: Dictionary) -> void:
 	_final = last
 	mode = Mode.MOVING
 	_move_time = 0.0
+	_away = client.quiet if last.is_empty() else 0.0
+	_resuming = true
 	client.freeze()
 	_tries = []
 	for id: int in known.get("next", []):
@@ -330,6 +366,5 @@ func _on_carried_on() -> void:
 	if mode != Mode.MOVING:
 		return
 	mode = Mode.HOSTING if server != null else Mode.JOINED
-	last_move_took = _move_time
 	client.quiet = 0.0
 	moved.emit(str(client.player(int(client.lobby.get("host", 0))).get("name", "")))

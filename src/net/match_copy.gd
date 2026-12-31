@@ -30,6 +30,8 @@ const JUMP := 220.0
 ## Another toy this far from its place, or stuck behind something this long, is put there.
 const LOST_U := 150.0
 const LOST_TICKS := 15
+## A drawn toy that is off its place closes in by at most this many u a tick.
+const CATCH_UP := 5.0
 const HISTORY := 240
 const SAMPLES := 24
 ## The ghost is set to the server's exact state this often even when it agrees, ticks.
@@ -390,16 +392,21 @@ func _move_other(f: Fighter) -> void:
 	else:
 		to = a.pos.lerp(b.pos, (view_tick - a.tick) / float(b.tick - a.tick))
 	var s: NetCodec.ToySample = a if a != null else b
+	# A far toy's rare word can put it somewhere unexpected: glide there, a few u a tick more
+	# than it moves by itself.
+	var ahead := t.position + s.vel * TICK
+	var next := ahead + (to - ahead).limit_length(CATCH_UP)
 	t.set_crouched(s.flags & NetCodec.F.CROUCHED != 0)
-	_slide(t, to)
+	_slide(t, next, to)
 	wear(f, s)
 
 
 ## Moves a drawn toy to `to` along the walls, as a real one would go.
-func _slide(t: SimToy, to: Vector2) -> void:
+## `place` is where it really is, for when the walls are in the way for too long.
+func _slide(t: SimToy, to: Vector2, place: Vector2) -> void:
 	var way := to - t.position
-	if way.length() > LOST_U:
-		_put(t, to)
+	if t.position.distance_to(place) > LOST_U:
+		_put(t, place)
 		return
 	for k in SimToy.SLIDE_ITERATIONS:
 		if way.length_squared() < 1e-6:
@@ -411,7 +418,7 @@ func _slide(t: SimToy, to: Vector2) -> void:
 	if t.position.distance_to(to) > 2.0:
 		_stuck[t.toy_id] = int(_stuck.get(t.toy_id, 0)) + 1
 		if _stuck[t.toy_id] > LOST_TICKS:
-			_put(t, to)
+			_put(t, place)
 	else:
 		_stuck.erase(t.toy_id)
 
@@ -700,7 +707,7 @@ func _use_state() -> void:
 		_score(scores, e)
 	NetCodec.count_fighters(combat, scores)
 	for e in _early:
-		if e.tick > _state_tick and int(e.get("toy", 0)) != my_id and e.type in [&"pop", &"spawn"] or e.type in [&"pickup", &"blast"]:
+		if e.tick > _state_tick and (e.type in [&"pickup", &"blast"] or e.type in [&"pop", &"spawn"] and int(e.get("toy", 0)) != my_id):
 			apply(sim, e, my_id)
 
 

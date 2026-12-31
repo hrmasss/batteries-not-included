@@ -8,7 +8,7 @@ extends NetTest
 func _shoot_at_mover(lag_limit: float) -> float:
 	rules.lag_limit = lag_limit
 	rules.respawn_wait = 0.1
-	play(2, 0.02, 0.05, 0.01)
+	play(2, 0.075, 0.05, 0.01)
 	var a := room.phones[0]
 	var b := room.phones[1]
 	room.run(2.5)
@@ -26,7 +26,7 @@ func _shoot_at_mover(lag_limit: float) -> float:
 	var lags := []
 	room.server().sim.combat.event.connect(func(e: Dictionary) -> void:
 		if e.type == &"shot":
-			lags.append(snappedf(shooter.view_lag, 0.1)))
+			lags.append(roundi(shooter.view_lag)))
 	var y := 0.0
 	var way := 1.0
 	for k in 60 * 12:
@@ -41,11 +41,12 @@ func _shoot_at_mover(lag_limit: float) -> float:
 		shooter.toy.velocity = Vector2.ZERO
 		shooter.weapons[0].mag = 3
 		var seen := b.copy().combat.fighter(target.id())
-		var line := seen.toy.position + Vector2(0, -2) - b.me().toy.position
+		# The shooter is pinned in the air by the server alone, so aim from where it is held.
+		var line := seen.toy.position + Vector2(0, -2) - shooter.toy.position
 		b.intent = InputIntent.make(Vector2.ZERO, false, Vector2(line.x, -line.y).normalized())
 		b.intent.fire = k % 60 > 30 and absf(y) < 70.0
 		room.step()
-	gut.p("LOG judged %s ticks back, %d of %d hit" % [lags, hits[0], shots[0]])
+	gut.p("judged %s ticks back, %d of %d hit" % [lags, hits[0], shots[0]])
 	assert_gt(shots[0], 6, "shots were fired")
 	return hits[0] / float(maxi(shots[0], 1))
 

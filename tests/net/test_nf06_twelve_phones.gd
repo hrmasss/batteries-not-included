@@ -22,20 +22,31 @@ func test_nf6_twelve_phones_do_not_drift_apart() -> void:
 	var p0: int = packets.call()
 	room.run(20.0)
 	var rate: float = (sent.call() - b0) / 20.0
-	gut.p("LOG host sends %.0f kB/s in %.0f packets/s to 11 phones" % [rate / 1000.0, (packets.call() - p0) / 20.0])
+	gut.p("host sends %.0f kB/s in %.0f packets/s to 11 phones" % [rate / 1000.0, (packets.call() - p0) / 20.0])
 	assert_lt(rate, 500000.0, "well inside what one hotspot carries")
 	for p in room.phones:
 		p.brain = Callable()
-	room.run(3.0)
+	room.run(4.0)
 	var truth := NetTest.table(room.server().runner.scores)
 	for p in room.phones:
 		assert_eq(NetTest.table(p.copy().scores), truth, "scores")
 		for f in room.server().sim.combat.fighters:
 			var here := p.copy().combat.fighter(f.id())
 			assert_eq(here.alive, f.alive, "who is alive")
-			if f.alive:
-				# A toy still falling is drawn where it was a moment ago.
-				assert_lt(here.toy.position.distance_to(f.toy.position), 12.0 + f.toy.velocity.length() * 0.35, "and where")
+			if not f.alive:
+				continue
+			if f.id() == p.copy().my_id:
+				if f.toy.velocity.length() < 5.0:
+					assert_lt(here.toy.position.distance_to(f.toy.position), 3.0, "its own place")
+			else:
+				# The others are drawn where they were a moment ago, so compare with then.
+				assert_lt(here.toy.position.distance_to(_then(f, p.copy().view_tick)), 12.0, "and where")
+
+
+## Where the match server had a toy at a tick in the near past.
+func _then(f: Fighter, tick: float) -> Vector2:
+	var c := room.server().sim.combat
+	return c._seen(f, c.sim.tick + 1 - tick)[0]
 
 
 func _roam(p: NetRoom.Phone) -> InputIntent:

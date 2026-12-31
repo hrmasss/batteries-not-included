@@ -9,15 +9,23 @@ extends RefCounted
 ## seeker also asks each address near its own, one by one. When that is blocked too, typing the
 ## host's address still works (US-29.3).
 
+const EVERYONE := ["255.255.255.255", "127.0.0.1"]
 const ASK := "BNI?"
 const ANSWER := "BNI!"
 const ASK_EVERY := 0.7
 ## T-91: a host that stops answering drops off the list after this long.
 const GONE_AFTER := 4.0
-## With no broadcast answers, neighbours are asked one by one this often, this many per call.
+## With no broadcast answers, neighbours are asked one by one this often, and this far apart.
+## A question to an address nobody has waits in the socket for about 3 s, and a full socket
+## stops the whole app, so they go out slowly.
 const KNOCK_AFTER := 2.5
-const KNOCK_EVERY := 8.0
-const KNOCKS := 32
+const KNOCK_EVERY := 10.0
+const KNOCK_GAP := 0.025
+## Further finding ports are only for several hosts on one machine; a direct broadcast tries
+## this many.
+const DIRECT_PORTS := 2
+## Networks inside a desktop computer, with no friends on them.
+const INNER := ["docker", "br-", "veth", "virbr", "lxc", "tun", "tailscale"]
 
 
 ## The host's side: hears the question, answers with the game.
@@ -61,6 +69,7 @@ var _udp := PacketPeerUDP.new()
 var _time: float = 0.0
 var _ask_due: float = 0.0
 var _knock_due: float = KNOCK_AFTER
+var _gap: float = 0.0
 var _knocking: PackedStringArray = []
 
 
@@ -85,14 +94,16 @@ func advance(dt: float) -> bool:
 	if _ask_due <= 0.0:
 		_ask_due = ASK_EVERY
 		for to in broadcasts():
-			for k in NetProtocol.FIND_PORTS:
+			for k in NetProtocol.FIND_PORTS if to in EVERYONE else DIRECT_PORTS:
 				_ask(to, first_port + k)
 	_knock_due -= dt
 	if _knock_due <= 0.0:
 		_knock_due = KNOCK_EVERY
 		if games.is_empty():
 			_knocking = neighbours()
-	for k in mini(KNOCKS, _knocking.size()):
+	_gap = minf(_gap + dt, KNOCK_GAP * 4.0)
+	while _gap >= KNOCK_GAP and not _knocking.is_empty():
+		_gap -= KNOCK_GAP
 		_ask(_knocking[_knocking.size() - 1], first_port)
 		_knocking.remove_at(_knocking.size() - 1)
 	var changed := false
@@ -138,9 +149,12 @@ func _hear(data: PackedByteArray, from: String) -> bool:
 ## This phone's own IPv4 addresses on local networks.
 static func own_addresses() -> PackedStringArray:
 	var out: PackedStringArray = []
-	for a in IP.get_local_addresses():
-		if a.count(".") == 3 and not a.begins_with("127.") and not a.begins_with("169.254."):
-			out.append(a)
+	for net in IP.get_local_interfaces():
+		if INNER.any(func(n: String) -> bool: return str(net.name).begins_with(n)):
+			continue
+		for a: String in net.addresses:
+			if a.count(".") == 3 and not a.begins_with("127.") and not a.begins_with("169.254."):
+				out.append(a)
 	return out
 
 
@@ -164,7 +178,7 @@ static func own_address() -> String:
 ## Where a broadcast reaches every network this phone is on. Home and hotspot networks are
 ## 256 addresses wide, so the last one is everybody.
 static func broadcasts() -> PackedStringArray:
-	var out: PackedStringArray = ["255.255.255.255", "127.0.0.1"]
+	var out := PackedStringArray(EVERYONE)
 	for a in own_addresses():
 		if is_local(a):
 			var all := a.get_basename() + ".255"

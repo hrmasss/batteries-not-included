@@ -48,7 +48,7 @@ func _host_goes(n: int, leave: Callable, limit: float) -> void:
 	var took := room.time - t0
 	assert_true(back, "everyone plays on")
 	assert_lt(took, limit, "within %s s" % limit)
-	gut.p("LOG hosting moved in %.2f s" % took)
+	gut.p("hosting moved in %.2f s" % took)
 	var now := room.server()
 	assert_eq(now, (left[0] as NetRoom.Phone).session.server, "the first to join hosts, on equal connections")
 	assert_eq(left.map(func(p: NetRoom.Phone) -> Array: return p.moves), left.map(func(_p: NetRoom.Phone) -> Array: return ["P2"]), "and everyone is told who")
@@ -87,6 +87,26 @@ func test_us31_2_the_next_in_line_is_gone_too() -> void:
 	var left := room.phones.slice(2)
 	assert_true(room.run_until(func() -> bool: return left.all(func(p: NetRoom.Phone) -> bool: return p.moves.size() == 1 and p.session.client.is_live()), 5.0), "within 5 s all the same")
 	assert_not_null(room.phones[2].session.server)
+
+
+func test_us31_2_nobody_is_left_behind_on_a_terrible_network() -> void:
+	for round_nr in 6:
+		room = NetRoom.new(self, rules, 0.05, 0.2, 0.03)
+		room._seed = 100 * round_nr
+		room.gather(5)
+		room.start()
+		room.run(1.5)
+		if round_nr % 2 == 0:
+			room.phones[0].session.leave()
+		else:
+			room.kill(room.phones[0])
+		var left := room.phones.slice(1)
+		assert_true(room.run_until(func() -> bool: return left.all(func(p: NetRoom.Phone) -> bool: return p.moves.size() == 1 and p.session.client.is_live()), 6.0), "round %d: all play on" % round_nr)
+		room.run(0.5)
+		assert_eq(left.filter(func(p: NetRoom.Phone) -> bool: return p.session.server != null).size(), 1, "one host")
+		assert_eq(room.server().seats.filter(func(s: LanSeat) -> bool: return s.link != null).size(), 4, "with everyone in it")
+		room.done()
+	room = null
 
 
 func test_us31_2_a_better_connection_goes_first() -> void:
