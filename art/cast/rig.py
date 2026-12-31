@@ -76,7 +76,9 @@ def build(T, out):
     put('pelvis', 9 if not s.MERGE else 5.5, 'torso', P, s.pelvis, None if s.MERGE else above(s.of[1] + 34))
     if s.MERGE: put('hip_lines', 12.5, 'torso', P, s.hip_detail)
     # an outfit's own hanging things: a cape, a scarf, a ponytail
-    for e in s.EXTRA: put(e['name'], e['z'], e.get('parent', 'torso'), j(e['pivot']), (H if e.get('parent') == 'head' else B)(getattr(s, e['draw'])))
+    LIMBS = ('near_thigh', 'far_thigh', 'near_upper_arm', 'far_upper_arm')
+    for e in s.EXTRA:
+        if e.get('parent') not in LIMBS: put(e['name'], e['z'], e.get('parent', 'torso'), j(e['pivot']), (H if e.get('parent') == 'head' else B)(getattr(s, e['draw'])))
     team = {}
     for k_ in ('team', 'stripes', 'dots', 'chevrons'): team[k_] = put('t', 0, '', P, B(lambda p: pack(p, skin=k_, **s.PACK)), alt='pack_' + k_)
     if getattr(s, 'skirt', None):
@@ -122,6 +124,8 @@ def build(T, out):
             if near:
                 s.p['front'] = True; fr = put('f', z_, '', piv, fn, cl or below(a[1] - 12), ri, alt=n_ + '_front'); s.p['front'] = False
                 swaps[n_] = {'side': {k_: q[k_] for k_ in ('file', 'pivot', 'size')}, 'front': fr}
+    for e in s.EXTRA:       # and what sits on a limb: a pocket on the thigh
+        if e.get('parent') in LIMBS: put(e['name'], e['z'], e['parent'], pivots[e['parent']], getattr(s, e['draw']))
     parts.sort(key=lambda q: q['z'])
     pk = dict(far=(388, 552), near=(454, 556), deg=4.5, noz=(377, 742), L=172); pk.update({k_: v for k_, v in s.PACK.items() if k_ in pk})
     jets = [add(pk['noz'], turn((0, 60), pk['deg'])), add(pk['near'], turn((0, pk['L'] + 40), pk['deg']))]

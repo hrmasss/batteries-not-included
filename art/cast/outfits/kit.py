@@ -61,3 +61,43 @@ def tape(pen, at, clip=None, yellow='#ffd60a', grey='#b9b2ae', line='#1a0503'):
     if clip:
         with pen.clip(clip): go()
     else: go()
+
+
+def trim(pen, pts, w=9, m=GOLD, closed=False):
+    """A raised cord or braid along a line."""
+    if pen.phase == 'line': return
+    q = curve(pts, closed) if not isinstance(pts, skia.Path) else pts
+    pen.line(q, m.line, w + 7); pen.line(q, m.dark, w); pen.line(moved(q, -.8, -1), m.mid, w - 2.5); pen.line(moved(q, -1.6, -2.2), m.rim, 2.2, .85)
+
+
+def button(pen, x, y, r, m=GOLD, cross=None, lw=5):
+    """A sewn button: a raised disc, a ring, and a thread cross when a colour is given."""
+    if pen.phase == 'line': return
+    o = oval(x, y, r, r); pen.fill(oval(x + 1, y + r * .3, r, r), '#1a0a04', .5, 4); pen.line(o, m.line, lw * 2); pen.fill(o, m.mid); pen.edge(o, m.dark, -r * .2, -r * .28, r * .2, .9); pen.edge(o, m.rim, 2.5, 2.5, 1, .9)
+    pen.line(oval(x, y, r * .66, r * .66), m.dark, max(2, r * .11), .9)
+    if cross:
+        for d in (45, -45): a = turn((r * .38, 0), d); q = poly([(x - a[0], y - a[1]), (x + a[0], y + a[1])], False); pen.line(q, m.line, r * .34); pen.line(q, cross, r * .17)
+
+
+LEAF = Mat('#2a4408', '#47741a', '#6f9f2c', '#94c648', '#c2e484')
+
+
+def leaf(pen, x, y, deg, L=30, k=.36, lw=2.2):
+    """A pointed leaf from its foot at x, y."""
+    with pen.frame((x, y), deg):
+        q = curve([(0, 0, 0), (L * .3, -L * k), (L * .72, -L * k * .72), (L, 0, 0), (L * .7, L * k * .7), (L * .28, L * k * .8)])
+        pen.line(q, LEAF.line, lw * 2); pen.fill(q, LEAF.mid); pen.edge(q, LEAF.dark, -1, -L * .16, 3, .8); pen.line(poly([(L * .08, 0), (L * .8, 0)], False), LEAF.dark, lw * .8, .9)
+
+
+PETAL = Mat('#8e1c3a', '#d9486c', '#f77d95', '#ffa6b4', '#ffd6da'); SUN = Mat('#8a4a08', '#e39a14', '#fcc52e', '#ffe06a', '#fff3b8')
+
+
+def flower(pen, x, y, r, m=PETAL, n=5, deg=0, eye='#fcc52e', lw=2.8):
+    """A flat printed flower."""
+    ps = [oval(x + math.cos(a) * r * .58, y + math.sin(a) * r * .58, r * .46, r * (.40 if n < 7 else .24), math.degrees(a)) for a in [math.radians(deg - 90 + 360 * i / n) for i in range(n)]]
+    for p in ps: pen.line(p, m.line, lw * 2)
+    for p in ps: pen.fill(p, m.mid); pen.edge(p, m.dark, -r * .06, -r * .08, 3, .7); pen.edge(p, m.light, r * .07, r * .08, 3, .8)
+    o = oval(x, y, r * .27, r * .27); pen.line(o, '#8a4a08', lw * 1.5); pen.fill(o, eye); pen.fill(oval(x - r * .06, y - r * .08, r * .1, r * .08), '#fff0b0', .9)
+
+
+def stem(pen, pts, w=5): q = curve(pts, False); pen.line(q, LEAF.line, w + 2.5, .9); pen.line(q, LEAF.mid, w - 1)

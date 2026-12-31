@@ -6,14 +6,16 @@ python ship.py <toy> <look> [...]   only those looks
 python ship.py --sheet <out.png> <toy> [look ...]   looks side by side from the shipped files, no writing
 
 A look drawn by its own code lives in outfits/<toy>_<look>.py as class Look (a subclass of the toy).
-A look with "of" and "recolour" in its row is made from the other look's picture."""
-import importlib, json, os, sys, tempfile
+A look with "of" and "recolour" in its row is made from the other look's picture.
+A look with "of": "base" and "dye" is the toy drawn again with some materials in another colour."""
+import colorsys, importlib, json, os, sys, tempfile
 import numpy as np
 import rig as R
 from body import *
 from clips import run_pose, run_heights, fly_pose
 from look import load
 from bits import BITS
+from outfits.kit import dress
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOYS = os.path.normpath(HERE + '/../../assets/toys')
@@ -32,8 +34,21 @@ def rows(toy): return json.load(open(f'{TOYS}/{toy}/toy.json'))
 def cast(): return json.load(open(TOYS + '/cast.json'))['toys']
 
 
+def dyed(m, col):
+    """A material with its middle tone moved to col, the other tones along with it."""
+    hsv = lambda c: colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))); h, s, v = hsv(col); h0, s0, v0 = hsv(m.mid); o = []
+    for c in (m.dark, m.mid, m.light, m.rim):
+        a, b, d = hsv(c); q = colorsys.hsv_to_rgb((h + ((a - h0 + .5) % 1 - .5) * .6) % 1, clamp(b * s / max(s0, .02)), clamp(d * v / v0) if d <= v0 else lerp(v, 1, (d - v0) / max(1 - v0, .02))); o.append('#%02x%02x%02x' % tuple(round(x * 255) for x in q))
+    return Mat(m.line, *o)
+
+
 def drawer(toy, look):
     if look == 'base': return load(toy)
+    dye = next((r['dye'] for r in rows(toy)['looks'] if r['id'] == look and 'dye' in r), None)
+    if dye:
+        T = load(toy); mod = vars(sys.modules[T.__module__]); new = {}
+        for name, col in dye.items(): m = dyed(mod[name], col); new.update({k: m for k, v in mod.items() if v is mod[name]})
+        return dress(T, **new)
     return importlib.import_module(f'outfits.{toy}_{look}').Look
 
 
@@ -107,7 +122,11 @@ def ship_look(toy, look):
         if 'leg' in q: q['rest'] = -T.REST['near_leg' if q['leg'] == 'back' else 'far_leg'][0]
     out = dict(toy=toy, look=look, px_per_author=TEX, size=list(size), parts=parts, pieces=pieces, team=team, springs=rig['springs'], sockets=rig['sockets'], head=dict(spot=spot, inside=share))
     d = f'{TOYS}/{toy}/looks'; os.makedirs(d, exist_ok=True)
-    save(s.makeImageSnapshot(), f'{d}/{look}.webp'); dump(out, f'{d}/{look}.json')
+    save(s.makeImageSnapshot(), f'{d}/{look}.webp')
+    row = next(r for r in rows(toy)['looks'] if r['id'] == look)
+    if 'of' in row:         # the game reads the other look's rig, so every piece has to be where it is there
+        assert {k: p['rect'] for k, p in pieces.items()} == {k: p['rect'] for k, p in json.load(open(f'{d}/{row["of"]}.json'))['pieces'].items()}, f'{toy} {look}: pieces moved'
+    else: dump(out, f'{d}/{look}.json')
     return out
 
 
@@ -189,7 +208,7 @@ def ship_bits(toy):
 def read(toy, look):
     """A look as the game reads it: the rig and its pieces cut from the picture."""
     row = next(r for r in rows(toy)['looks'] if r['id'] == look); d = f'{TOYS}/{toy}/looks/'
-    rig = json.load(open(d + row.get('of', look) + '.json')) if 'recolour' in row else json.load(open(d + look + '.json')); im = skia.Image.open(d + look + '.webp')
+    rig = json.load(open(d + row.get('of', look) + '.json')); im = skia.Image.open(d + look + '.webp')
     cut_ = lambda r: im.makeSubset(skia.IRect.MakeXYWH(*r))
     return rig, {**{n: cut_(p['rect']) for n, p in rig['pieces'].items()}, **{n + ':edge': cut_(p['edge']['rect']) for n, p in rig['pieces'].items() if 'edge' in p}}
 
