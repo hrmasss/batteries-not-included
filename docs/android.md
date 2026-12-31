@@ -97,11 +97,11 @@ NF-4 allows a 67 MB install.
 
 | Release APK, arm64 | Engine library | APK |
 |---|---|---|
-| Stock Godot 4.7.2 | 71 MB | about 94 MB |
+| Stock Godot 4.7.2 | 71 MB | over the limit by the library alone |
 | `tools/build-engine.sh` | 36 MB | 59 MB |
 
 `tools/build-engine.sh` builds the same engine source with the modules the game uses and nothing else: no 3D,
-Vulkan, XR, video or web. It takes about 10 minutes on 4 cores and needs NDK 29.0.14206865.
+Vulkan, XR, video or web. It takes under 10 minutes on 4 cores and needs NDK 29.0.14206865.
 `tools/build-android.sh release` picks the result up from `ENGINE_DIR` and says which engine it used.
 A new module in the game (say a video, or a script needing full text shaping such as Arabic) has to be added to
 `KEEP` in that script.

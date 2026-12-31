@@ -35,7 +35,7 @@ None of them asks you anything, and nothing leaves your network.
 ## Build it
 
 ```sh
-tools/build-android.sh debug          # quick: stock engine, phones and emulator, about 200 MB
+tools/build-android.sh debug          # quick: stock engine, phones and emulator, large
 ```
 
 The small one:
