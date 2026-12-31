@@ -141,6 +141,8 @@ var kill_limit: float
 var players_max: float
 var players_default: float
 var players_min: float
+var lobby_countdown: float
+var lobby_cancel: float
 var teams_min: float
 var teams_max: float
 
@@ -178,6 +180,12 @@ var bots: BotSkills
 # modifiers
 var batteries_included: bool
 var battery_size: float
+
+# network
+var lag_limit: float
+var near_range: float
+var far_range: float
+var far_interval: float
 
 
 func copy() -> Ruleset:

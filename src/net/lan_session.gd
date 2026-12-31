@@ -1,0 +1,335 @@
+class_name LanSession
+extends Node
+## One app in a LAN game, host or not: its client, the match server while this phone hosts,
+## the port it keeps open so it can host, and the move when the host is gone (US-31).
+##
+## Moving: every phone holds the same list of who hosts next, from the host. The first on it
+## starts a match server from its own copy; the others connect to it, or to the one after when
+## it does not answer. When nobody is left to try, the match ends with the scores so far.
+
+## Hosting is moving; the match holds still.
+signal moving(text: String)
+## `host_name` hosts now.
+signal moved(host_name: String)
+## The game is over for this phone, and why.
+signal closed(text: String)
+
+enum Mode { OFF, HOSTING, JOINING, JOINED, MOVING }
+
+## How long a leaving host's last words get to go out, s.
+const LINGER := 0.6
+## How long to keep trying the old host when others still hear it, s.
+const RETURN_FOR := 3.0
+
+var rules: Ruleset
+var mode: Mode = Mode.OFF
+var client: LanClient
+var server: LanServer
+var standby: EnetPort
+## Ports to try from; tests and several copies on one machine use their own.
+var first_port: int = NetProtocol.PORT
+## Make a link to an address, and open this phone's port; tests put a bad network in between.
+var dial: Callable = EnetPort.dial
+var open_port: Callable = EnetPort.open
+## Whether this phone answers seekers while it hosts, and from which port.
+var findable: bool = true
+var find_port: int = NetProtocol.FIND_PORT
+## Seconds from losing the host to playing on again, the last time it happened.
+var last_move_took: float = -1.0
+
+var _beacon: LanFinder.Beacon
+var _tries: Array = []
+var _try_left: float = 0.0
+var _move_time: float = 0.0
+var _final: Dictionary = {}
+var _knocking: Array = []
+var _lingering: Array = []
+var _join_left: float = 0.0
+var _old_host: Array = []
+var _last_ms: int = 0
+var _moving_to: int = 0
+
+
+func _init(ruleset: Ruleset, who: Dictionary = {}) -> void:
+	name = "LanSession"
+	rules = ruleset
+	client = LanClient.new(ruleset, who)
+	add_child(client)
+	client.turned_away.connect(_on_turned_away)
+	client.joined.connect(_on_joined)
+	client.told_to_wait.connect(func() -> void: _try_left = maxf(_try_left, NetProtocol.HOST_SILENCE + 0.5))
+	client.carried_on.connect(_on_carried_on)
+
+
+func _process(_delta: float) -> void:
+	# True time, not the engine's: after a pause the phone must know how long it was away.
+	var now := Time.get_ticks_msec()
+	var dt := (now - _last_ms) / 1000.0 if _last_ms > 0 else 0.0
+	_last_ms = now
+	if mode == Mode.HOSTING and dt > NetProtocol.HOST_SILENCE and server.seats.size() > 1:
+		# This phone slept through its own match; the others have moved on without it.
+		_lose_host({"lobby": server.lobby()})
+		return
+	advance(minf(dt, 0.5))
+
+
+## Opens a game with these rules; this phone's player joins it at once (US-28.1).
+func host(config: MatchConfig) -> bool:
+	if not _open_port():
+		closed.emit("This phone could not open a network port.")
+		return false
+	server = LanServer.new(rules, config)
+	server.port = standby
+	add_child(server)
+	mode = Mode.HOSTING
+	_join_own()
+	return true
+
+
+## Joins a game at an address (US-29.3).
+func join(address: String, port: int = NetProtocol.PORT) -> bool:
+	_open_port()
+	var link: NetLink = dial.call(address, port)
+	if link == null:
+		closed.emit(NetProtocol.reason_text(NetProtocol.Reason.NO_ANSWER))
+		return false
+	mode = Mode.JOINING
+	_join_left = NetProtocol.JOIN_PATIENCE
+	client.connect_over(link)
+	return true
+
+
+## Leaves. A host hands the game over with its last words (US-31.2).
+func leave() -> void:
+	if mode == Mode.HOSTING:
+		server.farewell()
+		var port := server.port
+		server.port = null
+		_drop_server(false)
+		if port != null:
+			port.flush()
+			_lingering.append([port, LINGER])
+			standby = null
+	elif mode != Mode.OFF:
+		client.say_goodbye()
+		if client.link is EnetLink:
+			client.link.poll(0.0)
+	client.close()
+	_close_standby()
+	mode = Mode.OFF
+
+
+func _exit_tree() -> void:
+	client.leaving_tree = true
+	if mode != Mode.OFF:
+		leave()
+	for x: Array in _lingering:
+		x[0].poll()
+		x[0].close()
+	_lingering.clear()
+
+
+func advance(dt: float) -> void:
+	for x: Array in _lingering.duplicate():
+		x[0].poll()
+		x[1] -= dt
+		if x[1] <= 0.0:
+			x[0].close()
+			_lingering.erase(x)
+	if mode == Mode.OFF:
+		return
+	if server != null:
+		server.advance(dt)
+		if findable:
+			_be_found()
+	elif standby != null:
+		_answer_door(dt)
+	client.advance(dt)
+	match mode:
+		Mode.JOINING:
+			_join_left -= dt
+			if client.link == null or client.link.state == NetLink.State.CLOSED or _join_left <= 0.0:
+				_stop(NetProtocol.reason_text(NetProtocol.Reason.NO_ANSWER))
+		Mode.JOINED:
+			if client.link == null or client.link.state == NetLink.State.CLOSED or client.quiet > NetProtocol.HOST_SILENCE:
+				_lose_host({})
+		Mode.MOVING:
+			_move_time += dt
+			_try_left -= dt
+			if _try_left <= 0.0 or client.link == null or client.link.state == NetLink.State.CLOSED and client.link != null:
+				_try_next()
+
+
+## Answers whoever looks for games nearby (US-28.4).
+func _be_found() -> void:
+	if _beacon == null:
+		_beacon = LanFinder.Beacon.new()
+		if not _beacon.open(find_port):
+			findable = false
+			return
+	_beacon.poll(server.listing, server.port.port if server.port != null else 0)
+
+
+# --- ports ----------------------------------------------------------------------------------
+
+func _open_port() -> bool:
+	if standby == null:
+		standby = open_port.call(first_port)
+	client.standby_port = standby.port if standby != null else 0
+	return standby != null
+
+
+func _close_standby() -> void:
+	for x: NetLink in _knocking:
+		x.close()
+	_knocking.clear()
+	if standby != null:
+		standby.close()
+	standby = null
+
+
+## Someone connects to this phone though it does not host. Either their host just died and this
+## phone is next, or they are lost: say which.
+func _answer_door(_dt: float) -> void:
+	standby.poll()
+	for l in standby.take_arrived():
+		_knocking.append(l)
+	for l: NetLink in _knocking.duplicate():
+		if l.state == NetLink.State.CLOSED:
+			_knocking.erase(l)
+		elif not l._in.is_empty() and mode == Mode.JOINED and client.quiet < NetProtocol.HOST_SILENCE * 0.4:
+			l.send(NetProtocol.pack(NetProtocol.Msg.REFUSED, {"reason": NetProtocol.Reason.HOST_ALIVE}))
+			l.close()
+			_knocking.erase(l)
+
+
+# --- joining --------------------------------------------------------------------------------
+
+func _join_own() -> void:
+	var ends := LocalLink.pair()
+	server.accept(ends[1], true)
+	client.connect_over(ends[0])
+
+
+func _on_joined() -> void:
+	if mode == Mode.JOINING:
+		mode = Mode.JOINED
+	elif mode == Mode.MOVING and (client.copy == null or client.result != null):
+		_on_carried_on()
+
+
+func _on_turned_away(reason: int, text: String, d: Dictionary) -> void:
+	match reason:
+		NetProtocol.Reason.HOST_LEFT:
+			_lose_host(d)
+		NetProtocol.Reason.HOST_ALIVE:
+			if mode == Mode.MOVING and not _old_host.is_empty() and _move_time < RETURN_FOR:
+				_try_left = NetProtocol.TAKEOVER_TRY
+				client.connect_over(dial.call(_old_host[0], _old_host[1]))
+			else:
+				_stop(NetProtocol.reason_text(NetProtocol.Reason.LOST))
+		_:
+			if mode == Mode.MOVING and reason != NetProtocol.Reason.KICKED:
+				_try_next()
+			else:
+				_stop(text)
+
+
+func _stop(text: String) -> void:
+	if client.copy != null and client.result == null and client.lobby.size() > 0:
+		client.end_here()
+	if client.link != null:
+		client.link.close()
+		client.link = null
+	_drop_server(true)
+	_close_standby()
+	mode = Mode.OFF
+	closed.emit(text)
+
+
+func _drop_server(close_port: bool) -> void:
+	if server == null:
+		return
+	if _beacon != null:
+		_beacon.close()
+		_beacon = null
+	if not close_port:
+		server.port = null
+	server.close()
+	server.queue_free()
+	if not client.leaving_tree:
+		remove_child(server)
+	server = null
+
+
+# --- the move -------------------------------------------------------------------------------
+
+## The host is gone, or this phone was away from its own match. `last` may hold the host's own
+## last state, which beats this phone's copy.
+func _lose_host(last: Dictionary) -> void:
+	if mode == Mode.MOVING or mode == Mode.OFF:
+		return
+	var known: Dictionary = last.get("lobby", client.lobby)
+	if server != null:
+		standby = null
+		server.port.close()
+		_drop_server(true)
+		_open_port()
+	elif client.link != null and client.link.address != "":
+		_old_host = [client.link.address, client.link.port]
+	client.lobby = known
+	_final = last
+	mode = Mode.MOVING
+	_move_time = 0.0
+	client.freeze()
+	_tries = []
+	for id: int in known.get("next", []):
+		var p := client.player(id)
+		if not p.is_empty() and id != int(known.get("host", 0)):
+			_tries.append(p)
+	var first: Dictionary = _tries[0] if not _tries.is_empty() else {}
+	moving.emit("The host left. %s" % ("Passing the game to %s." % first.name if not first.is_empty() else ""))
+	_try_next()
+
+
+func _try_next() -> void:
+	if _tries.is_empty():
+		_stop("The host left and nobody could take over.")
+		return
+	var p: Dictionary = _tries.pop_front()
+	_moving_to = p.pid
+	_try_left = NetProtocol.TAKEOVER_TRY
+	if p.pid == client.pid:
+		_become_host()
+		return
+	client.connect_over(dial.call(p.address, p.port))
+
+
+func _become_host() -> void:
+	if not _open_port():
+		_try_next()
+		return
+	var known := client.lobby
+	var copy := {}
+	if client.copy != null and client.result == null:
+		copy = client.copy.handover()
+		if _final.has("state"):
+			copy = {"state": _final.state, "events": [], "places": {}, "me": client.copy.my_id, "self": PackedByteArray(), "tick": NetCodec.state_tick(_final.state)}
+	server = LanServer.new(client._host_rules, MatchConfig.defaults(client._host_rules))
+	server.port = standby
+	add_child(server)
+	server.take_over(known, copy)
+	for l: NetLink in _knocking:
+		server.accept(l)
+	_knocking.clear()
+	_try_left = NetProtocol.JOIN_PATIENCE
+	_join_own()
+
+
+func _on_carried_on() -> void:
+	if mode != Mode.MOVING:
+		return
+	mode = Mode.HOSTING if server != null else Mode.JOINED
+	last_move_took = _move_time
+	client.quiet = 0.0
+	moved.emit(str(client.player(int(client.lobby.get("host", 0))).get("name", "")))
