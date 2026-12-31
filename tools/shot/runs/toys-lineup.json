@@ -1,0 +1,114 @@
+{
+ "map": "res://maps/bedroom/bedroom.tscn",
+ "duration": 3.2,
+ "overlay": false,
+ "spawn": 3,
+ "team": 1,
+ "seed": 3,
+ "arm": [
+  "pistol"
+ ],
+ "hitboxes": false,
+ "steps": [
+  {
+   "t": 0,
+   "move": [
+    0,
+    0
+   ],
+   "held": false,
+   "aim": [
+    1,
+    0
+   ]
+  }
+ ],
+ "dummies": [
+  {
+   "at": [
+    1384,
+    0
+   ],
+   "team": 2,
+   "protect": false,
+   "arm": [
+    "smg"
+   ],
+   "aim": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1432,
+    0
+   ],
+   "team": 3,
+   "protect": false,
+   "arm": [
+    "assault_rifle"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1528,
+    0
+   ],
+   "team": 4,
+   "protect": false,
+   "arm": [
+    "pump_shotgun"
+   ],
+   "aim": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1576,
+    0
+   ],
+   "team": 1,
+   "protect": false,
+   "arm": [
+    "pistol"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1624,
+    0
+   ],
+   "team": 2,
+   "protect": false,
+   "arm": [
+    "sniper_rifle"
+   ],
+   "aim": [
+    -1,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t": 2.6,
+   "name": "game-size"
+  },
+  {
+   "t": 3.0,
+   "name": "game-size-hitboxes",
+   "hitboxes": true
+  }
+ ]
+}
