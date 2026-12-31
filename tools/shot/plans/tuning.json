@@ -1,0 +1,21 @@
+{
+  "fresh": true, "autoplay": true, "touch": true, "tuning": true,
+  "config": {"bots": 5, "length": 120},
+  "steps": [
+    {"t": 0.5, "press": "NotNow"},
+    {"t": 0.8, "press": "Bootcamp"},
+    {"t": 1.2, "press": "Start"},
+    {"when": "match", "delay": 1.0, "press": "Tune"},
+    {"t": 3.0, "press": "Marks"},
+    {"t": 3.1, "press": "Record"},
+    {"t": 7.0, "press": "Record"},
+    {"t": 7.1, "press": "More"},
+    {"t": 7.3, "press": "Compare"},
+    {"t": 7.8, "shot": "compare"},
+    {"t": 8.0, "press": "Drills"},
+    {"t": 9.0, "shot": "drills"},
+    {"t": 9.2, "press": "Tune"},
+    {"when": "pop", "delay": 0.1, "shot": "marks"},
+    {"t": 40, "quit": true}
+  ]
+}

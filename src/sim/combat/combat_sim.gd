@@ -422,6 +422,12 @@ func _act(f: Fighter, intent: InputIntent, dt: float) -> void:
 	_update_weight(f)
 
 
+## After the rules changed under a running match.
+func refresh_weights() -> void:
+	for f in fighters:
+		_update_weight(f)
+
+
 func _update_weight(f: Fighter) -> void:
 	var weights := PackedFloat32Array()
 	var main := f.main_weapon()

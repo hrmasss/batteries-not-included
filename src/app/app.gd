@@ -9,6 +9,8 @@ signal lan_opened(session: LanSession)
 var settings: AppSettings
 var rules: Ruleset
 var config: MatchConfig
+## The ruleset as last tuned in the sandbox, for the next bootcamp match (US-37); null for the standard.
+var tuned: Ruleset = null
 var maps: Array[Dictionary] = []
 ## A bot plays the player's toy (recordings and soak runs; never on by default).
 var autoplay: bool = false

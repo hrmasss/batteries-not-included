@@ -19,6 +19,7 @@ var _scores_box: PanelContainer
 var _pause: Control
 var _results: Control
 var _hold_scores: bool = false
+var _tuning: TuningPanel
 
 
 func _init(owner_app: App, match_config: MatchConfig) -> void:
@@ -31,12 +32,16 @@ func _ready() -> void:
 	view = GameView.new()
 	view.name = "GameView"
 	view.ruleset = cfg.apply(app.rules)
+	if app.settings.tuning_overlay:
+		# A ruleset of its own: the sandbox changes it while the match runs.
+		view.ruleset = RulesetTuner.own_copy(cfg.apply(app.tuned if app.tuned != null else app.rules))
 	view.map_scene = load(cfg.map_path)
 	view.player_team = cfg.team_of_seat(0)
 	view.player_toy = app.settings.toy
 	view.player_look = app.settings.toy_look
 	view.combat_seed = cfg.seed_value
 	view.show_overlay = app.settings.tuning_overlay
+	view.debug_keys = app.settings.tuning_overlay
 	var autoplay: BotSource = null
 	if app.autoplay:
 		autoplay = BotSource.new()
@@ -96,6 +101,11 @@ func _build_ui() -> void:
 	pause.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	pause.position = Vector2(-48, 4)
 	_ui.add_child(pause)
+	if _can_tune():
+		var tune := Ui.square("Tune", "wrench", toggle_tuning, "blue", 30.0)
+		tune.focus_mode = Control.FOCUS_NONE
+		tune.position = Vector2(180, 10)
+		_ui.add_child(tune)
 	_scores_panel = ScoreTable.new(scores, view.me.id(), view.sim)
 	_scores_box = PanelContainer.new()
 	_scores_box.name = "Scores"
@@ -117,6 +127,23 @@ func _process(_delta: float) -> void:
 	if _scores_box.visible:
 		_scores_panel.refresh()
 		_center(_scores_box)
+
+
+## Only this phone's own match can be tuned; in a LAN match the host's rules hold.
+func _can_tune() -> bool:
+	return runner != null and app.settings.tuning_overlay
+
+
+## The tuning sandbox over the running match (US-37).
+func toggle_tuning() -> void:
+	if _tuning == null:
+		_tuning = TuningPanel.new(view, cfg.apply(app.rules))
+		_tuning.tuner.changed.connect(func(_g: String) -> void: app.tuned = view.ruleset)
+		_tuning.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+		_tuning.position = Vector2(-TuningPanel.SIZE.x - 62.0, 50.0)
+		_ui.add_child(_tuning)
+		return
+	_tuning.visible = not _tuning.visible
 
 
 func _time_left() -> float:

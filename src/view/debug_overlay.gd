@@ -1,6 +1,6 @@
 class_name DebugOverlay
 extends CanvasLayer
-## Live readouts for tuning (start of US-37.2): speed, battery, airtime, time since thrust,
+## Live readouts for tuning (US-37.2): speed, battery, airtime, time since thrust, the last hit,
 ## state, frame time. F1 shows or hides it; F2 draws hitboxes (US-37.5).
 
 var _label: Label
@@ -15,9 +15,11 @@ func _ready() -> void:
 	style.bg_color = Color(0.0, 0.0, 0.0, 0.62)
 	style.set_content_margin_all(4.0)
 	_panel.add_theme_stylebox_override("panel", style)
-	# Below the HUD meters along the top.
-	_panel.position = Vector2(6, 60)
+	# Below the meters, beside the buttons down the left edge.
+	_panel.position = Vector2(64, 60)
+	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_label = Label.new()
+	_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var mono := SystemFont.new()
 	mono.font_names = PackedStringArray(["DejaVu Sans Mono", "Consolas", "Menlo", "monospace"])
 	_label.add_theme_font_override("font", mono)
@@ -27,7 +29,7 @@ func _ready() -> void:
 	add_child(_panel)
 
 
-func show_toy(toy: SimToy, tick: int, frame_seconds: float, hitboxes: bool) -> void:
+func show_toy(toy: SimToy, tick: int, frame_seconds: float, hitboxes: bool, last_hit: String = "") -> void:
 	if not visible:
 		return
 	# Smooth the frame time a little so it can be read.
@@ -39,6 +41,7 @@ func show_toy(toy: SimToy, tick: int, frame_seconds: float, hitboxes: bool) -> v
 		"airtime   %6.2f s" % toy.airtime,
 		"no thrust %6.2f s" % minf(toy.since_thrust, 999.99),
 		"flown     %6.2f s" % toy.flight_time,
+		"last hit  %s" % (last_hit if last_hit != "" else "none yet"),
 		"frame     %6.2f ms   %3d fps   tick %d" % [_frame_ms, Engine.get_frames_per_second(), tick],
 		"F1 overlay  F2 hitboxes %s  F5 respawn" % ("on" if hitboxes else "off"),
 	]

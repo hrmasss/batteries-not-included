@@ -36,26 +36,31 @@ var shake_min: float = 0.0
 
 static func from_ruleset(r: Ruleset) -> ViewRules:
 	var v := ViewRules.new()
-	v.zoom_scales = PackedFloat32Array([r.zoom_scale_1, r.zoom_scale_2, r.zoom_scale_3, r.zoom_scale_4,
-		r.zoom_scale_5, r.zoom_scale_6, r.zoom_scale_7])
-	v.look_ahead = r.look_ahead
-	v.look_ahead_floor = r.look_ahead_floor
-	v.look_ahead_bare = r.look_ahead_bare
-	v.panning_speed = r.panning_speed
-	v.zoom_speed = r.zoom_speed
-	v.anchor_below_middle = r.anchor_below_middle
-	v.view_height = r.view_height
-	v.stick_radius = r.stick_radius
-	v.stick_capture = r.stick_capture
-	v.knob_return = r.knob_return
-	v.radar_range = r.radar_range
-	v.radar_speed = r.radar_speed
-	v.radar_ring = r.radar_ring
-	v.radar_margin = r.radar_margin
-	v.shake_peak_reach = r.shake_peak_reach
-	v.shake_scale = r.shake_scale
-	v.shake_min = r.shake_min
+	v.read(r)
 	return v
+
+
+## Takes the values again, for whoever already holds these (the tuning sandbox).
+func read(r: Ruleset) -> void:
+	zoom_scales = PackedFloat32Array([r.zoom_scale_1, r.zoom_scale_2, r.zoom_scale_3, r.zoom_scale_4,
+		r.zoom_scale_5, r.zoom_scale_6, r.zoom_scale_7])
+	look_ahead = r.look_ahead
+	look_ahead_floor = r.look_ahead_floor
+	look_ahead_bare = r.look_ahead_bare
+	panning_speed = r.panning_speed
+	zoom_speed = r.zoom_speed
+	anchor_below_middle = r.anchor_below_middle
+	view_height = r.view_height
+	stick_radius = r.stick_radius
+	stick_capture = r.stick_capture
+	knob_return = r.knob_return
+	radar_range = r.radar_range
+	radar_speed = r.radar_speed
+	radar_ring = r.radar_ring
+	radar_margin = r.radar_margin
+	shake_peak_reach = r.shake_peak_reach
+	shake_scale = r.shake_scale
+	shake_min = r.shake_min
 
 
 ## Highest zoom level on the ladder (7 for 1X to 7X).

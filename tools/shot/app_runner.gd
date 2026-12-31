@@ -6,6 +6,7 @@ extends Node
 ##   {
 ##     "autoplay": true,                  a bot plays the player's toy
 ##     "touch": true,                     the match shows its sticks and buttons, as on a phone
+##     "tuning": true,                    the tuning sandbox is on
 ##     "perf": true,                      the match prints what it costs (PerfLog)
 ##     "fresh": true,                     start with default app settings
 ##     "config": {"length": 60, ...},     bootcamp setup to start from (MatchConfig keys)
@@ -53,6 +54,8 @@ func _ready() -> void:
 	_app.autoplay = bool(plan.get("autoplay", false))
 	add_child(_app)
 	_touch = bool(plan.get("touch", false))
+	if bool(plan.get("tuning", false)):
+		_app.settings.tuning_overlay = true
 	if bool(plan.get("perf", false)):
 		_app.settings.perf = true
 	if plan.has("config"):

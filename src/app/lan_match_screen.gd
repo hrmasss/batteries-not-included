@@ -47,6 +47,7 @@ func _on_state() -> void:
 	view = GameView.new()
 	view.name = "GameView"
 	view.show_overlay = app.settings.tuning_overlay
+	view.debug_keys = app.settings.tuning_overlay
 	if app.autoplay:
 		_auto = BotSource.new()
 		view.source = _auto

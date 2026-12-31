@@ -189,3 +189,17 @@ func test_a_busy_fight_keeps_the_sounds_that_matter() -> void:
 		pool.play_at(&"hit_robot", a.toy.position)
 	assert_not_null(pool.play_at(&"blast_frag", a.toy.position), "a blast always gets a voice")
 	assert_eq(pool._world.size(), SoundPool.WORLD_VOICES, "and nothing grows")
+
+
+func test_us03_2_the_motor_hum_drops_as_the_battery_drains() -> void:
+	make()
+	var me := add(400.0)
+	_listen(me)
+	set_intent(me, AIM_RIGHT, false, 0, Vector2(0, 1))
+	_hear(0.8)
+	var jet := ears._ears(me).jet as AudioStreamPlayer2D
+	assert_not_null(jet, "the motor hums")
+	var full := jet.pitch_scale
+	me.toy.battery = me.toy.battery_max * 0.1
+	_hear(0.05)
+	assert_lt(jet.pitch_scale, full * 0.85, "lower on a nearly empty battery")

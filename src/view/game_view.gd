@@ -5,6 +5,9 @@ extends Node2D
 ## it draws this phone's copy, which someone else steps (`show_match`); nothing here decides a
 ## rule.
 
+## How long the picture stands still on the player's own pop, s (US-15.4).
+const HIT_STOP := 0.07
+
 ## The map to play. Default: the bedroom (maps/bedroom); the blockout stays for tests.
 @export var map_scene: PackedScene
 ## The ruleset directory to run.
@@ -39,10 +42,17 @@ var extra_intents: Dictionary = {}
 var ruleset: Ruleset = null
 ## Steps the match one tick with the intents, when set (a `MatchRunner` adds bots and rules).
 var stepper: Callable = Callable()
+## F1 to F7 for whoever builds or tunes the game; the app turns them off for players (US-37.7).
+var debug_keys: bool = true
+var marks: DebugMarks
+## The player's intents go in here while it is set (US-37.4).
+var recording: InputTake = null
 
 var _last_frame: float = 0.0
 ## The match is stepped by its owner; this view only draws it and reads the controls.
 var _driven: bool = false
+var _last_hit: String = ""
+var _hold: float = 0.0
 
 
 ## Draws a match that runs elsewhere, already in the tree: its sim, the clock that steps it and
@@ -89,6 +99,10 @@ func _build_view() -> void:
 		_add_toy_view(t)
 	combat_view = CombatView.new(combat, me)
 	add_child(combat_view)
+	marks = DebugMarks.new(combat, me)
+	add_child(marks)
+	combat.event.connect(_note_hit)
+	combat.event.connect(_stop_on_pop)
 	camera = GameCamera.new(sim.rules)
 	add_child(camera)
 	camera.make_current()
@@ -117,6 +131,7 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	_last_frame = delta
+	_hold = maxf(0.0, _hold - delta)
 	if _driven:
 		_match_toys()
 		_sync_views(delta)
@@ -136,6 +151,8 @@ func _process(delta: float) -> void:
 func next_intent() -> InputIntent:
 	var intent := source.intent_for(self, sim.tick)
 	player_hud.on_intent(intent)
+	if recording != null:
+		recording.add(intent)
 	return intent
 
 
@@ -153,16 +170,27 @@ func _match_toys() -> void:
 			_add_toy_view(t)
 
 
+## US-15.4: the picture stands still for a blink when the player pops someone. The match and the
+## controls run on under it.
+func _stop_on_pop(e: Dictionary) -> void:
+	if e.type == &"pop" and me != null and e.get("killer", -1) == me.id() and e.toy != me.id():
+		_hold = HIT_STOP
+
+
 func _sync_views(delta: float) -> void:
+	if _hold > 0.0:
+		return
 	var alpha := clock.alpha()
 	for v in toy_views:
 		v.show_hitboxes = show_hitboxes
 		v.visible = v.toy.active
 		v.sync(alpha, delta)
 	combat_view.sync(delta)
+	marks.on = show_hitboxes
+	marks.sync(delta)
 	camera.follow(player_view_position(), delta)
 	player_hud.frame()
-	overlay.show_toy(player, sim.tick, _last_frame, show_hitboxes)
+	overlay.show_toy(player, sim.tick, _last_frame, show_hitboxes, _last_hit)
 
 
 ## Where the player's toy is drawn this frame.
@@ -170,7 +198,22 @@ func player_view_position() -> Vector2:
 	return player.prev_position.lerp(player.position, clock.alpha())
 
 
+## The rules changed under the running match (the tuning sandbox).
+func rules_changed() -> void:
+	sim.refresh_rules()
+	camera.rig.rules.read(sim.rules)
+	player_hud.touch.apply_settings()
+
+
+## The last hit the player gave or took, for the overlay (US-37.2).
+func _note_hit(e: Dictionary) -> void:
+	if e.type == &"hit" and me != null and (e.toy == me.id() or e.attacker == me.id()):
+		_last_hit = "%.1f HP %s%s" % [e.amount, "taken" if e.toy == me.id() else "given", ", head" if e.head else ""]
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if not debug_keys:
+		return
 	if event.is_action_pressed(InputActions.DEBUG_OVERLAY):
 		show_overlay = not show_overlay
 		overlay.visible = show_overlay
