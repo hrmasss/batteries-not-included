@@ -94,6 +94,17 @@
 			"hit": "Walk right up to the target and hit it.", "hit_keys": "Walk close, then F"
 		}
 	},
+	"about": {
+		"open": "About", "title": "ABOUT", "version": "Version {v}",
+		"tab": {"game": "The game", "gpl": "Code", "art": "Art", "font": "Letters", "engine": "Engine"},
+		"what": "Toys, jetpacks and one household. No ads, no tracking, no account.",
+		"code": "The code is free software under the GNU GPL, version 3 or later. It comes with no warranty. Read it, change it, pass it on: {source}",
+		"art": "The art, sound and maps are under Creative Commons BY-SA 4.0.",
+		"font": "Letters: Lilita One by Juan Montoreano, under the SIL Open Font License.",
+		"engine": "Made with Godot Engine {engine}, under the MIT licence.",
+		"free": "Games over your own wi-fi and bootcamp are free, and stay free.",
+		"made": "Made by the Batteries Not Included contributors."
+	},
 	"tune": {
 		"title": "Tune", "record": "Record", "stop": "Stop", "save": "Save", "load": "Load", "reset": "Reset", "compare": "Compare", "drills": "Drills", "marks": "Marks",
 		"saved": "Saved to {where}", "loaded": "Loaded: {n} values differ from the standard", "was_reset": "Back to the standard rules",

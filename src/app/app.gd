@@ -107,6 +107,10 @@ func show_settings() -> void:
 	_show(SettingsScreen.new(self))
 
 
+func show_about() -> void:
+	_show(AboutScreen.new(self))
+
+
 ## Starts a bootcamp match on `cfg` (US-36.1).
 func start_match(cfg: MatchConfig) -> void:
 	config = cfg
