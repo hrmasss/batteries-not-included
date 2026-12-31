@@ -138,7 +138,7 @@ func add_dummy(team: int, at: Variant = null, protect: bool = true) -> Fighter:
 	if at == null:
 		f = combat.spawn(team)
 	else:
-		f = combat.join(sim.spawn_toy(0, &"plastic_soldier", at), team, protect)
+		f = combat.join(sim.spawn_toy(0, &"soldier", at), team, protect)
 	_add_toy_view(f.toy)
 	return f
 

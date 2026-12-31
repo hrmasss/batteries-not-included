@@ -20,8 +20,10 @@ const FLOOR_NORMAL_Y := -0.5
 const PROBE_DISTANCE := 0.5
 
 var toy_id: int = 0
-## Cosmetic family (plastic soldier, plush, tin robot...). Never read by the rules.
-var toy_type: StringName = &"plastic_soldier"
+## Which toy it is (`ToyCast`): soldier, heroine, bunny... Cosmetic, never read by the rules.
+var toy_type: StringName = &"soldier"
+## Which of the toy's looks it wears (`ToyCast`). Cosmetic too: never read by the rules (US-41.3).
+var toy_look: StringName = &"base"
 
 var health: float = 0.0
 ## False while popped and waiting to respawn: the toy neither moves nor takes hits.

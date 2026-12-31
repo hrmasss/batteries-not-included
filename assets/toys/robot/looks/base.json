@@ -1,0 +1,75 @@
+{
+	"toy": "robot",
+	"look": "base",
+	"px_per_author": 2,
+	"size": [1024, 650],
+	"parts": [
+		{"name": "pack", "parent": "torso", "pos": [0.0, 0.0], "z": 1, "piece": "pack"},
+		{"name": "far_hand", "parent": "far_forearm", "pos": [0.0, 30.9], "z": 2, "piece": "far_hand_fist", "swap": {"fist": "far_hand_fist", "fist_far": "far_hand_fist_far", "support": "far_hand_support"}},
+		{"name": "far_forearm", "parent": "far_upper_arm", "pos": [0.0, 25.9], "z": 3, "piece": "far_forearm"},
+		{"name": "far_upper_arm", "parent": "torso", "pos": [36.7, -68.8], "z": 4, "piece": "far_upper_arm"},
+		{"name": "strap_far", "parent": "torso", "pos": [0.0, 0.0], "z": 5, "piece": "strap_far"},
+		{"name": "far_thigh", "parent": "torso", "pos": [17.8, 5.2], "z": 6, "piece": "far_thigh"},
+		{"name": "far_shin", "parent": "far_thigh", "pos": [0.0, 31.2], "z": 7, "piece": "far_shin"},
+		{"name": "far_foot", "parent": "far_shin", "pos": [0.0, 45.1], "z": 8, "piece": "far_foot"},
+		{"name": "pelvis", "parent": "torso", "pos": [0.0, 0.0], "z": 9, "piece": "pelvis"},
+		{"name": "near_thigh", "parent": "torso", "pos": [-22.9, 5.7], "z": 10, "piece": "near_thigh"},
+		{"name": "near_shin", "parent": "near_thigh", "pos": [0.0, 31.9], "z": 11, "piece": "near_shin"},
+		{"name": "near_foot", "parent": "near_shin", "pos": [0.0, 47.9], "z": 12, "piece": "near_foot_side", "swap": {"side": "near_foot_side", "front": "near_foot_front"}},
+		{"name": "torso", "parent": "root", "pos": [2.6, -113.0], "z": 15, "piece": "torso"},
+		{"name": "near_hand", "parent": "near_forearm", "pos": [0.0, 33.4], "z": 17, "piece": "near_hand_fist", "swap": {"fist": "near_hand_fist", "trigger": "near_hand_trigger"}},
+		{"name": "near_forearm", "parent": "near_upper_arm", "pos": [0.0, 27.2], "z": 18, "piece": "near_forearm"},
+		{"name": "near_upper_arm", "parent": "torso", "pos": [-43.0, -72.0], "z": 19, "piece": "near_upper_arm"},
+		{"name": "head", "parent": "torso", "pos": [-4.0, -104.7], "z": 20, "piece": "head"},
+		{"name": "face", "parent": "head", "pos": [0, 0], "z": 21, "piece": "face_happy", "swap": {"happy": "face_happy", "angry": "face_angry", "hurt": "face_hurt", "ko": "face_ko"}}
+	],
+	"pieces": {
+		"pack": {"size": [55.5, 90.0], "pivot": [103.4, 102.1], "edge": {"size": [70.0, 104.0], "pivot": [110.4, 109.1], "rect": [943, 521, 35, 52]}, "rect": [515, 2, 111, 180]},
+		"far_hand_fist": {"size": [48.0, 42.5], "pivot": [21.1, 9.1], "edge": {"size": [62.0, 58.0], "pivot": [28.1, 16.1], "rect": [248, 605, 31, 29]}, "rect": [652, 401, 96, 85]},
+		"far_hand_fist_far": {"size": [36.0, 37.5], "pivot": [19.1, 7.6], "edge": {"size": [50.0, 52.0], "pivot": [26.1, 14.6], "rect": [455, 605, 25, 26]}, "rect": [279, 521, 72, 75]},
+		"far_hand_support": {"size": [33.0, 45.5], "pivot": [10.6, 6.1], "edge": {"size": [48.0, 60.0], "pivot": [17.6, 13.1], "rect": [180, 605, 24, 30]}, "rect": [355, 401, 66, 91]},
+		"far_forearm": {"size": [39.0, 55.5], "pivot": [19.6, 16.7], "edge": {"size": [54.0, 70.0], "pivot": [26.6, 23.7], "rect": [121, 605, 27, 35]}, "rect": [83, 401, 78, 111]},
+		"far_upper_arm": {"size": [31.5, 38.5], "pivot": [15.6, 15.3], "edge": {"size": [46.0, 54.0], "pivot": [22.6, 22.3], "rect": [404, 605, 23, 27]}, "rect": [145, 521, 63, 77]},
+		"strap_far": {"size": [41.5, 60.0], "pivot": [-6.6, 101.1], "rect": [887, 256, 83, 120]},
+		"far_thigh": {"size": [38.5, 62.0], "pivot": [19.2, 16.8], "edge": {"size": [54.0, 76.0], "pivot": [26.2, 23.8], "rect": [63, 605, 27, 38]}, "rect": [808, 256, 77, 124]},
+		"far_shin": {"size": [45.5, 72.0], "pivot": [23.2, 13.0], "edge": {"size": [60.0, 86.0], "pivot": [30.2, 20.0], "rect": [980, 521, 30, 43]}, "rect": [836, 2, 91, 144]},
+		"far_foot": {"size": [70.5, 41.0], "pivot": [25.7, 9.1], "edge": {"size": [86.0, 56.0], "pivot": [32.7, 16.1], "rect": [314, 605, 43, 28]}, "rect": [750, 401, 141, 82]},
+		"pelvis": {"size": [80.5, 27.5], "pivot": [37.4, 11.6], "edge": {"size": [96.0, 42.0], "pivot": [44.4, 18.6], "rect": [482, 605, 48, 21]}, "rect": [780, 521, 161, 55]},
+		"near_thigh": {"size": [38.0, 62.5], "pivot": [19.0, 16.4], "edge": {"size": [52.0, 78.0], "pivot": [26.0, 23.4], "rect": [35, 605, 26, 39]}, "rect": [730, 256, 76, 125]},
+		"near_shin": {"size": [48.0, 71.5], "pivot": [24.5, 12.7], "edge": {"size": [62.0, 86.0], "pivot": [31.5, 19.7], "rect": [2, 605, 31, 43]}, "rect": [2, 256, 96, 143]},
+		"near_foot_side": {"size": [70.5, 41.0], "pivot": [26.0, 9.1], "edge": {"size": [86.0, 56.0], "pivot": [33.0, 16.1], "rect": [359, 605, 43, 28]}, "rect": [2, 521, 141, 82]},
+		"near_foot_front": {"size": [64.5, 44.5], "pivot": [32.5, 9.6], "edge": {"size": [80.0, 60.0], "pivot": [39.5, 16.6], "rect": [206, 605, 40, 30]}, "rect": [423, 401, 129, 89]},
+		"torso": {"size": [99.5, 120.5], "pivot": [55.9, 114.6], "edge": {"size": [114.0, 136.0], "pivot": [62.9, 121.6], "rect": [721, 521, 57, 68]}, "rect": [314, 2, 199, 241]},
+		"near_hand_fist": {"size": [48.0, 43.0], "pivot": [20.9, 9.2], "edge": {"size": [62.0, 58.0], "pivot": [27.9, 16.2], "rect": [281, 605, 31, 29]}, "rect": [554, 401, 96, 86]},
+		"near_hand_trigger": {"size": [39.5, 59.0], "pivot": [15.4, 6.2], "edge": {"size": [54.0, 74.0], "pivot": [22.4, 13.2], "rect": [92, 605, 27, 37]}, "rect": [2, 401, 79, 118]},
+		"near_forearm": {"size": [42.0, 55.5], "pivot": [20.9, 16.8], "edge": {"size": [56.0, 70.0], "pivot": [27.9, 23.8], "rect": [150, 605, 28, 35]}, "rect": [163, 401, 84, 111]},
+		"near_upper_arm": {"size": [33.5, 38.5], "pivot": [16.9, 15.6], "edge": {"size": [48.0, 54.0], "pivot": [23.9, 22.6], "rect": [429, 605, 24, 27]}, "rect": [210, 521, 67, 77]},
+		"head": {"size": [155.0, 126.0], "pivot": [92.4, 120.9], "edge": {"size": [170.0, 140.0], "pivot": [99.4, 127.9], "rect": [634, 521, 85, 70]}, "rect": [2, 2, 310, 252]},
+		"face_happy": {"size": [104.0, 68.0], "pivot": [46.4, 86.9], "rect": [310, 256, 208, 136]},
+		"face_angry": {"size": [104.0, 66.5], "pivot": [46.4, 86.9], "rect": [520, 256, 208, 133]},
+		"face_hurt": {"size": [104.0, 68.5], "pivot": [46.4, 88.9], "rect": [100, 256, 208, 137]},
+		"face_ko": {"size": [103.0, 74.5], "pivot": [45.9, 88.9], "rect": [628, 2, 206, 149]},
+		"pack_team": {"size": [52.0, 54.0], "pivot": [101.4, 94.1], "rect": [249, 401, 104, 108]},
+		"pack_stripes": {"size": [50.0, 36.5], "pivot": [100.4, 86.6], "rect": [454, 521, 100, 73]},
+		"pack_dots": {"size": [38.0, 36.5], "pivot": [95.4, 85.6], "rect": [556, 521, 76, 73]},
+		"pack_chevrons": {"size": [49.5, 37.5], "pivot": [100.4, 86.6], "rect": [353, 521, 99, 75]}
+	},
+	"team": {
+		"team": "pack_team",
+		"stripes": "pack_stripes",
+		"dots": "pack_dots",
+		"chevrons": "pack_chevrons"
+	},
+	"springs": {
+
+	},
+	"sockets": {
+		"weapon_grip": {"parent": "near_hand", "pos": [2.0, 21.6], "note": "centre of the trigger hand"},
+		"weapon_support": {"parent": "far_hand", "pos": [1.8, 20.2], "note": "centre of the other hand"},
+		"thrust": [{"parent": "pack", "pos": [-87.3, -17.0]}, {"parent": "pack", "pos": [-67.0, -24.0]}]
+	},
+	"head": {
+		"spot": [-14.4, -59.2],
+		"inside": 1.0
+	}
+}

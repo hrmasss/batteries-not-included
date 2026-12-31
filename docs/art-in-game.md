@@ -16,6 +16,79 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 Measured on hapl-aux: actors sheet 664 x 672 in about 30 ms, bedroom sheet 2572 x 2680 in about
 200 ms, both at density 3.
 
+## Toys and looks
+
+Six toys, each with its looks. A look is data: two files and one row, no code.
+
+```
+assets/toys/cast.json                  the toys, in picker order
+assets/toys/<toy>/toy.json             title, size, and one row per look
+assets/toys/<toy>/clips.json           poses and loops, shared by every look (made by ship.py)
+assets/toys/<toy>/looks/<look>.webp    every piece on one picture, 2 px per author px (made by ship.py)
+assets/toys/<toy>/looks/<look>.json    where the pieces are and how they hang together (made by ship.py)
+```
+
+The rows in `toy.json`, `base` first:
+
+```json
+"looks": [
+	{"id": "base", "title": "Classic"},
+	{"id": "pirate", "title": "Pirate"},
+	{"id": "teal", "title": "Teal", "of": "base", "recolour": [{"hue": [285, 335], "to": 185}]}
+]
+```
+
+### Add an outfit
+
+1. `art/cast/outfits/<toy>_<look>.py` with a class `Look`, built on the toy:
+
+   ```python
+   from heroine import *
+
+   class Look(Heroine):
+       EXTRA = [dict(name='cape', z=.5, pivot=(520, 570), draw='cape', spring=dict(freq=1.6, damp=.35, drag=12, limit=[-20, 50], bend=.9))]
+       def cape(s, pen): ...
+       def draw_leg(s, pen, near, **k): ...      # draw any part differently
+   ```
+2. A row in the toy's `toy.json`.
+3. `ship.py <toy> <look>` writes both files and checks them.
+
+| Rule | Why |
+|---|---|
+| Keep `P`, `NECK`, `SN`, `SF`, `HN`, `HF`, `ARM_*`, `LEG_*` and `PACK` | The joints, poses and guns are shared. `ship.py` fails when a joint moves |
+| Hanging things go in `EXTRA` with a `spring` | They swing by themselves. `parent` is `torso` or `head` |
+| `z` of anything that hangs down the back is under 1 | The battery pack is 1. `ship.py` fails when a look shows under 95% of the batteries the base look shows (US-26.4) |
+| Never draw on the batteries | The game tints them in the team colour |
+| Draw order | `z` low first: hair 0, pack 1, far arm 2 to 4, legs 6 to 12, torso 15, gun 16, near arm 17 to 19, head 20 to 22 |
+
+`spring`: `freq` swings per second; `damp` 1 stops dead, .2 swings on; `drag` degrees per 100 u/s of wind;
+`limit` degrees either way; `bend` 0 turns stiff, 1 bends along its length.
+
+### Add a colour variant
+
+Only a row: `of` names the look it starts from, and each entry of `recolour` moves one band of colour.
+
+| Key | Meaning |
+|---|---|
+| `hue`: [from, to] | Which hues, degrees. All of them when left out |
+| `sat`: [from, to] | Only colours this strong, 0 to 1 |
+| `to` | The hue the middle of the band moves to |
+| `sat_x`, `sat_add`, `val_x`, `val_add` | Stronger or paler, lighter or darker |
+| `parts` / `not` | Only these parts, or all but these (`face`, `head`, `near_hand`...) |
+
+The batteries never change. `ship.py <toy> <look>` writes the picture; the rig is the other look's.
+
+### Commands
+
+```sh
+cd art/cast
+alias py='uv run --no-project --python 3.12 --with skia-python --with numpy python'
+py ship.py heroine pirate                           # write and check one look (py ship.py: everything)
+py ship.py --sheet /tmp/heroine.png heroine         # every look: poses, faces, team marks, 90 px
+```
+
+`tests/art/test_toy_looks.gd` checks every row in the game.
+
 ## The soldier
 
 | Part | How |
