@@ -99,10 +99,15 @@ for abi in arm64-v8a x86_64; do
   sed -i "s|^architectures/$abi=.*|architectures/$abi=$on|" export_presets.cfg
 done
 
-if [ ${#install_flag[@]} -gt 0 ]; then
-  # The template goes in with the first export; the small engine needs it there before.
-  timeout 600 "$GODOT" --headless --path . --install-android-build-template --quit >/dev/null 2>&1 || true
-  [ -d android/build ] && install_flag=()
+if [ "$MODE" = release ] && [ ${#install_flag[@]} -gt 0 ]; then
+  # The template would go in with the export; the small engine needs it there before. This is what
+  # --install-android-build-template does.
+  templates="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/$want"
+  mkdir -p android/build
+  unzip -q "$templates/android_source.zip" -d android/build
+  touch android/build/.gdignore
+  printf '%s' "$want" > android/.build_version
+  install_flag=()
 fi
 if [ "$MODE" = release ]; then
   python3 -I tools/swap-engine.py "${ENGINE_DIR:-$HOME/.cache/bni-engine}" $ABIS
