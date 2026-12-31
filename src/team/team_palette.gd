@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ## A team never rests on colour alone: each has a shape for name tags and HUD marks, and the
 ## colours differ in lightness as well as hue. Colours from the art task's default
-## (bni-hub questions, 2026-10-15): blue, orange, pink, yellow; none green, so they never melt
+## (decided 2026-10-15): blue, orange, pink, yellow; none green, so they never melt
 ## into the soldier. Free-for-all toys get copper-black batteries.
 ##
 ## The colour-vision setting (US-42.4) swaps to a palette that stays apart for the common
