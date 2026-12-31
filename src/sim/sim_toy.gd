@@ -79,12 +79,23 @@ func build(rules: Ruleset) -> void:
 func _add_box(shape_name: String, width: float, bottom: float, top: float) -> CollisionShape2D:
 	var cs := CollisionShape2D.new()
 	cs.name = shape_name
-	var rect := RectangleShape2D.new()
-	rect.size = Vector2(width, top - bottom)
-	cs.shape = rect
-	cs.position = Vector2(0.0, -(top + bottom) * 0.5)
+	cs.shape = RectangleShape2D.new()
+	_size_box(cs, width, bottom, top)
 	add_child(cs)
 	return cs
+
+
+static func _size_box(cs: CollisionShape2D, width: float, bottom: float, top: float) -> void:
+	(cs.shape as RectangleShape2D).size = Vector2(width, top - bottom)
+	cs.position = Vector2(0.0, -(top + bottom) * 0.5)
+
+
+## The hitbox again from changed rules (the tuning sandbox).
+func reshape(rules: Ruleset) -> void:
+	_size_box(_body_shape, rules.body_width, rules.body_bottom, rules.body_top)
+	_size_box(_crouch_shape, rules.crouch_width, rules.crouch_bottom, rules.crouch_top)
+	(_head_shape.shape as CircleShape2D).radius = rules.head_radius
+	_head_shape.position = Vector2(0.0, -rules.head_height)
 
 
 func set_crouched(on: bool) -> void:

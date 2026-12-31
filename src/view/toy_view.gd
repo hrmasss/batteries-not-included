@@ -18,6 +18,9 @@ const SHADOW := Color(0.08, 0.06, 0.1, 0.32)
 const SHADOW_REACH := 90.0
 ## Thrust smoke puffs per second per nozzle at full thrust.
 const PUFF_RATE := 9.0
+## A dead battery coughs this many times, this far apart, s (US-03.3).
+const COUGHS := 3
+const COUGH_GAP := 0.13
 ## Toys this far outside the screen are not posed or drawn, u.
 const OFF_SCREEN := 70.0
 const PX := 1.0 / ArtAtlas.AUTHOR_PX_PER_U
@@ -51,6 +54,8 @@ var _pattern: StringName = &""
 var _flicker: float = 0.0
 var _puff_debt: float = 0.0
 var _was_thrusting: bool = false
+var _coughs: int = 0
+var _cough_in: float = 0.0
 var _last_pos: Vector2
 var _vel: Vector2 = Vector2.ZERO
 var _shadow_y: float = -1.0
@@ -184,6 +189,8 @@ func _emit_smoke(delta: float) -> void:
 	if thrusting and not _was_thrusting and frame != null:
 		for n in frame.nozzles:
 			field.smoke_ring(to_global(n), frame.thrust_dir)
+	if frame != null:
+		_sputter(thrusting, delta, field)
 	_was_thrusting = thrusting
 	if not thrusting or frame == null:
 		return
@@ -192,6 +199,27 @@ func _emit_smoke(delta: float) -> void:
 		_puff_debt -= 1.0
 		for n in frame.nozzles:
 			field.thrust_puff(to_global(n) + frame.thrust_dir * 10.0, frame.thrust_dir, _vel, toy.thrust)
+
+
+## The battery ran out in the air with the stick still asking: a few coughs of smoke and sparks
+## from the nozzles, and nothing more (US-03.3).
+func _sputter(thrusting: bool, delta: float, field: FxField) -> void:
+	if thrusting or toy.foot_contact:
+		_coughs = 0
+	elif _was_thrusting and toy.battery <= 0.0:
+		_coughs = COUGHS
+		_cough_in = 0.0
+	if _coughs <= 0:
+		return
+	_cough_in -= delta
+	if _cough_in > 0.0:
+		return
+	_cough_in = COUGH_GAP
+	_coughs -= 1
+	for n in frame.nozzles:
+		field.smoke_ring(to_global(n), Vector2.DOWN)
+		field.thrust_puff(to_global(n) + Vector2(0.0, 5.0), Vector2.DOWN, _vel, 0.8)
+		field.sparks(to_global(n), Vector2.DOWN, 3, 0.7)
 
 
 func _update_shadow() -> void:

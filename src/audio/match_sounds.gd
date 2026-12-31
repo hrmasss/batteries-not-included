@@ -27,6 +27,8 @@ const BOUNCE_FROM := 45.0
 const BOUNCE_FULL := 420.0
 ## Jetpack loudness from the lightest to the hardest push, dB.
 const JET_QUIET_DB := -8.0
+## The motor hums this much lower on a nearly empty battery (US-03.2).
+const JET_TIRED := 0.62
 const FEET_REACH := 14.0
 const STREAK := 3
 ## The last seconds of the clock count down aloud; one warning before that.
@@ -280,6 +282,7 @@ func _watch_jet(f: Fighter, s: Ears) -> void:
 			s.jet = _at_toy(&"jet_loop", f)
 		if s.jet != null:
 			(s.jet as AudioStreamPlayer2D).volume_db = SoundBank.family(&"jet_loop").gain + _own(f) + lerpf(JET_QUIET_DB, 0.0, t.thrust)
+			(s.jet as AudioStreamPlayer2D).pitch_scale = jet_pitch(t)
 		s.empty_told = false
 	else:
 		if s.jet != null:
@@ -290,6 +293,12 @@ func _watch_jet(f: Fighter, s: Ears) -> void:
 			s.empty_told = true
 			_at_toy(&"jet_empty", f)
 	s.jetting = on
+
+
+## The hum drops as the battery drains, faster near the end, so an ear tells how much is left.
+static func jet_pitch(t: SimToy) -> float:
+	var left := clampf(t.battery / t.battery_max, 0.0, 1.0) if t.battery_max > 0.0 else 1.0
+	return lerpf(JET_TIRED, 1.0, sqrt(left))
 
 
 func _watch_reload(f: Fighter, s: Ears) -> void:

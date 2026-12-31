@@ -27,7 +27,17 @@ func setup(ruleset: Ruleset, map_node: GameMap) -> void:
 	refresh_env()
 
 
-## Call after changing rules (the tuning sandbox does) so the match picks them up.
+## Call after changing rules (the tuning sandbox does) so the match and its toys pick them up.
+func refresh_rules() -> void:
+	refresh_env()
+	for t in toys:
+		t.battery_max = env.battery_full
+		t.battery = minf(t.battery, t.battery_max)
+		t.reshape(rules)
+	if combat != null:
+		combat.refresh_weights()
+
+
 func refresh_env() -> void:
 	env.batteries_included = rules.batteries_included
 	env.battery_full = battery_full()

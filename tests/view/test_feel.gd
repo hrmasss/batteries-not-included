@@ -1,0 +1,50 @@
+extends CombatTest
+## What the view adds to the feel: the sputter of a dead battery (US-03.3) and the picture that
+## stands still for a blink on the player's own pop (US-15.4).
+
+
+func test_us03_3_a_battery_that_dies_in_the_air_sputters() -> void:
+	make()
+	var f := add(400.0)
+	var v := ToyView.new(f.toy, rules, combat)
+	add_child_autofree(v)
+	var cam := Camera2D.new()
+	f.toy.add_child(cam)
+	cam.make_current()
+	set_intent(f, AIM_RIGHT, false, 0, Vector2(0, 1))
+	for k in ticks(1.0):
+		step()
+		v.sync(1.0, TICK)
+	assert_gt(f.toy.thrust, 0.0, "flying")
+	assert_eq(v._coughs, 0)
+	f.toy.battery = 0.0
+	var seen := 0
+	for k in 10:
+		step()
+		v.sync(1.0, TICK)
+		seen = maxi(seen, v._coughs)
+	assert_gt(seen, 0, "it coughs")
+	for k in ticks(1.0):
+		step()
+		v.sync(1.0, TICK)
+	assert_eq(v._coughs, 0, "a few times, then silence")
+
+
+func test_us15_4_the_picture_stops_for_a_blink_on_my_own_pop_only() -> void:
+	var view := (load("res://src/view/game_view.tscn") as PackedScene).instantiate() as GameView if ResourceLoader.exists("res://src/view/game_view.tscn") else GameView.new()
+	view.map_scene = load("res://maps/bedroom_blockout/bedroom_blockout.tscn")
+	add_child_autofree(view)
+	var foe := view.add_dummy(1)
+	view.me.protect_left = 0.0
+	view.combat.hurt(view.me, 9999.0, foe.id(), &"uzi", CombatSim.Hurt.BULLET)
+	assert_eq(view._hold, 0.0, "not when I am popped")
+	var other := view.add_dummy(1)
+	other.protect_left = 0.0
+	view.combat.hurt(other, 9999.0, view.me.id(), &"uzi", CombatSim.Hurt.BULLET)
+	assert_almost_eq(view._hold, GameView.HIT_STOP, 0.001)
+	var tick := view.sim.tick
+	view._process(1.0 / 30.0)
+	view._process(1.0 / 30.0)
+	assert_gt(view.sim.tick, tick, "the match runs on")
+	view._process(1.0 / 30.0)
+	assert_eq(view._hold, 0.0)

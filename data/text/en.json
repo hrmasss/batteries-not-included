@@ -94,6 +94,12 @@
 			"hit": "Walk right up to the target and hit it.", "hit_keys": "Walk close, then F"
 		}
 	},
+	"tune": {
+		"title": "Tune", "record": "Record", "stop": "Stop", "save": "Save", "load": "Load", "reset": "Reset", "compare": "Compare", "drills": "Drills", "marks": "Marks",
+		"saved": "Saved to {where}", "loaded": "Loaded: {n} values differ from the standard", "was_reset": "Back to the standard rules",
+		"recording": "Recording what you do…", "recorded": "Recorded {n} s. Change something, then compare.", "no_take": "Record a run first.",
+		"compared": "Standard (yellow) > yours (green): {numbers}", "refused": "Not allowed: {why}"
+	},
 	"toy": {"title": "MY TOY", "name": "Name", "look": "Look"},
 	"join": {
 		"title": "JOIN A GAME", "go": "Join address", "hint": "Host's address, like 192.168.1.20", "here": "{n}/{most}", "joining": "Joining…",
