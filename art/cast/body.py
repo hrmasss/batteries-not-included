@@ -73,6 +73,7 @@ class Fig:
 
 
     # the order everything is painted in, the same for all six -------------------
+    EXTRA = []; SPRINGS = {}
     PACK = {}; PACK_CUT = [(330, 480), (500, 480), (484, 752), (330, 752)]; HARD_ARM = HARD_LEG = SHIN_UNDER = BARE_WRIST = False; KNEE_MAT = None; MERGE = False; HIP_R = 76; HAND_K = (.98, .92)
     def hair_back(s, pen): pass
     def strap_far(s, pen): pass
@@ -129,9 +130,14 @@ M_GOLD = [(0, '#ffd98a'), (.05, '#e88f1c'), (.09, '#c8740f'), (.2, '#e6951d'), (
 M_BLUE = [(0, '#8fa6e0'), (.07, '#3a57a6'), (.09, '#1f3a80'), (.28, '#22407f'), (.34, '#3a5aa6'), (.4, '#233f88'), (.62, '#172a66'), (.85, '#101a48'), (1, '#0a0f2e')]
 M_GREY = [(0, '#f7f2f0'), (.08, '#b3a8a5'), (.25, '#cfc6c2'), (.36, '#f1ebe7'), (.5, '#b5aaa6'), (.75, '#867b7b'), (1, '#544a4e')]
 
+M_TEAM = [(0, '#ffffff'), (.06, '#d8d8d8'), (.1, '#b4b4b4'), (.22, '#cfcfcf'), (.31, '#f4f4f4'), (.36, '#ffffff'), (.42, '#ededed'), (.62, '#cdcdcd'), (.82, '#9a9a9a'), (1, '#6a6a6a')]
+M_MARK = [(0, '#fffaf0'), (.35, '#fffdf8'), (.7, '#e6dfd6'), (1, '#a89fa0')]
 
-def battery(pen, x, y, deg, L=200, w=78, mark='A', line='#120910', lw=6.5):
-    """A cell standing on end, top centre at (x, y)."""
+
+def battery(pen, x, y, deg, L=200, w=78, mark='A', line='#120910', lw=6.5, skin=None):
+    """A cell standing on end, top centre at (x, y).
+    skin: None is the copper top. 'team' is only the wrap in greys, for the game to tint. 'stripes', 'dots' and
+    'chevrons' are only the pattern a team lays over that wrap."""
     r, e = w / 2, 10
     def tube(y0, y1, k=1.0):
         p = skia.Path(); q = r * k
@@ -141,6 +147,21 @@ def battery(pen, x, y, deg, L=200, w=78, mark='A', line='#120910', lw=6.5):
     with pen.frame((x, y), deg):
         g, b = L * .36, L * .8
         nub = rbox(-20, -22, 40, 20, 6)
+        if skin:
+            if pen.phase == 'line': return
+            pen.c.drawPath(union(tube(-4, L), nub), skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kClear))     # this cell hides the one behind it
+            wrap = cut(tube(4, b), oval(0, 2, r - 1, e))
+            if skin == 'team':
+                bars(pen, wrap, M_TEAM, -r, r); pen.line(ring(4), '#ffffff', 2.2, .8); pen.line(ring(g), line, 4); pen.line(ring(b), line, 4)
+                return
+            with pen.clip(wrap):
+                if skin == 'stripes':
+                    for t in (.3, .72): bars(pen, both(tube(b * t - 12, b * t + 12), tube(4, b)), M_MARK, -r, r)
+                elif skin == 'dots':
+                    for t in (.28, .74): bars(pen, oval(-r * .08, b * t + 4, w * .25, w * .25), M_MARK, -r, r)
+                else:
+                    for t in (.16, .56): bars(pen, poly([(-r, b * t + 26), (0, b * t), (r, b * t + 26), (r, b * t + 50), (0, b * t + 24), (-r, b * t + 50)]), M_MARK, -r, r)
+            return
         pen.ink(union(tube(0, L), nub), line, lw)
         bars(pen, tube(b - 4, L), M_GREY, -r, r); bars(pen, tube(g - 4, b), M_BLUE, -r, r); bars(pen, tube(4, g), M_GOLD, -r, r)
         pen.edge(tube(b, L), '#4a3f45', 0, -9, 4, .7)
@@ -169,10 +190,10 @@ def flame(pen, x, y, deg, k):
             pen.fill(curve([(-w * .8, 0), (-w, h * .28 * k), (-w * .4, h * .66 * k), (3 * math.sin(k * 40), h * k, 0), (w * .4, h * .66 * k), (w, h * .28 * k), (w * .8, 0)]), c, a, b)
 
 
-def pack(pen, far=(388, 552), near=(454, 556), deg=4.5, noz=(377, 742), L=172, w=80, mark='A', flame=0):
+def pack(pen, far=(388, 552), near=(454, 556), deg=4.5, noz=(377, 742), L=172, w=80, mark='A', flame=0, skin=None):
     if flame: globals()['flame'](pen, noz[0] - 5, noz[1] + 64, deg, flame)
-    nozzle(pen, *noz, deg)
-    battery(pen, *far, deg, L, w, mark); battery(pen, *near, deg, L + 8, w + 2, mark)
+    if not skin: nozzle(pen, *noz, deg)
+    battery(pen, *far, deg, L, w, mark, skin=skin); battery(pen, *near, deg, L + 8, w + 2, mark, skin=skin)
 
 
 def strap(pen, pts, w, m, lw=6, stitch=False, hole=False):

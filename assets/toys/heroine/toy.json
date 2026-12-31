@@ -1,0 +1,11 @@
+{
+	"id": "heroine",
+	"title": "Purple heroine",
+	"scale": 0.92,
+	"looks": [
+		{
+			"id": "base",
+			"title": "Classic"
+		}
+	]
+}

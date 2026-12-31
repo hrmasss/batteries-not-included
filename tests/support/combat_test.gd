@@ -34,7 +34,7 @@ func make(rects: Array = [], tune: Callable = Callable(), m: GameMap = null) -> 
 
 ## A fighter with its feet at (x, y), settled, unprotected unless asked.
 func add(x: float, team: int = Fighter.NO_TEAM, protect: bool = false, y: float = FLOOR) -> Fighter:
-	var t := sim.spawn_toy(0, &"plastic_soldier", Vector2(x, y))
+	var t := sim.spawn_toy(0, &"soldier", Vector2(x, y))
 	var f := combat.join(t, team, protect)
 	set_intent(f)
 	return f

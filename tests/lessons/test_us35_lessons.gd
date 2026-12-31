@@ -10,7 +10,7 @@ func _start(id: StringName, rects: Array = []) -> void:
 	make(rects)
 	me = add(1000)
 	lesson = LessonRunner.new(sim, me, func(team: int, feet: Vector2) -> Fighter:
-		var f := combat.join(sim.spawn_toy(0, &"plastic_soldier", feet), team, false)
+		var f := combat.join(sim.spawn_toy(0, &"soldier", feet), team, false)
 		set_intent(f, AIM_LEFT)
 		return f)
 	lesson.start(id)
@@ -153,7 +153,7 @@ func test_lessons_on_the_bedroom_start_in_the_open_and_place_things_in_reach() -
 	combat = sim.start_combat(1)
 	await wait_physics_frames(1)
 	me = combat.join(sim.spawn_toy(0), Fighter.NO_TEAM, false)
-	lesson = LessonRunner.new(sim, me, func(team: int, feet: Vector2) -> Fighter: return combat.join(sim.spawn_toy(0, &"plastic_soldier", feet), team, false))
+	lesson = LessonRunner.new(sim, me, func(team: int, feet: Vector2) -> Fighter: return combat.join(sim.spawn_toy(0, &"soldier", feet), team, false))
 	var start := lesson.best_start()
 	sim.place_toy(me.toy, sim.map.spawn_points()[start].global_position)
 	var o := me.toy.position
