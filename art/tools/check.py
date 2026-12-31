@@ -72,7 +72,12 @@ def check_json():
         sizes[p] = (float(root.get("width")), float(root.get("height")))
     # the toys have their own checks: art/cast/ship.py and tests/art/test_toy_looks.gd
     weapons = json.load(open(os.path.join(ASSETS, "weapons", "weapons.json")))["weapons"]
-    # weapons
+    # weapons, effects and pickups ship as pictures: their size is in the json
+    for folder in ("weapons", "fx", "pickups"):
+        for e in json.load(open(os.path.join(ASSETS, folder, folder + ".json")))[folder].values():
+            f = os.path.join(ASSETS, folder, e["file"])
+            if os.path.exists(f):
+                sizes[f] = tuple(e["size"])
     for wn, w in weapons.items():
         f = os.path.join(ASSETS, "weapons", w["file"])
         if f not in sizes:

@@ -121,6 +121,10 @@ that goes straight up, `sparks` adds sparks, and each row of `bits` throws `coun
 
 ## Effects
 
+Each kind of gun has its own flash (`flash` in `weapons.json`): a star for the pistol and Uzi, a long jet for
+the rifle, a fan for the shotgun, a cold beam for the sniper, goo for the SMG, a burst with smoke at both ends
+for the launcher. Guns that spend cases throw one out at `shell`.
+
 `FxField` holds world effects as plain data in two canvas items: shapes drawn as they are, and
 light (`blend: add` in `fx.json`) added on top. Muzzle flashes, sparks on impact, hit flashes,
 the frag blast (fireball, light, smoke, sparks), thrust smoke, the pop. `CombatView` draws

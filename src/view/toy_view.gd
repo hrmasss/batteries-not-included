@@ -153,7 +153,7 @@ func _on_event(e: Dictionary) -> void:
 				var i := 1 if bool(e.get("off_hand", false)) and frame.muzzles.size() > 1 else 0
 				if i < frame.muzzles.size():
 					var big := 1.4 if e.weapon in [&"rocket_launcher", &"pump_shotgun", &"sniper_rifle"] else 1.0
-					FxField.of(self).muzzle_flash(global_transform * frame.muzzles[i], big)
+					FxField.of(self).muzzle_flash(global_transform * frame.muzzles[i], big, e.weapon, toy.velocity)
 		&"hit":
 			if mine:
 				var a := combat.fighter(e.get("attacker", 0))

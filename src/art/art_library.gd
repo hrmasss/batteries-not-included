@@ -57,9 +57,9 @@ static func actors() -> ArtAtlas:
 	for id: String in weapons():
 		files[weapon_piece(StringName(id))] = weapon_source(weapons()[id])
 	for id: String in fx():
-		files[fx_piece(id)] = ASSETS + "fx/" + fx()[id].file
+		files[fx_piece(id)] = _picture("fx", fx()[id])
 	for id: String in pickups():
-		files[StringName("pickups/" + id)] = ASSETS + "pickups/" + pickups()[id].file
+		files[StringName("pickups/" + id)] = _picture("pickups", pickups()[id])
 	var a := ArtAtlas.sheet("actors", files)
 	if not a.has(SHADOW):
 		a.add([[SHADOW, _shadow(), Vector2(64, 64)]])
@@ -68,8 +68,12 @@ static func actors() -> ArtAtlas:
 
 ## Where a weapon's picture comes from, as `ArtAtlas.raster` takes it.
 static func weapon_source(w: Dictionary) -> Variant:
-	var path := ASSETS + "weapons/" + String(w.file)
-	return [path, _point(w, "size")] if path.ends_with(".webp") else path
+	return _picture("weapons", w)
+
+
+## A shipped picture and its size in author px, from its entry in the folder's json.
+static func _picture(folder: String, d: Dictionary) -> Array:
+	return [ASSETS + folder + "/" + String(d.file), _point(d, "size")]
 
 
 static func _shadow() -> Image:
