@@ -9,6 +9,12 @@
 # Signing: a debug build uses GODOT_ANDROID_KEYSTORE_DEBUG_PATH, or ~/.android/debug.keystore,
 # made here with the standard debug credentials when missing. A release build needs
 # GODOT_ANDROID_KEYSTORE_RELEASE_PATH, _USER and _PASSWORD set; no release key lives in git.
+#
+# ABIS says which processors the APK is for. Default: a debug build runs on phones and in the
+# emulator (arm64-v8a x86_64), a release build is for phones (arm64-v8a).
+#
+# A release build takes the small engine tools/build-engine.sh made, when ENGINE_DIR has one for
+# every ABI; else the stock one, 40 MB larger.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,7 +25,8 @@ export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 PRESET="Android"
 
 case "$MODE" in
-  debug|release) ;;
+  debug) ABIS="${ABIS:-arm64-v8a x86_64}" ;;
+  release) ABIS="${ABIS:-arm64-v8a}" ;;
   *) echo "usage: $0 [debug|release] [out.apk]" >&2; exit 2 ;;
 esac
 
@@ -82,7 +89,26 @@ if [ ! -d android/build ] || [ "$have" != "$want" ]; then
   install_flag=(--install-android-build-template)
 fi
 
-echo "Exporting $MODE APK to $OUT"
+# The preset in git is for both processors; this build's choice goes in for the time it runs.
+presets="$(mktemp)"
+cp export_presets.cfg "$presets"
+trap 'cp "$presets" export_presets.cfg; rm -f "$presets"' EXIT
+for abi in arm64-v8a x86_64; do
+  on=false
+  case " $ABIS " in *" $abi "*) on=true ;; esac
+  sed -i "s|^architectures/$abi=.*|architectures/$abi=$on|" export_presets.cfg
+done
+
+if [ ${#install_flag[@]} -gt 0 ]; then
+  # The template goes in with the first export; the small engine needs it there before.
+  timeout 600 "$GODOT" --headless --path . --install-android-build-template --quit >/dev/null 2>&1 || true
+  [ -d android/build ] && install_flag=()
+fi
+if [ "$MODE" = release ]; then
+  python3 -I tools/swap-engine.py "${ENGINE_DIR:-$HOME/.cache/bni-engine}" $ABIS
+fi
+
+echo "Exporting $MODE APK to $OUT for $ABIS"
 timeout 1800 "$GODOT" --headless --path . "${install_flag[@]}" "--export-$MODE" "$PRESET" "$OUT_ABS"
 
 if [ ! -s "$OUT_ABS" ]; then
