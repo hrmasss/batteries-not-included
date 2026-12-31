@@ -196,11 +196,13 @@ func _hello(link: NetLink, d: Dictionary, own: bool) -> void:
 	if str(d.get("ruleset", "")) != welcome.ruleset_id:
 		welcome["ruleset"] = _texts
 	link.send(NetProtocol.pack(NetProtocol.Msg.WELCOME, welcome))
-	if runner != null and phase in [Phase.LOADING, Phase.PLAYING, Phase.HOLD]:
-		if sim.combat.fighter(seat.toy_id) == null:
-			_join_match(seat)
-		_send_start(seat)
+	var in_match := runner != null and phase in [Phase.LOADING, Phase.PLAYING, Phase.HOLD]
+	if in_match and sim.combat.fighter(seat.toy_id) == null:
+		_join_match(seat)
+	# The lobby first: who hosts and who plays is known when the match appears.
 	_send_lobby()
+	if in_match:
+		_send_start(seat)
 
 
 static func clean_name(raw: String, pid: int) -> String:
