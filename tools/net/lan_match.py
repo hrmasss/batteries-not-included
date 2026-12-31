@@ -113,13 +113,18 @@ def check(a, ev, late):
 
     if a.host_goes != "stays":
         gone = (of("P01", "leaving") + of("P01", "dying") + [None])[0]
-        back = {n: of(n, "back") for n in stay}
+        # Only what came after the host went counts; a phone that lost its line earlier is told apart.
+        since = gone["at"] if gone else 0.0
+        back = {n: [e for e in of(n, "back") if e["at"] >= since] for n in stay}
+        early = {n: e["host"] for n in stay for e in of(n, "moved") if e["at"] < since}
+        if early:
+            say(set(early.values()) == {"P01"}, "a bad line before that: %s, back to the same host" % ", ".join(sorted(early)))
         say(gone is not None, "the host went, with %s s on the clock" % (gone["clock"] if gone else "?"))
         say(all(back[n] for n in stay), "%d of %d were back in play" % (sum(1 for n in stay if back[n]), len(stay)))
         if gone and all(back[n] for n in stay):
             took = [back[n][0]["at"] - gone["at"] for n in stay]
             say(max(took) <= 5.0, "back in play %.2f to %.2f s after the host went (limit 5 s)" % (min(took), max(took)))
-            hosts = {of(n, "moved")[0]["host"] for n in stay if of(n, "moved")}
+            hosts = {e["host"] for n in stay for e in of(n, "moved") if e["at"] >= since}
             say(len(hosts) == 1, "everyone has the same new host: %s" % ", ".join(sorted(hosts)))
             clocks = [back[n][0]["clock"] for n in stay]
             say(max(abs(c - gone["clock"]) for c in clocks) <= 1.5, "clock kept: %.1f s before, %.1f to %.1f s after" % (gone["clock"], min(clocks), max(clocks)))

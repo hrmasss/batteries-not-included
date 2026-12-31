@@ -75,7 +75,9 @@ points as the teams it supports, spread out.
 
 ## Art maps
 
-`maps/bedroom/` is built from the art lab's kit (`assets/maps/bedroom/kit.json`) by
+There is a kit for each launch map in `assets/maps/`: `bedroom`, `kitchen`, `backyard`
+([format](../assets/README.md#map-kits-mapsmapkitjson)). `KitProp` and `KitTiles` take the map's name in `kit`.
+`maps/bedroom/` is built from its kit (`assets/maps/bedroom/kit.json`) by
 `tools/make_bedroom.gd`: each prop is a `KitProp` node that draws its kit piece, and its
 collision polygons come from the same kit entry, so the terrain is what is drawn. Kit
 "platform" shapes are solid like the rest (the sim has no one-way terrain). The wall, window

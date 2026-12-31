@@ -23,6 +23,8 @@ var _screen: Node = null
 var _backdrop: MenuBackdrop = null
 ## Menu screens are Controls; they sit on this layer so they fill the screen.
 var _layer: CanvasLayer
+var music: MusicBox
+var sounds: SoundPool
 
 
 func _ready() -> void:
@@ -31,6 +33,13 @@ func _ready() -> void:
 	_layer.name = "Menus"
 	add_child(_layer)
 	settings = AppSettings.load_or_default(settings_path)
+	ControlSettings.load_or_default().apply_audio()
+	music = MusicBox.new()
+	add_child(music)
+	# Menu clicks only: a match has its own voices.
+	sounds = SoundPool.new(0)
+	add_child(sounds)
+	SoundPool.menu_pool = sounds
 	autoplay = autoplay or settings.autoplay
 	var loaded := RulesetLoader.load_standard()
 	if not loaded.ok():
@@ -70,10 +79,12 @@ func _show(node: Node) -> void:
 
 
 func show_menu() -> void:
+	music.play(&"menu")
 	_show(MainMenu.new(self))
 
 
 func show_bootcamp() -> void:
+	music.play(&"menu")
 	_show(BootcampSetup.new(self))
 
 
@@ -82,6 +93,7 @@ func show_toy_picker() -> void:
 
 
 func show_lessons() -> void:
+	music.play(&"menu")
 	_show(LessonsScreen.new(self))
 
 
@@ -94,6 +106,7 @@ func start_match(cfg: MatchConfig) -> void:
 	config = cfg
 	settings.last_bootcamp = cfg.to_dict()
 	settings.save()
+	music.play(&"match")
 	_show(MatchScreen.new(self, cfg))
 
 

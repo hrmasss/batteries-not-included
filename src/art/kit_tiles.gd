@@ -7,6 +7,11 @@ extends Node2D
 
 const PX := 1.0 / ArtAtlas.AUTHOR_PX_PER_U
 
+## The kit the tile comes from: a folder of assets/maps/.
+@export var kit: String = "bedroom":
+	set(v):
+		kit = v
+		queue_redraw()
 @export var piece: String = "wall_tile":
 	set(v):
 		piece = v
@@ -28,11 +33,11 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var d: Dictionary = ArtLibrary.kit().get(piece, {})
+	var d: Dictionary = ArtLibrary.kit(kit).get(piece, {})
 	if d.is_empty():
 		return
 	var back: bool = d.kind == "backdrop" or d.kind == "light"
-	var atlas := ArtLibrary.bedroom(back)
+	var atlas := ArtLibrary.kit_sheet(kit, back)
 	var size := Vector2(float(d.size[0]), float(d.size[1])) * PX
 	var o := Vector2(float(d.origin[0]), float(d.origin[1])) * PX
 	# One texel of overlap so seams never show between tiles.

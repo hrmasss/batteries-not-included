@@ -277,6 +277,28 @@ func test_us38_4_bedroom_collision_is_the_kit_collision() -> void:
 	assert_false(m.get_node("Terrain").draw_shapes, "the art draws the terrain")
 
 
+func test_us38_4_every_map_kit_loads_and_fits() -> void:
+	for map: String in ["bedroom", "kitchen", "backyard"]:
+		var kit := ArtLibrary.kit(map)
+		var layers := {}
+		var bytes := 0.0
+		for back: bool in [false, true]:
+			var sheet := ArtLibrary.kit_sheet(map, back)
+			var px := sheet.texture.get_size()
+			assert_lte(maxf(px.x, px.y), 4096.0, "%s sheet fits" % map)
+			bytes += px.x * px.y * 4.0 * 4.0 / 3.0
+		assert_lte(bytes / 1e6, 27.0, "%s texture memory, MB" % map)
+		gut.p("%s: %.1f MB of texture" % [map, bytes / 1e6])
+		for id: String in kit:
+			var piece: Dictionary = kit[id]
+			var solid: bool = piece.kind == "prop" or piece.kind == "tile"
+			assert_true(ArtLibrary.kit_sheet(map, not solid).has(StringName(id)), "%s/%s has a picture" % [map, id])
+			assert_eq(not (piece.collision as Array).is_empty(), solid, "%s/%s: solid when it looks solid, only then" % [map, id])
+			if piece.kind == "backdrop":
+				layers[piece.layer] = true
+		assert_between(layers.size(), 2, 3, "%s has two or three backdrop layers" % map)
+
+
 func test_us38_3_bedroom_is_a_valid_map_for_twelve() -> void:
 	var m: GameMap = load("res://maps/bedroom/bedroom.tscn").instantiate()
 	autofree(m)
@@ -299,7 +321,7 @@ func test_bedroom_toys_spawn_standing_on_something() -> void:
 		for k in 30:
 			sim.step({})
 		assert_true(t.foot_contact, "spawn %s stands" % sim.map.spawn_points()[i].name)
-		assert_lt(t.position.distance_to(sim.map.spawn_points()[i].position + Vector2(0, rules.body_bottom)), 6.0, "and stays put")
+		assert_lt(t.position.distance_to(sim.map.spawn_points()[i].position + Vector2(0, rules.body_bottom)), 6.0, "%s stays put" % sim.map.spawn_points()[i].name)
 
 
 func test_the_game_plays_the_bedroom_by_default() -> void:
@@ -312,14 +334,14 @@ func test_the_game_plays_the_bedroom_by_default() -> void:
 	assert_eq(view.map_scene.resource_path, "res://maps/bedroom/bedroom.tscn")
 
 
-func test_every_svg_ships_as_kept_source() -> void:
-	# The game rasters its own sheets; an SVG imported as a texture would cost a second copy.
+func test_every_picture_ships_as_kept_source() -> void:
+	# The game builds its own sheets; a picture imported as a texture would cost a second copy.
 	var dirs := ["res://assets"]
 	while not dirs.is_empty():
 		var d: String = dirs.pop_back()
 		for sub in DirAccess.get_directories_at(d):
 			dirs.append(d.path_join(sub))
 		for f in DirAccess.get_files_at(d):
-			if f.get_extension() == "svg":
+			if f.get_extension() in ["svg", "webp"]:
 				var imp := FileAccess.get_file_as_string(d.path_join(f) + ".import")
 				assert_true(imp.contains("importer=\"keep\""), "%s is imported as keep" % d.path_join(f))

@@ -66,6 +66,7 @@ func _ready() -> void:
 	_build_ui()
 	if app.settings.perf:
 		add_child(PerfLog.new())
+	view.player_hud.sounds.match_started()
 	print("bni: match started, %d bots, %s" % [cfg.bots, "team deathmatch" if cfg.is_teams() else "free-for-all"])
 
 
@@ -155,9 +156,11 @@ func _toggle_pause() -> void:
 		_pause.queue_free()
 		_pause = null
 		view.process_mode = Node.PROCESS_MODE_INHERIT
+		app.music.duck(false)
 		return
 	_hold_scores = false
 	view.process_mode = Node.PROCESS_MODE_DISABLED
+	app.music.duck(true)
 	_pause = _panel([
 		Ui.label("Paused", Ui.FONT_BIG, Ui.ACCENT),
 		Ui.button("Resume", _toggle_pause, true, 180),
@@ -190,6 +193,8 @@ func _on_ended(result: MatchRules.Result) -> void:
 	print("bni: match over: %s" % winner_line(result, view.me.id(), cfg))
 	_hold_scores = false
 	view.player_hud.source.clock = 0.0
+	view.player_hud.sounds.match_over(outcome(result, view.me.id(), view.me.team, cfg))
+	app.music.duck(true)
 	var table := ScoreTable.new(scores, view.me.id())
 	var children: Array = [
 		Ui.label("FINAL RESULTS", Ui.FONT_SMALL, Ui.TEXT_DIM),
@@ -214,6 +219,14 @@ func _what_next() -> Control:
 	rematch.name = "Rematch"
 	rematch.grab_focus.call_deferred()
 	return Ui.row([Ui.button("Main menu", app.show_menu, false, 110), Ui.button("Change setup", app.show_bootcamp, false, 120), rematch])
+
+
+## How it went for one player: win, lose or tie.
+static func outcome(result: MatchRules.Result, me_id: int, team: int, match_config: MatchConfig) -> StringName:
+	if result.tie:
+		return &"tie"
+	var won := result.winner_team == team if match_config.is_teams() else result.winner_id == me_id
+	return &"win" if won else &"lose"
 
 
 ## "You win!", "Sprocket wins!", "▲ Orange team wins!" or "Tie game!".

@@ -44,11 +44,14 @@ var shake: float = 1.0
 var volume_master: float = 1.0
 var volume_effects: float = 1.0
 var volume_music: float = 0.7
+## The toys' own yelps and cheers (US-27.5).
+var volume_voice: float = 0.8
 
 const _KEYS: PackedStringArray = [
 	"stick_size", "button_size", "opacity", "floating_sticks", "left_handed", "invert_move",
 	"invert_aim", "fire_button", "haptics", "look_ahead", "look_ahead_mode", "panning_speed",
 	"zoom_speed", "zoom_mode", "shake", "volume_master", "volume_effects", "volume_music",
+	"volume_voice",
 ]
 
 
@@ -81,6 +84,7 @@ func clamp_all() -> void:
 	volume_master = clampf(volume_master, 0.0, 1.0)
 	volume_effects = clampf(volume_effects, 0.0, 1.0)
 	volume_music = clampf(volume_music, 0.0, 1.0)
+	volume_voice = clampf(volume_voice, 0.0, 1.0)
 
 
 func to_config() -> ConfigFile:
@@ -120,15 +124,10 @@ static func load_or_default(path: String = PATH) -> ControlSettings:
 	return s
 
 
-## Applies the volumes to the audio buses that exist ("Master", "Effects", "Music").
+## Sets the mixer to the player's volumes.
 func apply_audio() -> void:
-	_bus_volume("Master", volume_master)
-	_bus_volume("Effects", volume_effects)
-	_bus_volume("Music", volume_music)
-
-
-static func _bus_volume(bus: String, share: float) -> void:
-	var i := AudioServer.get_bus_index(bus)
-	if i >= 0:
-		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(share, 0.0001)))
-		AudioServer.set_bus_mute(i, share <= 0.0)
+	AudioBuses.ensure()
+	AudioBuses.set_volume(AudioBuses.MASTER, volume_master)
+	AudioBuses.set_volume(AudioBuses.EFFECTS, volume_effects)
+	AudioBuses.set_volume(AudioBuses.MUSIC, volume_music)
+	AudioBuses.set_volume(AudioBuses.VOICE, volume_voice)
