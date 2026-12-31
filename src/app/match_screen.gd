@@ -8,6 +8,8 @@ var app: App
 var cfg: MatchConfig
 var view: GameView
 var runner: MatchRunner
+## The match's scores, kept by the runner here and by this phone's copy in a LAN match.
+var scores: Scoreboard
 var names: PackedStringArray = []
 
 var _layer: CanvasLayer
@@ -41,6 +43,7 @@ func _ready() -> void:
 		view.source = autoplay
 	add_child(view)
 	runner = MatchRunner.new(view.sim, cfg)
+	scores = runner.scores
 	runner.add_human(view.me, app.settings.shown_name())
 	names = BotNames.pick(cfg.bots, cfg.seed_value)
 	var toys := ToyCast.deal(cfg.bots, cfg.seed_value, app.settings.toy)
@@ -89,7 +92,7 @@ func _build_ui() -> void:
 	clock_tap.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 	clock_tap.pressed.connect(_toggle_scores)
 	_ui.add_child(clock_tap)
-	_scores_panel = ScoreTable.new(runner.scores, view.me.id())
+	_scores_panel = ScoreTable.new(scores, view.me.id())
 	_scores_box = VBoxContainer.new()
 	_scores_box.name = "Scores"
 	_scores_box.visible = false
@@ -110,15 +113,19 @@ func _small(text: String, on_press: Callable) -> Button:
 
 
 func _process(_delta: float) -> void:
-	if runner == null:
+	if scores == null:
 		return
-	view.player_hud.source.clock = runner.time_left()
+	view.player_hud.source.clock = _time_left()
 	var want := (_hold_scores or Input.is_key_pressed(KEY_TAB)) and _results == null and _pause == null
 	if _scores_box.visible != want:
 		_scores_box.visible = want
 	if _scores_box.visible:
 		_scores_panel.refresh()
 		_center(_scores_box)
+
+
+func _time_left() -> float:
+	return runner.time_left()
 
 
 func _center(c: Control) -> void:
@@ -188,7 +195,7 @@ func _on_ended(result: MatchRules.Result) -> void:
 	view.player_hud.source.clock = 0.0
 	view.player_hud.sounds.match_over(outcome(result, view.me.id(), view.me.team, cfg))
 	app.music.duck(true)
-	var table := ScoreTable.new(runner.scores, view.me.id())
+	var table := ScoreTable.new(scores, view.me.id())
 	var children: Array = [
 		Ui.label("FINAL RESULTS", Ui.FONT_SMALL, Ui.TEXT_DIM),
 		Ui.label(winner_line(result, view.me.id(), cfg), Ui.FONT_BIG, Ui.ACCENT),
@@ -201,12 +208,17 @@ func _on_ended(result: MatchRules.Result) -> void:
 	children.append(table)
 	if result.best != null:
 		children.append(Ui.label("Best player: %s, %d kills, best streak %d" % [result.best.name, result.best.kills, result.best.best_streak], Ui.FONT_SMALL, Ui.GOOD))
-	var rematch := Ui.button("Rematch", app.rematch, true, 150)
-	rematch.name = "Rematch"
-	children.append(Ui.row([Ui.button("Main menu", app.show_menu, false, 110), Ui.button("Change setup", app.show_bootcamp, false, 120), rematch]))
+	children.append(_what_next())
 	_results = _panel(children)
 	_results.name = "Results"
+
+
+## The buttons under the results.
+func _what_next() -> Control:
+	var rematch := Ui.button("Rematch", app.rematch, true, 150)
+	rematch.name = "Rematch"
 	rematch.grab_focus.call_deferred()
+	return Ui.row([Ui.button("Main menu", app.show_menu, false, 110), Ui.button("Change setup", app.show_bootcamp, false, 120), rematch])
 
 
 ## How it went for one player: win, lose or tie.

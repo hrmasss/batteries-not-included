@@ -3,6 +3,9 @@ extends Node
 ## The game app: the main menu, bootcamp, lessons, settings, and a match from start to results
 ## to rematch. One screen at a time; a match keeps its world drawn under the results.
 
+## A LAN session was made and is about to host or join; the test tools put a bad network in.
+signal lan_opened(session: LanSession)
+
 var settings: AppSettings
 var rules: Ruleset
 var config: MatchConfig
@@ -11,6 +14,9 @@ var maps: Array[Dictionary] = []
 var autoplay: bool = false
 ## Where the app's settings live; tests point it elsewhere.
 var settings_path: String = AppSettings.PATH
+
+## The LAN game this phone hosts or plays in, or null.
+var lan: LanSession = null
 
 var _screen: Node = null
 ## The art bedroom behind the menus; freed while a match or lesson runs.
@@ -56,6 +62,8 @@ func _ready() -> void:
 
 func _show(node: Node) -> void:
 	if _screen != null:
+		# It stays until the frame ends; the match it shows may already be gone.
+		_screen.process_mode = Node.PROCESS_MODE_DISABLED
 		_screen.queue_free()
 	_screen = node
 	if node is Control:
@@ -107,6 +115,96 @@ func rematch() -> void:
 	var cfg := config.copy()
 	cfg.seed_value += 1
 	start_match(cfg)
+
+
+# --- games nearby (US-28 to US-31) ----------------------------------------------------------
+
+func show_join(message: String = "") -> void:
+	_show(LanJoin.new(self, message))
+
+
+## US-28.1: one tap opens the lobby with the last rules, the next starts the match.
+func host_game() -> void:
+	var cfg := MatchConfig.defaults(rules)
+	cfg.mode = MatchConfig.Mode.TDM
+	cfg.players = int(rules.players_max)
+	cfg.map_path = config.map_path
+	cfg.read(settings.last_hosted)
+	cfg.clamp_to(rules)
+	if maps.filter(func(m: Dictionary) -> bool: return m.path == cfg.map_path).is_empty() and not maps.is_empty():
+		cfg.map_path = maps[0].path
+	_open_lan()
+	if lan.host(cfg):
+		show_lobby()
+
+
+func join_game(address: String, port: int = NetProtocol.PORT) -> void:
+	_open_lan()
+	lan.join(address, port)
+
+
+func show_lobby() -> void:
+	_show(LanLobby.new(self))
+
+
+func show_host_rules() -> void:
+	_show(LanRules.new(self))
+
+
+func leave_lan() -> void:
+	_close_lan()
+	show_menu()
+
+
+func _open_lan() -> void:
+	_close_lan()
+	var controls := ControlSettings.load_or_default()
+	lan = LanSession.new(rules, {"name": settings.shown_name(), "toy": String(settings.toy), "look": String(settings.toy_look), "zoom": int(controls.zoom_mode)})
+	lan.closed.connect(_on_lan_closed)
+	lan.client.joined.connect(_on_lan_joined)
+	lan.client.match_ready.connect(_on_lan_match)
+	lan.client.lobby_changed.connect(_on_lan_lobby)
+	# Before the screens, so each frame draws what the network just brought.
+	add_child(lan)
+	move_child(lan, 0)
+	lan_opened.emit(lan)
+
+
+func _close_lan() -> void:
+	if lan == null:
+		return
+	var old := lan
+	lan = null
+	old.leave()
+	old.queue_free()
+
+
+func _on_lan_joined() -> void:
+	if _screen is LanJoin:
+		show_lobby()
+
+
+func _on_lan_match(copy: MatchCopy) -> void:
+	_show(LanMatchScreen.new(self, copy))
+
+
+## The host went back to the lobby after the results.
+func _on_lan_lobby() -> void:
+	if lan != null and _screen is LanMatchScreen and lan.client.phase() == LanServer.Phase.LOBBY and lan.client.result != null:
+		show_lobby()
+
+
+func _on_lan_closed(text: String) -> void:
+	var keep := _screen is LanMatchScreen and lan != null and lan.client.result != null
+	if keep:
+		# US-31.5: the results so far stay up; there is nobody left to play with.
+		(_screen as LanMatchScreen).alone(text)
+		return
+	_close_lan.call_deferred()
+	if _screen is LanJoin:
+		(_screen as LanJoin).say(text)
+	else:
+		show_join(text)
 
 
 func start_lesson(id: StringName) -> void:

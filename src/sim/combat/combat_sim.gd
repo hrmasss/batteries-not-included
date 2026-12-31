@@ -161,7 +161,7 @@ func spawn(team: int = Fighter.NO_TEAM, toy_type: StringName = &"soldier") -> Fi
 
 
 ## A player who joins a match in progress: on the field after the respawn wait (US-29.6).
-func join_waiting(team: int = Fighter.NO_TEAM, toy_type: StringName = &"plastic_soldier") -> Fighter:
+func join_waiting(team: int = Fighter.NO_TEAM, toy_type: StringName = &"soldier") -> Fighter:
 	var f := Fighter.new()
 	f.team = team
 	f.toy = sim.spawn_toy(0, toy_type)

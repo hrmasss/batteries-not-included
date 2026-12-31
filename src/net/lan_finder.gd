@@ -38,6 +38,8 @@ class Beacon:
 	func open(from: int = NetProtocol.FIND_PORT) -> bool:
 		for k in NetProtocol.FIND_PORTS:
 			if _udp.bind(from + k, "0.0.0.0") == OK:
+				# On Android this also takes the lock that lets broadcasts in.
+				_udp.set_broadcast_enabled(true)
 				port = from + k
 				return true
 		return false

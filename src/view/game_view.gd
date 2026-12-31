@@ -1,8 +1,9 @@
 class_name GameView
 extends Node2D
 ## The app side of a match on one device: runs the match server's sim on the fixed clock,
-## feeds it the local player's intent each tick, and draws it (rules A1 to A3). With LAN play
-## the sim moves to the host and this view sends intents instead; nothing here decides a rule.
+## feeds it the local player's intent each tick, and draws it (rules A1 to A3). In a LAN match
+## it draws this phone's copy, which someone else steps (`show_match`); nothing here decides a
+## rule.
 
 ## The map to play. Default: the bedroom (maps/bedroom); the blockout stays for tests.
 @export var map_scene: PackedScene
@@ -40,14 +41,34 @@ var ruleset: Ruleset = null
 var stepper: Callable = Callable()
 
 var _last_frame: float = 0.0
+## The match is stepped by its owner; this view only draws it and reads the controls.
+var _driven: bool = false
+
+
+## Draws a match that runs elsewhere, already in the tree: its sim, the clock that steps it and
+## the player's fighter. Call before adding the view.
+func show_match(running: MatchSim, its_clock: SimClock, mine: Fighter) -> void:
+	_driven = true
+	sim = running
+	clock = its_clock
+	combat = sim.combat
+	me = mine
+	player = me.toy
+	ruleset = sim.rules
 
 
 func _ready() -> void:
 	InputActions.ensure()
+	if not _driven and not _make_match():
+		return
+	_build_view()
+
+
+func _make_match() -> bool:
 	var loaded := RulesetLoader.load_dir(ruleset_dir) if ruleset == null else null
 	if loaded != null and not loaded.ok():
 		_refuse(loaded.errors)
-		return
+		return false
 	if ruleset == null:
 		ruleset = loaded.ruleset
 	if map_scene == null:
@@ -60,6 +81,10 @@ func _ready() -> void:
 	player.toy_look = player_look
 	combat = sim.start_combat(combat_seed)
 	me = combat.join(player, player_team)
+	return true
+
+
+func _build_view() -> void:
 	for t in sim.toys:
 		_add_toy_view(t)
 	combat_view = CombatView.new(combat, me)
@@ -92,9 +117,12 @@ func _process(delta: float) -> void:
 	if sim == null:
 		return
 	_last_frame = delta
+	if _driven:
+		_match_toys()
+		_sync_views(delta)
+		return
 	for i in clock.advance(delta):
-		var intent := source.intent_for(self, sim.tick)
-		player_hud.on_intent(intent)
+		var intent := next_intent()
 		var intents := extra_intents.duplicate()
 		intents[player.toy_id] = intent
 		if stepper.is_valid():
@@ -102,6 +130,27 @@ func _process(delta: float) -> void:
 		else:
 			sim.step(intents)
 	_sync_views(delta)
+
+
+## The player's intent for a tick, for whoever steps the match.
+func next_intent() -> InputIntent:
+	var intent := source.intent_for(self, sim.tick)
+	player_hud.on_intent(intent)
+	return intent
+
+
+## Toys that joined or left since the last frame.
+func _match_toys() -> void:
+	var drawn := {}
+	for v: ToyView in toy_views.duplicate():
+		if is_instance_valid(v.toy) and sim.toys.has(v.toy):
+			drawn[v.toy] = true
+		else:
+			toy_views.erase(v)
+			v.queue_free()
+	for t in sim.toys:
+		if not drawn.has(t):
+			_add_toy_view(t)
 
 
 func _sync_views(delta: float) -> void:
@@ -127,6 +176,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		overlay.visible = show_overlay
 	elif event.is_action_pressed(InputActions.DEBUG_HITBOXES):
 		show_hitboxes = not show_hitboxes
+	elif _driven:
+		return
 	elif event.is_action_pressed(InputActions.DEBUG_RESPAWN):
 		_respawn()
 	elif event.is_action_pressed(InputActions.DEBUG_DUMMY_ENEMY):

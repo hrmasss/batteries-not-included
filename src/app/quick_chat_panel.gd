@@ -1,0 +1,28 @@
+class_name QuickChatPanel
+extends VBoxContainer
+## The quick-chat lines, to everyone or to the team (US-30.5). One tap says one and closes.
+
+var _to_team: bool = false
+
+
+func _init(client: LanClient, close: Callable) -> void:
+	name = "QuickChat"
+	add_theme_constant_override("separation", 6)
+	var grid := GridContainer.new()
+	grid.columns = 3
+	add_child(grid)
+	for i in QuickChat.LINES.size():
+		var b := Ui.button(QuickChat.LINES[i], func() -> void:
+			client.command("chat", {"line": i, "team": _to_team})
+			close.call(), false, 130)
+		b.name = "Line%d" % i
+		b.add_theme_font_size_override("font_size", Ui.FONT_SMALL)
+		grid.add_child(b)
+	var foot: Array = [Ui.button("Close", close, false, 90)]
+	if client.match_config().is_teams():
+		var who := CheckButton.new()
+		who.name = "TeamOnly"
+		who.text = "Only my team"
+		who.toggled.connect(func(on: bool) -> void: _to_team = on)
+		foot.push_front(who)
+	add_child(Ui.row(foot))
