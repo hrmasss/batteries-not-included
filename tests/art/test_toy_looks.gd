@@ -48,6 +48,29 @@ func test_us41_1_every_look_has_its_files_and_parts() -> void:
 		assert_eq(FileAccess.file_exists(ToyCast.DIR + "%s/looks/%s.webp.import" % [toy, look]), true, "%s is kept as it is" % at))
 
 
+func test_us41_1_each_toy_has_two_outfits_and_three_colours() -> void:
+	for toy in ToyCast.toys():
+		var outfits := 0
+		var colours := 0
+		for r: Dictionary in ToyCast.info(toy).looks:
+			if r.has("of"):
+				assert_eq(r.of, "base", "%s %s is a colour of the base look" % [toy, r.id])
+				colours += 1
+			elif r.id != "base":
+				outfits += 1
+		assert_gte(outfits, 2, "%s outfits" % toy)
+		assert_gte(colours, 3, "%s colours" % toy)
+
+
+func test_us41_1_every_look_is_drawn_when_picked() -> void:
+	_each(func(toy: StringName, look: StringName, at: String) -> void:
+		var rig := ToyRig.of(toy, look)
+		assert_eq(rig.toy, toy, at)
+		assert_eq(rig.look, look, "%s does not fall back to the base look" % at)
+		for p in rig.parts:
+			assert_true(rig.atlas.has(p.piece.name), "%s %s is on the sheet" % [at, p.name]))
+
+
 func test_us41_3_a_look_keeps_the_toys_joints() -> void:
 	_each(func(toy: StringName, look: StringName, at: String) -> void:
 		var base := {}

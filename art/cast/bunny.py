@@ -14,6 +14,7 @@ CAPG = Mat('#120f03', '#948f14', '#cfc22e', '#e8de58', '#faf5b0')
 SOLE = Mat('#1d0b05', '#6b3a22', '#a86844', '#c98a62', '#f0c4a8')
 STRP = Mat('#1a0a04', '#48230f', '#7d4a28', '#a56c42', '#cf9c74')
 DARK = Mat('#150a08', '#3a2622', '#5d4640', '#7b625a', '#a89088')
+SLV = BDY = LEG = TAN; LIN = DARK        # sleeves, body, trousers, the lining of the collar: an outfit changes them one by one
 SK = Mat('#3b0f08', '#e87c50', '#ffb583', '#ffcf9f', '#ffe8d4')
 HR = Hair('#1c0804', '#3f1a08', '#6e2f10', '#ac5c28', '#c8763a', '#e8a05c', '#eab088')
 
@@ -26,6 +27,7 @@ class Bunny(Fig):
     SOLE = 99; FOOT_K = 1.085; KNEE_R = 74; HAND = SK; HAND_K = (1.02, .98); MERGE = BARE_WRIST = True; HIP_MAT = KNEE_MAT = TAN; HIP_R = 84; HAIR_SWING = False
     ARM_LINE = LEG_LINE = BOOT_LINE = TAN.line; HEADS = 3.0; FACE_BOX = (175, 25, 800, 850); EARS = dict(ear_near=(498, 296), ear_far=(636, 268))
     PACK = dict(far=(376, 612), near=(450, 628), deg=5, noz=(376, 818), L=184, w=80, mark='')
+    BODY = [(556, 650), (640, 640), (700, 660), (736, 650), (758, 700), (770, 780), (776, 900, 0), (536, 900, 0), (546, 820), (544, 720)]
     PACK_CUT = [(280, 560), (497, 560), (493, 640), (474, 830), (470, 900), (280, 900)]
 
     # head -----------------------------------------------------------------
@@ -53,10 +55,15 @@ class Bunny(Fig):
         if pen.phase == 'line': return
         I = curve(c(i))
         with pen.clip(E):
+            s.ear_cloth(pen, n, c, E)
             pen.line(I, TAN.dark, 16, .5, 4); pen.line(I, INN.line, 7); pen.fill(I, INN.mid); pen.edge(I, INN.dark, 14, 26, 20, .9)
             q = curve(c(fold), False); pen.line(q, TAN.line, 7)
-            patch(pen, c(p), PNK, 13, 24)
-            for a, k in seams: seam(pen, c(a), k, 18, 3, dash=True)
+            s.ear_marks(pen, c, p, seams)
+
+    def ear_cloth(s, pen, n, c, E): """A print on the cloth of an ear. c moves points with the ear."""
+    def ear_marks(s, pen, c, p, seams):
+        patch(pen, c(p), PNK, 13, 24)
+        for a, k in seams: seam(pen, c(a), k, 18, 3, dash=True)
 
     def hair_back(s, pen): s.ear(pen, 'ear_far'); s.ear(pen, 'ear_near')
 
@@ -69,10 +76,8 @@ class Bunny(Fig):
             pen.form(hood, TAN, 30, 12, .4, soft=22)
             if pen.phase != 'line':
                 with pen.clip(hood):
-                    pen.line(opening, TAN.light, 44, .75, 5); pen.line(opening, TAN.dark, 9, .6, 4)
-                    seam(pen, [(484, 388), (462, 440), (452, 500), (456, 550), (478, 590)], 4, 26, 3.4, dash=True); seam(pen, [(424, 372), (404, 420), (400, 455), (416, 490)], 3, 26, 3.2); seam(pen, [(545, 274), (580, 262), (620, 266), (650, 276)], 1, 20, 3, dash=True)
-                    for x, y, d in ((580, 314, -28), (536, 356, 50), (664, 294, 70), (706, 294, 70), (768, 318, 55)): tick(pen, (x, y), d, 16, 2.4)
-                    pen.line(poly([(566, 322), (598, 304)], False), THREAD[0], 3); q = curve([(614, 282), (634, 273), (650, 276), (660, 280), (640, 285), (618, 288)]); pen.line(q, PNK.line, 4); pen.fill(q, PNK.mid)
+                    pen.line(opening, TAN.light, 44, .75, 5); s.hood_cloth(pen, hood); pen.line(opening, TAN.dark, 9, .6, 4)
+                    s.hood_marks(pen)
                 for (x, y), rx, ry, d in (((501, 337), 40, 37, -30), ((717, 277), 37, 11, 23)):
                     o = oval(x, y, rx, ry, d); pen.fill(oval(x - 4, y + 9, rx, ry, d), TAN.dark, .7, 5); pen.line(o, DARK.line, 10); pen.fill(o, DARK.mid); pen.edge(o, DARK.dark, -6, -7, 5, .9); pen.edge(o, DARK.rim, 3, 3, 1, .8)
                     if ry > 20:
@@ -96,6 +101,12 @@ class Bunny(Fig):
             for b, q, k in ((b2, 16, 3), (b0, 17, 4), (b1, 18, 4)): pen.line(b.outline(), h.line, 11); b.draw(pen, h, 0, (.5, .45), seed=q, ink=False, locks=k)
             pen.two(lambda: (lock(pen, [(528, 540), (518, 520), (492, 513), (470, 524), (462, 546), (470, 566), (488, 578), (510, 574)], [[(522, 536), (506, 522), (484, 526), (476, 546), (488, 560), (502, 552), (496, 542)], [(500, 575), (486, 572), (474, 560)]], h, 8),
                              lock(pen, [(508, 554), (522, 546), (542, 541), (564, 543), (580, 553), (588, 577), (580, 602), (556, 617), (524, 613), (503, 594), (499, 568), (506, 550)], [[(516, 556), (536, 566), (558, 560), (572, 576), (562, 600), (534, 608)], [(508, 566), (524, 584), (546, 580), (554, 590), (540, 600), (518, 594)]], h, 8)))
+
+    def hood_cloth(s, pen, hood): """A print on the cloth of the hood."""
+    def hood_marks(s, pen):
+        seam(pen, [(484, 388), (462, 440), (452, 500), (456, 550), (478, 590)], 4, 26, 3.4, dash=True); seam(pen, [(424, 372), (404, 420), (400, 455), (416, 490)], 3, 26, 3.2); seam(pen, [(545, 274), (580, 262), (620, 266), (650, 276)], 1, 20, 3, dash=True)
+        for x, y, d in ((580, 314, -28), (536, 356, 50), (664, 294, 70), (706, 294, 70), (768, 318, 55)): tick(pen, (x, y), d, 16, 2.4)
+        pen.line(poly([(566, 322), (598, 304)], False), THREAD[0], 3); q = curve([(614, 282), (634, 273), (650, 276), (660, 280), (640, 285), (618, 288)]); pen.line(q, PNK.line, 4); pen.fill(q, PNK.mid)
 
     def features(s, pen):
         if pen.phase == 'line': return
@@ -122,14 +133,20 @@ class Bunny(Fig):
             if hand: s.draw_hand(pen, near, c, ang, SK)
             if pen.phase != 'line':
                 with pen.clip(q): pen.fill(L.band(.8, .93, pad=8, bow=.02), SK.dark, .8, 5)
-            q = L.path(0, .6); pen.form(q, f(TAN), 18, 9 if near else 5, .35)
+            q = L.path(0, .6); pen.form(q, f(SLV), 18, 9 if near else 5, .35)
             if pen.phase != 'line':
                 with pen.clip(q):
-                    e = [L.pt(t, v, 1.1) for t, v in ((.36, -1), (.375, -.4), (.35, .2), (.38, .6), (.36, 1))] + [L.pt(.7, 1, 1.1), L.pt(.7, -1, 1.1)]
-                    p = curve(e); pen.fill(p, f(PNK).mid, 1, 1.5); pen.edge(q, f(PNK).dark, -14, -8, 9, .0); pen.fill(L.band(.38, .62, .35, 1.1), f(PNK).dark, .6, 7); pen.fill(L.band(A - .06, A + .02, pad=8, bow=-.02), f(PNK).dark, .8, 5)
-                    if near:
-                        z = -.42 + .45 * clamp(abs(s.p['near_arm'][0] + 21) / 80); o = [L.pt(.2 + .125 * math.sin(a), z + .62 * math.cos(a)) for a in [i * math.pi / 4 for i in range(8)]]; patch(pen, o, Mat(PNK.line, '#b8485a', '#dd7078', '#ee8e90', PNK.rim), 9, 18)
+                    s.sleeve(pen, L, near, q, f, A)
         pen.two(go)
+        s.cuff(pen, L, near, f, k, A, B)
+
+    def sleeve(s, pen, L, near, q, f, A):
+        e = [L.pt(t, v, 1.1) for t, v in ((.36, -1), (.375, -.4), (.35, .2), (.38, .6), (.36, 1))] + [L.pt(.7, 1, 1.1), L.pt(.7, -1, 1.1)]
+        p = curve(e); pen.fill(p, f(PNK).mid, 1, 1.5); pen.edge(q, f(PNK).dark, -14, -8, 9, .0); pen.fill(L.band(.38, .62, .35, 1.1), f(PNK).dark, .6, 7); pen.fill(L.band(A - .06, A + .02, pad=8, bow=-.02), f(PNK).dark, .8, 5)
+        if near:
+            z = -.42 + .45 * clamp(abs(s.p['near_arm'][0] + 21) / 80); o = [L.pt(.2 + .125 * math.sin(a), z + .62 * math.cos(a)) for a in [i * math.pi / 4 for i in range(8)]]; patch(pen, o, Mat(PNK.line, '#b8485a', '#dd7078', '#ee8e90', PNK.rim), 9, 18)
+
+    def cuff(s, pen, L, near, f, k, A, B):
         r = soften(L.band(A, B, pad=13 * k, bow=-.03, bow1=.03), 16); m = f(PNK); pen.form(r, m, 15, 9 if near else 5, .4)
         if pen.phase != 'line':
             with pen.clip(r): pen.brush([L.pt(A + .05, -1.2), L.pt(A + .085, -.3), L.pt(A + .08, .4), L.pt(A + .05, 1.2)], 6, m.dark, .8, 1); pen.brush([L.pt(A + .15, -1.2), L.pt(A + .19, 0), L.pt(A + .16, 1.1)], 11, m.light, .7, 2); pen.brush([L.pt(B - .06, -.9), L.pt(B - .02, 0), L.pt(B - .06, .9)], 6, m.dark, .7, 1)
@@ -144,7 +161,7 @@ class Bunny(Fig):
         else: foot_side(pen, s.an if near else s.af, foot, f(m), f(SOLE), s.FOOT_K, shaft=shaft, toem=f(cap))
 
     def draw_leg(s, pen, near, boot=True):
-        L = s.leg(near); f = (lambda m: m) if near else (lambda m: m.far(.1)); m = f(TAN); B = f(BTN if near else BTG); HEM = .78; front = near and s.p.get('front')
+        L = s.leg(near); f = (lambda m: m) if near else (lambda m: m.far(.1)); m = f(LEG); B = f(BTN if near else BTG); HEM = .78; front = near and s.p.get('front')
         def go():
             shaft = L.path(HEM + .03, 1.0)
             if boot: s.draw_foot(pen, near, shaft)
@@ -157,37 +174,53 @@ class Bunny(Fig):
             pant = soften(L.path(0, HEM, cap1=False), 30); pen.form(pant, m, 26, 11 if near else 7, .4, soft=18)
             if pen.phase == 'line': return
             with pen.clip(pant):
-                E = lambda t, v, dt, dv, n=9: [L.pt(t + dt * math.sin(i * 2 * math.pi / n), v + dv * math.cos(i * 2 * math.pi / n)) for i in range(n)]
-                if near:
-                    patch(pen, E(.305, -.02, .15, .72), YEL, 13, 26); seam(pen, [L.pt(.44, -.42), L.pt(.52, -.62), L.pt(.62, -.72), L.pt(.76, -.52)], 3, 26, 3.4)
-                    pen.brush([L.pt(.56, 1), L.pt(.61, .5), L.pt(.62, -.1)], 13, m.dark, .5, 4); pen.brush([L.pt(.69, .3), L.pt(.73, .15), L.pt(.77, .02)], 6, m.line, .75)
-                else:
-                    patch(pen, [L.pt(t, v) for t, v in ((.16, -1.2), (.17, -.3), (.14, .5), (.12, 1.1), (.2, .85), (.32, .62), (.42, .1), (.46, -.4), (.46, -1.2))], f(GRN), 14, 24, skip=(10, 11, 12, 13)); patch(pen, E(.62, .78, .13, .56), f(PNK), 12, 24); seam(pen, [L.pt(.48, -.55), L.pt(.6, -.6), L.pt(.75, -.4)], 0, 3)
+                s.pant(pen, L, near, m, f)
                 pen.brush([L.pt(.51, -1), L.pt(.55, -.6), L.pt(.6, -.35)], 9, m.dark, .5, 3)
-        pen.two(go)
+        pen.two(go); s.over_leg(pen, L, near, f)
+
+    def over_leg(s, pen, L, near, f): """What sits on top of a trouser leg: a turned hem, a pocket."""
+    def pant(s, pen, L, near, m, f):
+        E = lambda t, v, dt, dv, n=9: [L.pt(t + dt * math.sin(i * 2 * math.pi / n), v + dv * math.cos(i * 2 * math.pi / n)) for i in range(n)]
+        if near:
+            patch(pen, E(.305, -.02, .15, .72), YEL, 13, 26); seam(pen, [L.pt(.44, -.42), L.pt(.52, -.62), L.pt(.62, -.72), L.pt(.76, -.52)], 3, 26, 3.4)
+            pen.brush([L.pt(.56, 1), L.pt(.61, .5), L.pt(.62, -.1)], 13, m.dark, .5, 4); pen.brush([L.pt(.69, .3), L.pt(.73, .15), L.pt(.77, .02)], 6, m.line, .75)
+        else:
+            patch(pen, [L.pt(t, v) for t, v in ((.16, -1.2), (.17, -.3), (.14, .5), (.12, 1.1), (.2, .85), (.32, .62), (.42, .1), (.46, -.4), (.46, -1.2))], f(GRN), 14, 24, skip=(10, 11, 12, 13)); patch(pen, E(.62, .78, .13, .56), f(PNK), 12, 24); seam(pen, [L.pt(.48, -.55), L.pt(.6, -.6), L.pt(.75, -.4)], 0, 3)
 
     def pelvis_path(s):
         t = s.T; c = mixp(s.on, s.of, .5)
         return curve([t((560, 850)), t((752, 850)), t((768, 890)), add(s.of, (74, 24)), add(s.of, (0, 60)), add(c, (4, 58)), add(s.on, (0, 66)), add(s.on, (-72, 24)), t((534, 890))])
 
-    def pelvis(s, pen): pen.form(s.pelvis_path(), TAN, 16, 0, .3)
+    def pelvis(s, pen): pen.form(s.pelvis_path(), LEG, 16, 0, .3)
 
     def strap_far(s, pen): pass
 
     def torso_all(s, pen):
-        m = TAN; bd = curve([(556, 650), (640, 640), (700, 660), (736, 650), (758, 700), (770, 780), (776, 900, 0), (536, 900, 0), (546, 820), (544, 720)])
+        m = BDY; bd = curve(s.BODY)
         with pen.bare(poly([(400, 868), (900, 868), (900, 1000), (400, 1000)])): pen.ink(bd, m.line)
         if pen.phase == 'line': return
         pen.c.save(); pen.c.clipPath(poly([(400, 500), (900, 500), (900, 890), (400, 890)]), True); pen.c.clipPath(bd, True)
         pen.fill(bd, m.mid); pen.edge(bd, m.dark, -16, 0, 12, .8); pen.fill(curve([(500, 640), (600, 660), (640, 750), (606, 812), (560, 836), (480, 840)]), m.dark, .55, 12); pen.glow(690, 760, 60, 60, m.light, .5); pen.c.restore()
+        s.front(pen); s.neck_skin(pen); s.collar(pen); s.brooch(pen); s.pack_strap(pen)
+
+    def front(s, pen):
         patch(pen, [(660, 804), (700, 800), (738, 790), (752, 822), (763, 862), (754, 904), (720, 934), (672, 950), (650, 934), (624, 900), (612, 866), (628, 828)], BLU, 17, 28, ('#4a2630', '#a8705a'), skip=(3,))
         pen.line(curve([(710, 768), (706, 800), (712, 836)], False), '#3a2414', 3.4, .8); pen.brush([(704, 884), (694, 918), (670, 946)], 5, '#1c3350', .9)
         strap(pen, [(724, 652), (748, 690), (760, 736), (756, 778)], 13, STRP, 5); strap(pen, [(552, 858), (610, 836), (650, 800), (690, 750)], 11, STRP, 5); strap(pen, [(714, 750), (740, 780), (766, 822)], (9, 6), STRP, 5)
+
+    def neck_skin(s, pen):
         nk = curve([(610, 580, 0), (612, 630), (650, 660), (690, 694, 0), (684, 660), (676, 640), (680, 580, 0)]); pen.form(nk, SK, 12, 0, .3, lw=6)
         with pen.clip(nk): pen.fill(oval(646, 598, 60, 32), '#cf6a40', .85, 9)
+
+    def collar(s, pen):
+        m = TAN
         def col():
             for q in ([(540, 640, 0), (560, 624), (600, 624), (650, 652), (692, 696, 0), (674, 702), (620, 676), (570, 656)], [(690, 696, 0), (692, 660), (700, 630), (722, 612), (730, 640), (722, 672), (704, 696, 0)]): p = curve(q); pen.form(p, m, 9, 0, .5, lw=6)
-        pen.two(col); pen.brush([(700, 690), (698, 656), (712, 624)], 11, DARK.mid, .8)
+        pen.two(col); pen.brush([(700, 690), (698, 656), (712, 624)], 11, LIN.mid, .8)
+
+    def brooch(s, pen):
         o, i = oval(703, 725, 29, 29), oval(703, 725, 19, 19); pen.line(o, GOLD.line, 12); pen.fill(o, '#c08a42'); pen.edge(o, '#6e4214', -5, -6, 3, .9); pen.edge(o, '#f4cf8c', 4, 4, 1.5, .9); pen.line(i, '#3a1f10', 4); pen.fill(i, DARK.mid); pen.edge(i, DARK.dark, 5, 6, 4, .8)
         for a, b in (((694, 733), (713, 717)), ((695, 717), (712, 733))): pen.line(poly([a, b], False), '#4a2c08', 9); pen.line(poly([a, b], False), '#f7cc48', 5.5)
+
+    def pack_strap(s, pen):
         s.strap_near(pen, [(498, 712), (520, 678), (556, 660), (592, 676), (612, 720), (610, 776), (586, 826), (544, 856), (492, 868)], 22, STRP, lw=7, stitch=True)

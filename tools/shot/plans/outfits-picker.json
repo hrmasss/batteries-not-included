@@ -1,0 +1,133 @@
+{
+ "fresh": true,
+ "steps": [
+  {
+   "t": 0.8,
+   "press": "MyToy"
+  },
+  {
+   "t": 1.2,
+   "press": "Soldier"
+  },
+  {
+   "t": 1.5,
+   "step_choice": "Look"
+  },
+  {
+   "t": 1.9,
+   "shot": "picker-soldier-1"
+  },
+  {
+   "t": 2.1,
+   "step_choice": "Look"
+  },
+  {
+   "t": 2.5,
+   "shot": "picker-soldier-2"
+  },
+  {
+   "t": 2.7,
+   "press": "Heroine"
+  },
+  {
+   "t": 3.0,
+   "step_choice": "Look"
+  },
+  {
+   "t": 3.4,
+   "shot": "picker-heroine-1"
+  },
+  {
+   "t": 3.6,
+   "step_choice": "Look"
+  },
+  {
+   "t": 4.0,
+   "shot": "picker-heroine-2"
+  },
+  {
+   "t": 4.2,
+   "press": "Robot"
+  },
+  {
+   "t": 4.5,
+   "step_choice": "Look"
+  },
+  {
+   "t": 4.9,
+   "shot": "picker-robot-1"
+  },
+  {
+   "t": 5.1,
+   "step_choice": "Look"
+  },
+  {
+   "t": 5.5,
+   "shot": "picker-robot-2"
+  },
+  {
+   "t": 5.699999999999999,
+   "press": "Wooden"
+  },
+  {
+   "t": 6.0,
+   "step_choice": "Look"
+  },
+  {
+   "t": 6.4,
+   "shot": "picker-wooden-1"
+  },
+  {
+   "t": 6.6,
+   "step_choice": "Look"
+  },
+  {
+   "t": 7.0,
+   "shot": "picker-wooden-2"
+  },
+  {
+   "t": 7.199999999999998,
+   "press": "Bunny"
+  },
+  {
+   "t": 7.5,
+   "step_choice": "Look"
+  },
+  {
+   "t": 7.9,
+   "shot": "picker-bunny-1"
+  },
+  {
+   "t": 8.1,
+   "step_choice": "Look"
+  },
+  {
+   "t": 8.5,
+   "shot": "picker-bunny-2"
+  },
+  {
+   "t": 8.699999999999998,
+   "press": "Monster"
+  },
+  {
+   "t": 9.0,
+   "step_choice": "Look"
+  },
+  {
+   "t": 9.4,
+   "shot": "picker-monster-1"
+  },
+  {
+   "t": 9.6,
+   "step_choice": "Look"
+  },
+  {
+   "t": 10.0,
+   "shot": "picker-monster-2"
+  },
+  {
+   "t": 10.4,
+   "quit": true
+  }
+ ]
+}
