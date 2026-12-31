@@ -1,6 +1,6 @@
 class_name MainMenu
 extends Control
-## The main menu: Bootcamp, Lessons, Settings. On first launch it offers the lessons, never
+## The main menu: Bootcamp, My toy, Lessons, Settings. On first launch it offers the lessons, never
 ## forces them (US-35.4).
 
 var app: App
@@ -21,9 +21,9 @@ func _ready() -> void:
 	var start := Ui.button("Bootcamp", app.show_bootcamp, true, 220)
 	start.name = "Bootcamp"
 	col.add_child(start)
-	var lessons := Ui.button("Lessons", app.show_lessons, false, 220)
+	var lessons := Ui.button("Lessons", app.show_lessons, false, 106)
 	lessons.name = "Lessons"
-	col.add_child(lessons)
+	col.add_child(Ui.row([Ui.button("My toy", app.show_toy_picker, false, 106), lessons]))
 	var settings := Ui.button("Settings", app.show_settings, false, 220)
 	settings.name = "Settings"
 	col.add_child(settings)

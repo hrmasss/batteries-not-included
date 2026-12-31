@@ -61,6 +61,30 @@ static func look_title(toy: StringName, look: StringName) -> String:
 	return _row(toy, look).get("title", String(look))
 
 
+## Toys for `count` bots, [toy, look] each, in an order set by `seed_value`: every six are six
+## different toys, and the player's own toy comes last. Cosmetic only.
+static func deal(count: int, seed_value: int, mine: StringName = &"") -> Array[Array]:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_value
+	var out: Array[Array] = []
+	var pool: Array[StringName] = []
+	while out.size() < count:
+		if pool.is_empty():
+			pool = toys()
+			for i in range(pool.size() - 1, 0, -1):
+				var j := rng.randi_range(0, i)
+				var t := pool[i]
+				pool[i] = pool[j]
+				pool[j] = t
+			if pool.has(mine):
+				pool.erase(mine)
+				pool.push_front(mine)
+		var toy: StringName = pool.pop_back()
+		var all := looks(toy)
+		out.append([toy, all[rng.randi_range(0, all.size() - 1)]])
+	return out
+
+
 ## The rig a look is drawn with. A colour variant ("of") shares the other look's.
 static func rig_data(toy: StringName, look: StringName) -> Dictionary:
 	return _read("%s/looks/%s.json" % [toy, _row(toy, look).get("of", look)])
@@ -68,6 +92,11 @@ static func rig_data(toy: StringName, look: StringName) -> Dictionary:
 
 static func clips(toy: StringName) -> Dictionary:
 	return _read("%s/clips.json" % toy)
+
+
+## The pieces that fly out of a toy when it pops; how they fly is `pop` in its `toy.json`.
+static func bits(toy: StringName) -> Dictionary:
+	return _read("%s/bits.json" % toy)
 
 
 ## The look's picture, straight from the shipped file.

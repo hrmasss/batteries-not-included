@@ -120,3 +120,46 @@ func test_ui_wears_the_hud_look() -> void:
 	var box := Ui.theme().get_stylebox("normal", "Button") as StyleBoxFlat
 	assert_eq(box.border_color, HudStyle.INK)
 	assert_gt(box.border_width_top, 0)
+
+
+func test_us41_1_toy_look_and_name_are_picked_and_remembered() -> void:
+	await _press("MyToy")
+	assert_true(app._screen is ToyPicker, "the picker opens from the menu")
+	for t in ToyCast.toys():
+		assert_not_null(app._screen.find_child(String(t).to_pascal_case(), true, false), "%s can be picked" % t)
+	await _press("Robot")
+	var looks := app._screen.find_child("Look", true, false) as ChoiceRow
+	assert_eq(looks.values, ToyCast.looks(&"robot"), "every look of the toy is offered")
+	var edit := app._screen.find_child("PlayerName", true, false) as LineEdit
+	edit.text = "  Tin\tCan  "
+	edit.text_changed.emit(edit.text)
+	var kept := AppSettings.load_or_default(SETTINGS)
+	assert_eq(kept.toy, &"robot")
+	assert_eq(kept.toy_look, looks.value())
+	assert_eq(kept.player_name, "TinCan")
+	await _press("Done")
+	assert_true(app._screen is MainMenu)
+	var cfg := app.config.copy()
+	cfg.bots = 11
+	app.start_match(cfg)
+	await wait_process_frames(2)
+	var screen := app._screen as MatchScreen
+	assert_eq(screen.view.player.toy_type, &"robot", "the match uses it")
+	assert_eq(screen.runner.scores.row(screen.view.me.id()).name, "TinCan")
+	var seen := {}
+	for v in screen.view.toy_views:
+		seen[v.toy.toy_type] = true
+	assert_eq(seen.size(), ToyCast.toys().size(), "the bots bring every toy")
+
+
+func test_us41_1_a_choice_this_version_lacks_falls_back() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("me", "toy", "yeti")
+	cfg.set_value("me", "look", "gold")
+	cfg.set_value("me", "name", "")
+	cfg.save(SETTINGS)
+	var s := AppSettings.load_or_default(SETTINGS)
+	assert_eq(s.toy, ToyCast.default_toy())
+	assert_eq(s.toy_look, ToyCast.BASE)
+	assert_eq(s.shown_name(), AppSettings.DEFAULT_NAME)
+	assert_eq(AppSettings.clean_name("a very long name indeed").length(), AppSettings.NAME_MAX)
