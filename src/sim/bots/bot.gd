@@ -29,8 +29,8 @@ const HALF := 0.5
 const UNSTICK_TIME := 0.6
 ## Least speed the flight controller counts on reaching, u/s. Solver detail.
 const MIN_MISSING := 1.0
-## A bot stands this close to an item's middle to take it, u. Solver detail.
-const ITEM_GAP := 4.0
+## A bot stands this close to an item's middle to take it: the slack the grid itself works with.
+const ITEM_GAP := NavGrid.MARGIN
 ## Replan a path at least this often, s. Solver detail.
 const REPLAN := 0.5
 

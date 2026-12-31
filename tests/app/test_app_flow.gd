@@ -43,8 +43,11 @@ func test_us35_4_first_launch_offers_lessons_never_forces() -> void:
 
 func test_us19_1_bootcamp_offers_the_host_choices() -> void:
 	await _press("Bootcamp")
-	for row in ["Mode", "Teams", "Map", "Bots", "Botskill", "Matchtime", "Killlimit", "Pickups"]:
+	for row in ["Mode", "Teams", "Bots", "Botskill", "Matchtime", "Killlimit", "Pickups"]:
 		assert_true(app._screen.find_child(row, true, false) is ChoiceRow, "%s choice" % row)
+	assert_eq((app._screen.find_child("map", true, false) as MapPicker).choices().size(), 3, "three maps, by picture")
+	await _press("MapKitchen")
+	assert_eq((app._screen as BootcampSetup).cfg.map_path, "res://maps/kitchen/kitchen.tscn")
 	var bots := app._screen.find_child("Bots", true, false) as ChoiceRow
 	assert_eq(bots.values.front(), 1, "US-36.1 from 1 bot")
 	assert_eq(bots.values.back(), int(app.rules.players_max) - 1, "to 11 bots")
