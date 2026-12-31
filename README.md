@@ -6,6 +6,8 @@ needed.
 
 Built with Godot 4.7, typed GDScript, the Compatibility renderer. Android first.
 
+![Six against six in the bedroom](docs/pictures/six-against-six.webp)
+
 **Status:** 0.1.0, not released yet. Six toys, each with six looks, on three maps. Bootcamp: free-for-all or
 team deathmatch against 1 to 11 bots, and seven short lessons. LAN play: host, join, lobby and rematch for up
 to 12 phones, and the match goes on when the host leaves ([how to host](docs/how-to-host.md)). Next: play it
