@@ -2,7 +2,7 @@
  "map": "res://maps/bedroom/bedroom.tscn",
  "duration": 3.2,
  "overlay": false,
- "spawn": 3,
+ "spawn": 5,
  "team": 1,
  "seed": 3,
  "arm": [
@@ -26,8 +26,8 @@
  "dummies": [
   {
    "at": [
-    1358,
-    0
+    478,
+    -154.5
    ],
    "team": 2,
    "protect": false,
@@ -41,8 +41,8 @@
   },
   {
    "at": [
-    1400,
-    0
+    520,
+    -154.5
    ],
    "team": 3,
    "protect": false,
@@ -56,8 +56,8 @@
   },
   {
    "at": [
-    1440,
-    0
+    560,
+    -154.5
    ],
    "team": 4,
    "protect": false,
@@ -71,8 +71,8 @@
   },
   {
    "at": [
-    1522,
-    0
+    642,
+    -154.5
    ],
    "team": 1,
    "protect": false,
@@ -86,8 +86,8 @@
   },
   {
    "at": [
-    1564,
-    0
+    684,
+    -154.5
    ],
    "team": 2,
    "protect": false,

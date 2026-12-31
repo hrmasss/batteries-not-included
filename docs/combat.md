@@ -42,6 +42,8 @@ send them.
   enemy.
 - **Kill credit.** The last hit's attacker; with no attacker (out of bounds), the last toy that
   hurt it. Own pop: a suicide. Popping a teammate: a team kill and a suicide, no kill.
+- **Where a toy comes back.** The best scored points (T-71), less the ones just used and the ones
+  within `spawn_clear` of a living enemy, as long as a clear one is left.
 - **Random rolls** (spread, pickup draws, spawn picks) come from one generator the match
   seeds (`MatchSim.start_combat(seed)`), so a run replays exactly.
 - **Weapons are data.** A new row in `weapons.cfg` of an existing kind (`bullet`, `rocket`,
