@@ -1,0 +1,11 @@
+{
+	"id": "bunny",
+	"title": "Bunny adventurer",
+	"scale": 0.92,
+	"looks": [
+		{
+			"id": "base",
+			"title": "Classic"
+		}
+	]
+}
