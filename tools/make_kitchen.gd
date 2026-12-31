@@ -24,7 +24,7 @@ func _wall() -> void:
 	back(far, "window_light", 330, -640, {"k": 2.6})
 	back(far, "window_light", 1130, -660, {"k": 2.2})
 	var mid := layer("Furniture", MID)
-	row(mid, "counter_back", 2, {"k": 2.6})
+	row(mid, "counter_back", 40, {"k": 2.9})
 	back(mid, "hood", 690, -345, {"k": 3.6})
 	back(mid, "pan_rail", 880, -330, {"k": 2.4})
 	back(mid, "pan_rail", 90, -470, {"k": 1.8})

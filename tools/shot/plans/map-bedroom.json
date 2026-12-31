@@ -1,0 +1,57 @@
+{
+  "autoplay": true,
+  "touch": true,
+  "fresh": true,
+  "perf": true,
+  "config": {
+    "mode": 1,
+    "teams": 2,
+    "bots": 11,
+    "length": 60,
+    "skill": "normal",
+    "seed": 4,
+    "map": "res://maps/bedroom/bedroom.tscn"
+  },
+  "steps": [
+    {
+      "t": 0.5,
+      "press": "NotNow"
+    },
+    {
+      "t": 0.8,
+      "press": "Bootcamp"
+    },
+    {
+      "t": 1.2,
+      "shot": "setup-bedroom"
+    },
+    {
+      "t": 1.4,
+      "press": "Start"
+    },
+    {
+      "when": "match",
+      "delay": 6.0,
+      "shot": "bedroom-6"
+    },
+    {
+      "when": "pop",
+      "delay": 0.25,
+      "shot": "bedroom-pop-1"
+    },
+    {
+      "when": "pop",
+      "delay": 0.25,
+      "shot": "bedroom-pop-2"
+    },
+    {
+      "when": "pop",
+      "delay": 0.25,
+      "shot": "bedroom-pop-3"
+    },
+    {
+      "t": 0,
+      "quit": true
+    }
+  ]
+}

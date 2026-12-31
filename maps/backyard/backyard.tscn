@@ -50,18 +50,18 @@ size = Vector2(150, 58)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b11h1"]
 size = Vector2(140, 58)
 
-[node name="Backyard" type="Node2D" unique_id=146391381]
+[node name="Backyard" type="Node2D" unique_id=1440545936]
 script = ExtResource("1_ui6nk")
 display_name = "Backyard"
 bounds = Rect2(0, -1060, 3520, 1083)
 
-[node name="Backdrop" type="Node2D" parent="." unique_id=823101746]
+[node name="Backdrop" type="Node2D" parent="." unique_id=1822564197]
 z_index = -10
 
-[node name="Sky" type="Parallax2D" parent="Backdrop" unique_id=256875961]
+[node name="Sky" type="Parallax2D" parent="Backdrop" unique_id=1252056637]
 scroll_scale = Vector2(0.7, 0.8)
 
-[node name="Sky1" type="Node2D" parent="Backdrop/Sky" unique_id=43403687]
+[node name="Sky1" type="Node2D" parent="Backdrop/Sky" unique_id=845060526]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "sky"
@@ -69,7 +69,7 @@ area = Rect2(-500, 87.399994, 4520, 40)
 along_x = true
 size_scale = 5.0
 
-[node name="Cloud1" type="Node2D" parent="Backdrop/Sky" unique_id=2017379912]
+[node name="Cloud1" type="Node2D" parent="Backdrop/Sky" unique_id=1691255867]
 position = Vector2(264, -572)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -77,7 +77,7 @@ piece = "cloud"
 size_scale = 2.4
 cast_shadow = false
 
-[node name="Cloud2" type="Node2D" parent="Backdrop/Sky" unique_id=1474563084]
+[node name="Cloud2" type="Node2D" parent="Backdrop/Sky" unique_id=247247113]
 position = Vector2(558, -724)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -85,7 +85,7 @@ piece = "cloud"
 size_scale = 1.8
 cast_shadow = false
 
-[node name="Cloud3" type="Node2D" parent="Backdrop/Sky" unique_id=1504590194]
+[node name="Cloud3" type="Node2D" parent="Backdrop/Sky" unique_id=1587276971]
 position = Vector2(803, -652)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -93,7 +93,7 @@ piece = "cloud"
 size_scale = 2.4
 cast_shadow = false
 
-[node name="Cloud4" type="Node2D" parent="Backdrop/Sky" unique_id=1832678363]
+[node name="Cloud4" type="Node2D" parent="Backdrop/Sky" unique_id=1473700224]
 position = Vector2(1090, -708)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -101,7 +101,7 @@ piece = "cloud"
 size_scale = 3.0
 cast_shadow = false
 
-[node name="Cloud5" type="Node2D" parent="Backdrop/Sky" unique_id=549170165]
+[node name="Cloud5" type="Node2D" parent="Backdrop/Sky" unique_id=814202577]
 position = Vector2(1419, -620)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -109,7 +109,7 @@ piece = "cloud"
 size_scale = 2.0
 cast_shadow = false
 
-[node name="Cloud6" type="Node2D" parent="Backdrop/Sky" unique_id=915640727]
+[node name="Cloud6" type="Node2D" parent="Backdrop/Sky" unique_id=1932475003]
 position = Vector2(1678, -732)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -117,7 +117,7 @@ piece = "cloud"
 size_scale = 2.6
 cast_shadow = false
 
-[node name="Cloud7" type="Node2D" parent="Backdrop/Sky" unique_id=344465764]
+[node name="Cloud7" type="Node2D" parent="Backdrop/Sky" unique_id=2132851829]
 position = Vector2(1930, -604)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -125,7 +125,7 @@ piece = "cloud"
 size_scale = 3.0
 cast_shadow = false
 
-[node name="Cloud8" type="Node2D" parent="Backdrop/Sky" unique_id=1486598822]
+[node name="Cloud8" type="Node2D" parent="Backdrop/Sky" unique_id=671819623]
 position = Vector2(2224, -700)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -133,7 +133,7 @@ piece = "cloud"
 size_scale = 2.2
 cast_shadow = false
 
-[node name="Cloud9" type="Node2D" parent="Backdrop/Sky" unique_id=1606176195]
+[node name="Cloud9" type="Node2D" parent="Backdrop/Sky" unique_id=335032712]
 position = Vector2(2462, -604)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -141,7 +141,7 @@ piece = "cloud"
 size_scale = 2.6
 cast_shadow = false
 
-[node name="Cloud10" type="Node2D" parent="Backdrop/Sky" unique_id=168250019]
+[node name="Cloud10" type="Node2D" parent="Backdrop/Sky" unique_id=1149308961]
 position = Vector2(1258, -524)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -149,7 +149,7 @@ piece = "cloud"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Cloud11" type="Node2D" parent="Backdrop/Sky" unique_id=1838342487]
+[node name="Cloud11" type="Node2D" parent="Backdrop/Sky" unique_id=1020086279]
 position = Vector2(1762, -492)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -157,10 +157,10 @@ piece = "cloud"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Trees" type="Parallax2D" parent="Backdrop" unique_id=1807589331]
+[node name="Trees" type="Parallax2D" parent="Backdrop" unique_id=2049664171]
 scroll_scale = Vector2(0.84, 0.9)
 
-[node name="House1" type="Node2D" parent="Backdrop/Trees" unique_id=872987631]
+[node name="House1" type="Node2D" parent="Backdrop/Trees" unique_id=419126801]
 position = Vector2(1042.3999, -117)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -168,7 +168,7 @@ piece = "house"
 size_scale = 6.5
 cast_shadow = false
 
-[node name="House2" type="Node2D" parent="Backdrop/Trees" unique_id=388670779]
+[node name="House2" type="Node2D" parent="Backdrop/Trees" unique_id=1709905746]
 position = Vector2(2084, -117)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -177,7 +177,7 @@ flip = true
 size_scale = 5.5
 cast_shadow = false
 
-[node name="TreesFar1" type="Node2D" parent="Backdrop/Trees" unique_id=1949448025]
+[node name="TreesFar1" type="Node2D" parent="Backdrop/Trees" unique_id=610725419]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "trees_far"
@@ -185,7 +185,7 @@ area = Rect2(-500, -36.29999, 4520, 40)
 along_x = true
 size_scale = 5.6
 
-[node name="SunLight1" type="Node2D" parent="Backdrop/Trees" unique_id=1145942252]
+[node name="SunLight1" type="Node2D" parent="Backdrop/Trees" unique_id=1440538235]
 position = Vector2(101.600006, -846)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -194,10 +194,10 @@ size_scale = 3.0
 cast_shadow = false
 tint = Color(0.62, 0.5, 0.36, 1)
 
-[node name="Garden" type="Parallax2D" parent="Backdrop" unique_id=777966413]
+[node name="Garden" type="Parallax2D" parent="Backdrop" unique_id=398677632]
 scroll_scale = Vector2(0.92, 0.95)
 
-[node name="Fence1" type="Node2D" parent="Backdrop/Garden" unique_id=386043813]
+[node name="Fence1" type="Node2D" parent="Backdrop/Garden" unique_id=850658333]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "fence"
@@ -205,7 +205,7 @@ area = Rect2(-500, -53.149998, 4520, 40)
 along_x = true
 size_scale = 3.4
 
-[node name="Shrubs1" type="Node2D" parent="Backdrop/Garden" unique_id=1723082213]
+[node name="Shrubs1" type="Node2D" parent="Backdrop/Garden" unique_id=1014765285]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "shrubs"
@@ -213,7 +213,7 @@ area = Rect2(-500, -29.149996, 4520, 40)
 along_x = true
 size_scale = 2.6
 
-[node name="Lawn1" type="Node2D" parent="Backdrop/Garden" unique_id=215259206]
+[node name="Lawn1" type="Node2D" parent="Backdrop/Garden" unique_id=1181737352]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "lawn"
@@ -221,7 +221,7 @@ area = Rect2(-500, -9.149996, 4520, 40)
 along_x = true
 size_scale = 1.6
 
-[node name="ChairBack1" type="Node2D" parent="Backdrop/Garden" unique_id=1919463161]
+[node name="ChairBack1" type="Node2D" parent="Backdrop/Garden" unique_id=1243048441]
 position = Vector2(540.8, 5.2000017)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -229,7 +229,7 @@ piece = "chair_back"
 size_scale = 3.9
 cast_shadow = false
 
-[node name="ChairBack2" type="Node2D" parent="Backdrop/Garden" unique_id=719951394]
+[node name="ChairBack2" type="Node2D" parent="Backdrop/Garden" unique_id=1033008316]
 position = Vector2(2748.8, 5.2000017)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -238,7 +238,7 @@ flip = true
 size_scale = 3.9
 cast_shadow = false
 
-[node name="ChairBack3" type="Node2D" parent="Backdrop/Garden" unique_id=1802309892]
+[node name="ChairBack3" type="Node2D" parent="Backdrop/Garden" unique_id=1280904339]
 position = Vector2(1626.4, 5.2000017)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -246,10 +246,10 @@ piece = "chair_back"
 size_scale = 2.8
 cast_shadow = false
 
-[node name="Behind" type="Node2D" parent="." unique_id=244668253]
+[node name="Behind" type="Node2D" parent="." unique_id=136491959]
 z_index = -2
 
-[node name="Branch1" type="Node2D" parent="Behind" unique_id=304381570]
+[node name="Branch1" type="Node2D" parent="Behind" unique_id=2014486389]
 position = Vector2(-20, -1050)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -257,7 +257,7 @@ piece = "branch"
 size_scale = 2.6
 cast_shadow = false
 
-[node name="Branch2" type="Node2D" parent="Behind" unique_id=2065450752]
+[node name="Branch2" type="Node2D" parent="Behind" unique_id=1010298495]
 position = Vector2(420, -1060)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -265,7 +265,7 @@ piece = "branch"
 size_scale = 2.8
 cast_shadow = false
 
-[node name="Branch3" type="Node2D" parent="Behind" unique_id=1577966883]
+[node name="Branch3" type="Node2D" parent="Behind" unique_id=1990420862]
 position = Vector2(900, -1055)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -274,7 +274,7 @@ flip = true
 size_scale = 2.4
 cast_shadow = false
 
-[node name="Branch4" type="Node2D" parent="Behind" unique_id=2137732964]
+[node name="Branch4" type="Node2D" parent="Behind" unique_id=2056731080]
 position = Vector2(1330, -1062)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -282,7 +282,7 @@ piece = "branch"
 size_scale = 2.8
 cast_shadow = false
 
-[node name="Branch5" type="Node2D" parent="Behind" unique_id=1843058869]
+[node name="Branch5" type="Node2D" parent="Behind" unique_id=1110159240]
 position = Vector2(1820, -1055)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -291,7 +291,7 @@ flip = true
 size_scale = 2.5
 cast_shadow = false
 
-[node name="Branch6" type="Node2D" parent="Behind" unique_id=2062704828]
+[node name="Branch6" type="Node2D" parent="Behind" unique_id=1495775031]
 position = Vector2(2270, -1060)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -299,7 +299,7 @@ piece = "branch"
 size_scale = 2.7
 cast_shadow = false
 
-[node name="Branch7" type="Node2D" parent="Behind" unique_id=75382474]
+[node name="Branch7" type="Node2D" parent="Behind" unique_id=123431515]
 position = Vector2(2740, -1055)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -308,7 +308,7 @@ flip = true
 size_scale = 2.5
 cast_shadow = false
 
-[node name="Branch8" type="Node2D" parent="Behind" unique_id=528608120]
+[node name="Branch8" type="Node2D" parent="Behind" unique_id=2128757572]
 position = Vector2(3130, -1060)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -316,7 +316,7 @@ piece = "branch"
 size_scale = 2.6
 cast_shadow = false
 
-[node name="Flowers1" type="Node2D" parent="Behind" unique_id=1443646110]
+[node name="Flowers1" type="Node2D" parent="Behind" unique_id=1199535526]
 position = Vector2(560, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -324,7 +324,7 @@ piece = "flowers"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Flowers2" type="Node2D" parent="Behind" unique_id=1138855927]
+[node name="Flowers2" type="Node2D" parent="Behind" unique_id=390116712]
 position = Vector2(1890, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -332,7 +332,7 @@ piece = "flowers"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Flowers3" type="Node2D" parent="Behind" unique_id=1178905742]
+[node name="Flowers3" type="Node2D" parent="Behind" unique_id=633351955]
 position = Vector2(3230, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -340,7 +340,7 @@ piece = "flowers"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Fern1" type="Node2D" parent="Behind" unique_id=942499240]
+[node name="Fern1" type="Node2D" parent="Behind" unique_id=42050860]
 position = Vector2(1150, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -348,7 +348,7 @@ piece = "fern"
 size_scale = 1.8
 cast_shadow = false
 
-[node name="Fern2" type="Node2D" parent="Behind" unique_id=2073397253]
+[node name="Fern2" type="Node2D" parent="Behind" unique_id=1219082079]
 position = Vector2(2400, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -356,7 +356,7 @@ piece = "fern"
 size_scale = 1.8
 cast_shadow = false
 
-[node name="Fern3" type="Node2D" parent="Behind" unique_id=415554907]
+[node name="Fern3" type="Node2D" parent="Behind" unique_id=515309667]
 position = Vector2(3480, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -364,7 +364,7 @@ piece = "fern"
 size_scale = 1.8
 cast_shadow = false
 
-[node name="Ivy1" type="Node2D" parent="Behind" unique_id=928432925]
+[node name="Ivy1" type="Node2D" parent="Behind" unique_id=1970665632]
 position = Vector2(1375, -235)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -372,7 +372,7 @@ piece = "ivy"
 size_scale = 1.5
 cast_shadow = false
 
-[node name="Ivy3" type="Node2D" parent="Behind" unique_id=1503995350]
+[node name="Ivy3" type="Node2D" parent="Behind" unique_id=1804742072]
 position = Vector2(1800, -235)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -380,7 +380,7 @@ piece = "ivy"
 size_scale = 1.5
 cast_shadow = false
 
-[node name="Ivy5" type="Node2D" parent="Behind" unique_id=1798980189]
+[node name="Ivy5" type="Node2D" parent="Behind" unique_id=1580625066]
 position = Vector2(2715, -215)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -388,7 +388,7 @@ piece = "ivy"
 size_scale = 1.5
 cast_shadow = false
 
-[node name="Ivy7" type="Node2D" parent="Behind" unique_id=491962185]
+[node name="Ivy7" type="Node2D" parent="Behind" unique_id=450087266]
 position = Vector2(3150, -215)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -396,7 +396,7 @@ piece = "ivy"
 size_scale = 1.5
 cast_shadow = false
 
-[node name="Ivy9" type="Node2D" parent="Behind" unique_id=1836377524]
+[node name="Ivy9" type="Node2D" parent="Behind" unique_id=1447554813]
 position = Vector2(10, -180)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -404,7 +404,7 @@ piece = "ivy"
 size_scale = 1.5
 cast_shadow = false
 
-[node name="Ladder1" type="Node2D" parent="Behind" unique_id=965872795]
+[node name="Ladder1" type="Node2D" parent="Behind" unique_id=1877009996]
 position = Vector2(330, -126.666664)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -412,7 +412,7 @@ piece = "ladder"
 size_scale = 1.0599721059972107
 cast_shadow = false
 
-[node name="Ladder2" type="Node2D" parent="Behind" unique_id=1086862892]
+[node name="Ladder2" type="Node2D" parent="Behind" unique_id=824690520]
 position = Vector2(330, -63.333332)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -420,7 +420,7 @@ piece = "ladder"
 size_scale = 1.0599721059972107
 cast_shadow = false
 
-[node name="Ladder3" type="Node2D" parent="Behind" unique_id=1940499782]
+[node name="Ladder3" type="Node2D" parent="Behind" unique_id=394953759]
 position = Vector2(330, 2.842171e-14)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -428,7 +428,7 @@ piece = "ladder"
 size_scale = 1.0599721059972107
 cast_shadow = false
 
-[node name="Ladder4" type="Node2D" parent="Behind" unique_id=1095716272]
+[node name="Ladder4" type="Node2D" parent="Behind" unique_id=1214245066]
 position = Vector2(1310, -166.66667)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -436,7 +436,7 @@ piece = "ladder"
 size_scale = 1.394700139470014
 cast_shadow = false
 
-[node name="Ladder5" type="Node2D" parent="Behind" unique_id=2131674239]
+[node name="Ladder5" type="Node2D" parent="Behind" unique_id=2058207397]
 position = Vector2(1310, -83.333336)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -444,7 +444,7 @@ piece = "ladder"
 size_scale = 1.394700139470014
 cast_shadow = false
 
-[node name="Ladder6" type="Node2D" parent="Behind" unique_id=1604368310]
+[node name="Ladder6" type="Node2D" parent="Behind" unique_id=383594601]
 position = Vector2(1310, 2.842171e-14)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -452,7 +452,7 @@ piece = "ladder"
 size_scale = 1.394700139470014
 cast_shadow = false
 
-[node name="Ladder7" type="Node2D" parent="Behind" unique_id=123352607]
+[node name="Ladder7" type="Node2D" parent="Behind" unique_id=560847320]
 position = Vector2(3222, -153.33333)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -460,7 +460,7 @@ piece = "ladder"
 size_scale = 1.2831241283124128
 cast_shadow = false
 
-[node name="Ladder8" type="Node2D" parent="Behind" unique_id=1934826]
+[node name="Ladder8" type="Node2D" parent="Behind" unique_id=1228116436]
 position = Vector2(3222, -76.666664)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -468,7 +468,7 @@ piece = "ladder"
 size_scale = 1.2831241283124128
 cast_shadow = false
 
-[node name="Ladder9" type="Node2D" parent="Behind" unique_id=25657370]
+[node name="Ladder9" type="Node2D" parent="Behind" unique_id=515812782]
 position = Vector2(3222, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -476,9 +476,9 @@ piece = "ladder"
 size_scale = 1.2831241283124128
 cast_shadow = false
 
-[node name="Props" type="Node2D" parent="." unique_id=45318297]
+[node name="Props" type="Node2D" parent="." unique_id=726680510]
 
-[node name="Soil1" type="Node2D" parent="Props" unique_id=160064866]
+[node name="Soil1" type="Node2D" parent="Props" unique_id=2089571749]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -486,14 +486,14 @@ area = Rect2(0, -190, 360, 190)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf1" type="Node2D" parent="Props" unique_id=96587196]
+[node name="Turf1" type="Node2D" parent="Props" unique_id=69163568]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(-1.5, -198, 363, 8)
 along_x = true
 
-[node name="Soil2" type="Node2D" parent="Props" unique_id=61566446]
+[node name="Soil2" type="Node2D" parent="Props" unique_id=384416059]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -501,35 +501,35 @@ area = Rect2(360, -95, 190, 95)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf2" type="Node2D" parent="Props" unique_id=658216246]
+[node name="Turf2" type="Node2D" parent="Props" unique_id=509411508]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(358.5, -103, 193, 8)
 along_x = true
 
-[node name="Pipe1" type="Node2D" parent="Props" unique_id=579356745]
+[node name="Pipe1" type="Node2D" parent="Props" unique_id=683613212]
 position = Vector2(1345, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Pipe2" type="Node2D" parent="Props" unique_id=452418021]
+[node name="Pipe2" type="Node2D" parent="Props" unique_id=1057010982]
 position = Vector2(1520, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Pipe3" type="Node2D" parent="Props" unique_id=2049641744]
+[node name="Pipe3" type="Node2D" parent="Props" unique_id=515921033]
 position = Vector2(1695, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Soil3" type="Node2D" parent="Props" unique_id=208047498]
+[node name="Soil3" type="Node2D" parent="Props" unique_id=321672643]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -537,35 +537,35 @@ area = Rect2(1345, -250, 525, 171)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf3" type="Node2D" parent="Props" unique_id=285053349]
+[node name="Turf3" type="Node2D" parent="Props" unique_id=1868841462]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(1343.5, -258, 528, 8)
 along_x = true
 
-[node name="Pipe4" type="Node2D" parent="Props" unique_id=1004212878]
+[node name="Pipe4" type="Node2D" parent="Props" unique_id=1995322047]
 position = Vector2(2690, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Pipe5" type="Node2D" parent="Props" unique_id=1739679453]
+[node name="Pipe5" type="Node2D" parent="Props" unique_id=2016886299]
 position = Vector2(2865, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Pipe6" type="Node2D" parent="Props" unique_id=292430655]
+[node name="Pipe6" type="Node2D" parent="Props" unique_id=1823528153]
 position = Vector2(3040, 2.45)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pipe"
 size_scale = 1.4
 
-[node name="Soil4" type="Node2D" parent="Props" unique_id=1638138501]
+[node name="Soil4" type="Node2D" parent="Props" unique_id=707689443]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -573,14 +573,14 @@ area = Rect2(2690, -230, 525, 151)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf4" type="Node2D" parent="Props" unique_id=445571752]
+[node name="Turf4" type="Node2D" parent="Props" unique_id=1586402466]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(2688.5, -238, 528, 8)
 along_x = true
 
-[node name="Soil5" type="Node2D" parent="Props" unique_id=1884555203]
+[node name="Soil5" type="Node2D" parent="Props" unique_id=457081296]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -588,245 +588,245 @@ area = Rect2(2575, -70, 80, 70)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf5" type="Node2D" parent="Props" unique_id=1572810935]
+[node name="Turf5" type="Node2D" parent="Props" unique_id=842285398]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(2573.5, -78, 83, 8)
 along_x = true
 
-[node name="PotGiant1" type="Node2D" parent="Props" unique_id=1247816900]
+[node name="PotGiant1" type="Node2D" parent="Props" unique_id=2012036791]
 position = Vector2(60, -190)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_giant"
 size_scale = 1.5
 
-[node name="Rock1" type="Node2D" parent="Props" unique_id=2097160448]
+[node name="Rock1" type="Node2D" parent="Props" unique_id=1151011383]
 position = Vector2(300, -190)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.6
 
-[node name="Crate1" type="Node2D" parent="Props" unique_id=1507138342]
+[node name="Crate1" type="Node2D" parent="Props" unique_id=673772773]
 position = Vector2(420, -95)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="Rock2" type="Node2D" parent="Props" unique_id=373216157]
+[node name="Rock2" type="Node2D" parent="Props" unique_id=1179133329]
 position = Vector2(570, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.6
 
-[node name="Crate2" type="Node2D" parent="Props" unique_id=1826780955]
+[node name="Crate2" type="Node2D" parent="Props" unique_id=972174836]
 position = Vector2(690, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.6
 
-[node name="Crate3" type="Node2D" parent="Props" unique_id=1383684263]
+[node name="Crate3" type="Node2D" parent="Props" unique_id=920771178]
 position = Vector2(728, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.6
 
-[node name="Crate4" type="Node2D" parent="Props" unique_id=72823676]
+[node name="Crate4" type="Node2D" parent="Props" unique_id=438553839]
 position = Vector2(708, -34)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="Bench1" type="Node2D" parent="Props" unique_id=1673723823]
+[node name="Bench1" type="Node2D" parent="Props" unique_id=1257134316]
 position = Vector2(830, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bench"
 size_scale = 1.7
 
-[node name="Bucket1" type="Node2D" parent="Props" unique_id=447956887]
+[node name="Bucket1" type="Node2D" parent="Props" unique_id=1393521156]
 position = Vector2(1210, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bucket"
 size_scale = 1.6
 
-[node name="PotBlue1" type="Node2D" parent="Props" unique_id=751642634]
+[node name="PotBlue1" type="Node2D" parent="Props" unique_id=1364116181]
 position = Vector2(1400, -250)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_blue"
 size_scale = 1.4
 
-[node name="Planter1" type="Node2D" parent="Props" unique_id=13972142]
+[node name="Planter1" type="Node2D" parent="Props" unique_id=1124970534]
 position = Vector2(1650, -250)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "planter"
 size_scale = 1.4
 
-[node name="Crate5" type="Node2D" parent="Props" unique_id=916795652]
+[node name="Crate5" type="Node2D" parent="Props" unique_id=280115314]
 position = Vector2(1560, -250)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="Duck1" type="Node2D" parent="Props" unique_id=1195967972]
+[node name="Duck1" type="Node2D" parent="Props" unique_id=1888277152]
 position = Vector2(1960, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "duck"
 size_scale = 1.4
 
-[node name="PicnicTable1" type="Node2D" parent="Props" unique_id=1721804080]
+[node name="PicnicTable1" type="Node2D" parent="Props" unique_id=1404591857]
 position = Vector2(2080, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "picnic_table"
 size_scale = 1.9
 
-[node name="Umbrella1" type="Node2D" parent="Props" unique_id=731290019]
+[node name="Umbrella1" type="Node2D" parent="Props" unique_id=1285805145]
 position = Vector2(2140, -235.5)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "umbrella"
 size_scale = 1.8
 
-[node name="Cup1" type="Node2D" parent="Props" unique_id=353846518]
+[node name="Cup1" type="Node2D" parent="Props" unique_id=1762839508]
 position = Vector2(2120, -230)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "cup"
 size_scale = 1.5
 
-[node name="PotClay1" type="Node2D" parent="Props" unique_id=1033898420]
+[node name="PotClay1" type="Node2D" parent="Props" unique_id=2079500296]
 position = Vector2(2350, -230.25)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_clay"
 size_scale = 1.3
 
-[node name="WateringCan1" type="Node2D" parent="Props" unique_id=969218659]
+[node name="WateringCan1" type="Node2D" parent="Props" unique_id=946407352]
 position = Vector2(2420, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "watering_can"
 size_scale = 1.6
 
-[node name="Rock3" type="Node2D" parent="Props" unique_id=179185676]
+[node name="Rock3" type="Node2D" parent="Props" unique_id=989151802]
 position = Vector2(2020, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.6
 
-[node name="PotBlue2" type="Node2D" parent="Props" unique_id=1141733654]
+[node name="PotBlue2" type="Node2D" parent="Props" unique_id=1431648149]
 position = Vector2(2720, -230)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_blue"
 size_scale = 1.4
 
-[node name="Crate6" type="Node2D" parent="Props" unique_id=319173674]
+[node name="Crate6" type="Node2D" parent="Props" unique_id=1395917296]
 position = Vector2(3120, -230)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="Crate7" type="Node2D" parent="Props" unique_id=710441966]
+[node name="Crate7" type="Node2D" parent="Props" unique_id=156848185]
 position = Vector2(3090, -230)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="PotGiant2" type="Node2D" parent="Props" unique_id=750662686]
+[node name="PotGiant2" type="Node2D" parent="Props" unique_id=209620521]
 position = Vector2(3380, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_giant"
 size_scale = 1.5
 
-[node name="Rock4" type="Node2D" parent="Props" unique_id=977265455]
+[node name="Rock4" type="Node2D" parent="Props" unique_id=1761340160]
 position = Vector2(3270, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.6
 
-[node name="SlabLong1" type="Node2D" parent="Props" unique_id=1609053449]
+[node name="SlabLong1" type="Node2D" parent="Props" unique_id=737544094]
 position = Vector2(420, -330)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong2" type="Node2D" parent="Props" unique_id=555914369]
+[node name="SlabLong2" type="Node2D" parent="Props" unique_id=161467059]
 position = Vector2(676, -330)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Bridge1" type="Node2D" parent="Props" unique_id=1519592851]
+[node name="Bridge1" type="Node2D" parent="Props" unique_id=2101917690]
 position = Vector2(548, -329)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bridge"
 size_scale = 1.6
 
-[node name="SlabLong3" type="Node2D" parent="Props" unique_id=1649609702]
+[node name="SlabLong3" type="Node2D" parent="Props" unique_id=1946745040]
 position = Vector2(960, -390)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Slab1" type="Node2D" parent="Props" unique_id=766113983]
+[node name="Slab1" type="Node2D" parent="Props" unique_id=2133477275]
 position = Vector2(1190, -300)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab"
 size_scale = 1.6
 
-[node name="SlabLong4" type="Node2D" parent="Props" unique_id=1970495837]
+[node name="SlabLong4" type="Node2D" parent="Props" unique_id=1938464897]
 position = Vector2(1290, -470)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong5" type="Node2D" parent="Props" unique_id=1158398563]
+[node name="SlabLong5" type="Node2D" parent="Props" unique_id=1179856735]
 position = Vector2(1546, -470)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Bridge2" type="Node2D" parent="Props" unique_id=401553096]
+[node name="Bridge2" type="Node2D" parent="Props" unique_id=1496178521]
 position = Vector2(1418, -469)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bridge"
 size_scale = 1.6
 
-[node name="SlabLong6" type="Node2D" parent="Props" unique_id=295225828]
+[node name="SlabLong6" type="Node2D" parent="Props" unique_id=157776293]
 position = Vector2(1790, -390)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Soil6" type="Node2D" parent="Props" unique_id=946367710]
+[node name="Soil6" type="Node2D" parent="Props" unique_id=1805046923]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -834,56 +834,56 @@ area = Rect2(1960, -560, 130, 58)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf6" type="Node2D" parent="Props" unique_id=537472778]
+[node name="Turf6" type="Node2D" parent="Props" unique_id=1657398685]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(1958.5, -568, 133, 8)
 along_x = true
 
-[node name="SlabLong7" type="Node2D" parent="Props" unique_id=1880208505]
+[node name="SlabLong7" type="Node2D" parent="Props" unique_id=545199276]
 position = Vector2(2470, -400)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong8" type="Node2D" parent="Props" unique_id=658265876]
+[node name="SlabLong8" type="Node2D" parent="Props" unique_id=569782119]
 position = Vector2(2726, -400)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Bridge3" type="Node2D" parent="Props" unique_id=1476534468]
+[node name="Bridge3" type="Node2D" parent="Props" unique_id=2054924975]
 position = Vector2(2598, -399)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bridge"
 size_scale = 1.6
 
-[node name="SlabLong9" type="Node2D" parent="Props" unique_id=1471721649]
+[node name="SlabLong9" type="Node2D" parent="Props" unique_id=1659939357]
 position = Vector2(3020, -400)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Slab2" type="Node2D" parent="Props" unique_id=2020855505]
+[node name="Slab2" type="Node2D" parent="Props" unique_id=454777261]
 position = Vector2(3290, -300)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab"
 size_scale = 1.6
 
-[node name="SlabLong10" type="Node2D" parent="Props" unique_id=1922913805]
+[node name="SlabLong10" type="Node2D" parent="Props" unique_id=1478528668]
 position = Vector2(3390, -500)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Soil7" type="Node2D" parent="Props" unique_id=1660236538]
+[node name="Soil7" type="Node2D" parent="Props" unique_id=1120972744]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -891,35 +891,35 @@ area = Rect2(110, -520, 150, 58)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf7" type="Node2D" parent="Props" unique_id=1521953827]
+[node name="Turf7" type="Node2D" parent="Props" unique_id=1183258509]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(108.5, -528, 153, 8)
 along_x = true
 
-[node name="SlabLong11" type="Node2D" parent="Props" unique_id=80673331]
+[node name="SlabLong11" type="Node2D" parent="Props" unique_id=777982460]
 position = Vector2(620, -600)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong12" type="Node2D" parent="Props" unique_id=1779565137]
+[node name="SlabLong12" type="Node2D" parent="Props" unique_id=2013386613]
 position = Vector2(876, -600)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Bridge4" type="Node2D" parent="Props" unique_id=1062131608]
+[node name="Bridge4" type="Node2D" parent="Props" unique_id=92380868]
 position = Vector2(748, -599)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bridge"
 size_scale = 1.6
 
-[node name="Soil8" type="Node2D" parent="Props" unique_id=1559157213]
+[node name="Soil8" type="Node2D" parent="Props" unique_id=1201884548]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -927,49 +927,49 @@ area = Rect2(1080, -660, 150, 58)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf8" type="Node2D" parent="Props" unique_id=1844792913]
+[node name="Turf8" type="Node2D" parent="Props" unique_id=72257981]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(1078.5, -668, 153, 8)
 along_x = true
 
-[node name="SlabLong13" type="Node2D" parent="Props" unique_id=593939751]
+[node name="SlabLong13" type="Node2D" parent="Props" unique_id=1355978002]
 position = Vector2(1650, -640)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong14" type="Node2D" parent="Props" unique_id=264716993]
+[node name="SlabLong14" type="Node2D" parent="Props" unique_id=549114387]
 position = Vector2(2260, -660)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong15" type="Node2D" parent="Props" unique_id=434559300]
+[node name="SlabLong15" type="Node2D" parent="Props" unique_id=1526604665]
 position = Vector2(2570, -610)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong16" type="Node2D" parent="Props" unique_id=1596855152]
+[node name="SlabLong16" type="Node2D" parent="Props" unique_id=524916767]
 position = Vector2(2826, -610)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Bridge5" type="Node2D" parent="Props" unique_id=480206289]
+[node name="Bridge5" type="Node2D" parent="Props" unique_id=1382100555]
 position = Vector2(2698, -609)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bridge"
 size_scale = 1.6
 
-[node name="Soil9" type="Node2D" parent="Props" unique_id=1275273300]
+[node name="Soil9" type="Node2D" parent="Props" unique_id=1749687661]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -977,21 +977,21 @@ area = Rect2(3080, -680, 150, 58)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf9" type="Node2D" parent="Props" unique_id=1518423862]
+[node name="Turf9" type="Node2D" parent="Props" unique_id=877677884]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(3078.5, -688, 153, 8)
 along_x = true
 
-[node name="SlabLong17" type="Node2D" parent="Props" unique_id=457667887]
+[node name="SlabLong17" type="Node2D" parent="Props" unique_id=588177415]
 position = Vector2(400, -770)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="Soil10" type="Node2D" parent="Props" unique_id=1595406588]
+[node name="Soil10" type="Node2D" parent="Props" unique_id=2007387948]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "soil"
@@ -999,499 +999,493 @@ area = Rect2(1370, -800, 140, 58)
 size_scale = 1.7
 side_line = 1.2
 
-[node name="Turf10" type="Node2D" parent="Props" unique_id=1063828522]
+[node name="Turf10" type="Node2D" parent="Props" unique_id=714314860]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "turf"
 area = Rect2(1368.5, -808, 143, 8)
 along_x = true
 
-[node name="SlabLong18" type="Node2D" parent="Props" unique_id=1832410442]
+[node name="SlabLong18" type="Node2D" parent="Props" unique_id=2012524771]
 position = Vector2(1880, -800)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong19" type="Node2D" parent="Props" unique_id=2023859150]
+[node name="SlabLong19" type="Node2D" parent="Props" unique_id=509430840]
 position = Vector2(2420, -830)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong20" type="Node2D" parent="Props" unique_id=1974826733]
+[node name="SlabLong20" type="Node2D" parent="Props" unique_id=1762814163]
 position = Vector2(2830, -820)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong21" type="Node2D" parent="Props" unique_id=362044250]
+[node name="SlabLong21" type="Node2D" parent="Props" unique_id=1714954356]
 position = Vector2(820, -840)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="SlabLong22" type="Node2D" parent="Props" unique_id=727244762]
+[node name="SlabLong22" type="Node2D" parent="Props" unique_id=371790957]
 position = Vector2(3330, -800)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "slab_long"
 size_scale = 1.6
 
-[node name="PotClay2" type="Node2D" parent="Props" unique_id=2019434450]
+[node name="PotClay2" type="Node2D" parent="Props" unique_id=1558168461]
 position = Vector2(130, -520)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_clay"
 size_scale = 1.4
 
-[node name="Rock5" type="Node2D" parent="Props" unique_id=1113728297]
+[node name="Rock5" type="Node2D" parent="Props" unique_id=1773681808]
 position = Vector2(1980, -560)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.5
 
-[node name="Crate8" type="Node2D" parent="Props" unique_id=635236923]
+[node name="Crate8" type="Node2D" parent="Props" unique_id=1896118893]
 position = Vector2(1170, -660)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.4
 
-[node name="PotBlue3" type="Node2D" parent="Props" unique_id=1974278156]
+[node name="PotBlue3" type="Node2D" parent="Props" unique_id=588476006]
 position = Vector2(3090, -680)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "pot_blue"
 size_scale = 1.4
 
-[node name="Crate9" type="Node2D" parent="Props" unique_id=249871416]
+[node name="Crate9" type="Node2D" parent="Props" unique_id=1469846349]
 position = Vector2(1384, -800)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "crate"
 size_scale = 1.3
 
-[node name="Cup2" type="Node2D" parent="Props" unique_id=1388839236]
+[node name="Cup2" type="Node2D" parent="Props" unique_id=218168487]
 position = Vector2(1810, -390)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "cup"
 size_scale = 1.6
 
-[node name="Rock6" type="Node2D" parent="Props" unique_id=1637900255]
+[node name="Rock6" type="Node2D" parent="Props" unique_id=1205048289]
 position = Vector2(1000, -390)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.4
 
-[node name="Bucket2" type="Node2D" parent="Props" unique_id=1966425612]
+[node name="Bucket2" type="Node2D" parent="Props" unique_id=53835432]
 position = Vector2(640, -600)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "bucket"
 
-[node name="Rock7" type="Node2D" parent="Props" unique_id=270046879]
+[node name="Rock7" type="Node2D" parent="Props" unique_id=1006430857]
 position = Vector2(2860, -610)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "rock"
 size_scale = 1.4
 
-[node name="Duck2" type="Node2D" parent="Props" unique_id=782004918]
+[node name="Duck2" type="Node2D" parent="Props" unique_id=1223144148]
 position = Vector2(2300, -660)
 script = ExtResource("3_fkgol")
 kit = "backyard"
 piece = "duck"
 size_scale = 1.5
 
-[node name="Terrain" type="StaticBody2D" parent="." unique_id=1935560289]
+[node name="Terrain" type="StaticBody2D" parent="." unique_id=923958325]
 script = ExtResource("4_ybysw")
 draw_shapes = false
 
-[node name="Floor" type="CollisionShape2D" parent="Terrain" unique_id=433912849]
+[node name="Floor" type="CollisionShape2D" parent="Terrain" unique_id=1634550191]
 position = Vector2(1760, 48)
 shape = SubResource("RectangleShape2D_p5a2p")
 
-[node name="WallLeft" type="CollisionShape2D" parent="Terrain" unique_id=59544859]
+[node name="WallLeft" type="CollisionShape2D" parent="Terrain" unique_id=891401304]
 position = Vector2(-32, -514)
 shape = SubResource("RectangleShape2D_nvtcc")
 
-[node name="WallRight" type="CollisionShape2D" parent="Terrain" unique_id=1954666915]
+[node name="WallRight" type="CollisionShape2D" parent="Terrain" unique_id=1312624241]
 position = Vector2(3552, -514)
 shape = SubResource("RectangleShape2D_thog8")
 
-[node name="Ceiling" type="CollisionShape2D" parent="Terrain" unique_id=1523951653]
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain" unique_id=1225397017]
 position = Vector2(1760, -1092)
 shape = SubResource("RectangleShape2D_a1hkr")
 
-[node name="HillLeft" type="CollisionShape2D" parent="Terrain" unique_id=220878741]
+[node name="HillLeft" type="CollisionShape2D" parent="Terrain" unique_id=546833848]
 position = Vector2(180, -95)
 shape = SubResource("RectangleShape2D_0wrlr")
 
-[node name="StepLeft" type="CollisionShape2D" parent="Terrain" unique_id=519209219]
+[node name="StepLeft" type="CollisionShape2D" parent="Terrain" unique_id=267888272]
 position = Vector2(455, -47.5)
 shape = SubResource("RectangleShape2D_70ayf")
 
-[node name="Pipe1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=953627901]
+[node name="Pipe1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=427810199]
 polygon = PackedVector2Array(1345, -79.8, 1520, -79.8, 1520, -69.3, 1345, -69.3)
 
-[node name="Pipe1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1248121752]
+[node name="Pipe1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1538376086]
 polygon = PackedVector2Array(1345, -7.6293945e-06, 1520, -7.6293945e-06, 1520, 2.449997, 1345, 2.449997)
 
-[node name="Pipe2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=164671333]
+[node name="Pipe2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1806715596]
 polygon = PackedVector2Array(1520, -79.8, 1695, -79.8, 1695, -69.3, 1520, -69.3)
 
-[node name="Pipe2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=922422274]
+[node name="Pipe2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=524726413]
 polygon = PackedVector2Array(1520, -7.6293945e-06, 1695, -7.6293945e-06, 1695, 2.449997, 1520, 2.449997)
 
-[node name="Pipe3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1009635841]
+[node name="Pipe3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=393686473]
 polygon = PackedVector2Array(1695, -79.8, 1870, -79.8, 1870, -69.3, 1695, -69.3)
 
-[node name="Pipe3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1222472850]
+[node name="Pipe3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=880861127]
 polygon = PackedVector2Array(1695, -7.6293945e-06, 1870, -7.6293945e-06, 1870, 2.449997, 1695, 2.449997)
 
-[node name="HillMid" type="CollisionShape2D" parent="Terrain" unique_id=356329205]
+[node name="HillMid" type="CollisionShape2D" parent="Terrain" unique_id=1494726788]
 position = Vector2(1607.5, -164.5)
 shape = SubResource("RectangleShape2D_xjaws")
 
-[node name="Pipe4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1252958733]
+[node name="Pipe4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=40731815]
 polygon = PackedVector2Array(2690, -79.8, 2865, -79.8, 2865, -69.3, 2690, -69.3)
 
-[node name="Pipe4_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1745734743]
+[node name="Pipe4_2" type="CollisionPolygon2D" parent="Terrain" unique_id=286473815]
 polygon = PackedVector2Array(2690, -7.6293945e-06, 2865, -7.6293945e-06, 2865, 2.449997, 2690, 2.449997)
 
-[node name="Pipe5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=668385567]
+[node name="Pipe5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1494533443]
 polygon = PackedVector2Array(2865, -79.8, 3040, -79.8, 3040, -69.3, 2865, -69.3)
 
-[node name="Pipe5_2" type="CollisionPolygon2D" parent="Terrain" unique_id=485268046]
+[node name="Pipe5_2" type="CollisionPolygon2D" parent="Terrain" unique_id=2103111009]
 polygon = PackedVector2Array(2865, -7.6293945e-06, 3040, -7.6293945e-06, 3040, 2.449997, 2865, 2.449997)
 
-[node name="Pipe6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=353251149]
+[node name="Pipe6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1026688789]
 polygon = PackedVector2Array(3040, -79.8, 3215, -79.8, 3215, -69.3, 3040, -69.3)
 
-[node name="Pipe6_2" type="CollisionPolygon2D" parent="Terrain" unique_id=18790763]
+[node name="Pipe6_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1158960290]
 polygon = PackedVector2Array(3040, -7.6293945e-06, 3215, -7.6293945e-06, 3215, 2.449997, 3040, 2.449997)
 
-[node name="HillRight" type="CollisionShape2D" parent="Terrain" unique_id=48818118]
+[node name="HillRight" type="CollisionShape2D" parent="Terrain" unique_id=1827781565]
 position = Vector2(2952.5, -154.5)
 shape = SubResource("RectangleShape2D_0wx87")
 
-[node name="StepRight" type="CollisionShape2D" parent="Terrain" unique_id=74481252]
+[node name="StepRight" type="CollisionShape2D" parent="Terrain" unique_id=1781565523]
 position = Vector2(2615, -35)
 shape = SubResource("RectangleShape2D_00dr6")
 
-[node name="PotGiant1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=301797917]
+[node name="PotGiant1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=785778358]
 polygon = PackedVector2Array(60, -321.25, 180, -321.25, 180, -291.25, 170.625, -287.5, 161.25, -190, 78.75, -190, 69.375, -287.5, 60, -291.25)
 
-[node name="Rock1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1552959068]
+[node name="Rock1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1708506807]
 polygon = PackedVector2Array(300, -190, 301.6, -200, 308.8, -209.2, 320, -210.8, 329.2, -204.8, 333.2, -194.8, 333.6, -190)
 
-[node name="Crate1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1111163155]
+[node name="Crate1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1441862592]
 polygon = PackedVector2Array(420, -124.74999, 450.8, -124.74999, 450.8, -95, 420, -95)
 
-[node name="Rock2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1353273987]
+[node name="Rock2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=377711777]
 polygon = PackedVector2Array(570, 0, 571.6, -10.000001, 578.8, -19.2, 590, -20.800001, 599.2, -14.800001, 603.2, -4.800001, 603.6, 0)
 
-[node name="Crate2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2138350893]
+[node name="Crate2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2097732829]
 polygon = PackedVector2Array(690, -34.000004, 725.2, -34.000004, 725.2, 0, 690, 0)
 
-[node name="Crate3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1132508282]
+[node name="Crate3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1623606532]
 polygon = PackedVector2Array(728, -34.000004, 763.2, -34.000004, 763.2, 0, 728, 0)
 
-[node name="Crate4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=600859498]
+[node name="Crate4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=175032117]
 polygon = PackedVector2Array(708, -63.749992, 738.8, -63.749992, 738.8, -33.999996, 708, -33.999996)
 
-[node name="Bench1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=7089078]
+[node name="Bench1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=871685979]
 polygon = PackedVector2Array(838.5, -89.25, 1140.25, -89.25, 1140.25, -74.375, 838.5, -74.375)
 
-[node name="Bench1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=322569549]
-polygon = PackedVector2Array(827.875, -136, 855.5, -136, 855.5, -125.375, 827.875, -125.375)
-
-[node name="Bench1_3" type="CollisionPolygon2D" parent="Terrain" unique_id=44395358]
-polygon = PackedVector2Array(1123.25, -136, 1150.875, -136, 1150.875, -125.375, 1123.25, -125.375)
-
-[node name="Bench1_4" type="CollisionPolygon2D" parent="Terrain" unique_id=163130813]
+[node name="Bench1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=847940273]
 polygon = PackedVector2Array(853.375, -212.5, 1125.375, -212.5, 1125.375, -187, 853.375, -187)
 
-[node name="Bucket1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1109627896]
+[node name="Bucket1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1579480737]
 polygon = PackedVector2Array(1210, -52.399998, 1270, -52.399998, 1262.8, 0, 1217.2, 0)
 
-[node name="PotBlue1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1157445853]
+[node name="PotBlue1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1829823231]
 polygon = PackedVector2Array(1400, -275.55, 1448.2999, -275.55, 1448.2999, -267.5, 1442.7, -250, 1405.6, -250, 1400, -267.5)
 
-[node name="Planter1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1364936980]
+[node name="Planter1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1063160989]
 polygon = PackedVector2Array(1650, -286.75, 1765.5, -286.75, 1765.5, -278, 1762, -250.00002, 1653.5, -250.00002, 1650, -278)
 
-[node name="Crate5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1697659721]
+[node name="Crate5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=3341429]
 polygon = PackedVector2Array(1560, -279.75, 1590.8, -279.75, 1590.8, -250, 1560, -250)
 
-[node name="Duck1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1156426057]
+[node name="Duck1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=215135487]
 polygon = PackedVector2Array(1960.7, -14.699999, 1968.75, -14.699999, 1971.2, -22.4, 1975.4, -24.849998, 1979.6, -22.75, 1981.35, -17.5, 1978.2, -11.549999, 1978.9, 0, 1962.1, 0, 1960.35, -8.049999)
 
-[node name="PicnicTable1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1176890611]
+[node name="PicnicTable1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=77467658]
 polygon = PackedVector2Array(2080, -216.59999, 2137, -229.9, 2258.125, -235.59999, 2379.25, -229.9, 2436.25, -216.59999, 2436.25, -203.775, 2376.875, -208.99998, 2258.125, -213.74998, 2139.375, -208.99998, 2080, -203.775)
 
-[node name="Umbrella1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=963845494]
+[node name="Umbrella1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2001977935]
 polygon = PackedVector2Array(2140, -406.5, 2160.25, -438, 2200.75, -467.25, 2258.125, -480.75, 2315.5, -467.25, 2356, -438, 2376.25, -406.5, 2365, -402, 2151.25, -402)
 
-[node name="Cup1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1493379805]
+[node name="Cup1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=654725978]
 polygon = PackedVector2Array(2124.5, -247.25, 2153, -247.25, 2153, -230, 2124.5, -230)
 
-[node name="PotClay1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=275396919]
+[node name="PotClay1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2144367792]
 polygon = PackedVector2Array(2350, -249.75, 2392.25, -249.75, 2391.5999, -243.9, 2386.075, -230.25, 2356.1748, -230.25, 2350.65, -243.9)
 
-[node name="WateringCan1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1847024466]
+[node name="WateringCan1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1732385858]
 polygon = PackedVector2Array(2420, -60, 2454, -63.6, 2473.2, -60, 2473.2, 0, 2420, 0)
 
-[node name="WateringCan1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1194232846]
+[node name="WateringCan1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1028768791]
 polygon = PackedVector2Array(2473.2, -24, 2486, -55.2, 2494, -50, 2480, -12, 2473.2, -12)
 
-[node name="WateringCan1_3" type="CollisionPolygon2D" parent="Terrain" unique_id=1660071885]
+[node name="WateringCan1_3" type="CollisionPolygon2D" parent="Terrain" unique_id=1072879558]
 polygon = PackedVector2Array(2483.6, -66, 2491.2, -74.4, 2507.6, -60, 2507.6, -52.399998, 2498.4, -50)
 
-[node name="Rock3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=502170857]
+[node name="Rock3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1588330401]
 polygon = PackedVector2Array(2020, 0, 2021.6, -10.000001, 2028.8, -19.2, 2040, -20.800001, 2049.2, -14.800001, 2053.2, -4.800001, 2053.6, 0)
 
-[node name="PotBlue2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=683192311]
+[node name="PotBlue2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1475878869]
 polygon = PackedVector2Array(2720, -255.54999, 2768.3, -255.54999, 2768.3, -247.5, 2762.7002, -230, 2725.6, -230, 2720, -247.5)
 
-[node name="Crate6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1414915901]
+[node name="Crate6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=177857642]
 polygon = PackedVector2Array(3120, -259.75, 3150.8, -259.75, 3150.8, -230, 3120, -230)
 
-[node name="Crate7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=50530115]
+[node name="Crate7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2138804414]
 polygon = PackedVector2Array(3090, -259.75, 3120.8, -259.75, 3120.8, -230, 3090, -230)
 
-[node name="PotGiant2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1340625230]
+[node name="PotGiant2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1016126268]
 polygon = PackedVector2Array(3380, -131.25, 3500, -131.25, 3500, -101.25, 3490.625, -97.5, 3481.25, 0, 3398.75, 0, 3389.375, -97.5, 3380, -101.25)
 
-[node name="Rock4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1572069671]
+[node name="Rock4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=715073239]
 polygon = PackedVector2Array(3270, 0, 3271.6, -10.000001, 3278.8, -19.2, 3290, -20.800001, 3299.2, -14.800001, 3303.2, -4.800001, 3303.6, 0)
 
-[node name="SlabLong1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=153100956]
+[node name="SlabLong1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1609831109]
 polygon = PackedVector2Array(420, -330, 548, -330, 548, -321.2, 420, -321.2)
 
-[node name="SlabLong1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=2123692565]
+[node name="SlabLong1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=184259759]
 polygon = PackedVector2Array(424, -321.2, 544, -321.2, 544, -313.2, 424, -313.2)
 
-[node name="SlabLong2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=353066297]
+[node name="SlabLong2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1521610971]
 polygon = PackedVector2Array(676, -330, 804, -330, 804, -321.2, 676, -321.2)
 
-[node name="SlabLong2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=453287654]
+[node name="SlabLong2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=583896968]
 polygon = PackedVector2Array(680, -321.2, 800, -321.2, 800, -313.2, 680, -313.2)
 
-[node name="Bridge1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1031395615]
+[node name="Bridge1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=510544419]
 polygon = PackedVector2Array(548, -329, 560.8, -322.80002, 573.60004, -318, 586.4, -314.56, 599.2, -312.48, 612, -311.80002, 624.8, -312.48, 637.60004, -314.56, 650.4, -318, 663.2, -322.80002, 676, -329, 676, -322.2, 663.2, -316, 650.4, -311.2, 637.60004, -307.76, 624.8, -305.68002, 612, -305, 599.2, -305.68002, 586.4, -307.76, 573.60004, -311.2, 560.8, -316, 548, -322.2)
 
-[node name="SlabLong3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1216043973]
+[node name="SlabLong3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2043535304]
 polygon = PackedVector2Array(960, -390, 1088, -390, 1088, -381.2, 960, -381.2)
 
-[node name="SlabLong3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=961119457]
+[node name="SlabLong3_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1158225379]
 polygon = PackedVector2Array(964, -381.2, 1084, -381.2, 1084, -373.2, 964, -373.2)
 
-[node name="Slab1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1958135557]
+[node name="Slab1_1" type="CollisionPolygon2D" parent="Terrain" unique_id=487622453]
 polygon = PackedVector2Array(1190, -300, 1244, -300, 1244, -291.2, 1190, -291.2)
 
-[node name="Slab1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1277104257]
+[node name="Slab1_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1974503773]
 polygon = PackedVector2Array(1194, -291.2, 1240, -291.2, 1240, -283.2, 1194, -283.2)
 
-[node name="SlabLong4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=694536824]
+[node name="SlabLong4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1299554702]
 polygon = PackedVector2Array(1290, -470, 1418, -470, 1418, -461.2, 1290, -461.2)
 
-[node name="SlabLong4_2" type="CollisionPolygon2D" parent="Terrain" unique_id=291328007]
+[node name="SlabLong4_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1083410797]
 polygon = PackedVector2Array(1294, -461.2, 1414, -461.2, 1414, -453.2, 1294, -453.2)
 
-[node name="SlabLong5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=126114374]
+[node name="SlabLong5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1380985720]
 polygon = PackedVector2Array(1546, -470, 1674, -470, 1674, -461.2, 1546, -461.2)
 
-[node name="SlabLong5_2" type="CollisionPolygon2D" parent="Terrain" unique_id=462264846]
+[node name="SlabLong5_2" type="CollisionPolygon2D" parent="Terrain" unique_id=78340260]
 polygon = PackedVector2Array(1550, -461.2, 1670, -461.2, 1670, -453.2, 1550, -453.2)
 
-[node name="Bridge2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1914380980]
+[node name="Bridge2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1670568229]
 polygon = PackedVector2Array(1418, -469, 1430.7999, -462.80002, 1443.6, -458, 1456.3999, -454.56, 1469.2, -452.48, 1482, -451.80002, 1494.7999, -452.48, 1507.6, -454.56, 1520.3999, -458, 1533.2, -462.80002, 1546, -469, 1546, -462.2, 1533.2, -456, 1520.3999, -451.2, 1507.6, -447.76, 1494.7999, -445.68002, 1482, -445, 1469.2, -445.68002, 1456.3999, -447.76, 1443.6, -451.2, 1430.7999, -456, 1418, -462.2)
 
-[node name="SlabLong6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1896106277]
+[node name="SlabLong6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1120504722]
 polygon = PackedVector2Array(1790, -390, 1918, -390, 1918, -381.2, 1790, -381.2)
 
-[node name="SlabLong6_2" type="CollisionPolygon2D" parent="Terrain" unique_id=138371794]
+[node name="SlabLong6_2" type="CollisionPolygon2D" parent="Terrain" unique_id=322626985]
 polygon = PackedVector2Array(1794, -381.2, 1914, -381.2, 1914, -373.2, 1794, -373.2)
 
-[node name="Isle1960" type="CollisionShape2D" parent="Terrain" unique_id=1896702818]
+[node name="Isle1960" type="CollisionShape2D" parent="Terrain" unique_id=716002414]
 position = Vector2(2025, -531)
 shape = SubResource("RectangleShape2D_u3hbx")
 
-[node name="SlabLong7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=289639459]
+[node name="SlabLong7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1167302768]
 polygon = PackedVector2Array(2470, -400, 2598, -400, 2598, -391.2, 2470, -391.2)
 
-[node name="SlabLong7_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1667373919]
+[node name="SlabLong7_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1110857816]
 polygon = PackedVector2Array(2474, -391.2, 2594, -391.2, 2594, -383.2, 2474, -383.2)
 
-[node name="SlabLong8_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1705171249]
+[node name="SlabLong8_1" type="CollisionPolygon2D" parent="Terrain" unique_id=359647614]
 polygon = PackedVector2Array(2726, -400, 2854, -400, 2854, -391.2, 2726, -391.2)
 
-[node name="SlabLong8_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1614186452]
+[node name="SlabLong8_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1239389985]
 polygon = PackedVector2Array(2730, -391.2, 2850, -391.2, 2850, -383.2, 2730, -383.2)
 
-[node name="Bridge3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=656813710]
+[node name="Bridge3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1676230735]
 polygon = PackedVector2Array(2598, -399, 2610.8, -392.80002, 2623.5999, -388, 2636.4, -384.56, 2649.2, -382.48, 2662, -381.80002, 2674.8, -382.48, 2687.5999, -384.56, 2700.4, -388, 2713.2, -392.80002, 2726, -399, 2726, -392.2, 2713.2, -386, 2700.4, -381.2, 2687.5999, -377.76, 2674.8, -375.68002, 2662, -375, 2649.2, -375.68002, 2636.4, -377.76, 2623.5999, -381.2, 2610.8, -386, 2598, -392.2)
 
-[node name="SlabLong9_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1846044519]
+[node name="SlabLong9_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2007340532]
 polygon = PackedVector2Array(3020, -400, 3148, -400, 3148, -391.2, 3020, -391.2)
 
-[node name="SlabLong9_2" type="CollisionPolygon2D" parent="Terrain" unique_id=641089585]
+[node name="SlabLong9_2" type="CollisionPolygon2D" parent="Terrain" unique_id=2144486998]
 polygon = PackedVector2Array(3024, -391.2, 3144, -391.2, 3144, -383.2, 3024, -383.2)
 
-[node name="Slab2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=737465068]
+[node name="Slab2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=919719862]
 polygon = PackedVector2Array(3290, -300, 3344, -300, 3344, -291.2, 3290, -291.2)
 
-[node name="Slab2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=610024688]
+[node name="Slab2_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1102715836]
 polygon = PackedVector2Array(3294, -291.2, 3340, -291.2, 3340, -283.2, 3294, -283.2)
 
-[node name="SlabLong10_1" type="CollisionPolygon2D" parent="Terrain" unique_id=23648079]
+[node name="SlabLong10_1" type="CollisionPolygon2D" parent="Terrain" unique_id=982210515]
 polygon = PackedVector2Array(3390, -500, 3518, -500, 3518, -491.2, 3390, -491.2)
 
-[node name="SlabLong10_2" type="CollisionPolygon2D" parent="Terrain" unique_id=273653267]
+[node name="SlabLong10_2" type="CollisionPolygon2D" parent="Terrain" unique_id=409324800]
 polygon = PackedVector2Array(3394, -491.2, 3514, -491.2, 3514, -483.2, 3394, -483.2)
 
-[node name="Isle110" type="CollisionShape2D" parent="Terrain" unique_id=2093586665]
+[node name="Isle110" type="CollisionShape2D" parent="Terrain" unique_id=1701893418]
 position = Vector2(185, -491)
 shape = SubResource("RectangleShape2D_8xquv")
 
-[node name="SlabLong11_1" type="CollisionPolygon2D" parent="Terrain" unique_id=114818163]
+[node name="SlabLong11_1" type="CollisionPolygon2D" parent="Terrain" unique_id=869883493]
 polygon = PackedVector2Array(620, -600, 748, -600, 748, -591.2, 620, -591.2)
 
-[node name="SlabLong11_2" type="CollisionPolygon2D" parent="Terrain" unique_id=517608594]
+[node name="SlabLong11_2" type="CollisionPolygon2D" parent="Terrain" unique_id=177474095]
 polygon = PackedVector2Array(624, -591.2, 744, -591.2, 744, -583.2, 624, -583.2)
 
-[node name="SlabLong12_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1094301095]
+[node name="SlabLong12_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1186038348]
 polygon = PackedVector2Array(876, -600, 1004, -600, 1004, -591.2, 876, -591.2)
 
-[node name="SlabLong12_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1287516122]
+[node name="SlabLong12_2" type="CollisionPolygon2D" parent="Terrain" unique_id=634935358]
 polygon = PackedVector2Array(880, -591.2, 1000, -591.2, 1000, -583.2, 880, -583.2)
 
-[node name="Bridge4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=597732993]
+[node name="Bridge4_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1540946375]
 polygon = PackedVector2Array(748, -599, 760.8, -592.8, 773.60004, -588, 786.4, -584.56, 799.2, -582.48, 812, -581.8, 824.8, -582.48, 837.60004, -584.56, 850.4, -588, 863.2, -592.8, 876, -599, 876, -592.2, 863.2, -586, 850.4, -581.2, 837.60004, -577.76, 824.8, -575.68, 812, -575, 799.2, -575.68, 786.4, -577.76, 773.60004, -581.2, 760.8, -586, 748, -592.2)
 
-[node name="Isle1080" type="CollisionShape2D" parent="Terrain" unique_id=859306660]
+[node name="Isle1080" type="CollisionShape2D" parent="Terrain" unique_id=953560708]
 position = Vector2(1155, -631)
 shape = SubResource("RectangleShape2D_uxfv2")
 
-[node name="SlabLong13_1" type="CollisionPolygon2D" parent="Terrain" unique_id=864598469]
+[node name="SlabLong13_1" type="CollisionPolygon2D" parent="Terrain" unique_id=766661033]
 polygon = PackedVector2Array(1650, -640, 1778, -640, 1778, -631.2, 1650, -631.2)
 
-[node name="SlabLong13_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1139781902]
+[node name="SlabLong13_2" type="CollisionPolygon2D" parent="Terrain" unique_id=2017663002]
 polygon = PackedVector2Array(1654, -631.2, 1774, -631.2, 1774, -623.2, 1654, -623.2)
 
-[node name="SlabLong14_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2062828209]
+[node name="SlabLong14_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1578471301]
 polygon = PackedVector2Array(2260, -660, 2388, -660, 2388, -651.2, 2260, -651.2)
 
-[node name="SlabLong14_2" type="CollisionPolygon2D" parent="Terrain" unique_id=147927306]
+[node name="SlabLong14_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1611336146]
 polygon = PackedVector2Array(2264, -651.2, 2384, -651.2, 2384, -643.2, 2264, -643.2)
 
-[node name="SlabLong15_1" type="CollisionPolygon2D" parent="Terrain" unique_id=2024560584]
+[node name="SlabLong15_1" type="CollisionPolygon2D" parent="Terrain" unique_id=749044066]
 polygon = PackedVector2Array(2570, -610, 2698, -610, 2698, -601.2, 2570, -601.2)
 
-[node name="SlabLong15_2" type="CollisionPolygon2D" parent="Terrain" unique_id=761223028]
+[node name="SlabLong15_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1635810615]
 polygon = PackedVector2Array(2574, -601.2, 2694, -601.2, 2694, -593.2, 2574, -593.2)
 
-[node name="SlabLong16_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1569114190]
+[node name="SlabLong16_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1587748492]
 polygon = PackedVector2Array(2826, -610, 2954, -610, 2954, -601.2, 2826, -601.2)
 
-[node name="SlabLong16_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1373908719]
+[node name="SlabLong16_2" type="CollisionPolygon2D" parent="Terrain" unique_id=79109906]
 polygon = PackedVector2Array(2830, -601.2, 2950, -601.2, 2950, -593.2, 2830, -593.2)
 
-[node name="Bridge5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=964496969]
+[node name="Bridge5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1222109158]
 polygon = PackedVector2Array(2698, -609, 2710.8, -602.8, 2723.5999, -598, 2736.4, -594.56, 2749.2, -592.48, 2762, -591.8, 2774.8, -592.48, 2787.5999, -594.56, 2800.4, -598, 2813.2, -602.8, 2826, -609, 2826, -602.2, 2813.2, -596, 2800.4, -591.2, 2787.5999, -587.76, 2774.8, -585.68, 2762, -585, 2749.2, -585.68, 2736.4, -587.76, 2723.5999, -591.2, 2710.8, -596, 2698, -602.2)
 
-[node name="Isle3080" type="CollisionShape2D" parent="Terrain" unique_id=1103650445]
+[node name="Isle3080" type="CollisionShape2D" parent="Terrain" unique_id=1386386664]
 position = Vector2(3155, -651)
 shape = SubResource("RectangleShape2D_exv14")
 
-[node name="SlabLong17_1" type="CollisionPolygon2D" parent="Terrain" unique_id=42680434]
+[node name="SlabLong17_1" type="CollisionPolygon2D" parent="Terrain" unique_id=796091261]
 polygon = PackedVector2Array(400, -770, 528, -770, 528, -761.2, 400, -761.2)
 
-[node name="SlabLong17_2" type="CollisionPolygon2D" parent="Terrain" unique_id=2061915924]
+[node name="SlabLong17_2" type="CollisionPolygon2D" parent="Terrain" unique_id=919863094]
 polygon = PackedVector2Array(404, -761.2, 524, -761.2, 524, -753.2, 404, -753.2)
 
-[node name="Isle1370" type="CollisionShape2D" parent="Terrain" unique_id=1270939744]
+[node name="Isle1370" type="CollisionShape2D" parent="Terrain" unique_id=1539863270]
 position = Vector2(1440, -771)
 shape = SubResource("RectangleShape2D_b11h1")
 
-[node name="SlabLong18_1" type="CollisionPolygon2D" parent="Terrain" unique_id=8034360]
+[node name="SlabLong18_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1280907081]
 polygon = PackedVector2Array(1880, -800, 2008, -800, 2008, -791.2, 1880, -791.2)
 
-[node name="SlabLong18_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1084973561]
+[node name="SlabLong18_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1169013030]
 polygon = PackedVector2Array(1884, -791.2, 2004, -791.2, 2004, -783.2, 1884, -783.2)
 
-[node name="SlabLong19_1" type="CollisionPolygon2D" parent="Terrain" unique_id=466286746]
+[node name="SlabLong19_1" type="CollisionPolygon2D" parent="Terrain" unique_id=590463184]
 polygon = PackedVector2Array(2420, -830, 2548, -830, 2548, -821.2, 2420, -821.2)
 
-[node name="SlabLong19_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1963383068]
+[node name="SlabLong19_2" type="CollisionPolygon2D" parent="Terrain" unique_id=502220244]
 polygon = PackedVector2Array(2424, -821.2, 2544, -821.2, 2544, -813.2, 2424, -813.2)
 
-[node name="SlabLong20_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1151602316]
+[node name="SlabLong20_1" type="CollisionPolygon2D" parent="Terrain" unique_id=297400439]
 polygon = PackedVector2Array(2830, -820, 2958, -820, 2958, -811.2, 2830, -811.2)
 
-[node name="SlabLong20_2" type="CollisionPolygon2D" parent="Terrain" unique_id=646017578]
+[node name="SlabLong20_2" type="CollisionPolygon2D" parent="Terrain" unique_id=848699387]
 polygon = PackedVector2Array(2834, -811.2, 2954, -811.2, 2954, -803.2, 2834, -803.2)
 
-[node name="SlabLong21_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1678349959]
+[node name="SlabLong21_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1131014882]
 polygon = PackedVector2Array(820, -840, 948, -840, 948, -831.2, 820, -831.2)
 
-[node name="SlabLong21_2" type="CollisionPolygon2D" parent="Terrain" unique_id=487639620]
+[node name="SlabLong21_2" type="CollisionPolygon2D" parent="Terrain" unique_id=1765593631]
 polygon = PackedVector2Array(824, -831.2, 944, -831.2, 944, -823.2, 824, -823.2)
 
-[node name="SlabLong22_1" type="CollisionPolygon2D" parent="Terrain" unique_id=195279794]
+[node name="SlabLong22_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1330394102]
 polygon = PackedVector2Array(3330, -800, 3458, -800, 3458, -791.2, 3330, -791.2)
 
-[node name="SlabLong22_2" type="CollisionPolygon2D" parent="Terrain" unique_id=770887210]
+[node name="SlabLong22_2" type="CollisionPolygon2D" parent="Terrain" unique_id=188478036]
 polygon = PackedVector2Array(3334, -791.2, 3454, -791.2, 3454, -783.2, 3334, -783.2)
 
-[node name="PotClay2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1337909200]
+[node name="PotClay2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1276791594]
 polygon = PackedVector2Array(130, -541, 175.5, -541, 174.79999, -534.7, 168.84999, -520, 136.65, -520, 130.7, -534.7)
 
-[node name="Rock5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=23499942]
+[node name="Rock5_1" type="CollisionPolygon2D" parent="Terrain" unique_id=880550412]
 polygon = PackedVector2Array(1980, -560, 1981.5, -569.375, 1988.25, -578, 1998.75, -579.5, 2007.375, -573.875, 2011.125, -564.5, 2011.5, -560)
 
-[node name="Crate8_1" type="CollisionPolygon2D" parent="Terrain" unique_id=59799230]
+[node name="Crate8_1" type="CollisionPolygon2D" parent="Terrain" unique_id=273240471]
 polygon = PackedVector2Array(1170, -689.75, 1200.8, -689.75, 1200.8, -660, 1170, -660)
 
-[node name="PotBlue3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=351986127]
+[node name="PotBlue3_1" type="CollisionPolygon2D" parent="Terrain" unique_id=233997824]
 polygon = PackedVector2Array(3090, -705.55005, 3138.3, -705.55005, 3138.3, -697.5, 3132.7002, -680, 3095.6, -680, 3090, -697.5)
 
-[node name="Crate9_1" type="CollisionPolygon2D" parent="Terrain" unique_id=376810396]
+[node name="Crate9_1" type="CollisionPolygon2D" parent="Terrain" unique_id=216775507]
 polygon = PackedVector2Array(1384, -827.625, 1412.6, -827.625, 1412.6, -800, 1384, -800)
 
-[node name="Cup2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1766188355]
+[node name="Cup2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1029851036]
 polygon = PackedVector2Array(1814.8, -408.40002, 1845.2001, -408.40002, 1845.2001, -390, 1814.8, -390)
 
-[node name="Rock6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1483155767]
+[node name="Rock6_1" type="CollisionPolygon2D" parent="Terrain" unique_id=815581501]
 polygon = PackedVector2Array(1000, -390, 1001.4, -398.75, 1007.7, -406.80002, 1017.5, -408.2, 1025.55, -402.95, 1029.05, -394.2, 1029.4, -390)
 
-[node name="Bucket2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1733264283]
+[node name="Bucket2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=285050969]
 polygon = PackedVector2Array(640, -632.75, 677.5, -632.75, 673, -600, 644.5, -600)
 
-[node name="Rock7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1137995347]
+[node name="Rock7_1" type="CollisionPolygon2D" parent="Terrain" unique_id=972187197]
 polygon = PackedVector2Array(2860, -610, 2861.4, -618.75, 2867.7, -626.8, 2877.5, -628.2, 2885.55, -622.95, 2889.05, -614.2, 2889.4, -610)
 
-[node name="Duck2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=134495127]
+[node name="Duck2_1" type="CollisionPolygon2D" parent="Terrain" unique_id=1809626998]
 polygon = PackedVector2Array(2300.75, -675.75, 2309.375, -675.75, 2312, -684, 2316.5, -686.625, 2321, -684.375, 2322.875, -678.75, 2319.5, -672.375, 2320.25, -660, 2302.25, -660, 2300.375, -668.625)
 
-[node name="Front" type="Node2D" parent="." unique_id=1084637665]
+[node name="Front" type="Node2D" parent="." unique_id=650410655]
 
-[node name="Ground1" type="Node2D" parent="Front" unique_id=108809926]
+[node name="Ground1" type="Node2D" parent="Front" unique_id=1637553463]
 script = ExtResource("2_bgjkt")
 kit = "backyard"
 piece = "ground"
 area = Rect2(-64, -12, 3648, 12)
 along_x = true
 
-[node name="Tuft1" type="Node2D" parent="Front" unique_id=1277765807]
+[node name="Tuft1" type="Node2D" parent="Front" unique_id=1072276445]
 position = Vector2(20, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1499,7 +1493,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft2" type="Node2D" parent="Front" unique_id=77771984]
+[node name="Tuft2" type="Node2D" parent="Front" unique_id=140723101]
 position = Vector2(610, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1507,7 +1501,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft3" type="Node2D" parent="Front" unique_id=2141260115]
+[node name="Tuft3" type="Node2D" parent="Front" unique_id=944183180]
 position = Vector2(780, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1515,7 +1509,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft4" type="Node2D" parent="Front" unique_id=1589517718]
+[node name="Tuft4" type="Node2D" parent="Front" unique_id=579505766]
 position = Vector2(1180, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1523,7 +1517,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft5" type="Node2D" parent="Front" unique_id=1332738165]
+[node name="Tuft5" type="Node2D" parent="Front" unique_id=1196436302]
 position = Vector2(1290, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1531,7 +1525,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft6" type="Node2D" parent="Front" unique_id=1958545567]
+[node name="Tuft6" type="Node2D" parent="Front" unique_id=1415720500]
 position = Vector2(1920, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1539,7 +1533,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft7" type="Node2D" parent="Front" unique_id=500751170]
+[node name="Tuft7" type="Node2D" parent="Front" unique_id=887843544]
 position = Vector2(2010, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1547,7 +1541,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft8" type="Node2D" parent="Front" unique_id=2090488448]
+[node name="Tuft8" type="Node2D" parent="Front" unique_id=881644042]
 position = Vector2(2430, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1555,7 +1549,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft9" type="Node2D" parent="Front" unique_id=827436251]
+[node name="Tuft9" type="Node2D" parent="Front" unique_id=1875896773]
 position = Vector2(2540, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1563,7 +1557,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft10" type="Node2D" parent="Front" unique_id=12110951]
+[node name="Tuft10" type="Node2D" parent="Front" unique_id=603389025]
 position = Vector2(3250, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1571,7 +1565,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Tuft11" type="Node2D" parent="Front" unique_id=45869740]
+[node name="Tuft11" type="Node2D" parent="Front" unique_id=539472108]
 position = Vector2(3340, 0)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1579,7 +1573,7 @@ piece = "tuft"
 size_scale = 1.6
 cast_shadow = false
 
-[node name="Ivy2" type="Node2D" parent="Front" unique_id=1576731180]
+[node name="Ivy2" type="Node2D" parent="Front" unique_id=783301908]
 position = Vector2(1375, -235)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1587,7 +1581,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy4" type="Node2D" parent="Front" unique_id=1336274064]
+[node name="Ivy4" type="Node2D" parent="Front" unique_id=210560388]
 position = Vector2(1800, -235)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1595,7 +1589,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy6" type="Node2D" parent="Front" unique_id=1032766923]
+[node name="Ivy6" type="Node2D" parent="Front" unique_id=987706385]
 position = Vector2(2715, -215)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1603,7 +1597,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy8" type="Node2D" parent="Front" unique_id=1975739575]
+[node name="Ivy8" type="Node2D" parent="Front" unique_id=1849696625]
 position = Vector2(3150, -215)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1611,7 +1605,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy10" type="Node2D" parent="Front" unique_id=985579215]
+[node name="Ivy10" type="Node2D" parent="Front" unique_id=23890506]
 position = Vector2(10, -180)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1619,7 +1613,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy11" type="Node2D" parent="Front" unique_id=870840581]
+[node name="Ivy11" type="Node2D" parent="Front" unique_id=1863147244]
 position = Vector2(1966, -552)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1627,7 +1621,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy12" type="Node2D" parent="Front" unique_id=2010810805]
+[node name="Ivy12" type="Node2D" parent="Front" unique_id=64696293]
 position = Vector2(2046, -552)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1635,7 +1629,7 @@ piece = "ivy"
 size_scale = 1.2
 cast_shadow = false
 
-[node name="Ivy13" type="Node2D" parent="Front" unique_id=1269640414]
+[node name="Ivy13" type="Node2D" parent="Front" unique_id=324073729]
 position = Vector2(116, -512)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1643,7 +1637,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy14" type="Node2D" parent="Front" unique_id=15726940]
+[node name="Ivy14" type="Node2D" parent="Front" unique_id=1923081367]
 position = Vector2(216, -512)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1651,7 +1645,7 @@ piece = "ivy"
 size_scale = 1.2
 cast_shadow = false
 
-[node name="Ivy15" type="Node2D" parent="Front" unique_id=1992519571]
+[node name="Ivy15" type="Node2D" parent="Front" unique_id=702667234]
 position = Vector2(1086, -652)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1659,7 +1653,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy16" type="Node2D" parent="Front" unique_id=118928128]
+[node name="Ivy16" type="Node2D" parent="Front" unique_id=652092964]
 position = Vector2(1186, -652)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1667,7 +1661,7 @@ piece = "ivy"
 size_scale = 1.2
 cast_shadow = false
 
-[node name="Ivy17" type="Node2D" parent="Front" unique_id=862022797]
+[node name="Ivy17" type="Node2D" parent="Front" unique_id=624843865]
 position = Vector2(3086, -672)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1675,7 +1669,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy18" type="Node2D" parent="Front" unique_id=1385479859]
+[node name="Ivy18" type="Node2D" parent="Front" unique_id=1052722485]
 position = Vector2(3186, -672)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1683,7 +1677,7 @@ piece = "ivy"
 size_scale = 1.2
 cast_shadow = false
 
-[node name="Ivy19" type="Node2D" parent="Front" unique_id=458002788]
+[node name="Ivy19" type="Node2D" parent="Front" unique_id=53997498]
 position = Vector2(1376, -792)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1691,7 +1685,7 @@ piece = "ivy"
 size_scale = 1.3
 cast_shadow = false
 
-[node name="Ivy20" type="Node2D" parent="Front" unique_id=1810695743]
+[node name="Ivy20" type="Node2D" parent="Front" unique_id=889024231]
 position = Vector2(1466, -792)
 script = ExtResource("3_fkgol")
 kit = "backyard"
@@ -1699,207 +1693,207 @@ piece = "ivy"
 size_scale = 1.2
 cast_shadow = false
 
-[node name="Spawns" type="Node2D" parent="." unique_id=2035604363]
+[node name="Spawns" type="Node2D" parent="." unique_id=1477644461]
 
-[node name="HillLeft" type="Marker2D" parent="Spawns" unique_id=498054496]
+[node name="HillLeft" type="Marker2D" parent="Spawns" unique_id=1920275269]
 position = Vector2(230, -190)
 script = ExtResource("5_w0uab")
 
-[node name="StepLeft" type="Marker2D" parent="Spawns" unique_id=599741541]
+[node name="StepLeft" type="Marker2D" parent="Spawns" unique_id=420297337]
 position = Vector2(500, -95)
 script = ExtResource("5_w0uab")
 
-[node name="LawnLeft" type="Marker2D" parent="Spawns" unique_id=570384708]
+[node name="LawnLeft" type="Marker2D" parent="Spawns" unique_id=543819730]
 position = Vector2(640, 0)
 script = ExtResource("5_w0uab")
 
-[node name="Bench" type="Marker2D" parent="Spawns" unique_id=399858319]
+[node name="Bench" type="Marker2D" parent="Spawns" unique_id=913118035]
 position = Vector2(980, -89.25)
 script = ExtResource("5_w0uab")
 
-[node name="LawnMid" type="Marker2D" parent="Spawns" unique_id=577364052]
+[node name="LawnMid" type="Marker2D" parent="Spawns" unique_id=1168005012]
 position = Vector2(1130, 0)
 script = ExtResource("5_w0uab")
 
-[node name="TunnelMid" type="Marker2D" parent="Spawns" unique_id=783246414]
+[node name="TunnelMid" type="Marker2D" parent="Spawns" unique_id=1769724362]
 position = Vector2(1600, 0)
 script = ExtResource("5_w0uab")
 
-[node name="HillMid" type="Marker2D" parent="Spawns" unique_id=1515188491]
+[node name="HillMid" type="Marker2D" parent="Spawns" unique_id=1914908682]
 position = Vector2(1500, -250)
 script = ExtResource("5_w0uab")
 
-[node name="LawnTable" type="Marker2D" parent="Spawns" unique_id=1793233365]
+[node name="LawnTable" type="Marker2D" parent="Spawns" unique_id=815091609]
 position = Vector2(2240, 0)
 script = ExtResource("5_w0uab")
 
-[node name="Table" type="Marker2D" parent="Spawns" unique_id=2009866543]
+[node name="Table" type="Marker2D" parent="Spawns" unique_id=691026244]
 position = Vector2(2270, -235)
 script = ExtResource("5_w0uab")
 
-[node name="LawnRight" type="Marker2D" parent="Spawns" unique_id=368521938]
+[node name="LawnRight" type="Marker2D" parent="Spawns" unique_id=463086537]
 position = Vector2(2545, 0)
 script = ExtResource("5_w0uab")
 
-[node name="HillRight" type="Marker2D" parent="Spawns" unique_id=1038664651]
+[node name="HillRight" type="Marker2D" parent="Spawns" unique_id=2008371139]
 position = Vector2(2950, -230)
 script = ExtResource("5_w0uab")
 
-[node name="LawnFarRight" type="Marker2D" parent="Spawns" unique_id=470608121]
+[node name="LawnFarRight" type="Marker2D" parent="Spawns" unique_id=1959260760]
 position = Vector2(3330, 0)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeLeft" type="Marker2D" parent="Spawns" unique_id=1597218737]
+[node name="LedgeLeft" type="Marker2D" parent="Spawns" unique_id=1325577235]
 position = Vector2(215, -520)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeBridge" type="Marker2D" parent="Spawns" unique_id=1331749005]
+[node name="LedgeBridge" type="Marker2D" parent="Spawns" unique_id=666919170]
 position = Vector2(710, -600)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeMid" type="Marker2D" parent="Spawns" unique_id=990223611]
+[node name="LedgeMid" type="Marker2D" parent="Spawns" unique_id=247420839]
 position = Vector2(1340, -470)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeHighMid" type="Marker2D" parent="Spawns" unique_id=1088038175]
+[node name="LedgeHighMid" type="Marker2D" parent="Spawns" unique_id=388641481]
 position = Vector2(1710, -640)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeHighRight" type="Marker2D" parent="Spawns" unique_id=1741197765]
+[node name="LedgeHighRight" type="Marker2D" parent="Spawns" unique_id=644349131]
 position = Vector2(2350, -660)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeRight" type="Marker2D" parent="Spawns" unique_id=1363049865]
+[node name="LedgeRight" type="Marker2D" parent="Spawns" unique_id=576578294]
 position = Vector2(2640, -610)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeFarRight" type="Marker2D" parent="Spawns" unique_id=1198358213]
+[node name="LedgeFarRight" type="Marker2D" parent="Spawns" unique_id=520877962]
 position = Vector2(3450, -500)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeTopFarRight" type="Marker2D" parent="Spawns" unique_id=451944278]
+[node name="LedgeTopFarRight" type="Marker2D" parent="Spawns" unique_id=174202290]
 position = Vector2(3440, -800)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeTopMid" type="Marker2D" parent="Spawns" unique_id=1217431452]
+[node name="LedgeTopMid" type="Marker2D" parent="Spawns" unique_id=502065611]
 position = Vector2(2490, -830)
 script = ExtResource("5_w0uab")
 
-[node name="LedgeTopLeft" type="Marker2D" parent="Spawns" unique_id=1432241223]
+[node name="LedgeTopLeft" type="Marker2D" parent="Spawns" unique_id=311367792]
 position = Vector2(440, -770)
 script = ExtResource("5_w0uab")
 
-[node name="Pickups" type="Node2D" parent="." unique_id=1338273040]
+[node name="Pickups" type="Node2D" parent="." unique_id=1000292785]
 
-[node name="PotLeft" type="Marker2D" parent="Pickups" unique_id=1767837784]
+[node name="PotLeft" type="Marker2D" parent="Pickups" unique_id=1588098416]
 position = Vector2(270, -190)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("health_pack", "battery_pack")
 
-[node name="Bench" type="Marker2D" parent="Pickups" unique_id=205836989]
+[node name="Bench" type="Marker2D" parent="Pickups" unique_id=1825359688]
 position = Vector2(1060, -212.5)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("frag", "health_pack")
 interval = 30.0
 
-[node name="UnderBench" type="Marker2D" parent="Pickups" unique_id=805145383]
+[node name="UnderBench" type="Marker2D" parent="Pickups" unique_id=866418819]
 position = Vector2(900, 0)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("uzi", "smg")
 
-[node name="TunnelMid" type="Marker2D" parent="Pickups" unique_id=486779402]
+[node name="TunnelMid" type="Marker2D" parent="Pickups" unique_id=1114987516]
 position = Vector2(1500, 0)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("pump_shotgun", "smg")
 
-[node name="HillMid" type="Marker2D" parent="Pickups" unique_id=1172677645]
+[node name="HillMid" type="Marker2D" parent="Pickups" unique_id=476301456]
 position = Vector2(1620, -250)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("assault_rifle", "smg")
 
-[node name="Umbrella" type="Marker2D" parent="Pickups" unique_id=1716377903]
+[node name="Umbrella" type="Marker2D" parent="Pickups" unique_id=408382036]
 position = Vector2(2258, -480.75)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("sniper_rifle")
 interval = 90.0
 
-[node name="Table" type="Marker2D" parent="Pickups" unique_id=1381946062]
+[node name="Table" type="Marker2D" parent="Pickups" unique_id=1848617942]
 position = Vector2(2200, -232.75)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("frag")
 interval = 30.0
 
-[node name="TunnelRight" type="Marker2D" parent="Pickups" unique_id=1029383704]
+[node name="TunnelRight" type="Marker2D" parent="Pickups" unique_id=944893041]
 position = Vector2(2950, 0)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("pump_shotgun", "uzi")
 
-[node name="HillRight" type="Marker2D" parent="Pickups" unique_id=2075882691]
+[node name="HillRight" type="Marker2D" parent="Pickups" unique_id=1729859839]
 position = Vector2(3040, -230)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("health_pack", "battery_pack")
 
-[node name="LawnFarRight" type="Marker2D" parent="Pickups" unique_id=134970553]
+[node name="LawnFarRight" type="Marker2D" parent="Pickups" unique_id=1056303324]
 position = Vector2(3300, -12.75)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("assault_rifle", "uzi")
 
-[node name="BridgeLeft" type="Marker2D" parent="Pickups" unique_id=1954241702]
+[node name="BridgeLeft" type="Marker2D" parent="Pickups" unique_id=639218362]
 position = Vector2(740, -330)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("assault_rifle", "pump_shotgun")
 
-[node name="BridgeRight" type="Marker2D" parent="Pickups" unique_id=413625741]
+[node name="BridgeRight" type="Marker2D" parent="Pickups" unique_id=1261237518]
 position = Vector2(2800, -400)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("battery_pack", "health_pack")
 
-[node name="LedgeMid" type="Marker2D" parent="Pickups" unique_id=1967031373]
+[node name="LedgeMid" type="Marker2D" parent="Pickups" unique_id=527701707]
 position = Vector2(1140, -660)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("health_pack", "battery_pack")
 
-[node name="LedgeTop" type="Marker2D" parent="Pickups" unique_id=2076120230]
+[node name="LedgeTop" type="Marker2D" parent="Pickups" unique_id=151399706]
 position = Vector2(1470, -800)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("rocket_launcher", "assault_rifle", "sniper_rifle", "smg")
 interval = 120.0
 
-[node name="LedgeTopRight" type="Marker2D" parent="Pickups" unique_id=249205264]
+[node name="LedgeTopRight" type="Marker2D" parent="Pickups" unique_id=1010583714]
 position = Vector2(2920, -820)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("sniper_rifle", "assault_rifle")
 interval = 90.0
 
-[node name="LedgeTopLeft" type="Marker2D" parent="Pickups" unique_id=1657507285]
+[node name="LedgeTopLeft" type="Marker2D" parent="Pickups" unique_id=596486821]
 position = Vector2(500, -770)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("battery_pack", "smg")
 
-[node name="LedgeTopFarRight" type="Marker2D" parent="Pickups" unique_id=2017721165]
+[node name="LedgeTopFarRight" type="Marker2D" parent="Pickups" unique_id=362583521]
 position = Vector2(3400, -800)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("assault_rifle", "health_pack")
 
-[node name="LedgeTopMid" type="Marker2D" parent="Pickups" unique_id=526118770]
+[node name="LedgeTopMid" type="Marker2D" parent="Pickups" unique_id=272261511]
 position = Vector2(1950, -800)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("frag", "battery_pack")
 interval = 30.0
 
-[node name="LedgeTopPot" type="Marker2D" parent="Pickups" unique_id=1195216798]
+[node name="LedgeTopPot" type="Marker2D" parent="Pickups" unique_id=1543469869]
 position = Vector2(880, -840)
 script = ExtResource("6_el2nq")
 items = PackedStringArray("frag", "health_pack")
 interval = 30.0
 
-[node name="Bases" type="Node2D" parent="." unique_id=2005652862]
+[node name="Bases" type="Node2D" parent="." unique_id=555817442]
 
-[node name="BaseTeam0" type="Marker2D" parent="Bases" unique_id=1315335991]
+[node name="BaseTeam0" type="Marker2D" parent="Bases" unique_id=1558467041]
 position = Vector2(640, 0)
 script = ExtResource("7_334yv")
 
-[node name="BaseTeam1" type="Marker2D" parent="Bases" unique_id=985441691]
+[node name="BaseTeam1" type="Marker2D" parent="Bases" unique_id=41868703]
 position = Vector2(2545, 0)
 script = ExtResource("7_334yv")
 team = 1

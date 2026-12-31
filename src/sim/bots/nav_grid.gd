@@ -94,14 +94,16 @@ func _make(sim: MatchSim, cell_size: float, air_cost: float) -> void:
 	_drop_sealed(sim)
 
 
-## Forgets the floors no spawn point has a way to, like the closed bays of a bookshelf, so no bot
-## picks one as a place to go.
+## Closes the cells no spawn point has a way to, like the bays of a bookshelf, so no bot picks one
+## as a place to go or takes one for the cell it stands in.
 func _drop_sealed(sim: MatchSim) -> void:
 	var seen := {}
 	var next: Array[Vector2i] = []
 	for p in sim.map.spawn_points():
-		var c := free_near(p.global_position + Vector2(0.0, sim.rules.body_bottom))
-		if c.x >= 0 and not seen.has(c):
+		var at := p.global_position + Vector2(0.0, sim.rules.body_bottom)
+		var c := free_near(at)
+		# The nearest free cell can lie behind a wall.
+		if c.x >= 0 and not seen.has(c) and clear(at, point(c)):
 			seen[c] = true
 			next.append(c)
 	if next.is_empty():
@@ -112,6 +114,11 @@ func _drop_sealed(sim: MatchSim) -> void:
 			if is_free(c + d) and not seen.has(c + d):
 				seen[c + d] = true
 				next.append(c + d)
+	for c in free_cells:
+		if not seen.has(c):
+			astar.set_point_solid(c, true)
+			stand_y[index(c)] = NAN
+	free_cells = free_cells.filter(func(c: Vector2i) -> bool: return seen.has(c))
 	floor_cells = floor_cells.filter(func(c: Vector2i) -> bool: return seen.has(c))
 
 

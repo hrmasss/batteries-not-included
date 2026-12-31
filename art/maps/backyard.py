@@ -188,7 +188,7 @@ def _(pen):
     board(pen, 0, -212, 660, -160, HONEY, 12, seed=3)
 
 
-@piece('bench', [rect(40, -420, 1460, -350), rect(-10, -640, 120, -590), rect(1380, -640, 1510, -590), rect(110, -1000, 1390, -880)], note='sit on the seat, the arms or the back\'s top rail; the slats behind and the iron legs do not block')
+@piece('bench', [rect(40, -420, 1460, -350), rect(110, -1000, 1390, -880)], note='sit on the seat or the back\'s top rail; the arms, the slats behind and the iron legs do not block')
 def _(pen):
     I = Mat(LN, '#2c3a20', '#4d6236', '#6e8650', '#a8bd86'); F = I.far(.35, '#1a1208'); B = OAK.far(.44, '#4a1c08')
     for x in (150, 1290): board(pen, x, -980, x + 60, -380, F, 10, 'y', seed=x, top=False)

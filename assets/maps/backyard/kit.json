@@ -1383,48 +1383,6 @@
 					"type": "solid",
 					"poly": [
 						[
-							26,
-							380
-						],
-						[
-							156,
-							380
-						],
-						[
-							156,
-							430
-						],
-						[
-							26,
-							430
-						]
-					]
-				},
-				{
-					"type": "solid",
-					"poly": [
-						[
-							1416,
-							380
-						],
-						[
-							1546,
-							380
-						],
-						[
-							1546,
-							430
-						],
-						[
-							1416,
-							430
-						]
-					]
-				},
-				{
-					"type": "solid",
-					"poly": [
-						[
 							146,
 							20
 						],
@@ -1443,7 +1401,7 @@
 					]
 				}
 			],
-			"note": "sit on the seat, the arms or the back's top rail; the slats behind and the iron legs do not block"
+			"note": "sit on the seat or the back's top rail; the arms, the slats behind and the iron legs do not block"
 		},
 		"picnic_table": {
 			"file": "picnic_table.webp",

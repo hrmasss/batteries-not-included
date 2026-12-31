@@ -425,6 +425,9 @@ func _check_stuck(dt: float) -> void:
 	var trying := goal != Goal.FIGHT and p.distance_to(goal_pos) > skill.reach and not resting
 	if trying and moved < skill.stuck_distance:
 		stuck_events += 1
+		if goal == Goal.ITEM:
+			# Seen, but no way to it from here.
+			_item_skip[_item_uid] = true
 		_unstick_left = UNSTICK_TIME
 		_unstick_side = -_unstick_side
 		_wander()
