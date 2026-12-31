@@ -124,6 +124,7 @@ var spawn_enemy_weight: float
 var spawn_explosive_weight: float
 var spawn_pick_share: float
 var spawn_reuse_block: float
+var spawn_clear: float
 var pickup_interval: float
 var floor_lifetime_lead: float
 var floor_fade: float

@@ -1743,7 +1743,23 @@
 			"layer": "far",
 			"repeat": "both",
 			"collision": [],
-			"note": "wallpaper; repeats both ways"
+			"note": "striped wallpaper; repeats both ways. Clouds are wall_cloud"
+		},
+		"wall_cloud": {
+			"file": "wall_cloud.webp",
+			"kind": "backdrop",
+			"texels": 0.25,
+			"size": [
+				208,
+				136
+			],
+			"origin": [
+				100,
+				100
+			],
+			"layer": "far",
+			"collision": [],
+			"note": "one cloud of the wallpaper: scatter them unevenly, so the wall never shows a repeat. Origin is its foot, in the middle"
 		},
 		"skirting": {
 			"file": "skirting.webp",

@@ -48,7 +48,7 @@ func test_no_sealed_pockets_every_spawn_and_pickup_reaches_every_other() -> void
 
 
 func test_a_toy_walks_out_from_under_the_bed_and_the_desk() -> void:
-	for spot: Array in [["UnderBed", 830.0], ["UnderDesk", 1935.0]]:
+	for spot: Array in [["UnderBed", 860.0], ["UnderDesk", 1645.0]]:
 		var s := _bedroom_sim()
 		await wait_physics_frames(1)
 		var index := -1

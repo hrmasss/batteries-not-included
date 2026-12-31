@@ -123,6 +123,7 @@ const FIELDS: Array[Dictionary] = [
 	{"group": "match", "key": "spawn_explosive_weight", "tid": "T-71", "type": FLOAT, "min": 0.0, "max": 100.0, "unit": "weight", "what": "Spawn score weight on distance to each live explosive"},
 	{"group": "match", "key": "spawn_pick_share", "tid": "T-71", "type": FLOAT, "min": 0.01, "max": 1.0, "unit": "share", "what": "Spawns pick at random from this best share of points"},
 	{"group": "match", "key": "spawn_reuse_block", "tid": "T-71", "type": FLOAT, "min": 0.0, "max": 600.0, "unit": "s", "what": "Skip spawn points used this recently"},
+	{"group": "match", "key": "spawn_clear", "tid": "", "type": FLOAT, "min": 0.0, "max": 2000.0, "unit": "u", "what": "Skip spawn points with an enemy this near while a clear one is free"},
 	{"group": "match", "key": "pickup_interval", "tid": "T-76", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "Pickup point respawn interval; 0 turns map pickups off"},
 	{"group": "match", "key": "floor_lifetime_lead", "tid": "T-77", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "A map item lasts its interval less this"},
 	{"group": "match", "key": "floor_fade", "tid": "T-77", "type": FLOAT, "min": 0.0, "max": 3600.0, "unit": "s", "what": "Items fade over the last this many s of their lifetime"},
