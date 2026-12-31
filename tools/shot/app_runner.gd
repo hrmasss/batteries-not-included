@@ -5,6 +5,7 @@ extends Node
 ## Plan JSON:
 ##   {
 ##     "autoplay": true,                  a bot plays the player's toy
+##     "touch": true,                     the match shows its sticks and buttons, as on a phone
 ##     "perf": true,                      the match prints what it costs (PerfLog)
 ##     "fresh": true,                     start with default app settings
 ##     "config": {"length": 60, ...},     bootcamp setup to start from (MatchConfig keys)
@@ -31,6 +32,7 @@ var _last_screen: Node = null
 ## Seconds since the run started when a toy last popped on screen; -1 for never.
 var _pop_at: float = -1.0
 var _watched: Node = null
+var _touch: bool = false
 ## Sounds played in the last match.
 var _heard: Dictionary = {}
 
@@ -50,6 +52,7 @@ func _ready() -> void:
 	_app = (load("res://src/app/main.tscn") as PackedScene).instantiate()
 	_app.autoplay = bool(plan.get("autoplay", false))
 	add_child(_app)
+	_touch = bool(plan.get("touch", false))
 	if bool(plan.get("perf", false)):
 		_app.settings.perf = true
 	if plan.has("config"):
@@ -112,6 +115,7 @@ func _watch_pops(screen: Node) -> void:
 	_watched = screen
 	_heard = (screen as MatchScreen).view.player_hud.sounds.pool.played
 	var view := (screen as MatchScreen).view
+	view.player_hud.touch.always_show = view.player_hud.touch.always_show or _touch
 	view.combat.event.connect(func(e: Dictionary) -> void:
 		if e.type != &"pop" or int(e.toy) == view.me.id():
 			return

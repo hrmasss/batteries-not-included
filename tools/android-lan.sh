@@ -96,11 +96,11 @@ host_says() { # wait for an event in the host's log, up to $2 s
 }
 sleep 10
 shot 01-main-menu
-tap 1371 594 "Join game"
+tap 1927 687 "Join game"
 sleep 4
 shot 02-join
 "${ADB[@]}" shell dumpsys wifi 2>/dev/null | grep -iE "multicast|bni-lan|GodotMulticast" >"$OUT/wifi-locks-looking.txt" || true
-tap 1704 867 "Join address"
+tap 1702 894 "Join address"
 sleep 4
 shot 03-lobby
 host_says '"ev":"live","match":1,"players":2' 40 && log "both in the match" || log "no match with two players"

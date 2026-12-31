@@ -86,10 +86,10 @@ wait_log() { # wait for a line in the game's log, up to $2 s
 }
 sleep 10
 shot 01-main-menu
-tap 1200 471 Bootcamp
+tap 1748 500 Bootcamp
 sleep 3
 shot 02-bootcamp-setup
-tap 1362 843 Start
+tap 1380 1005 Start
 wait_log "bni: match started" 30 && log "match started" || log "no match start in the log"
 sleep 15
 shot 03-match
@@ -97,7 +97,7 @@ wait_log "bni: match over" $(( MATCH * 4 )) && log "match over" || log "no match
 sleep 2
 shot 04-results
 sleep 3
-tap 1569 879 Rematch
+tap 1630 965 Rematch
 sleep 8
 shot 05-rematch
 "${ADB[@]}" shell pkill -INT screenrecord >/dev/null 2>&1 || true
