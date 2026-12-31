@@ -3,7 +3,7 @@ extends Control
 ## The lobby (US-30): every player by team, the rules, quick chat, and the host's buttons:
 ## start, balance, rules, remove a player. Draws what the host last said; every button only asks.
 
-const CHAT_KEPT := 3
+const CHAT_KEPT := 2
 
 var app: App
 var client: LanClient
@@ -136,6 +136,11 @@ func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Con
 			x.text = "×"
 			x.tooltip_text = "Remove %s" % str(p.name)
 			x.custom_minimum_size = Vector2(26, 18)
+			for state in ["normal", "hover", "pressed"]:
+				var slab := Ui.box(Ui.PANEL_LIGHT)
+				slab.set_content_margin_all(1)
+				slab.set_border_width_all(2)
+				x.add_theme_stylebox_override(state, slab)
 			x.add_theme_font_size_override("font_size", Ui.FONT_SMALL)
 			x.pressed.connect(func() -> void: _ask_remove(p))
 			row.add_child(x)

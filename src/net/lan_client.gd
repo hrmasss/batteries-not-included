@@ -173,6 +173,9 @@ func _heard(data: PackedByteArray) -> void:
 		NetProtocol.Msg.LOBBY:
 			lobby = NetProtocol.unpack(data)
 			_load_ahead()
+			if copy != null and copy.watch != null:
+				var host := player(int(lobby.get("host", 0)))
+				copy.watch.watch(int(host.get("toy_id", 0)), str(host.get("name", "The host")))
 			lobby_changed.emit()
 		NetProtocol.Msg.WELCOME:
 			_welcome(NetProtocol.unpack(data))
@@ -243,6 +246,7 @@ func _start(d: Dictionary) -> void:
 		# NF-10, US-44.3: the host's ruleset with the host's choices, whatever this phone has.
 		copy = MatchCopy.new(cfg.apply(_host_rules), cfg, (load(cfg.map_path) as PackedScene).instantiate(), int(d.toy))
 		copy.match_id = id
+		copy.watch = HostWatch.new(copy.ruleset, _note)
 	if again:
 		_finish_start(d)
 		return

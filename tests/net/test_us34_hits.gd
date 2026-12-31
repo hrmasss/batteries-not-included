@@ -182,3 +182,49 @@ func test_us19_batteries_included_reaches_every_phone() -> void:
 	room.phones[1].intent = InputIntent.make(Vector2(0, 1))
 	room.run(4.0)
 	assert_eq(room.phones[1].me().toy.battery, room.phones[1].me().toy.battery_max, "the battery stays full in flight")
+
+
+func test_us34_5_a_host_that_cheats_shows_in_everyones_log() -> void:
+	play(3, 0.03, 0.05)
+	room.run(3.0)
+	var said := func(p: NetRoom.Phone, what: String) -> bool:
+		return Array(p.session.client.log_lines).any(func(l: String) -> bool: return l.contains(what))
+	for p in room.phones:
+		p.brain = _brawler
+	room.run(8.0)
+	assert_eq(Array(room.phones[1].session.client.log_lines).filter(func(l: String) -> bool: return l.contains("who hosts")), [], "an honest host is left alone")
+	# The host's app moves its own toy as no toy can move.
+	var toy := server_fighter(room.phones[0]).toy
+	for k in 40:
+		toy.position.x = 400.0 + (k % 2) * 900.0
+		room.run(0.05)
+	for p in room.phones.slice(1):
+		assert_true(said.call(p, "who hosts, moved faster"), "speed")
+
+
+func test_us34_5_a_host_firing_too_fast_is_seen() -> void:
+	var said: Array = []
+	var w := HostWatch.new(rules, func(line: String) -> void: said.append(line))
+	w.watch(1, "Ann")
+	var gap := ceili(rules.weapons.get_def(&"pistol").interval * SimClock.TICK_RATE)
+	for k in 30:
+		w.on_event({"type": &"shot", "toy": 1, "weapon": &"pistol", "off_hand": false, "tick": 100 + k * gap})
+	assert_eq(said, [], "as fast as the pistol goes is fine")
+	for k in 60:
+		w.on_event({"type": &"shot", "toy": 1, "weapon": &"pistol", "off_hand": false, "tick": 9000 + k})
+	assert_eq(said, ["Ann, who hosts, fired faster than the weapon allows"], "said once")
+
+
+func test_t94_a_player_who_left_the_controls_is_warned_then_leaves() -> void:
+	rules.idle_warn = 3.0
+	rules.idle_remove = 5.0
+	play(4)
+	for p in room.phones.slice(0, 3):
+		p.brain = _brawler
+	room.run(3.6)
+	var away := room.phones[3]
+	assert_true(Array(away.session.client.log_lines).any(func(l: String) -> bool: return l.contains("Still there?")), "warned")
+	assert_eq(away.closed, [])
+	room.run(2.0)
+	assert_eq(away.closed.size(), 1, "gone")
+	assert_eq(room.server().seats.size(), 3, "the others play on")
