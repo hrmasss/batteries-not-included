@@ -24,6 +24,8 @@ class FeedLine:
 	var victim: String = ""
 	var victim_team: int = -1
 	var weapon: String = ""
+	## What did it, for its picture.
+	var weapon_id: StringName = &""
 	## Seconds since it happened.
 	var age: float = 0.0
 	var suicide: bool = false

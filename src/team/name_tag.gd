@@ -7,9 +7,9 @@ extends Node2D
 ## keeps its size on screen whatever the zoom.
 
 ## Full opacity within this distance of the viewer, gone by 1.25 × it, u. Ours (US-26.3 "near").
-@export var near: float = 450.0
+@export var near: float = 240.0
 ## Above the body origin, u.
-@export var height: float = 52.0
+@export var height: float = 60.0
 
 var player_name: String = ""
 var team: int = -1
@@ -49,11 +49,11 @@ func _draw() -> void:
 	var size := 13
 	var w := HudStyle.text_width(player_name, size)
 	var col := TeamPalette.color(team)
-	var shape_w := 12.0
+	var shape_w := 12.0 if team >= 0 else -2.0
 	var total := w + shape_w + 6.0
 	var left := -total * 0.5
 	var plate := Rect2(left - 5.0, -12.0, total + 10.0, 16.0)
-	HudStyle.slab(self, plate, Color(HudStyle.INK, 0.55), 6.0, 1.5)
-	draw_rect(Rect2(plate.position.x + 4.0, plate.end.y - 3.0, plate.size.x - 8.0, 2.0), col)
-	TeamPalette.draw_shape(self, team, Vector2(left + 5.0, -4.0), 4.5)
-	HudStyle.text(self, Vector2(left + shape_w + 2.0, 0.0), player_name, size, HudStyle.TEXT)
+	HudStyle.slab(self, plate, Color(HudStyle.INK, 0.5), 6.0, 0.0)
+	if team >= 0:
+		TeamPalette.draw_shape(self, team, Vector2(left + 5.0, -4.0), 4.0)
+	HudStyle.text(self, Vector2(left + shape_w + 2.0, 0.0), player_name, size, col.lightened(0.45) if team >= 0 else HudStyle.TEXT)

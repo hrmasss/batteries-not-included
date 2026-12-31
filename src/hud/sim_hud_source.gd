@@ -198,6 +198,7 @@ func _pop_line(e: Dictionary) -> void:
 	l.killer = "" if killer == null else name_of(killer.id())
 	l.killer_team = hud_team(killer)
 	l.weapon = _weapon_name(e.weapon)
+	l.weapon_id = e.weapon
 	_feed.push_front(l)
 	if _feed.size() > HudState.FEED_MAX:
 		_feed.resize(HudState.FEED_MAX)
