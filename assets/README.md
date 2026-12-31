@@ -10,6 +10,7 @@ Do not edit the files by hand: scripts in `art/` write them (see [art/README.md]
 | `fx/` | Muzzle flash, thrust, smoke ring, tracer, frag blast, the pop | `fx.json` |
 | `maps/<map>/` | Map kits for `bedroom`, `kitchen` and `backyard`: things to stand on, floors and walls that repeat, a muted backdrop, light | `kit.json` |
 | `pickups/` | Health pack, battery pack, ammo crate | `pickups.json` |
+| `audio/` | Every sound and the two tunes, made by `art/sound/ship.py` | `sounds.json` ([how it works](../docs/sound.md)) |
 
 ## Scale
 

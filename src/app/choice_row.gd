@@ -39,6 +39,7 @@ func value() -> Variant:
 func step(by: int) -> void:
 	index = posmod(index + by, values.size())
 	_show()
+	SoundPool.menu(&"ui_step")
 	changed.emit(values[index])
 
 

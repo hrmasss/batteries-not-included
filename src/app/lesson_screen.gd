@@ -113,6 +113,7 @@ func _control_spot(control: StringName) -> Vector2:
 func _on_done(id: StringName) -> void:
 	app.settings.mark_lesson_done(id)
 	_text.text = "Done!"
+	SoundPool.menu(&"ui_lesson_done")
 	_keys.text = ""
 	_arrow.visible = false
 	get_tree().create_timer(1.2).timeout.connect(_next)

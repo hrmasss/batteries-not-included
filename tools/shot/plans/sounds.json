@@ -1,0 +1,14 @@
+{
+  "autoplay": true,
+  "fresh": true,
+  "config": {"mode": 0, "bots": 7, "length": 60, "skill": "hard", "seed": 8},
+  "steps": [
+    {"t": 3.0, "press": "NotNow"},
+    {"t": 4.0, "press": "Bootcamp"},
+    {"t": 5.0, "step_choice": "Mode", "by": 2},
+    {"t": 6.0, "press": "Start"},
+    {"when": "results", "delay": 4.0, "shot": "results"},
+    {"t": 0, "press": "MainMenu"},
+    {"when": "menu", "delay": 2.0, "quit": true}
+  ]
+}

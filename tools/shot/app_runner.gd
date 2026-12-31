@@ -31,6 +31,8 @@ var _last_screen: Node = null
 ## Seconds since the run started when a toy last popped on screen; -1 for never.
 var _pop_at: float = -1.0
 var _watched: Node = null
+## Sounds played in the last match.
+var _heard: Dictionary = {}
 
 
 func _ready() -> void:
@@ -108,6 +110,7 @@ func _watch_pops(screen: Node) -> void:
 	if not screen is MatchScreen or screen == _watched:
 		return
 	_watched = screen
+	_heard = (screen as MatchScreen).view.player_hud.sounds.pool.played
 	var view := (screen as MatchScreen).view
 	view.combat.event.connect(func(e: Dictionary) -> void:
 		if e.type != &"pop" or int(e.toy) == view.me.id():
@@ -147,7 +150,19 @@ func _do(s: Dictionary) -> void:
 		print("app_shot: shot %s at %.1f s: %s" % [path, _t, error_string(err)])
 		_busy = false
 	if s.has("quit"):
+		_tell_sounds()
 		get_tree().quit(0)
+
+
+## What a match's sounds came to, so a run shows that every action was heard.
+func _tell_sounds() -> void:
+	var m := _current()
+	if m is MatchScreen:
+		_heard = (m as MatchScreen).view.player_hud.sounds.pool.played
+	var ids: Array = _heard.keys()
+	ids.sort()
+	print("app_shot: heard in the match: %s" % ", ".join(ids.map(func(id: StringName) -> String: return "%s %d" % [id, _heard[id]])))
+	print("app_shot: heard in the menus: %s" % str(_app.sounds.played))
 
 
 func _args() -> Dictionary:
