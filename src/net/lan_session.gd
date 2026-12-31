@@ -23,7 +23,7 @@ const REACHED_WAIT := 2.5
 ## How long a leaving host's last words get to go out, s.
 const LINGER := 0.6
 ## How long to keep trying the old host when others still hear it, s.
-const RETURN_FOR := 3.0
+const RETURN_FOR := 10.0
 
 var rules: Ruleset
 var mode: Mode = Mode.OFF
@@ -58,6 +58,8 @@ var _old_host: Array = []
 var _last_ms: int = 0
 var _moving_to: int = 0
 var _reached: bool = false
+## The new host knows this phone; only its silence can send us on now.
+var _let_in: bool = false
 var _wifi := WifiLock.new()
 var _early: NetLink
 var _early_pid: int = 0
@@ -179,6 +181,8 @@ func advance(dt: float) -> void:
 				# It is there and answering; a lost packet or two must not send us elsewhere.
 				_reached = true
 				_try_left = maxf(_try_left, REACHED_WAIT)
+			if _let_in and client.quiet < NetProtocol.HOST_SILENCE:
+				_try_left = maxf(_try_left, dt)
 			if _try_left <= 0.0 or client.link == null or client.link.state == NetLink.State.CLOSED:
 				_try_next()
 	if _resuming:
@@ -280,8 +284,10 @@ func _join_own() -> void:
 func _on_joined() -> void:
 	if mode == Mode.JOINING:
 		mode = Mode.JOINED
-	elif mode == Mode.MOVING and (client.copy == null or client.result != null):
-		_on_carried_on()
+	elif mode == Mode.MOVING:
+		_let_in = true
+		if client.copy == null or client.result != null:
+			_on_carried_on()
 
 
 func _on_turned_away(reason: int, text: String, d: Dictionary) -> void:
@@ -317,6 +323,7 @@ func _told_alive(d: Dictionary) -> void:
 		host = _old_host
 	_try_left = NetProtocol.TAKEOVER_TRY
 	_reached = false
+	_let_in = false
 	client.connect_over(dial.call(host[0], host[1]))
 
 
@@ -388,6 +395,7 @@ func _try_next() -> void:
 	_moving_to = p.pid
 	_try_left = NetProtocol.TAKEOVER_TRY
 	_reached = false
+	_let_in = false
 	if p.pid == client.pid:
 		_become_host()
 		return

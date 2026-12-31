@@ -124,3 +124,14 @@ func _all_text(n: Node) -> String:
 	for c in n.get_children():
 		out += _all_text(c)
 	return out
+
+
+func test_the_match_camera_takes_over_from_any_other() -> void:
+	var cam := GameCamera.new(RulesetLoader.load_dir(RulesetLoader.STANDARD_DIR).ruleset)
+	add_child_autofree(cam)
+	var other := Camera2D.new()
+	add_child_autofree(other)
+	other.make_current()
+	assert_false(cam.is_current())
+	cam.follow(Vector2(500, 0), 0.016)
+	assert_true(cam.is_current())

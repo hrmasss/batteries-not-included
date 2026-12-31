@@ -108,6 +108,8 @@ func id() -> int:
 
 ## This tick's intent. Call once per tick, before the match steps.
 func intent(dt: float) -> InputIntent:
+	if target != null and not is_instance_valid(target.toy):
+		target = null  # That player left the match.
 	var i := InputIntent.new()
 	if not fighter.alive:
 		_was_alive = false
