@@ -101,3 +101,13 @@ def flower(pen, x, y, r, m=PETAL, n=5, deg=0, eye='#fcc52e', lw=2.8):
 
 
 def stem(pen, pts, w=5): q = curve(pts, False); pen.line(q, LEAF.line, w + 2.5, .9); pen.line(q, LEAF.mid, w - 1)
+
+
+def hose(pen, pts, w, m, lw=7):
+    """A ribbed rubber hose worn as a strap."""
+    strap(pen, pts, w, m, lw)
+    if pen.phase == 'line': return
+    c = resample(pts, 40); n = [(c[min(i + 1, 40)][0] - c[max(i - 1, 0)][0], c[min(i + 1, 40)][1] - c[max(i - 1, 0)][1]) for i in range(41)]
+    off = lambda k: poly([(p[0] - d[1] / (math.hypot(*d) or 1) * k * w, p[1] + d[0] / (math.hypot(*d) or 1) * k * w) for p, d in zip(c, n)], False)
+    for k in (-.1, .45): pen.line(off(k), m.line, 3.4, .55); pen.line(off(k - .1), m.light, 2.6, .7)
+    pen.line(off(-.55), m.rim, 4, .75, 1)
