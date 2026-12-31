@@ -15,6 +15,10 @@ const EDGE := 20.0
 const BUTTON_RADIUS := 30.0
 ## The classic's default button size.
 const BUTTON_SCALE := 0.8
+## How tall the match display's top row is (`Hud.plates`), points.
+const TOP_ROW := 54.0
+## How far up the pick-up button sits, points.
+const PICK_UP_UP := 84.0
 
 ## Where each control sits, `Id` to centre (canvas points, y down).
 var centers: Dictionary = {}
@@ -35,12 +39,17 @@ static func build(screen: Vector2, settings: ControlSettings) -> TouchLayout:
 	l._put(Id.AIM, Vector2(w - 80.0 - EDGE, 80.0), 0.0)
 	l._put(Id.GRENADE, Vector2(190.0 + EDGE, 35.0), b)
 	l._put(Id.MELEE, Vector2(w - 190.0 - EDGE, 35.0), b)
-	l._put(Id.RELOAD, Vector2(w - 34.0, h - 34.0), b)
-	l._put(Id.ZOOM, Vector2(34.0, h - 34.0), b)
-	l._put(Id.SWITCH, Vector2(w - 34.0, h - 85.0), b)
-	l._put(Id.GRENADE_SWITCH, Vector2(34.0, h - 85.0), b)
-	l._put(Id.PICK_UP, Vector2(w * 0.5, 35.0), b)
+	# The classic puts these four in the top corners; ours start under the match display's top row.
+	l._put(Id.RELOAD, Vector2(w - 34.0, h - 34.0 - TOP_ROW), b)
+	l._put(Id.ZOOM, Vector2(34.0, h - 34.0 - TOP_ROW), b)
+	l._put(Id.SWITCH, Vector2(w - 34.0, h - 85.0 - TOP_ROW), b)
+	l._put(Id.GRENADE_SWITCH, Vector2(34.0, h - 85.0 - TOP_ROW), b)
+	# Above the ammo and grenades, which sit between the buttons.
+	l._put(Id.PICK_UP, Vector2(w * 0.5, PICK_UP_UP), b)
 	l._put(Id.FIRE, Vector2(w - 85.0, h - 140.0), b * 1.25)
+	for id: Id in [Id.MOVE, Id.AIM]:
+		var c: Vector2 = l.centers[id]
+		l.centers[id] = c + Vector2(settings.stick_in * (1.0 if c.x < w * 0.5 else -1.0), -settings.stick_up)
 	if settings.left_handed:
 		l._mirror()
 	return l

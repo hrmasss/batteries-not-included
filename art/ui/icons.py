@@ -6,6 +6,7 @@ Y0, Y1, YD = '#ffd84a', '#f79c10', '#a5500a'       # gold signs
 
 
 def play(p): glyph(p, soften(rpoly([(40, 24), (122, 72), (40, 120)], 14), 6), lw=12)
+def skip(p): glyph(p, union(soften(rpoly([(22, 26), (72, 72), (22, 118)], 10), 4), soften(rpoly([(66, 26), (116, 72), (66, 118)], 10), 4), rbox(112, 28, 18, 88, 6)), lw=11)
 def gear(p): glyph(p, gear_path(C, 70, 52))
 def back(p): glyph(p, soften(union(rpoly([(18, 70), (70, 24), (70, 52), (130, 52), (130, 90), (70, 90), (70, 116)], 9)), 4))
 def prev(p): glyph(p, soften(rpoly([(108, 22), (108, 118), (34, 70)], 12), 5), (Y0, Y1, YD))
@@ -141,6 +142,6 @@ def tick_badge(p):
     if p.phase != 'line': p.line(poly([(48, 76), (68, 97), (104, 54)], False), LN, 17)
 
 
-ICONS = dict(play=play, gear=gear, back=back, prev=prev, next=next_, pause=pause, close=close, tick=tick, home=home, replay=replay, help=help_, trophy=trophy, lan=lan, lessons=lessons, door=door, speaker=speaker,
+ICONS = dict(play=play, skip=skip, gear=gear, back=back, prev=prev, next=next_, pause=pause, close=close, tick=tick, home=home, replay=replay, help=help_, trophy=trophy, lan=lan, lessons=lessons, door=door, speaker=speaker,
              hand=hand, screen=screen, eye=eye, swap=swap, heart=heart, bolt=bolt, star=star, infinity=infinity, stopwatch=stopwatch, ammo=ammo, cell=cell, burst=burst, bot=bot, medal1=medal1, medal2=medal2, medal3=medal3, medal0=medal0,
              sprig=sprig, spark=spark, arrow_up=arrow_up, tick_badge=tick_badge, reload=reload, melee=melee, zoom=zoom, fire=fire, pick_up=pick_up, wrench=wrench, crown=crown)

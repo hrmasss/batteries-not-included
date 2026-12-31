@@ -38,6 +38,9 @@ class P:
 	var resting: bool = false
 
 
+## Whether light is drawn on top; the lowest graphics quality goes without.
+static var light: bool = true
+
 var atlas: ArtAtlas
 var particles: Array[P] = []
 var _add_layer: Node2D
@@ -160,6 +163,8 @@ func _draw() -> void:
 
 
 func _draw_layer(additive: bool) -> void:
+	if additive and not light:
+		return
 	var ci: CanvasItem = _add_layer if additive else self
 	for p in particles:
 		if p.additive != additive:

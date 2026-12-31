@@ -28,7 +28,7 @@ func _init(match_sim: MatchSim, toy_id: int) -> void:
 
 
 func name_of(toy_id: int) -> String:
-	return names.get(toy_id, "Toy %d" % toy_id)
+	return names.get(toy_id, Say.line("hud.toy", {"n": toy_id}))
 
 
 ## The HUD's team index for a fighter: -1 with no team, else 0 for the first team.
@@ -78,7 +78,10 @@ func read(into: HudState, dt: float) -> void:
 
 func _read_fighter(into: HudState, f: Fighter) -> void:
 	var w := f.main_weapon() if f != null else null
-	into.weapon_name = w.def.display_name if w != null else "Bare hands"
+	into.weapon_name = w.def.display_name if w != null else Say.line("hud.no_gun")
+	into.weapon = w.id() if w != null else &""
+	into.other_weapon = f.weapons[1 - f.held].id() if f != null and f.weapons.size() == Fighter.SLOTS else &""
+	into.my_kills = f.kills if f != null else 0
 	into.magazine = w.mag if w != null else 0
 	into.reserve = w.reserve if w != null else 0
 	into.ammo_infinite = into.batteries_included or w == null
@@ -101,7 +104,7 @@ func _read_fighter(into: HudState, f: Fighter) -> void:
 	into.respawn_in = maxf(0.0, f.respawn_left) if into.popped else 0.0
 	if into.popped:
 		var killer := _combat.fighter(f.popped_by)
-		into.popped_by = "" if killer == null else ("yourself" if killer == f else name_of(f.popped_by))
+		into.popped_by = "" if killer == null else (Say.line("hud.yourself") if killer == f else name_of(f.popped_by))
 		into.popped_by_team = hud_team(killer)
 		into.popped_with = _weapon_name(f.popped_with)
 	into.protected_for = maxf(0.0, f.protect_left) if f != null else 0.0
@@ -186,10 +189,10 @@ func _weapon_name(id: StringName) -> String:
 		&"":
 			return ""
 		CombatSim.BARE_HANDS:
-			return "bare hands"
+			return Say.line("hud.bare_hands")
 		CombatSim.OUT_OF_BOUNDS:
-			return "the edge of the map"
+			return Say.line("hud.edge")
 		&"frag":
-			return "a frag"
+			return Say.line("hud.frag")
 	var d := sim.rules.weapons.get_def(id) if sim.rules.weapons != null else null
-	return "the %s" % d.display_name if d != null else String(id).replace("_", " ")
+	return Say.line("hud.the_gun", {"gun": d.display_name}) if d != null else String(id).replace("_", " ")

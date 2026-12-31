@@ -1,0 +1,95 @@
+{
+	"language": "English",
+	"common": {
+		"back": "Back", "done": "Done", "close": "Close", "off": "Off", "on": "On", "start": "Start", "skip": "Skip",
+		"me": "Player", "percent": "{n}%", "seconds": "{n} s"
+	},
+	"menu": {
+		"play": "PLAY", "against_bots": "against bots", "host": "Host game", "join": "Join game", "toy": "My toy",
+		"offer": "New here? The lessons teach the controls in a few minutes.", "offer_yes": "Teach me", "offer_no": "Not now"
+	},
+	"setup": {
+		"title": "BOOTCAMP", "about": "You against 1 to 11 bots, offline.",
+		"mode": "Mode", "teams": "Teams", "map": "Map", "bots": "Bots", "skill": "Bot skill", "time": "Match time", "limit": "Kill limit",
+		"pickups": "Pickups", "batteries": "Batteries Incl.", "batteries_about": "Batteries Included: endless battery and ammo.",
+		"team_count": {"one": "{n} team", "many": "{n} teams"}, "bot_count": {"one": "{n} bot", "many": "{n} bots"},
+		"kill_count": {"one": "{n} kill", "many": "{n} kills"}, "every": "Every {n} s", "players": "Players", "up_to": "Up to {n}"
+	},
+	"mode": {"ffa": "Free-for-all", "tdm": "Team battle"},
+	"skill": {"easy": "Easy", "normal": "Normal", "hard": "Hard"},
+	"team": {"0": "Blue", "1": "Orange", "2": "Pink", "3": "Yellow"},
+	"settings": {
+		"title": "SETTINGS", "auto": "Standard", "again": "Offer the lessons again", "again_done": "The menu will offer them",
+		"tab": {"controls": "Controls", "camera": "Camera", "sound": "Sound", "screen": "Screen"},
+		"stick_size": "Stick size", "button_size": "Button size", "opacity": "See-through", "stick_in": "Sticks inward", "stick_up": "Sticks up",
+		"floating_sticks": "Floating sticks", "left_handed": "Left-handed", "fire_button": "Fire button", "invert_move": "Flip moving",
+		"invert_aim": "Flip aiming", "haptics": "Vibration",
+		"look_ahead": "Look ahead", "look_ahead_mode": "Look by gun", "panning_speed": "Look speed", "zoom_speed": "Zoom speed", "zoom_mode": "On gun change",
+		"shake": "Screen shake",
+		"volume_master": "Everything", "volume_effects": "Fighting", "volume_music": "Music", "volume_voice": "Toy voices",
+		"graphics": "Graphics", "colour_vision": "Clearer colours", "language": "Language", "tuning_overlay": "Tuning panel",
+		"fire_edge": "Off: stick edge", "fire_on": "On", "flip": {"0": "Off", "1": "Left-right", "2": "Up-down", "3": "Both"},
+		"zoom": {"0": "Last used", "1": "Keep zoom", "2": "Widest"}, "look": {"0": "Further on long guns", "1": "Always the same"},
+		"quality": {"0": "Low", "1": "Standard", "2": "High"}, "units": "{n} pt"
+	},
+	"hud": {
+		"popped": "POPPED!", "by": "by {who}", "by_with": "by {who} with {what}", "by_floor": "by the floor", "back_in": "Back in {n}",
+		"yourself": "yourself", "toy": "Toy {n}", "bare_hands": "bare hands", "no_gun": "Bare hands", "edge": "the edge of the map",
+		"frag": "a frag", "the_gun": "the {gun}", "count": "x{n}"
+	},
+	"match": {
+		"paused": "PAUSED", "resume": "Resume", "restart": "Restart", "settings": "Settings", "quit": "Quit to menu",
+		"scores": "SCORES", "menu": "Menu"
+	},
+	"scores": {
+		"player": "Player", "kills": "Kills", "deaths": "Deaths", "suicides": "Suicides", "team_kills": "Team kills", "damage": "Damage", "streak": "Best streak"
+	},
+	"results": {
+		"title": "MATCH RESULTS", "win": "VICTORY!", "lose": "DEFEAT", "tie": "TIE GAME",
+		"line_tie": "Tie game!", "line_team": "{team} team wins!", "line_me": "You win!", "line_player": "{who} wins!", "line_over": "Match over",
+		"my_kills": "YOUR KILLS", "deaths": "Deaths", "streak": "Streak", "best": "Best player: {who}", "best_me": "BEST\nPLAYER!", "rankings": "RANKINGS",
+		"rematch": "Rematch", "menu": "Main menu", "setup": "Change setup", "all": "All numbers", "less": "Fewer numbers"
+	},
+	"lessons": {
+		"title": "LESSONS", "about": "Each one takes about a minute. Skip or replay any of them.", "well_done": "Done!",
+		"move": {
+			"title": "Move",
+			"walk": "Walk: slide the left stick left and right.", "walk_keys": "A and D to walk",
+			"jump": "Jump: push the left stick up.", "jump_keys": "W or Space to jump",
+			"crouch": "Crouch: pull the left stick down.", "crouch_keys": "S to crouch"
+		},
+		"fly": {
+			"title": "Jump and fly",
+			"up": "Jump and keep pushing up: the jetpack takes over.", "up_keys": "Hold W",
+			"round": "Fly anywhere: the stick points the way. Up drains the battery fastest.", "round_keys": "WASD to fly",
+			"land": "Let go to land. The battery refills a moment after you stop.", "land_keys": "Let go of the keys"
+		},
+		"aim_fire": {
+			"title": "Aim and fire",
+			"aim": "Aim with the right stick.", "aim_keys": "Move the mouse to aim",
+			"fire": "Push the aim stick to its edge to fire. Pop the target!", "fire_keys": "Left mouse button fires"
+		},
+		"pick_up": {
+			"title": "Pick up and swap",
+			"walk": "A gun lies on the floor. Walk to it.", "walk_keys": "A and D to walk",
+			"take": "Tap the pick-up button to take it.", "take_keys": "E picks up",
+			"swap": "Tap the swap button to change between your two guns.", "swap_keys": "Q swaps guns"
+		},
+		"zoom": {
+			"title": "Zoom",
+			"take": "This gun sees far. Tap the pick-up button to take it.", "take_keys": "E picks up",
+			"out": "Tap the zoom button to see further.", "out_keys": "Z zooms",
+			"again": "Tap it until the view is back where it was. Every gun has its own steps.", "again_keys": "Z zooms"
+		},
+		"grenade": {
+			"title": "Grenades",
+			"throw": "Tap the grenade button: a frag flies where you aim.", "throw_keys": "G throws a frag",
+			"catch": "Frags bounce and roll, then blast. Catch the target in one!", "catch_keys": "Aim, then G"
+		},
+		"melee": {
+			"title": "Hit up close",
+			"swing": "Tap the hit button to swing.", "swing_keys": "F swings",
+			"hit": "Walk right up to the target and hit it.", "hit_keys": "Walk close, then F"
+		}
+	}
+}

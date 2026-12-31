@@ -15,7 +15,6 @@ enum Shape { CIRCLE, TRIANGLE, SQUARE, DIAMOND }
 const COLORS: Array[Color] = [Color("2f7de1"), Color("ff8c1a"), Color("e0509e"), Color("f2d02b")]
 ## Blue, orange, magenta-pink, pale yellow: apart in lightness and on the blue-yellow axis.
 const COLORS_CVD: Array[Color] = [Color("1f5fd6"), Color("ff9d00"), Color("b0007a"), Color("f5e663")]
-const NAMES: PackedStringArray = ["Blue", "Orange", "Pink", "Yellow"]
 const SHAPES: Array[Shape] = [Shape.CIRCLE, Shape.TRIANGLE, Shape.SQUARE, Shape.DIAMOND]
 const FFA_BATTERY := Color("3a2a22")
 const FFA_WIRE := Color("c8813a")
@@ -49,7 +48,7 @@ static func shape(team: int) -> Shape:
 
 
 static func team_name(team: int) -> String:
-	return NAMES[team % NAMES.size()] if team >= 0 else ""
+	return Say.line("team.%d" % (team % COLORS.size())) if team >= 0 else ""
 
 
 ## Draws a team's shape at `c`, half size `s`, with an ink rim.

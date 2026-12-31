@@ -55,6 +55,9 @@ var battery_max: float = 100.0
 ## Batteries Included: draw the battery as infinite (US-25.2).
 var batteries_included: bool = false
 var weapon_name: String = ""
+## The held gun and the other one, by weapon id; empty for bare hands.
+var weapon: StringName = &""
+var other_weapon: StringName = &""
 var magazine: int = 0
 var reserve: int = 0
 ## Infinite ammo under Batteries Included.
@@ -77,6 +80,7 @@ var protected_for: float = 0.0
 ## Hits this frame: world positions the damage came from.
 var hits_from: Array[Vector2] = []
 var my_team: int = -1
+var my_kills: int = 0
 var my_position: Vector2 = Vector2.ZERO
 var contacts: Array[Contact] = []
 ## Something in pick-up reach.

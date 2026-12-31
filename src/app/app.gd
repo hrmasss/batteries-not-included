@@ -19,7 +19,7 @@ var settings_path: String = AppSettings.PATH
 var lan: LanSession = null
 
 var _screen: Node = null
-## The art bedroom behind the menus; freed while a match or lesson runs.
+## The painted bedroom behind the menus; freed while a match or lesson runs.
 var _backdrop: MenuBackdrop = null
 ## Menu screens are Controls; they sit on this layer so they fill the screen.
 var _layer: CanvasLayer
@@ -33,7 +33,8 @@ func _ready() -> void:
 	_layer.name = "Menus"
 	add_child(_layer)
 	settings = AppSettings.load_or_default(settings_path)
-	ControlSettings.load_or_default().apply_audio()
+	Say.language = settings.language
+	ControlSettings.load_or_default().apply()
 	music = MusicBox.new()
 	add_child(music)
 	# Menu clicks only: a match has its own voices.
@@ -69,12 +70,15 @@ func _show(node: Node) -> void:
 	if node is Control:
 		if _backdrop == null:
 			_backdrop = MenuBackdrop.new()
-			add_child(_backdrop)
+			_layer.add_child(_backdrop)
 		_layer.add_child(node)
 	else:
 		if _backdrop != null:
 			_backdrop.free()
 			_backdrop = null
+			# The menus' big toys are not needed in a match, and its art is made as fine as asked.
+			ToyRig.drop_big()
+		ArtAtlas.use_texels(ControlSettings.ART_TEXELS[ControlSettings.load_or_default().graphics])
 		add_child(node)
 
 

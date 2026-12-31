@@ -55,6 +55,9 @@ func setup(match_sim: MatchSim, player_toy: int, game_camera: GameCamera) -> voi
 		sounds = MatchSounds.new(sim.combat, _fighter(), map_id)
 		add_child(sounds)
 	touch.haptic.connect(buzz.bind(TAP_MS))
+	var me := sim.toy(toy_id)
+	if me != null:
+		hud.show_face(me.toy_type, me.toy_look, sim.rules)
 	_send_zoom_mode()
 	_sync_held()
 
@@ -81,6 +84,8 @@ func frame() -> void:
 	hud.view_rect = camera.view_rect()
 	touch.zoom_label = "%dX" % camera.rig.level
 	touch.can_pick_up = hud.state.can_pick_up
+	touch.grenade_art = Hud.grenade_art(hud.state.grenades[0].kind) if not hud.state.grenades.is_empty() else &""
+	touch.other_gun_art = ArtLibrary.weapon_piece(hud.state.other_weapon)
 
 
 func _fighter() -> Fighter:

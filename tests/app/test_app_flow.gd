@@ -161,5 +161,5 @@ func test_us41_1_a_choice_this_version_lacks_falls_back() -> void:
 	var s := AppSettings.load_or_default(SETTINGS)
 	assert_eq(s.toy, ToyCast.default_toy())
 	assert_eq(s.toy_look, ToyCast.BASE)
-	assert_eq(s.shown_name(), AppSettings.DEFAULT_NAME)
+	assert_eq(s.shown_name(), Say.line("common.me"))
 	assert_eq(AppSettings.clean_name("a very long name indeed").length(), AppSettings.NAME_MAX)

@@ -23,6 +23,7 @@ for n, c in dict(gold=GOLD, blue=BLUE, green=GREEN, brown=BROWN, red=RED, cream=
         t = '_down' if down else ''
         trim = ('#ffd24a', '#b9700c', '#fff6b8') if n == 'green' else None
         add_(n + t, lambda p, c=c, d=down, t=trim: enamel(p, u(56), u(40), u(15), c, 22, 0, False, d, t), 56, 40, 19)
+        add_(n + '_square' + t, lambda p, c=c, d=down, t=trim: enamel(p, u(40), u(40), u(10.5), c, 20, 0, False, d, t), 40, 40, 15)
         if n in ('gold', 'blue', 'green'): add_(n + '_big' + t, lambda p, c=c, d=down, t=trim: enamel(p, u(96), u(64), u(27), c, 34, 34, True, d, t), 96, 64, 31)
 add_('panel', lambda p: frame(p, u(80), u(80), u(17), band=20), 80, 80, 26)
 add_('panel_stitched', lambda p: frame(p, u(80), u(80), u(17), ('#b8713c', '#8a4c24'), trim=('#e8a95e', '#8e5228'), band=40, stitch='#f0bd80'), 80, 80, 26)

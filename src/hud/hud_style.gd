@@ -24,7 +24,26 @@ const AMMO := Color("ffd23f")
 const HIT := Color("ff3b30")
 const TEXT := Color("fff8ec")
 
+## The plates' fill, drawn by the sheet; here for what code draws on top.
+const PLATE := Color("262124")
+
 static var _font: Font
+
+
+## Danger: hits, enemies' arrows, low health. With the colour-vision setting it moves from red,
+## which sits close to green for many players, to a bright orange (US-42.4). Shapes differ too.
+static func danger() -> Color:
+	return Color("ff9d00") if TeamPalette.colour_vision else HIT
+
+
+## The frames of the health and battery bars. Green and blue; with the colour-vision setting blue
+## and amber, apart for every common deficiency.
+static func health_bar() -> String:
+	return "frame/bar_blue" if TeamPalette.colour_vision else "frame/bar_green"
+
+
+static func battery_bar() -> String:
+	return "frame/bar_amber" if TeamPalette.colour_vision else "frame/bar_blue"
 
 
 static func font() -> Font:
@@ -40,7 +59,7 @@ static func font() -> Font:
 static func text(ci: CanvasItem, pos: Vector2, s: String, size: int, color: Color = TEXT,
 		align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT, width: float = -1.0) -> void:
 	var f := font()
-	ci.draw_string_outline(f, pos, s, align, width, size, maxi(2, size / 5), Color(INK, color.a))
+	ci.draw_string_outline(f, pos, s, align, width, size, maxi(4, roundi(size * 0.34)), Color(INK, color.a))
 	ci.draw_string(f, pos, s, align, width, size, color)
 
 

@@ -11,6 +11,10 @@ const VERSION := 1
 
 enum ZoomMode { LAST_USED, KEEP, WIDEST }
 enum LookAheadMode { ADAPTIVE, CONSTANT }
+enum Graphics { LOW, STANDARD, HIGH }
+
+## What each graphics quality costs: art px per world unit, and edge smoothing.
+const ART_TEXELS: Array[float] = [2.0, 3.0, 4.0]
 
 # Controls
 ## Stick size multiplier (US-23.5). Scales radius and drawing; capture grows with it.
@@ -19,6 +23,9 @@ var stick_size: float = 1.0
 var button_size: float = 1.0
 ## Opacity of sticks and buttons, 0 to 1 (US-23.5). The classic's 200 of 255.
 var opacity: float = 0.78
+## How far the sticks sit in from their usual place and up from it, points (the full editor is US-23.7).
+var stick_in: float = 0.0
+var stick_up: float = 0.0
 ## US-23.3.
 var floating_sticks: bool = false
 ## US-23.4: mirror sticks and buttons.
@@ -47,11 +54,16 @@ var volume_music: float = 0.7
 ## The toys' own yelps and cheers (US-27.5).
 var volume_voice: float = 0.8
 
+# Screen
+var graphics: Graphics = Graphics.STANDARD
+## US-42.4: colours that stay apart for the common colour-vision deficiencies.
+var colour_vision: bool = false
+
 const _KEYS: PackedStringArray = [
 	"stick_size", "button_size", "opacity", "floating_sticks", "left_handed", "invert_move",
 	"invert_aim", "fire_button", "haptics", "look_ahead", "look_ahead_mode", "panning_speed",
 	"zoom_speed", "zoom_mode", "shake", "volume_master", "volume_effects", "volume_music",
-	"volume_voice",
+	"volume_voice", "stick_in", "stick_up", "graphics", "colour_vision",
 ]
 
 
@@ -72,6 +84,9 @@ func effective_zoom_speed(v: ViewRules) -> float:
 func clamp_all() -> void:
 	stick_size = clampf(stick_size, 0.5, 2.0)
 	button_size = clampf(button_size, 0.5, 2.0)
+	stick_in = clampf(stick_in, 0.0, 40.0)
+	stick_up = clampf(stick_up, 0.0, 60.0)
+	graphics = clampi(graphics, 0, Graphics.size() - 1) as Graphics
 	opacity = clampf(opacity, 0.15, 1.0)
 	invert_move = clampi(invert_move, 0, 3)
 	invert_aim = clampi(invert_aim, 0, 3)
@@ -131,3 +146,14 @@ func apply_audio() -> void:
 	AudioBuses.set_volume(AudioBuses.EFFECTS, volume_effects)
 	AudioBuses.set_volume(AudioBuses.MUSIC, volume_music)
 	AudioBuses.set_volume(AudioBuses.VOICE, volume_voice)
+
+
+## Everything a setting changes outside the match's own controls and camera: volumes, colours,
+## light and edges. How fine the art is drawn changes with the next match (`ArtAtlas.use_texels`).
+func apply() -> void:
+	apply_audio()
+	TeamPalette.colour_vision = colour_vision
+	FxField.light = graphics != Graphics.LOW
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree != null:
+		tree.root.msaa_2d = Viewport.MSAA_4X if graphics == Graphics.HIGH else Viewport.MSAA_DISABLED

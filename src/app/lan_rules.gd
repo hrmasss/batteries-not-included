@@ -25,7 +25,7 @@ func _head(page: VBoxContainer) -> void:
 func _who_plays(col: VBoxContainer) -> void:
 	var here: int = app.lan.client.lobby.get("players", []).size()
 	var counts: Array = range(maxi(int(app.rules.players_min), here), int(app.rules.players_max) + 1)
-	_add(col, "Players", counts, PackedStringArray(counts.map(func(n: int) -> String: return "Up to %d" % n)), cfg.players, func(v: Variant) -> void: cfg.players = v)
+	_add(col, "Players", "players", counts, PackedStringArray(counts.map(func(n: int) -> String: return Say.line("setup.up_to", {"n": n}))), cfg.players, func(v: Variant) -> void: cfg.players = v)
 
 
 func _foot(page: VBoxContainer) -> void:
