@@ -21,7 +21,7 @@ The specs live in the workspace (`docs/specs/`); this page maps their parts onto
 | `src/hud/` | Game app | The match display (`Hud`), what it shows (`HudState`) and the screens' art (`UiSkin`). See [screens.md](screens.md) |
 | `src/text/` | Game app | `Say`: every word the game shows, from `data/text/` |
 | `tests/` | | GUT tests: `unit/`, `sim/` (criteria with check "Sim"), `combat/` (the same, for fighting), `net/` (check "Net", in virtual time), `view/`, `app/` |
-| `tools/` | | `test.sh`, `shot.sh`, `make_blockout.gd` |
+| `tools/` | | Tests, pictures, map and network checks, the Android and engine builds. Not in the app |
 
 ## The split (rules A1 to A3)
 

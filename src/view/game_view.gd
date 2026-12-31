@@ -7,6 +7,8 @@ extends Node2D
 
 ## How long the picture stands still on the player's own pop, s (US-15.4).
 const HIT_STOP := 0.07
+## How far the camera sees below the map, u: a toy on the floor stands clear of the ammo plate.
+const BELOW := 27.0
 
 ## The map to play. Default: the bedroom (maps/bedroom); the blockout stays for tests.
 @export var map_scene: PackedScene
@@ -115,7 +117,7 @@ func _build_view() -> void:
 	camera.limit_left = int(b.position.x)
 	camera.limit_top = int(b.position.y)
 	camera.limit_right = int(b.end.x)
-	camera.limit_bottom = int(b.end.y)
+	camera.limit_bottom = int(b.end.y + BELOW)
 	player_hud = PlayerHud.new()
 	player_hud.name = "PlayerHud"
 	add_child(player_hud)

@@ -915,6 +915,7 @@ kit = "kitchen"
 piece = "floor"
 area = Rect2(-64, -12, 1628, 12)
 along_x = true
+below = Color(0.4165, 0.184, 0.07321, 1)
 
 [node name="Towel1" type="Node2D" parent="Front" unique_id=1878382235]
 position = Vector2(330, -30)

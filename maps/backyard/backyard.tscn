@@ -1490,6 +1490,7 @@ kit = "backyard"
 piece = "ground"
 area = Rect2(-64, -12, 3648, 12)
 along_x = true
+below = Color(0.5303, 0.2622, 0.1217, 1)
 
 [node name="Tuft1" type="Node2D" parent="Front" unique_id=1072276445]
 position = Vector2(20, 0)
