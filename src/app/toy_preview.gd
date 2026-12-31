@@ -15,6 +15,8 @@ enum Move { STAND, RUN, FLY }
 
 var head_only: bool = false
 var move: Move = Move.STAND
+## Texels per u of its own sheet; 0 draws from the match's.
+var texels: float = TEXELS
 
 var _rules: Ruleset
 var _toy: SimToy
@@ -23,8 +25,9 @@ var _frame: ToyAnimator.Frame
 var _canvas := Node2D.new()
 
 
-func _init(rules: Ruleset, just_the_head: bool = false) -> void:
+func _init(rules: Ruleset, just_the_head: bool = false, sheet_texels: float = TEXELS) -> void:
 	_rules = rules
+	texels = sheet_texels
 	head_only = just_the_head
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toy = SimToy.new()
@@ -42,7 +45,7 @@ func _notification(what: int) -> void:
 
 
 func show_toy(toy: StringName, look: StringName) -> void:
-	var rig := ToyRig.big(toy, look, TEXELS)
+	var rig := ToyRig.big(toy, look, texels) if texels > 0.0 else ToyRig.of(toy, look)
 	if _animator == null:
 		_animator = ToyAnimator.new(rig, _rules)
 	else:

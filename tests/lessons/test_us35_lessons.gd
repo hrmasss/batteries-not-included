@@ -34,10 +34,10 @@ func _tap(button: InputIntent.Act) -> void:
 
 
 func test_us35_1_lessons_in_order() -> void:
-	# The first set: move, fly, aim and fire, pick up, grenade (the spec's order, short).
-	assert_eq(LessonRunner.LESSONS, [&"move", &"fly", &"aim_fire", &"pick_up", &"grenade"] as Array[StringName])
+	# The spec's order.
+	assert_eq(LessonRunner.LESSONS, [&"move", &"fly", &"aim_fire", &"pick_up", &"zoom", &"grenade", &"melee"] as Array[StringName])
 	assert_eq(LessonRunner.next_of(&"move"), &"fly")
-	assert_eq(LessonRunner.next_of(&"grenade"), &"")
+	assert_eq(LessonRunner.next_of(&"melee"), &"")
 
 
 func test_us35_2_every_step_points_at_a_control() -> void:
@@ -141,6 +141,41 @@ func test_us35_2_grenade_waits_for_a_blast_on_the_target() -> void:
 	_tap(InputIntent.Act.GRENADE)
 	_play(4.0)
 	assert_true(lesson.done, "caught the target in a blast")
+
+
+func test_us35_2_zoom_waits_for_out_and_back() -> void:
+	_start(&"zoom")
+	_play(1.0)
+	assert_eq(lesson.index, 0, "the long gun lies at the player's feet")
+	_tap(InputIntent.Act.PICK_UP)
+	assert_eq(lesson.index, 1, "took it")
+	_play(1.0)
+	assert_eq(lesson.index, 1, "waits for the zoom button")
+	_tap(InputIntent.Act.ZOOM)
+	assert_eq(lesson.index, 2, "zoomed out: on to coming back")
+	for k in 8:
+		if not lesson.done:
+			_tap(InputIntent.Act.ZOOM)
+	assert_true(lesson.done, "round to the first step again")
+
+
+func test_us35_2_melee_waits_for_a_hit() -> void:
+	_start(&"melee")
+	_play(0.5)
+	assert_eq(lesson.index, 0)
+	_tap(InputIntent.Act.MELEE)
+	assert_eq(lesson.index, 1, "swung: now at the target")
+	_play(1.0)
+	assert_not_null(lesson.target)
+	assert_false(lesson.done, "a swing at the air is not a hit")
+	for k in 30:
+		if lesson.done:
+			break
+		var dx := lesson.target.toy.position.x - me.toy.position.x
+		set_intent(me, AIM_RIGHT if dx > 0.0 else AIM_LEFT, false, 0, Vector2(signf(dx), 0) if absf(dx) > 20.0 else Vector2.ZERO)
+		_play(0.2)
+		_tap(InputIntent.Act.MELEE)
+	assert_true(lesson.done, "hit it up close")
 
 
 func test_lessons_on_the_bedroom_start_in_the_open_and_place_things_in_reach() -> void:

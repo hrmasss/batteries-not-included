@@ -336,6 +336,7 @@ func test_the_game_plays_the_bedroom_by_default() -> void:
 
 func test_every_picture_ships_as_kept_source() -> void:
 	# The game builds its own sheets; a picture imported as a texture would cost a second copy.
+	# The screens' art is the exception: it is one sheet already and is drawn straight from it.
 	var dirs := ["res://assets"]
 	while not dirs.is_empty():
 		var d: String = dirs.pop_back()
@@ -344,4 +345,5 @@ func test_every_picture_ships_as_kept_source() -> void:
 		for f in DirAccess.get_files_at(d):
 			if f.get_extension() in ["svg", "webp"]:
 				var imp := FileAccess.get_file_as_string(d.path_join(f) + ".import")
-				assert_true(imp.contains("importer=\"keep\""), "%s is imported as keep" % d.path_join(f))
+				var kind := "texture" if d == "res://assets/ui" else "keep"
+				assert_true(imp.contains("importer=\"%s\"" % kind), "%s is imported as %s" % [d.path_join(f), kind])

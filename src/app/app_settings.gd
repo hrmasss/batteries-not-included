@@ -5,7 +5,6 @@ extends RefCounted
 ## Control and camera settings are the controls task's (`ControlSettings`).
 
 const PATH := "user://app.cfg"
-const DEFAULT_NAME := "Player"
 ## Longest name that fits a name tag and the scoreboard.
 const NAME_MAX := 14
 
@@ -18,10 +17,12 @@ var last_bootcamp: Dictionary = {}
 ## The rules last hosted with (US-28.1) and the address last typed in (US-29.3).
 var last_hosted: Dictionary = {}
 var last_address: String = ""
-## My toy, its look and my name (US-41.1). An empty name shows as `DEFAULT_NAME`.
+## My toy, its look and my name (US-41.1). An empty name shows as "Player".
 var toy: StringName = ToyCast.default_toy()
 var toy_look: StringName = ToyCast.BASE
 var player_name: String = ""
+## The language the game speaks, one of `Say.languages()`.
+var language: String = Say.FALLBACK
 ## Demo recordings only, set by hand in the file ([debug] autoplay=true): a bot plays the
 ## player's toy. No screen offers it.
 var autoplay: bool = false
@@ -49,6 +50,7 @@ static func load_or_default(path: String = PATH) -> AppSettings:
 		s.toy = ToyCast.toy_or_default(StringName(str(cfg.get_value("me", "toy", s.toy))))
 		s.toy_look = ToyCast.look_or_base(s.toy, StringName(str(cfg.get_value("me", "look", s.toy_look))))
 		s.player_name = clean_name(str(cfg.get_value("me", "name", "")))
+		s.language = str(cfg.get_value("me", "language", Say.FALLBACK))
 		s.autoplay = bool(cfg.get_value("debug", "autoplay", false))
 		s.perf = bool(cfg.get_value("debug", "perf", false))
 	return s
@@ -65,6 +67,7 @@ func save() -> Error:
 	cfg.set_value("me", "toy", String(toy))
 	cfg.set_value("me", "look", String(toy_look))
 	cfg.set_value("me", "name", player_name)
+	cfg.set_value("me", "language", language)
 	if autoplay:
 		cfg.set_value("debug", "autoplay", true)
 	if perf:
@@ -74,7 +77,7 @@ func save() -> Error:
 
 ## The name others see.
 func shown_name() -> String:
-	return player_name if player_name != "" else DEFAULT_NAME
+	return player_name if player_name != "" else Say.line("common.me")
 
 
 ## One line, no control characters, no spaces at the ends, at most `NAME_MAX` long.

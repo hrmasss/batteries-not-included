@@ -92,7 +92,7 @@ func _name_row() -> Control:
 	var edit := LineEdit.new()
 	edit.name = "PlayerName"
 	edit.text = app.settings.player_name
-	edit.placeholder_text = AppSettings.DEFAULT_NAME
+	edit.placeholder_text = Say.line("common.me")
 	edit.max_length = AppSettings.NAME_MAX
 	edit.custom_minimum_size = Vector2(150, Ui.BUTTON_HEIGHT)
 	edit.text_changed.connect(func(text: String) -> void:

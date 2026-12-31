@@ -1,0 +1,23 @@
+{
+  "autoplay": true,
+  "fresh": true,
+  "config": {"mode": 1, "teams": 2, "bots": 9, "length": 60},
+  "steps": [
+    {"t": 0.5, "press": "NotNow"},
+    {"t": 0.7, "press": "Bootcamp"},
+    {"t": 1.0, "press": "Start"},
+    {"when": "match", "delay": 6.0, "shot": "match"},
+    {"when": "pop", "delay": 0.3, "shot": "match-pop"},
+    {"t": 14.0, "press": "ScoresButton"},
+    {"t": 14.4, "shot": "scores"},
+    {"t": 14.5, "press": "ScoresButton"},
+    {"t": 14.8, "press": "Pause"},
+    {"t": 15.2, "shot": "pause"},
+    {"t": 15.3, "press": "Resume"},
+    {"when": "results", "delay": 1.5, "shot": "results"},
+    {"when": "results", "delay": 0.1, "press": "OpenRankings"},
+    {"when": "results", "delay": 0.4, "shot": "results-all"},
+    {"when": "results", "delay": 0.1, "press": "Rematch"},
+    {"when": "match", "delay": 1.0, "quit": true}
+  ]
+}

@@ -46,7 +46,7 @@ func _ui_scale() -> float:
 func _draw() -> void:
 	if player_name == "":
 		return
-	var size := 11
+	var size := 13
 	var w := HudStyle.text_width(player_name, size)
 	var col := TeamPalette.color(team)
 	var shape_w := 12.0

@@ -54,6 +54,14 @@ static func set_density_for_screen(screen_height: float) -> void:
 	texels_per_u = clampf(roundf(screen_height / 360.0 * 2.0) / 2.0, 2.0, 4.0)
 
 
+## Draws art finer or coarser from now on: the graphics quality setting. Call it between matches,
+## since every sheet is built again.
+static func use_texels(texels: float) -> void:
+	if texels_per_u != texels:
+		texels_per_u = texels
+		clear()
+
+
 ## The sheet for `key`, built from `files` on first use: piece name -> res:// path of an SVG, or
 ## [path of a .webp, its size in author px, and if it can do with less than full density, how much].
 ## `scale` multiplies the density, for art that may be softer (a muted backdrop).
