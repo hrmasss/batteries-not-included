@@ -155,6 +155,18 @@ func test_us31_2_a_better_connection_goes_first() -> void:
 	assert_eq(pids, [room.server().seats[3].pid, room.server().seats[2].pid, room.server().seats[1].pid])
 
 
+func test_us31_2_a_phone_nobody_can_reach_goes_last() -> void:
+	room = NetRoom.new(self, rules)
+	room.gather(4)
+	var hidden := room.server().seats[1]
+	hidden.reachable = false
+	hidden.probe = null
+	hidden.standby_port = 9
+	room.run(4.0)
+	assert_true(room.server().seats[2].reachable, "the host called the others")
+	assert_eq(room.server().succession(), [room.server().seats[2].pid, room.server().seats[3].pid, hidden.pid])
+
+
 func test_us31_5_nobody_can_take_over() -> void:
 	play(3)
 	room.run(3.0)

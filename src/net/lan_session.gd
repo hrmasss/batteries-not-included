@@ -58,6 +58,7 @@ var _old_host: Array = []
 var _last_ms: int = 0
 var _moving_to: int = 0
 var _reached: bool = false
+var _wifi := WifiLock.new()
 var _early: NetLink
 var _early_pid: int = 0
 
@@ -93,7 +94,9 @@ func host(config: MatchConfig) -> bool:
 	server = LanServer.new(rules, config)
 	server.port = standby
 	add_child(server)
+	server.probe = dial
 	mode = Mode.HOSTING
+	_wifi.take()
 	_join_own()
 	return true
 
@@ -106,6 +109,7 @@ func join(address: String, port: int = NetProtocol.PORT) -> bool:
 		closed.emit(NetProtocol.reason_text(NetProtocol.Reason.NO_ANSWER))
 		return false
 	mode = Mode.JOINING
+	_wifi.take()
 	_join_left = NetProtocol.JOIN_PATIENCE
 	client.connect_over(link)
 	return true
@@ -129,6 +133,7 @@ func leave() -> void:
 	client.close()
 	_close_standby()
 	mode = Mode.OFF
+	_wifi.release()
 
 
 func _exit_tree() -> void:
@@ -324,6 +329,7 @@ func _stop(text: String) -> void:
 	_drop_server(true)
 	_close_standby()
 	mode = Mode.OFF
+	_wifi.release()
 	closed.emit(text)
 
 
@@ -405,6 +411,7 @@ func _become_host() -> void:
 	server = LanServer.new(client._host_rules, MatchConfig.defaults(client._host_rules))
 	server.port = standby
 	add_child(server)
+	server.probe = dial
 	server.take_over(known, copy)
 	for l: NetLink in _knocking:
 		server.accept(l)

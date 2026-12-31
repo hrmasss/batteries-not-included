@@ -36,6 +36,10 @@ var sent_at: Dictionary = {}
 var view_lag: float = 0.0
 ## Ticks since this player last moved, aimed or pressed anything (T-94).
 var still: int = 0
+## Whether others can connect to this phone, so it can host next: known once a call got through.
+var reachable: bool = false
+var probe: NetLink
+var probe_wait: float = 0.0
 ## Inputs thrown away because they came faster than the clock, for the match log.
 var skipped: int = 0
 

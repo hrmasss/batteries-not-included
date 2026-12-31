@@ -86,7 +86,7 @@ wait_log() { # wait for a line in the game's log, up to $2 s
 }
 sleep 10
 shot 01-main-menu
-tap 1200 531 Bootcamp
+tap 1200 471 Bootcamp
 sleep 3
 shot 02-bootcamp-setup
 tap 1362 843 Start

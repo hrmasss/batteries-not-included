@@ -13,6 +13,7 @@ enum Phase { LOBBY, COUNTDOWN, LOADING, PLAYING, RESULTS, HOLD }
 
 ## The most the game itself makes a player see late, ticks: drawing others and queueing inputs.
 const OWN_DELAY := 8
+const PROBE_EVERY := 3.0
 ## Teams a player can be on, from 1.
 const FIRST_TEAM := 1
 const LOBBY_EVERY := 0.5
@@ -45,6 +46,8 @@ var _strangers: Array = []
 var _beat: float = 0.0
 ## Fixes where toys and items land, for tests; 0 is a new match every time.
 var match_seed: int = 0
+## Makes a link to an address, to try the phones that may host next.
+var probe: Callable = Callable()
 ## Tells this game from others in a seeker's list.
 var _id: int = randi()
 var _next_pid: int = 1
@@ -84,6 +87,7 @@ func advance(dt: float) -> void:
 		for l in port.take_arrived():
 			accept(l)
 	_meet_strangers(dt)
+	_try_heirs(dt)
 	for s: LanSeat in seats.duplicate():
 		_listen(s, dt)
 	match phase:
@@ -357,10 +361,32 @@ func lobby() -> Dictionary:
 func succession() -> Array:
 	var able := seats.filter(func(s: LanSeat) -> bool: return not s.host and s.link != null and s.standby_port > 0)
 	able.sort_custom(func(a: LanSeat, b: LanSeat) -> bool:
+		if a.reachable != b.reachable:
+			return a.reachable
 		var qa := _quality(a)
 		var qb := _quality(b)
 		return a.order < b.order if qa == qb else qa < qb)
 	return able.map(func(s: LanSeat) -> int: return s.pid)
+
+
+## Calls each phone's own port once, to know it could take over: some networks let phones call
+## out but not each other. Phones that cannot be reached go last in line.
+func _try_heirs(dt: float) -> void:
+	for s in seats:
+		if s.host or s.reachable or s.link == null or s.standby_port <= 0 or not probe.is_valid():
+			continue
+		s.probe_wait -= dt
+		if s.probe != null:
+			s.probe.poll(dt)
+			if s.probe.state == NetLink.State.OPEN:
+				s.reachable = true
+			if s.reachable or s.probe_wait <= 0.0 or s.probe.state == NetLink.State.CLOSED:
+				s.probe.close()
+				s.probe = null
+				s.probe_wait = PROBE_EVERY
+		elif s.probe_wait <= 0.0:
+			s.probe_wait = PROBE_EVERY
+			s.probe = probe.call(s.address, s.standby_port)
 
 
 static func _quality(s: LanSeat) -> int:
@@ -781,6 +807,9 @@ func close() -> void:
 	for s in seats:
 		if s.link != null:
 			s.link.close()
+		if s.probe != null:
+			s.probe.close()
+			s.probe = null
 	for x: Array in _strangers:
 		x[0].close()
 	seats.clear()
