@@ -268,15 +268,21 @@ func _name_color(team: int) -> Color:
 
 # --- respawn countdown ---
 
+## As wide as its longest line needs.
+static func respawn_width(by: String) -> float:
+	return maxf(260.0, HudStyle.text_width(by, 15) + 32.0)
+
+
 func _draw_respawn() -> void:
-	var r := Rect2(size * 0.5 + Vector2(-130.0, -46.0), Vector2(260.0, 104.0))
+	var by := Say.line("hud.by_floor")
+	if state.popped_by != "":
+		by = Say.line("hud.by_with" if state.popped_with != "" else "hud.by", {"who": state.popped_by, "what": state.popped_with})
+	var wide := respawn_width(by)
+	var r := Rect2(size * 0.5 + Vector2(-wide * 0.5, -46.0), Vector2(wide, 104.0))
 	_plate("meter_gold", r)
 	UiSkin.put(self, "icon/burst", r.position + Vector2(34, 26), 52.0)
 	UiSkin.put(self, "icon/burst", Vector2(r.end.x - 34, r.position.y + 26), 52.0)
 	_words(Rect2(r.position + Vector2(0, 9), Vector2(r.size.x, 34)), Say.line("hud.popped"), 30, HudStyle.AMMO)
-	var by := Say.line("hud.by_floor")
-	if state.popped_by != "":
-		by = Say.line("hud.by_with" if state.popped_with != "" else "hud.by", {"who": state.popped_by, "what": state.popped_with})
 	_words(Rect2(r.position + Vector2(0, 46), Vector2(r.size.x, 18)), by, 15, _name_color(state.popped_by_team))
 	_words(Rect2(r.position + Vector2(0, 70), Vector2(r.size.x, 22)), Say.line("hud.back_in", {"n": ceili(state.respawn_in)}), 18)
 

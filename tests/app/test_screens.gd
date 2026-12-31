@@ -136,3 +136,10 @@ func test_us20_1_every_bot_name_fits_the_results() -> void:
 	var room := 173.0 - ScoreTable.NAME_AT - 13.0
 	for who in BotNames.NAMES:
 		assert_lte(HudStyle.text_width(who, ScoreTable.name_size(who, room)), room, who)
+
+
+func test_us15_5_the_popped_panel_holds_its_longest_line() -> void:
+	var by := Say.line("hud.by_with", {"who": "Corporal Crayon", "what": "Assault rifle"})
+	assert_gt(Hud.respawn_width(by), HudStyle.text_width(by, 15) + 20.0)
+	assert_eq(Hud.respawn_width("by Pip"), 260.0, "a short one keeps its size")
+	assert_lt(Hud.respawn_width(Say.line("hud.by_with", {"who": "W".repeat(AppSettings.NAME_MAX), "what": "Rocket launcher"})), 640.0, "the longest name still fits a narrow screen")
