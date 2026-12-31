@@ -13,7 +13,7 @@ extends SceneTree
 const OUT := "res://maps/bedroom/bedroom.tscn"
 const ROOM := 2560.0
 const CEILING := 1040.0
-## Floor art below the walking line, u (kit floor: 180 px solid, 278 - 94 drawn).
+## Floor art below the walking line, u (kit floor: 180 px solid).
 const FLOOR_DEPTH := 23.0
 const WALL_SCROLL := Vector2(0.9, 0.94)
 const PX := 1.0 / 8.0
@@ -24,8 +24,8 @@ const PROPS := [
 	["bed", Vector2(300, 0), false],
 	["book_stack", Vector2(876, 0), false],
 	["block_star", Vector2(1000, 0), false],
-	["block_moon", Vector2(1027, 0), false],
-	["block_heart", Vector2(1013, -26.25), false],
+	["block_moon", Vector2(1024, 0), false],
+	["block_heart", Vector2(1012, -22), false],
 	["toy_chest", Vector2(1110, 0), false],
 	["block_heart", Vector2(1410, 0), false],
 	["desk", Vector2(1560, 0), false],
@@ -41,19 +41,28 @@ const PROPS := [
 	["wall_shelf", Vector2(2090, -470), false],
 	["wall_shelf", Vector2(2320, -650), false],
 	["ceiling_fan", Vector2(1280, -CEILING), false],
+	["lamp", Vector2(1600, -262.5), false],
+	["globe", Vector2(560, -470), false],
+	["books_row", Vector2(230, -640), false],
+	["castle", Vector2(900, -720), false],
+	["bear", Vector2(1330, -820), false],
+	["books_small", Vector2(1700, -600), false],
+	["duck", Vector2(1920, -780), false],
+	["books_row", Vector2(2230, -470), false],
+	["ball", Vector2(1470, 0), false],
 ]
 
-## Collision polygons lifted off the floor to this height, u, so toys walk under them: the bed's
-## foot post and the desk's right leg. Without the gap, the spaces under the bed and the desk are
-## sealed and a toy spawned there can never leave. The drawn leg still reaches the floor; the toy
-## passes in front of it. The gap matches the bed rail (53 u), over a standing toy (39.5 u).
-const FLOOR_GAPS := {"Bed12": 53.0, "Desk13": 53.0}
+## Collision polygons (prop name and its number) lifted off the floor to this height, u, so toys
+## walk under them. The kit's own shapes already stop above the floor, so none need it now.
+const FLOOR_GAPS := {}
 
 ## Backdrop pieces: where they should appear when the camera looks at them (u).
 const BACK := [
-	["window", Vector2(1090, -600)],
-	["poster", Vector2(1990, -640)],
-	["poster", Vector2(560, -820)],
+	["window", Vector2(1040, -640), 1.7],
+	["poster", Vector2(1990, -640), 2.0],
+	["poster", Vector2(560, -820), 2.0],
+	["shelf_back", Vector2(200, -860), 1.6],
+	["bed_back", Vector2(2070, -4), 1.2],
 ]
 
 ## name, x, drop from y: the spawn lands on the first surface below.
@@ -110,28 +119,28 @@ func _init() -> void:
 	paper.name = "Paper"
 	paper.piece = "wall_tile"
 	paper.area = Rect2(-400, -CEILING - 300, ROOM + 800, CEILING + 300)
-	paper.wash_top = Color(0.16, 0.18, 0.3, 0.22)
+	paper.wash_top = Color(0.16, 0.12, 0.2, 0.2)
 	paper.wash_bottom = Color(0.98, 0.86, 0.66, 0.1)
 	_add(root, wall, paper)
 	for b: Array in BACK:
 		var p := KitProp.new()
 		p.name = String(b[0]).capitalize().replace(" ", "") + str(wall.get_child_count())
 		p.piece = b[0]
+		p.size_scale = b[2]
 		p.cast_shadow = false
 		var want: Vector2 = b[1]
 		# Seen from a camera centred on the piece, it lands where it is written.
 		p.position = want - want * (Vector2.ONE - WALL_SCROLL)
 		_add(root, wall, p)
-	# Moonlight through the window, added onto the wall (the lamp's glow, tinted).
-	var moon := KitProp.new()
-	moon.name = "MoonLight"
-	moon.piece = "desk_lamp_glow"
-	moon.cast_shadow = false
-	moon.size_scale = 2.4
-	moon.tint = Color(0.55, 0.68, 1.0, 0.55)
+	# Daylight through the window, added onto the wall.
+	var day := KitProp.new()
+	day.name = "WindowLight"
+	day.piece = "window_light"
+	day.cast_shadow = false
+	day.size_scale = BACK[0][2]
 	var win: Vector2 = BACK[0][1]
-	moon.position = win - win * (Vector2.ONE - WALL_SCROLL) + Vector2(115, 145)
-	_add(root, wall, moon)
+	day.position = win - win * (Vector2.ONE - WALL_SCROLL)
+	_add(root, wall, day)
 	var skirting := KitTiles.new()
 	skirting.name = "Skirting"
 	skirting.piece = "skirting"
@@ -141,10 +150,10 @@ func _init() -> void:
 
 	var light := KitProp.new()
 	light.name = "LampLight"
-	light.piece = "desk_lamp_glow"
+	light.piece = "lamp_glow"
 	light.cast_shadow = false
 	light.z_index = 5
-	light.position = Vector2(1560, 0) + (Vector2(970, 420) - Vector2(60, 3160)) * PX
+	light.position = Vector2(1600, -262.5) + Vector2(215, -440) * PX
 
 	# Props and their collision.
 	var props := Node2D.new()

@@ -1,7 +1,7 @@
 class_name ArtLibrary
 extends RefCounted
-## The art's metadata (weapons.json, fx.json, pickups.json, kit.json) and the sheets built from
-## it. Pieces are named by their path under `assets/` without `.svg`, for example `fx/tracer`.
+## The art's metadata (weapons.json, fx.json, pickups.json, the map kits' kit.json) and the sheets built from
+## it. Pieces are named by their path under `assets/` without the ending, for example `fx/tracer`.
 ## Toys come from `ToyCast` and join the `actors` sheet when one is worn (`ToyRig`).
 
 const ASSETS := "res://assets/"
@@ -32,8 +32,9 @@ static func pickups() -> Dictionary:
 	return data("pickups/pickups.json").get("pickups", {})
 
 
-static func kit() -> Dictionary:
-	return data("maps/bedroom/kit.json").get("pieces", {})
+## A map kit's pieces (assets/maps/<map>/kit.json).
+static func kit(map: String = "bedroom") -> Dictionary:
+	return data("maps/%s/kit.json" % map).get("pieces", {})
 
 
 ## Weapon art entry for a weapon id, or empty.
@@ -73,7 +74,7 @@ static func weapon_source(w: Dictionary) -> Variant:
 
 ## A shipped picture and its size in author px, from its entry in the folder's json.
 static func _picture(folder: String, d: Dictionary) -> Array:
-	return [ASSETS + folder + "/" + String(d.file), _point(d, "size")]
+	return [ASSETS + folder + "/" + String(d.file), _point(d, "size"), float(d.get("detail", 1.0))]
 
 
 static func _shadow() -> Image:
@@ -85,16 +86,21 @@ static func _shadow() -> Image:
 	return img
 
 
-## The bedroom's playable pieces (props, tiles) at full density, and its backdrop and light
-## pieces at a lower one: muted art that is meant to read soft.
-static func bedroom(backdrop: bool) -> ArtAtlas:
+## A map kit's playable pieces (props, tiles) at full density, or its backdrop and light pieces
+## at the kit's own lower one: muted art that is meant to read soft.
+static func kit_sheet(map: String, backdrop: bool) -> ArtAtlas:
 	var files := {}
-	var k := kit()
+	var k := kit(map)
 	for id: String in k:
 		var is_back: bool = k[id].kind == "backdrop" or k[id].kind == "light"
 		if is_back == backdrop:
-			files[StringName(id)] = ASSETS + "maps/bedroom/" + k[id].file
-	return ArtAtlas.sheet("bedroom_back" if backdrop else "bedroom", files, 0.75 if backdrop else 1.0)
+			files[StringName(id)] = _picture("maps/" + map, k[id])
+	var density: float = data("maps/%s/kit.json" % map).get("back_density", 0.5) if backdrop else 1.0
+	return ArtAtlas.sheet(map + "_back" if backdrop else map, files, density)
+
+
+static func bedroom(backdrop: bool) -> ArtAtlas:
+	return kit_sheet("bedroom", backdrop)
 
 
 ## A weapon's points, author px from the file's top-left.

@@ -20,687 +20,598 @@ size = Vector2(64, 1200)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvy34"]
 size = Vector2(2688, 64)
 
-[node name="Bedroom" type="Node2D" unique_id=190931457]
+[node name="Bedroom" type="Node2D" unique_id=1382814468]
 script = ExtResource("1_2ogqj")
 display_name = "Bedroom"
 bounds = Rect2(0, -1040, 2560, 1063)
 
-[node name="Backdrop" type="Node2D" parent="." unique_id=1953155816]
+[node name="Backdrop" type="Node2D" parent="." unique_id=2123424958]
 z_index = -10
 
-[node name="Wall" type="Parallax2D" parent="Backdrop" unique_id=1350153662]
+[node name="Wall" type="Parallax2D" parent="Backdrop" unique_id=715855121]
 scroll_scale = Vector2(0.9, 0.94)
 
-[node name="Paper" type="Node2D" parent="Backdrop/Wall" unique_id=915857637]
+[node name="Paper" type="Node2D" parent="Backdrop/Wall" unique_id=214913620]
 script = ExtResource("2_djorq")
 area = Rect2(-400, -1340, 3360, 1340)
-wash_top = Color(0.16, 0.18, 0.3, 0.22)
+wash_top = Color(0.16, 0.12, 0.2, 0.2)
 wash_bottom = Color(0.98, 0.86, 0.66, 0.1)
 
-[node name="Window1" type="Node2D" parent="Backdrop/Wall" unique_id=1761652509]
-position = Vector2(981, -564)
+[node name="Window1" type="Node2D" parent="Backdrop/Wall" unique_id=1505631587]
+position = Vector2(936, -601.6)
 script = ExtResource("3_nkc1q")
 piece = "window"
+size_scale = 1.7
 cast_shadow = false
 
-[node name="Poster2" type="Node2D" parent="Backdrop/Wall" unique_id=147819422]
+[node name="Poster2" type="Node2D" parent="Backdrop/Wall" unique_id=1389551192]
 position = Vector2(1791, -601.6)
 script = ExtResource("3_nkc1q")
 piece = "poster"
+size_scale = 2.0
 cast_shadow = false
 
-[node name="Poster3" type="Node2D" parent="Backdrop/Wall" unique_id=1763776743]
+[node name="Poster3" type="Node2D" parent="Backdrop/Wall" unique_id=15809397]
 position = Vector2(504, -770.8)
 script = ExtResource("3_nkc1q")
 piece = "poster"
+size_scale = 2.0
 cast_shadow = false
 
-[node name="MoonLight" type="Node2D" parent="Backdrop/Wall" unique_id=202340288]
-position = Vector2(1096, -419)
+[node name="ShelfBack4" type="Node2D" parent="Backdrop/Wall" unique_id=1010362360]
+position = Vector2(180, -808.4)
 script = ExtResource("3_nkc1q")
-piece = "desk_lamp_glow"
-size_scale = 2.4
+piece = "shelf_back"
+size_scale = 1.6
 cast_shadow = false
-tint = Color(0.55, 0.68, 1, 0.55)
 
-[node name="Skirting" type="Node2D" parent="Backdrop" unique_id=174618525]
+[node name="BedBack5" type="Node2D" parent="Backdrop/Wall" unique_id=603681141]
+position = Vector2(1764, -3.76)
+script = ExtResource("3_nkc1q")
+piece = "bed_back"
+size_scale = 1.2
+cast_shadow = false
+
+[node name="WindowLight" type="Node2D" parent="Backdrop/Wall" unique_id=1035735261]
+position = Vector2(936, -601.6)
+script = ExtResource("3_nkc1q")
+piece = "window_light"
+size_scale = 1.7
+cast_shadow = false
+
+[node name="Skirting" type="Node2D" parent="Backdrop" unique_id=1844103464]
 script = ExtResource("2_djorq")
 piece = "skirting"
 area = Rect2(-64, -40, 2688, 40)
 along_x = true
 
-[node name="Props" type="Node2D" parent="." unique_id=693895181]
+[node name="Props" type="Node2D" parent="." unique_id=1318881570]
 
-[node name="Bookshelf1" type="Node2D" parent="Props" unique_id=1579342371]
+[node name="Bookshelf1" type="Node2D" parent="Props" unique_id=1207366921]
 position = Vector2(4, 0)
 script = ExtResource("3_nkc1q")
 piece = "bookshelf"
 
-[node name="Bed1" type="Node2D" parent="Props" unique_id=869369332]
+[node name="Bed1" type="Node2D" parent="Props" unique_id=217020629]
 position = Vector2(300, 0)
 script = ExtResource("3_nkc1q")
 piece = "bed"
 
-[node name="BookStack1" type="Node2D" parent="Props" unique_id=860600014]
+[node name="BookStack1" type="Node2D" parent="Props" unique_id=1666569411]
 position = Vector2(876, 0)
 script = ExtResource("3_nkc1q")
 piece = "book_stack"
 
-[node name="BlockStar1" type="Node2D" parent="Props" unique_id=283621766]
+[node name="BlockStar1" type="Node2D" parent="Props" unique_id=1660305264]
 position = Vector2(1000, 0)
 script = ExtResource("3_nkc1q")
 piece = "block_star"
 
-[node name="BlockMoon1" type="Node2D" parent="Props" unique_id=1344173461]
-position = Vector2(1027, 0)
+[node name="BlockMoon1" type="Node2D" parent="Props" unique_id=1056556269]
+position = Vector2(1024, 0)
 script = ExtResource("3_nkc1q")
 piece = "block_moon"
 
-[node name="BlockHeart1" type="Node2D" parent="Props" unique_id=88553019]
-position = Vector2(1013, -26.25)
+[node name="BlockHeart1" type="Node2D" parent="Props" unique_id=1727490758]
+position = Vector2(1012, -22)
 script = ExtResource("3_nkc1q")
 piece = "block_heart"
 
-[node name="ToyChest1" type="Node2D" parent="Props" unique_id=713101044]
+[node name="ToyChest1" type="Node2D" parent="Props" unique_id=1048717474]
 position = Vector2(1110, 0)
 script = ExtResource("3_nkc1q")
 piece = "toy_chest"
 
-[node name="BlockHeart2" type="Node2D" parent="Props" unique_id=2043715760]
+[node name="BlockHeart2" type="Node2D" parent="Props" unique_id=1679784053]
 position = Vector2(1410, 0)
 script = ExtResource("3_nkc1q")
 piece = "block_heart"
 
-[node name="Desk1" type="Node2D" parent="Props" unique_id=1518328514]
+[node name="Desk1" type="Node2D" parent="Props" unique_id=1687287614]
 position = Vector2(1560, 0)
 script = ExtResource("3_nkc1q")
 piece = "desk"
 
-[node name="BlockMoon2" type="Node2D" parent="Props" unique_id=74550396]
+[node name="BlockMoon2" type="Node2D" parent="Props" unique_id=1918116807]
 position = Vector2(2015, 0)
 script = ExtResource("3_nkc1q")
 piece = "block_moon"
 
-[node name="BookStack2" type="Node2D" parent="Props" unique_id=1515363390]
+[node name="BookStack2" type="Node2D" parent="Props" unique_id=2135581638]
 position = Vector2(2140, 0)
 script = ExtResource("3_nkc1q")
 piece = "book_stack"
 flip = true
 
-[node name="Bookshelf2" type="Node2D" parent="Props" unique_id=1388222367]
+[node name="Bookshelf2" type="Node2D" parent="Props" unique_id=780971423]
 position = Vector2(2320, 0)
 script = ExtResource("3_nkc1q")
 piece = "bookshelf"
 flip = true
 
-[node name="WallShelf1" type="Node2D" parent="Props" unique_id=590050355]
+[node name="WallShelf1" type="Node2D" parent="Props" unique_id=1831543786]
 position = Vector2(420, -470)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 
-[node name="WallShelf2" type="Node2D" parent="Props" unique_id=1015421230]
+[node name="WallShelf2" type="Node2D" parent="Props" unique_id=725258470]
 position = Vector2(80, -640)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 flip = true
 
-[node name="WallShelf3" type="Node2D" parent="Props" unique_id=2011542385]
+[node name="WallShelf3" type="Node2D" parent="Props" unique_id=1520573635]
 position = Vector2(760, -720)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 
-[node name="WallShelf4" type="Node2D" parent="Props" unique_id=1019731970]
+[node name="WallShelf4" type="Node2D" parent="Props" unique_id=1472367199]
 position = Vector2(1180, -820)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 flip = true
 
-[node name="WallShelf5" type="Node2D" parent="Props" unique_id=563434772]
+[node name="WallShelf5" type="Node2D" parent="Props" unique_id=1235662115]
 position = Vector2(1540, -600)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 
-[node name="WallShelf6" type="Node2D" parent="Props" unique_id=1079114787]
+[node name="WallShelf6" type="Node2D" parent="Props" unique_id=1974612018]
 position = Vector2(1890, -780)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 flip = true
 
-[node name="WallShelf7" type="Node2D" parent="Props" unique_id=613203011]
+[node name="WallShelf7" type="Node2D" parent="Props" unique_id=68978893]
 position = Vector2(2090, -470)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 
-[node name="WallShelf8" type="Node2D" parent="Props" unique_id=737390569]
+[node name="WallShelf8" type="Node2D" parent="Props" unique_id=59139163]
 position = Vector2(2320, -650)
 script = ExtResource("3_nkc1q")
 piece = "wall_shelf"
 
-[node name="CeilingFan1" type="Node2D" parent="Props" unique_id=849884220]
+[node name="CeilingFan1" type="Node2D" parent="Props" unique_id=855138316]
 position = Vector2(1280, -1040)
 script = ExtResource("3_nkc1q")
 piece = "ceiling_fan"
 
-[node name="Terrain" type="StaticBody2D" parent="." unique_id=200024061]
+[node name="Lamp1" type="Node2D" parent="Props" unique_id=1585253388]
+position = Vector2(1600, -262.5)
+script = ExtResource("3_nkc1q")
+piece = "lamp"
+
+[node name="Globe1" type="Node2D" parent="Props" unique_id=1028733273]
+position = Vector2(560, -470)
+script = ExtResource("3_nkc1q")
+piece = "globe"
+
+[node name="BooksRow1" type="Node2D" parent="Props" unique_id=678657814]
+position = Vector2(230, -640)
+script = ExtResource("3_nkc1q")
+piece = "books_row"
+
+[node name="Castle1" type="Node2D" parent="Props" unique_id=295458871]
+position = Vector2(900, -720)
+script = ExtResource("3_nkc1q")
+piece = "castle"
+
+[node name="Bear1" type="Node2D" parent="Props" unique_id=161652737]
+position = Vector2(1330, -820)
+script = ExtResource("3_nkc1q")
+piece = "bear"
+
+[node name="BooksSmall1" type="Node2D" parent="Props" unique_id=532984945]
+position = Vector2(1700, -600)
+script = ExtResource("3_nkc1q")
+piece = "books_small"
+
+[node name="Duck1" type="Node2D" parent="Props" unique_id=320941807]
+position = Vector2(1920, -780)
+script = ExtResource("3_nkc1q")
+piece = "duck"
+
+[node name="BooksRow2" type="Node2D" parent="Props" unique_id=865956228]
+position = Vector2(2230, -470)
+script = ExtResource("3_nkc1q")
+piece = "books_row"
+
+[node name="Ball1" type="Node2D" parent="Props" unique_id=1645623818]
+position = Vector2(1470, 0)
+script = ExtResource("3_nkc1q")
+piece = "ball"
+
+[node name="Terrain" type="StaticBody2D" parent="." unique_id=1236691688]
 script = ExtResource("4_766wc")
 draw_shapes = false
 
-[node name="Floor" type="CollisionShape2D" parent="Terrain" unique_id=1639126817]
+[node name="Floor" type="CollisionShape2D" parent="Terrain" unique_id=534538597]
 position = Vector2(1280, 48)
 shape = SubResource("RectangleShape2D_lxuxl")
 
-[node name="WallLeft" type="CollisionShape2D" parent="Terrain" unique_id=471600407]
+[node name="WallLeft" type="CollisionShape2D" parent="Terrain" unique_id=851148089]
 position = Vector2(-32, -504)
 shape = SubResource("RectangleShape2D_7ybg7")
 
-[node name="WallRight" type="CollisionShape2D" parent="Terrain" unique_id=92603531]
+[node name="WallRight" type="CollisionShape2D" parent="Terrain" unique_id=960324269]
 position = Vector2(2592, -504)
 shape = SubResource("RectangleShape2D_73llf")
 
-[node name="Ceiling" type="CollisionShape2D" parent="Terrain" unique_id=914220601]
+[node name="Ceiling" type="CollisionShape2D" parent="Terrain" unique_id=140630308]
 position = Vector2(1280, -1072)
 shape = SubResource("RectangleShape2D_tvy34")
 
-[node name="Bookshelf11" type="CollisionPolygon2D" parent="Terrain" unique_id=558500825]
-polygon = PackedVector2Array(17.75, -92.67499, 30.5875, -92.67499, 30.5875, -17.5, 17.75, -17.5)
+[node name="Bookshelf11" type="CollisionPolygon2D" parent="Terrain" unique_id=1399786665]
+polygon = PackedVector2Array(4, -375, 15.25, -375, 15.25, -53, 4, -53)
 
-[node name="Bookshelf12" type="CollisionPolygon2D" parent="Terrain" unique_id=1142106860]
-polygon = PackedVector2Array(31.3375, -84.29999, 44.775, -84.29999, 44.775, -17.5, 31.3375, -17.5)
+[node name="Bookshelf12" type="CollisionPolygon2D" parent="Terrain" unique_id=948479384]
+polygon = PackedVector2Array(217.75, -375, 229, -375, 229, -53, 217.75, -53)
 
-[node name="Bookshelf13" type="CollisionPolygon2D" parent="Terrain" unique_id=1821983633]
-polygon = PackedVector2Array(45.525, -47.075012, 88.025, -47.075012, 88.025, -17.5, 45.525, -17.5)
+[node name="Bookshelf13" type="CollisionPolygon2D" parent="Terrain" unique_id=2012781846]
+polygon = PackedVector2Array(1, -380, 232, -380, 232, -365, 1, -365)
 
-[node name="Bookshelf14" type="CollisionPolygon2D" parent="Terrain" unique_id=1617337047]
-polygon = PackedVector2Array(120.3, -86.63751, 133.85, -86.63751, 133.85, -17.5, 120.3, -17.5)
+[node name="Bookshelf14" type="CollisionPolygon2D" parent="Terrain" unique_id=225684525]
+polygon = PackedVector2Array(15.25, -115, 217.75, -115, 217.75, -125, 15.25, -125)
 
-[node name="Bookshelf15" type="CollisionPolygon2D" parent="Terrain" unique_id=3758839]
-polygon = PackedVector2Array(134.6, -96.88751, 149.85, -96.88751, 149.85, -17.5, 134.6, -17.5)
-
-[node name="Bookshelf16" type="CollisionPolygon2D" parent="Terrain" unique_id=1825457196]
-polygon = PackedVector2Array(150.6, -84.26251, 164.3875, -84.26251, 164.3875, -17.5, 150.6, -17.5)
-
-[node name="Bookshelf17" type="CollisionPolygon2D" parent="Terrain" unique_id=2121986200]
-polygon = PackedVector2Array(165.1375, -90.787506, 178.325, -90.787506, 178.325, -17.5, 165.1375, -17.5)
-
-[node name="Bookshelf18" type="CollisionPolygon2D" parent="Terrain" unique_id=1511624712]
-polygon = PackedVector2Array(179.075, -95.5, 194.3125, -95.5, 194.3125, -17.5, 179.075, -17.5)
-
-[node name="Bookshelf19" type="CollisionPolygon2D" parent="Terrain" unique_id=1035198129]
-polygon = PackedVector2Array(195.0625, -102.13751, 210.4125, -102.13751, 210.4125, -17.5, 195.0625, -17.5)
-
-[node name="Bookshelf110" type="CollisionPolygon2D" parent="Terrain" unique_id=1804516884]
-polygon = PackedVector2Array(46.9625, -214.175, 62.725, -214.175, 62.725, -125, 46.9625, -125)
-
-[node name="Bookshelf111" type="CollisionPolygon2D" parent="Terrain" unique_id=1911053612]
-polygon = PackedVector2Array(63.475, -154.55, 105.975, -154.55, 105.975, -125, 63.475, -125)
-
-[node name="Bookshelf112" type="CollisionPolygon2D" parent="Terrain" unique_id=1414101490]
-polygon = PackedVector2Array(108.475, -198.275, 121.925, -198.275, 121.925, -125, 108.475, -125)
-
-[node name="Bookshelf113" type="CollisionPolygon2D" parent="Terrain" unique_id=397440945]
-polygon = PackedVector2Array(122.675, -199.65, 134.325, -199.65, 134.325, -125, 122.675, -125)
-
-[node name="Bookshelf114" type="CollisionPolygon2D" parent="Terrain" unique_id=543790221]
-polygon = PackedVector2Array(135.075, -214.8625, 148.2, -214.8625, 148.2, -125, 135.075, -125)
-
-[node name="Bookshelf115" type="CollisionPolygon2D" parent="Terrain" unique_id=503405066]
-polygon = PackedVector2Array(148.95, -213.55, 164.675, -213.55, 164.675, -125, 148.95, -125)
-
-[node name="Bookshelf116" type="CollisionPolygon2D" parent="Terrain" unique_id=1810731428]
-polygon = PackedVector2Array(196.7125, -214.875, 212.6875, -214.875, 212.6875, -125, 196.7125, -125)
-
-[node name="Bookshelf117" type="CollisionPolygon2D" parent="Terrain" unique_id=1195172467]
-polygon = PackedVector2Array(17.75, -303.3, 31.85, -303.3, 31.85, -232.5, 17.75, -232.5)
-
-[node name="Bookshelf118" type="CollisionPolygon2D" parent="Terrain" unique_id=1865215620]
-polygon = PackedVector2Array(32.6, -305.3375, 45.65, -305.3375, 45.65, -232.5, 32.6, -232.5)
-
-[node name="Bookshelf119" type="CollisionPolygon2D" parent="Terrain" unique_id=532944237]
-polygon = PackedVector2Array(46.4, -263.575, 88.9, -263.575, 88.9, -232.5, 46.4, -232.5)
-
-[node name="Bookshelf120" type="CollisionPolygon2D" parent="Terrain" unique_id=900674234]
-polygon = PackedVector2Array(91.4, -301.65, 103.2375, -301.65, 103.2375, -232.5, 91.4, -232.5)
-
-[node name="Bookshelf121" type="CollisionPolygon2D" parent="Terrain" unique_id=1962159444]
-polygon = PackedVector2Array(103.9875, -321.5, 118.5, -321.5, 118.5, -232.5, 103.9875, -232.5)
-
-[node name="Bookshelf122" type="CollisionPolygon2D" parent="Terrain" unique_id=2122023444]
-polygon = PackedVector2Array(119.25, -262.2, 161.75, -262.2, 161.75, -232.5, 119.25, -232.5)
-
-[node name="Bookshelf123" type="CollisionPolygon2D" parent="Terrain" unique_id=161852511]
-polygon = PackedVector2Array(164.25, -324.4625, 179.6125, -324.4625, 179.6125, -232.5, 164.25, -232.5)
-
-[node name="Bookshelf124" type="CollisionPolygon2D" parent="Terrain" unique_id=528437564]
-polygon = PackedVector2Array(180.3625, -306.0125, 196.6, -306.0125, 196.6, -232.5, 180.3625, -232.5)
-
-[node name="Bookshelf125" type="CollisionPolygon2D" parent="Terrain" unique_id=531496986]
-polygon = PackedVector2Array(197.35, -298.3625, 210.5875, -298.3625, 210.5875, -232.5, 197.35, -232.5)
-
-[node name="Bookshelf126" type="CollisionPolygon2D" parent="Terrain" unique_id=736941542]
-polygon = PackedVector2Array(15.25, -125, 217.75, -125, 217.75, -115, 15.25, -115)
-
-[node name="Bookshelf127" type="CollisionPolygon2D" parent="Terrain" unique_id=1878931666]
+[node name="Bookshelf15" type="CollisionPolygon2D" parent="Terrain" unique_id=620868238]
 polygon = PackedVector2Array(15.25, -232.5, 217.75, -232.5, 217.75, -222.5, 15.25, -222.5)
 
-[node name="Bookshelf128" type="CollisionPolygon2D" parent="Terrain" unique_id=1378112392]
-polygon = PackedVector2Array(4, -375, 15.25, -375, 15.25, 0, 4, 0)
+[node name="Bookshelf16" type="CollisionPolygon2D" parent="Terrain" unique_id=1426415546]
+polygon = PackedVector2Array(17.75, -187.5, 69, -187.5, 69, -125, 17.75, -125)
 
-[node name="Bookshelf129" type="CollisionPolygon2D" parent="Terrain" unique_id=1320058067]
-polygon = PackedVector2Array(217.75, -375, 229, -375, 229, 0, 217.75, 0)
+[node name="Bookshelf17" type="CollisionPolygon2D" parent="Terrain" unique_id=1937661033]
+polygon = PackedVector2Array(165.25, -174.5, 215.25, -174.5, 215.25, -125, 165.25, -125)
 
-[node name="Bookshelf130" type="CollisionPolygon2D" parent="Terrain" unique_id=1728282996]
-polygon = PackedVector2Array(1, -377.5, 232, -377.5, 232, -363.75, 1, -363.75)
+[node name="Bookshelf18" type="CollisionPolygon2D" parent="Terrain" unique_id=909242620]
+polygon = PackedVector2Array(126.5, -291.25, 215.25, -291.25, 215.25, -232.5, 126.5, -232.5)
 
-[node name="Bookshelf131" type="CollisionPolygon2D" parent="Terrain" unique_id=1244771074]
-polygon = PackedVector2Array(15.25, -17.5, 217.75, -17.5, 217.75, 0, 15.25, 0)
+[node name="Bookshelf19" type="CollisionPolygon2D" parent="Terrain" unique_id=607028407]
+polygon = PackedVector2Array(34, -261.25, 84, -261.25, 84, -232.5, 34, -232.5)
 
-[node name="Bookshelf132" type="CollisionPolygon2D" parent="Terrain" unique_id=1983827764]
-polygon = PackedVector2Array(128.5, -375.25, 158.5, -375.25, 158.5, -350, 128.5, -350)
+[node name="Bed11" type="CollisionPolygon2D" parent="Terrain" unique_id=1331703494]
+polygon = PackedVector2Array(300, -295, 325, -295, 325, -53, 300, -53)
 
-[node name="Bed11" type="CollisionPolygon2D" parent="Terrain" unique_id=987824435]
-polygon = PackedVector2Array(300, -300, 325, -300, 325, 0, 300, 0)
+[node name="Bed12" type="CollisionPolygon2D" parent="Terrain" unique_id=1469268731]
+polygon = PackedVector2Array(800, -211.25, 825, -211.25, 825, -53, 800, -53)
 
-[node name="Bed12" type="CollisionPolygon2D" parent="Terrain" unique_id=2146609653]
-polygon = PackedVector2Array(800, -212.5, 825, -212.5, 825, -53, 800, -53)
+[node name="Bed13" type="CollisionPolygon2D" parent="Terrain" unique_id=74845113]
+polygon = PackedVector2Array(325, -154.5, 800, -154.5, 800, -80, 325, -80)
 
-[node name="Bed13" type="CollisionPolygon2D" parent="Terrain" unique_id=580417915]
-polygon = PackedVector2Array(325, -153.75, 800, -153.75, 800, -80, 325, -80)
+[node name="Bed14" type="CollisionPolygon2D" parent="Terrain" unique_id=730247257]
+polygon = PackedVector2Array(325, -80, 800, -80, 800, -53, 325, -53)
 
-[node name="Bed14" type="CollisionPolygon2D" parent="Terrain" unique_id=599579190]
-polygon = PackedVector2Array(320, -80, 805, -80, 805, -52.5, 320, -52.5)
+[node name="Bed15" type="CollisionPolygon2D" parent="Terrain" unique_id=1231966882]
+polygon = PackedVector2Array(330, -154.5, 330, -195, 380, -208.5, 425.75, -210.5, 438.75, -190, 450, -154.5)
 
-[node name="Bed15" type="CollisionPolygon2D" parent="Terrain" unique_id=1457989212]
-polygon = PackedVector2Array(337.5, -181.25, 387.5, -187.5, 435, -182.5, 437.5, -155, 335, -155)
+[node name="BookStack11" type="CollisionPolygon2D" parent="Terrain" unique_id=1944681040]
+polygon = PackedVector2Array(878.5, -41.25, 968.5, -41.25, 968.5, -28.25, 878.5, -28.25)
 
-[node name="BookStack11" type="CollisionPolygon2D" parent="Terrain" unique_id=795039752]
-polygon = PackedVector2Array(876, -37.5, 971, -37.5, 971, 0, 876, 0)
+[node name="BookStack12" type="CollisionPolygon2D" parent="Terrain" unique_id=1972233349]
+polygon = PackedVector2Array(875.5, -28.25, 971.25, -28.25, 971.25, -13, 875.5, -13)
 
-[node name="BlockStar11" type="CollisionPolygon2D" parent="Terrain" unique_id=213045323]
-polygon = PackedVector2Array(1000, -26.25, 1026.25, -26.25, 1026.25, 0, 1000, 0)
+[node name="BookStack13" type="CollisionPolygon2D" parent="Terrain" unique_id=796978067]
+polygon = PackedVector2Array(877, -13, 970.5, -13, 970.5, 0, 877, 0)
 
-[node name="BlockMoon11" type="CollisionPolygon2D" parent="Terrain" unique_id=966135157]
-polygon = PackedVector2Array(1027, -26.25, 1053.25, -26.25, 1053.25, 0, 1027, 0)
+[node name="BlockStar11" type="CollisionPolygon2D" parent="Terrain" unique_id=282547325]
+polygon = PackedVector2Array(1000, -22, 1022, -22, 1022, 0, 1000, 0)
 
-[node name="BlockHeart11" type="CollisionPolygon2D" parent="Terrain" unique_id=1783878116]
-polygon = PackedVector2Array(1013, -52.5, 1039.25, -52.5, 1039.25, -26.25, 1013, -26.25)
+[node name="BlockMoon11" type="CollisionPolygon2D" parent="Terrain" unique_id=1400101422]
+polygon = PackedVector2Array(1024, -22, 1046, -22, 1046, 0, 1024, 0)
 
-[node name="ToyChest11" type="CollisionPolygon2D" parent="Terrain" unique_id=1826855800]
-polygon = PackedVector2Array(1103.75, -153.75, 1341.25, -153.75, 1341.25, -131.25, 1103.75, -131.25)
+[node name="BlockHeart11" type="CollisionPolygon2D" parent="Terrain" unique_id=602485805]
+polygon = PackedVector2Array(1012, -44, 1034, -44, 1034, -22, 1012, -22)
 
-[node name="ToyChest12" type="CollisionPolygon2D" parent="Terrain" unique_id=74409502]
-polygon = PackedVector2Array(1110, -131.25, 1335, -131.25, 1335, 0, 1110, 0)
+[node name="ToyChest11" type="CollisionPolygon2D" parent="Terrain" unique_id=1431561089]
+polygon = PackedVector2Array(1103.75, -153.75, 1341.25, -153.75, 1341.25, -120, 1103.75, -120)
 
-[node name="BlockHeart21" type="CollisionPolygon2D" parent="Terrain" unique_id=709759591]
-polygon = PackedVector2Array(1410, -26.25, 1436.25, -26.25, 1436.25, 0, 1410, 0)
+[node name="ToyChest12" type="CollisionPolygon2D" parent="Terrain" unique_id=133882457]
+polygon = PackedVector2Array(1110, -120, 1335, -120, 1335, 0, 1110, 0)
 
-[node name="Desk11" type="CollisionPolygon2D" parent="Terrain" unique_id=1249012143]
-polygon = PackedVector2Array(1555, -262.5, 1940, -262.5, 1940, -250, 1555, -250)
+[node name="BlockHeart21" type="CollisionPolygon2D" parent="Terrain" unique_id=1440762598]
+polygon = PackedVector2Array(1410, -22, 1432, -22, 1432, 0, 1410, 0)
 
-[node name="Desk12" type="CollisionPolygon2D" parent="Terrain" unique_id=2074115589]
-polygon = PackedVector2Array(1560, -250, 1672.5, -250, 1672.5, 0, 1560, 0)
+[node name="Desk11" type="CollisionPolygon2D" parent="Terrain" unique_id=661573259]
+polygon = PackedVector2Array(1555, -262.5, 1940, -262.5, 1940, -245, 1555, -245)
 
-[node name="Desk13" type="CollisionPolygon2D" parent="Terrain" unique_id=1527026918]
-polygon = PackedVector2Array(1916.25, -250, 1928.75, -250, 1928.75, -53, 1916.25, -53)
+[node name="Desk12" type="CollisionPolygon2D" parent="Terrain" unique_id=1469174761]
+polygon = PackedVector2Array(1560, -245, 1672.5, -245, 1672.5, 0, 1560, 0)
 
-[node name="Desk14" type="CollisionPolygon2D" parent="Terrain" unique_id=1157594915]
-polygon = PackedVector2Array(1797.5, -288.75, 1892.5, -288.75, 1892.5, -262.5, 1797.5, -262.5)
+[node name="BlockMoon21" type="CollisionPolygon2D" parent="Terrain" unique_id=174835662]
+polygon = PackedVector2Array(2015, -22, 2037, -22, 2037, 0, 2015, 0)
 
-[node name="Desk15" type="CollisionPolygon2D" parent="Terrain" unique_id=844619077]
-polygon = PackedVector2Array(1747.5, -315, 1780, -315, 1780, -262.5, 1747.5, -262.5)
+[node name="BookStack21" type="CollisionPolygon2D" parent="Terrain" unique_id=1288357132]
+polygon = PackedVector2Array(2232.5, -41.25, 2142.5, -41.25, 2142.5, -28.25, 2232.5, -28.25)
 
-[node name="Desk16" type="CollisionPolygon2D" parent="Terrain" unique_id=41613288]
-polygon = PackedVector2Array(1582.5, -272.5, 1637.5, -272.5, 1637.5, -262.5, 1582.5, -262.5)
+[node name="BookStack22" type="CollisionPolygon2D" parent="Terrain" unique_id=325240369]
+polygon = PackedVector2Array(2235.5, -28.25, 2139.75, -28.25, 2139.75, -13, 2235.5, -13)
 
-[node name="Desk17" type="CollisionPolygon2D" parent="Terrain" unique_id=1137004239]
-polygon = PackedVector2Array(1662.5, -375, 1685, -375, 1685, -371.25, 1662.5, -371.25)
+[node name="BookStack23" type="CollisionPolygon2D" parent="Terrain" unique_id=1302681884]
+polygon = PackedVector2Array(2234, -13, 2140.5, -13, 2140.5, 0, 2234, 0)
 
-[node name="BlockMoon21" type="CollisionPolygon2D" parent="Terrain" unique_id=1512150126]
-polygon = PackedVector2Array(2015, -26.25, 2041.25, -26.25, 2041.25, 0, 2015, 0)
+[node name="Bookshelf21" type="CollisionPolygon2D" parent="Terrain" unique_id=898785951]
+polygon = PackedVector2Array(2545, -375, 2533.75, -375, 2533.75, -53, 2545, -53)
 
-[node name="BookStack21" type="CollisionPolygon2D" parent="Terrain" unique_id=1412258988]
-polygon = PackedVector2Array(2232.5, -37.5, 2137.5, -37.5, 2137.5, 0, 2232.5, 0)
+[node name="Bookshelf22" type="CollisionPolygon2D" parent="Terrain" unique_id=593012696]
+polygon = PackedVector2Array(2331.25, -375, 2320, -375, 2320, -53, 2331.25, -53)
 
-[node name="Bookshelf21" type="CollisionPolygon2D" parent="Terrain" unique_id=102871642]
-polygon = PackedVector2Array(2531.25, -92.67499, 2518.4126, -92.67499, 2518.4126, -17.5, 2531.25, -17.5)
+[node name="Bookshelf23" type="CollisionPolygon2D" parent="Terrain" unique_id=950422188]
+polygon = PackedVector2Array(2548, -380, 2317, -380, 2317, -365, 2548, -365)
 
-[node name="Bookshelf22" type="CollisionPolygon2D" parent="Terrain" unique_id=980840862]
-polygon = PackedVector2Array(2517.6626, -84.29999, 2504.225, -84.29999, 2504.225, -17.5, 2517.6626, -17.5)
+[node name="Bookshelf24" type="CollisionPolygon2D" parent="Terrain" unique_id=1274111664]
+polygon = PackedVector2Array(2533.75, -115, 2331.25, -115, 2331.25, -125, 2533.75, -125)
 
-[node name="Bookshelf23" type="CollisionPolygon2D" parent="Terrain" unique_id=1276863144]
-polygon = PackedVector2Array(2503.475, -47.075012, 2460.975, -47.075012, 2460.975, -17.5, 2503.475, -17.5)
-
-[node name="Bookshelf24" type="CollisionPolygon2D" parent="Terrain" unique_id=4619177]
-polygon = PackedVector2Array(2428.7, -86.63751, 2415.15, -86.63751, 2415.15, -17.5, 2428.7, -17.5)
-
-[node name="Bookshelf25" type="CollisionPolygon2D" parent="Terrain" unique_id=678312057]
-polygon = PackedVector2Array(2414.4, -96.88751, 2399.15, -96.88751, 2399.15, -17.5, 2414.4, -17.5)
-
-[node name="Bookshelf26" type="CollisionPolygon2D" parent="Terrain" unique_id=1424067252]
-polygon = PackedVector2Array(2398.4, -84.26251, 2384.6125, -84.26251, 2384.6125, -17.5, 2398.4, -17.5)
-
-[node name="Bookshelf27" type="CollisionPolygon2D" parent="Terrain" unique_id=537818210]
-polygon = PackedVector2Array(2383.8625, -90.787506, 2370.675, -90.787506, 2370.675, -17.5, 2383.8625, -17.5)
-
-[node name="Bookshelf28" type="CollisionPolygon2D" parent="Terrain" unique_id=1461480165]
-polygon = PackedVector2Array(2369.925, -95.5, 2354.6875, -95.5, 2354.6875, -17.5, 2369.925, -17.5)
-
-[node name="Bookshelf29" type="CollisionPolygon2D" parent="Terrain" unique_id=674464619]
-polygon = PackedVector2Array(2353.9375, -102.13751, 2338.5874, -102.13751, 2338.5874, -17.5, 2353.9375, -17.5)
-
-[node name="Bookshelf210" type="CollisionPolygon2D" parent="Terrain" unique_id=1513475803]
-polygon = PackedVector2Array(2502.0376, -214.175, 2486.275, -214.175, 2486.275, -125, 2502.0376, -125)
-
-[node name="Bookshelf211" type="CollisionPolygon2D" parent="Terrain" unique_id=629400956]
-polygon = PackedVector2Array(2485.525, -154.55, 2443.025, -154.55, 2443.025, -125, 2485.525, -125)
-
-[node name="Bookshelf212" type="CollisionPolygon2D" parent="Terrain" unique_id=739251041]
-polygon = PackedVector2Array(2440.525, -198.275, 2427.075, -198.275, 2427.075, -125, 2440.525, -125)
-
-[node name="Bookshelf213" type="CollisionPolygon2D" parent="Terrain" unique_id=1363218117]
-polygon = PackedVector2Array(2426.325, -199.65, 2414.675, -199.65, 2414.675, -125, 2426.325, -125)
-
-[node name="Bookshelf214" type="CollisionPolygon2D" parent="Terrain" unique_id=102909442]
-polygon = PackedVector2Array(2413.925, -214.8625, 2400.8, -214.8625, 2400.8, -125, 2413.925, -125)
-
-[node name="Bookshelf215" type="CollisionPolygon2D" parent="Terrain" unique_id=1360594574]
-polygon = PackedVector2Array(2400.05, -213.55, 2384.325, -213.55, 2384.325, -125, 2400.05, -125)
-
-[node name="Bookshelf216" type="CollisionPolygon2D" parent="Terrain" unique_id=348935592]
-polygon = PackedVector2Array(2352.2876, -214.875, 2336.3125, -214.875, 2336.3125, -125, 2352.2876, -125)
-
-[node name="Bookshelf217" type="CollisionPolygon2D" parent="Terrain" unique_id=1889491693]
-polygon = PackedVector2Array(2531.25, -303.3, 2517.15, -303.3, 2517.15, -232.5, 2531.25, -232.5)
-
-[node name="Bookshelf218" type="CollisionPolygon2D" parent="Terrain" unique_id=1473410745]
-polygon = PackedVector2Array(2516.4, -305.3375, 2503.35, -305.3375, 2503.35, -232.5, 2516.4, -232.5)
-
-[node name="Bookshelf219" type="CollisionPolygon2D" parent="Terrain" unique_id=128281293]
-polygon = PackedVector2Array(2502.6, -263.575, 2460.1, -263.575, 2460.1, -232.5, 2502.6, -232.5)
-
-[node name="Bookshelf220" type="CollisionPolygon2D" parent="Terrain" unique_id=600376774]
-polygon = PackedVector2Array(2457.6, -301.65, 2445.7625, -301.65, 2445.7625, -232.5, 2457.6, -232.5)
-
-[node name="Bookshelf221" type="CollisionPolygon2D" parent="Terrain" unique_id=347171852]
-polygon = PackedVector2Array(2445.0125, -321.5, 2430.5, -321.5, 2430.5, -232.5, 2445.0125, -232.5)
-
-[node name="Bookshelf222" type="CollisionPolygon2D" parent="Terrain" unique_id=46123933]
-polygon = PackedVector2Array(2429.75, -262.2, 2387.25, -262.2, 2387.25, -232.5, 2429.75, -232.5)
-
-[node name="Bookshelf223" type="CollisionPolygon2D" parent="Terrain" unique_id=2038230222]
-polygon = PackedVector2Array(2384.75, -324.4625, 2369.3875, -324.4625, 2369.3875, -232.5, 2384.75, -232.5)
-
-[node name="Bookshelf224" type="CollisionPolygon2D" parent="Terrain" unique_id=492469230]
-polygon = PackedVector2Array(2368.6375, -306.0125, 2352.4, -306.0125, 2352.4, -232.5, 2368.6375, -232.5)
-
-[node name="Bookshelf225" type="CollisionPolygon2D" parent="Terrain" unique_id=739568829]
-polygon = PackedVector2Array(2351.65, -298.3625, 2338.4126, -298.3625, 2338.4126, -232.5, 2351.65, -232.5)
-
-[node name="Bookshelf226" type="CollisionPolygon2D" parent="Terrain" unique_id=1442982027]
-polygon = PackedVector2Array(2533.75, -125, 2331.25, -125, 2331.25, -115, 2533.75, -115)
-
-[node name="Bookshelf227" type="CollisionPolygon2D" parent="Terrain" unique_id=787641096]
+[node name="Bookshelf25" type="CollisionPolygon2D" parent="Terrain" unique_id=1909251872]
 polygon = PackedVector2Array(2533.75, -232.5, 2331.25, -232.5, 2331.25, -222.5, 2533.75, -222.5)
 
-[node name="Bookshelf228" type="CollisionPolygon2D" parent="Terrain" unique_id=144016842]
-polygon = PackedVector2Array(2545, -375, 2533.75, -375, 2533.75, 0, 2545, 0)
+[node name="Bookshelf26" type="CollisionPolygon2D" parent="Terrain" unique_id=931578999]
+polygon = PackedVector2Array(2531.25, -187.5, 2480, -187.5, 2480, -125, 2531.25, -125)
 
-[node name="Bookshelf229" type="CollisionPolygon2D" parent="Terrain" unique_id=81700751]
-polygon = PackedVector2Array(2331.25, -375, 2320, -375, 2320, 0, 2331.25, 0)
+[node name="Bookshelf27" type="CollisionPolygon2D" parent="Terrain" unique_id=1693704687]
+polygon = PackedVector2Array(2383.75, -174.5, 2333.75, -174.5, 2333.75, -125, 2383.75, -125)
 
-[node name="Bookshelf230" type="CollisionPolygon2D" parent="Terrain" unique_id=594708185]
-polygon = PackedVector2Array(2548, -377.5, 2317, -377.5, 2317, -363.75, 2548, -363.75)
+[node name="Bookshelf28" type="CollisionPolygon2D" parent="Terrain" unique_id=1051327966]
+polygon = PackedVector2Array(2422.5, -291.25, 2333.75, -291.25, 2333.75, -232.5, 2422.5, -232.5)
 
-[node name="Bookshelf231" type="CollisionPolygon2D" parent="Terrain" unique_id=1332503054]
-polygon = PackedVector2Array(2533.75, -17.5, 2331.25, -17.5, 2331.25, 0, 2533.75, 0)
+[node name="Bookshelf29" type="CollisionPolygon2D" parent="Terrain" unique_id=107516651]
+polygon = PackedVector2Array(2515, -261.25, 2465, -261.25, 2465, -232.5, 2515, -232.5)
 
-[node name="Bookshelf232" type="CollisionPolygon2D" parent="Terrain" unique_id=116081987]
-polygon = PackedVector2Array(2420.5, -375.25, 2390.5, -375.25, 2390.5, -350, 2420.5, -350)
+[node name="WallShelf11" type="CollisionPolygon2D" parent="Terrain" unique_id=390526456]
+polygon = PackedVector2Array(417.5, -470, 610, -470, 610, -460.75, 417.5, -460.75)
 
-[node name="WallShelf11" type="CollisionPolygon2D" parent="Terrain" unique_id=1993331014]
-polygon = PackedVector2Array(417.5, -470, 610, -470, 610, -458.75, 417.5, -458.75)
+[node name="WallShelf21" type="CollisionPolygon2D" parent="Terrain" unique_id=1730556226]
+polygon = PackedVector2Array(269.5, -640, 77, -640, 77, -630.75, 269.5, -630.75)
 
-[node name="WallShelf12" type="CollisionPolygon2D" parent="Terrain" unique_id=1768356397]
-polygon = PackedVector2Array(433.75, -525, 471.25, -525, 471.25, -470, 433.75, -470)
+[node name="WallShelf31" type="CollisionPolygon2D" parent="Terrain" unique_id=760087423]
+polygon = PackedVector2Array(757.5, -720, 950, -720, 950, -710.75, 757.5, -710.75)
 
-[node name="WallShelf13" type="CollisionPolygon2D" parent="Terrain" unique_id=1984673842]
-polygon = PackedVector2Array(500, -525, 530, -525, 530, -470, 500, -470)
+[node name="WallShelf41" type="CollisionPolygon2D" parent="Terrain" unique_id=1868772007]
+polygon = PackedVector2Array(1369.5, -820, 1177, -820, 1177, -810.75, 1369.5, -810.75)
 
-[node name="WallShelf14" type="CollisionPolygon2D" parent="Terrain" unique_id=1952356962]
-polygon = PackedVector2Array(567.5, -522.5, 576.25, -522.5, 576.25, -470, 567.5, -470)
+[node name="WallShelf51" type="CollisionPolygon2D" parent="Terrain" unique_id=1651370339]
+polygon = PackedVector2Array(1537.5, -600, 1730, -600, 1730, -590.75, 1537.5, -590.75)
 
-[node name="WallShelf21" type="CollisionPolygon2D" parent="Terrain" unique_id=67317708]
-polygon = PackedVector2Array(270, -640, 77.5, -640, 77.5, -628.75, 270, -628.75)
+[node name="WallShelf61" type="CollisionPolygon2D" parent="Terrain" unique_id=939843187]
+polygon = PackedVector2Array(2079.5, -780, 1887, -780, 1887, -770.75, 2079.5, -770.75)
 
-[node name="WallShelf22" type="CollisionPolygon2D" parent="Terrain" unique_id=690620965]
-polygon = PackedVector2Array(253.75, -695, 216.25, -695, 216.25, -640, 253.75, -640)
+[node name="WallShelf71" type="CollisionPolygon2D" parent="Terrain" unique_id=1935956584]
+polygon = PackedVector2Array(2087.5, -470, 2280, -470, 2280, -460.75, 2087.5, -460.75)
 
-[node name="WallShelf23" type="CollisionPolygon2D" parent="Terrain" unique_id=1952083380]
-polygon = PackedVector2Array(187.5, -695, 157.5, -695, 157.5, -640, 187.5, -640)
+[node name="WallShelf81" type="CollisionPolygon2D" parent="Terrain" unique_id=647360942]
+polygon = PackedVector2Array(2317.5, -650, 2510, -650, 2510, -640.75, 2317.5, -640.75)
 
-[node name="WallShelf24" type="CollisionPolygon2D" parent="Terrain" unique_id=300392184]
-polygon = PackedVector2Array(120, -692.5, 111.25, -692.5, 111.25, -640, 120, -640)
+[node name="CeilingFan11" type="CollisionPolygon2D" parent="Terrain" unique_id=854032711]
+polygon = PackedVector2Array(1248.75, -992.5, 1311.25, -992.5, 1311.25, -970, 1248.75, -970)
 
-[node name="WallShelf31" type="CollisionPolygon2D" parent="Terrain" unique_id=1230197490]
-polygon = PackedVector2Array(757.5, -720, 950, -720, 950, -708.75, 757.5, -708.75)
+[node name="CeilingFan12" type="CollisionPolygon2D" parent="Terrain" unique_id=898520398]
+polygon = PackedVector2Array(1080, -985, 1260, -985, 1260, -977.5, 1080, -977.5)
 
-[node name="WallShelf32" type="CollisionPolygon2D" parent="Terrain" unique_id=645160771]
-polygon = PackedVector2Array(773.75, -775, 811.25, -775, 811.25, -720, 773.75, -720)
+[node name="CeilingFan13" type="CollisionPolygon2D" parent="Terrain" unique_id=1788269566]
+polygon = PackedVector2Array(1300, -985, 1480, -985, 1480, -977.5, 1300, -977.5)
 
-[node name="WallShelf33" type="CollisionPolygon2D" parent="Terrain" unique_id=2138190028]
-polygon = PackedVector2Array(840, -775, 870, -775, 870, -720, 840, -720)
+[node name="Lamp11" type="CollisionPolygon2D" parent="Terrain" unique_id=1002887631]
+polygon = PackedVector2Array(1612.5, -342.5, 1641.25, -342.5, 1652.5, -303.75, 1652.5, -298.75, 1601.25, -298.75, 1601.25, -303.75)
 
-[node name="WallShelf34" type="CollisionPolygon2D" parent="Terrain" unique_id=2031620165]
-polygon = PackedVector2Array(907.5, -772.5, 916.25, -772.5, 916.25, -720, 907.5, -720)
+[node name="Lamp12" type="CollisionPolygon2D" parent="Terrain" unique_id=2018929650]
+polygon = PackedVector2Array(1622, -298.75, 1631.75, -298.75, 1631.75, -276.25, 1622, -276.25)
 
-[node name="WallShelf41" type="CollisionPolygon2D" parent="Terrain" unique_id=1767452242]
-polygon = PackedVector2Array(1370, -820, 1177.5, -820, 1177.5, -808.75, 1370, -808.75)
+[node name="Lamp13" type="CollisionPolygon2D" parent="Terrain" unique_id=65667347]
+polygon = PackedVector2Array(1612.5, -276.25, 1641.25, -276.25, 1641.25, -262.5, 1612.5, -262.5)
 
-[node name="WallShelf42" type="CollisionPolygon2D" parent="Terrain" unique_id=1206264335]
-polygon = PackedVector2Array(1353.75, -875, 1316.25, -875, 1316.25, -820, 1353.75, -820)
+[node name="Globe11" type="CollisionPolygon2D" parent="Terrain" unique_id=953571152]
+polygon = PackedVector2Array(569.25, -492.25, 573.375, -491.15, 576.4, -488.125, 577.5, -484, 576.4, -479.875, 573.375, -476.85, 569.25, -475.75, 565.125, -476.85, 562.1, -479.875, 561, -484, 562.1, -488.125, 565.125, -491.15)
 
-[node name="WallShelf43" type="CollisionPolygon2D" parent="Terrain" unique_id=1554153741]
-polygon = PackedVector2Array(1287.5, -875, 1257.5, -875, 1257.5, -820, 1287.5, -820)
+[node name="Globe12" type="CollisionPolygon2D" parent="Terrain" unique_id=1090251591]
+polygon = PackedVector2Array(564.75, -473.5, 575.25, -473.5, 575.25, -470, 564.75, -470)
 
-[node name="WallShelf44" type="CollisionPolygon2D" parent="Terrain" unique_id=941594108]
-polygon = PackedVector2Array(1220, -872.5, 1211.25, -872.5, 1211.25, -820, 1220, -820)
+[node name="BooksRow11" type="CollisionPolygon2D" parent="Terrain" unique_id=462941087]
+polygon = PackedVector2Array(230, -654.75, 236.5, -654.75, 236.5, -640, 230, -640)
 
-[node name="WallShelf51" type="CollisionPolygon2D" parent="Terrain" unique_id=472352409]
-polygon = PackedVector2Array(1537.5, -600, 1730, -600, 1730, -588.75, 1537.5, -588.75)
+[node name="BooksRow12" type="CollisionPolygon2D" parent="Terrain" unique_id=1375193803]
+polygon = PackedVector2Array(236.75, -659.5, 242.5, -659.5, 242.5, -640, 236.75, -640)
 
-[node name="WallShelf52" type="CollisionPolygon2D" parent="Terrain" unique_id=2068042498]
-polygon = PackedVector2Array(1553.75, -655, 1591.25, -655, 1591.25, -600, 1553.75, -600)
+[node name="BooksRow13" type="CollisionPolygon2D" parent="Terrain" unique_id=2140269085]
+polygon = PackedVector2Array(242.75, -661.75, 252.25, -661.75, 252.25, -640, 242.75, -640)
 
-[node name="WallShelf53" type="CollisionPolygon2D" parent="Terrain" unique_id=60745577]
-polygon = PackedVector2Array(1620, -655, 1650, -655, 1650, -600, 1620, -600)
+[node name="BooksRow14" type="CollisionPolygon2D" parent="Terrain" unique_id=1733511163]
+polygon = PackedVector2Array(253.5, -658.5, 263.5, -658.5, 263.5, -640, 253.5, -640)
 
-[node name="WallShelf54" type="CollisionPolygon2D" parent="Terrain" unique_id=1030393794]
-polygon = PackedVector2Array(1687.5, -652.5, 1696.25, -652.5, 1696.25, -600, 1687.5, -600)
+[node name="Castle11" type="CollisionPolygon2D" parent="Terrain" unique_id=1246125925]
+polygon = PackedVector2Array(903.25, -737.25, 915, -749.75, 927, -737.25, 927, -720, 903.25, -720)
 
-[node name="WallShelf61" type="CollisionPolygon2D" parent="Terrain" unique_id=1078907418]
-polygon = PackedVector2Array(2080, -780, 1887.5, -780, 1887.5, -768.75, 2080, -768.75)
+[node name="Castle12" type="CollisionPolygon2D" parent="Terrain" unique_id=1553274762]
+polygon = PackedVector2Array(896.75, -728.25, 903.25, -728.25, 903.25, -720, 896.75, -720)
 
-[node name="WallShelf62" type="CollisionPolygon2D" parent="Terrain" unique_id=159270849]
-polygon = PackedVector2Array(2063.75, -835, 2026.25, -835, 2026.25, -780, 2063.75, -780)
+[node name="Castle13" type="CollisionPolygon2D" parent="Terrain" unique_id=1007172679]
+polygon = PackedVector2Array(927, -730.25, 936.25, -730.25, 936.25, -720, 927, -720)
 
-[node name="WallShelf63" type="CollisionPolygon2D" parent="Terrain" unique_id=2091152276]
-polygon = PackedVector2Array(1997.5, -835, 1967.5, -835, 1967.5, -780, 1997.5, -780)
+[node name="Bear11" type="CollisionPolygon2D" parent="Terrain" unique_id=958854535]
+polygon = PackedVector2Array(1331.75, -834, 1333.75, -838.75, 1340.75, -838.75, 1343, -834, 1344.75, -825, 1344, -820, 1330.75, -820, 1330, -825)
 
-[node name="WallShelf64" type="CollisionPolygon2D" parent="Terrain" unique_id=2001421259]
-polygon = PackedVector2Array(1930, -832.5, 1921.25, -832.5, 1921.25, -780, 1930, -780)
+[node name="BooksSmall11" type="CollisionPolygon2D" parent="Terrain" unique_id=187724208]
+polygon = PackedVector2Array(1701, -610.75, 1723, -610.75, 1723, -605.5, 1701, -605.5)
 
-[node name="WallShelf71" type="CollisionPolygon2D" parent="Terrain" unique_id=1313960387]
-polygon = PackedVector2Array(2087.5, -470, 2280, -470, 2280, -458.75, 2087.5, -458.75)
+[node name="BooksSmall12" type="CollisionPolygon2D" parent="Terrain" unique_id=1932282634]
+polygon = PackedVector2Array(1700, -605.5, 1723, -605.5, 1723, -600, 1700, -600)
 
-[node name="WallShelf72" type="CollisionPolygon2D" parent="Terrain" unique_id=1555579107]
-polygon = PackedVector2Array(2103.75, -525, 2141.25, -525, 2141.25, -470, 2103.75, -470)
+[node name="Duck11" type="CollisionPolygon2D" parent="Terrain" unique_id=264105143]
+polygon = PackedVector2Array(1920.5, -790.5, 1926.25, -790.5, 1928, -796, 1931, -797.75, 1934, -796.25, 1935.25, -792.5, 1933, -788.25, 1933.5, -780, 1921.5, -780, 1920.25, -785.75)
 
-[node name="WallShelf73" type="CollisionPolygon2D" parent="Terrain" unique_id=1580890219]
-polygon = PackedVector2Array(2170, -525, 2200, -525, 2200, -470, 2170, -470)
+[node name="BooksRow21" type="CollisionPolygon2D" parent="Terrain" unique_id=583726459]
+polygon = PackedVector2Array(2230, -484.75, 2236.5, -484.75, 2236.5, -470, 2230, -470)
 
-[node name="WallShelf74" type="CollisionPolygon2D" parent="Terrain" unique_id=1157427978]
-polygon = PackedVector2Array(2237.5, -522.5, 2246.25, -522.5, 2246.25, -470, 2237.5, -470)
+[node name="BooksRow22" type="CollisionPolygon2D" parent="Terrain" unique_id=171142264]
+polygon = PackedVector2Array(2236.75, -489.5, 2242.5, -489.5, 2242.5, -470, 2236.75, -470)
 
-[node name="WallShelf81" type="CollisionPolygon2D" parent="Terrain" unique_id=1614757557]
-polygon = PackedVector2Array(2317.5, -650, 2510, -650, 2510, -638.75, 2317.5, -638.75)
+[node name="BooksRow23" type="CollisionPolygon2D" parent="Terrain" unique_id=1813506111]
+polygon = PackedVector2Array(2242.75, -491.75, 2252.25, -491.75, 2252.25, -470, 2242.75, -470)
 
-[node name="WallShelf82" type="CollisionPolygon2D" parent="Terrain" unique_id=1668394627]
-polygon = PackedVector2Array(2333.75, -705, 2371.25, -705, 2371.25, -650, 2333.75, -650)
+[node name="BooksRow24" type="CollisionPolygon2D" parent="Terrain" unique_id=1039234763]
+polygon = PackedVector2Array(2253.5, -488.5, 2263.5, -488.5, 2263.5, -470, 2253.5, -470)
 
-[node name="WallShelf83" type="CollisionPolygon2D" parent="Terrain" unique_id=1264019403]
-polygon = PackedVector2Array(2400, -705, 2430, -705, 2430, -650, 2400, -650)
+[node name="Ball11" type="CollisionPolygon2D" parent="Terrain" unique_id=915123527]
+polygon = PackedVector2Array(1484.75, -29.5, 1492.125, -27.525, 1497.525, -22.125, 1499.5, -14.75, 1497.525, -7.375, 1492.125, -1.9750004, 1484.75, 0, 1477.375, -1.9750004, 1471.975, -7.375, 1470, -14.75, 1471.975, -22.125, 1477.375, -27.525)
 
-[node name="WallShelf84" type="CollisionPolygon2D" parent="Terrain" unique_id=2005667078]
-polygon = PackedVector2Array(2467.5, -702.5, 2476.25, -702.5, 2476.25, -650, 2467.5, -650)
-
-[node name="CeilingFan11" type="CollisionPolygon2D" parent="Terrain" unique_id=959547757]
-polygon = PackedVector2Array(1248.75, -990, 1311.25, -990, 1311.25, -963.75, 1248.75, -963.75)
-
-[node name="CeilingFan12" type="CollisionPolygon2D" parent="Terrain" unique_id=1317468896]
-polygon = PackedVector2Array(1080, -981.25, 1260, -980, 1260, -977.5, 1080, -977.5)
-
-[node name="CeilingFan13" type="CollisionPolygon2D" parent="Terrain" unique_id=1910503521]
-polygon = PackedVector2Array(1300, -980, 1480, -981.25, 1480, -977.5, 1300, -977.5)
-
-[node name="LampLight" type="Node2D" parent="." unique_id=1752530320]
+[node name="LampLight" type="Node2D" parent="." unique_id=14495712]
 z_index = 5
-position = Vector2(1673.75, -342.5)
+position = Vector2(1626.875, -317.5)
 script = ExtResource("3_nkc1q")
-piece = "desk_lamp_glow"
+piece = "lamp_glow"
 cast_shadow = false
 
-[node name="FloorBoards" type="Node2D" parent="." unique_id=769446833]
+[node name="FloorBoards" type="Node2D" parent="." unique_id=791891278]
 script = ExtResource("2_djorq")
 piece = "floor"
 area = Rect2(-64, -12, 2688, 12)
 along_x = true
 
-[node name="Spawns" type="Node2D" parent="." unique_id=684822747]
+[node name="Spawns" type="Node2D" parent="." unique_id=548611997]
 
-[node name="FloorLeft" type="Marker2D" parent="Spawns" unique_id=1565149631]
+[node name="FloorLeft" type="Marker2D" parent="Spawns" unique_id=1327717051]
 position = Vector2(268, 0)
 script = ExtResource("5_hchn5")
 
-[node name="UnderBed" type="Marker2D" parent="Spawns" unique_id=7785778]
+[node name="UnderBed" type="Marker2D" parent="Spawns" unique_id=386967431]
 position = Vector2(560, 0)
 script = ExtResource("5_hchn5")
 
-[node name="FloorBlocks" type="Marker2D" parent="Spawns" unique_id=920392256]
+[node name="FloorBlocks" type="Marker2D" parent="Spawns" unique_id=2122308317]
 position = Vector2(1076, 0)
 script = ExtResource("5_hchn5")
 
-[node name="FloorMid" type="Marker2D" parent="Spawns" unique_id=1142441826]
-position = Vector2(1480, 0)
+[node name="FloorMid" type="Marker2D" parent="Spawns" unique_id=1669024193]
+position = Vector2(1480, -1.25)
 script = ExtResource("5_hchn5")
 
-[node name="UnderDesk" type="Marker2D" parent="Spawns" unique_id=215953503]
+[node name="UnderDesk" type="Marker2D" parent="Spawns" unique_id=1535488784]
 position = Vector2(1700, 0)
 script = ExtResource("5_hchn5")
 
-[node name="FloorRight" type="Marker2D" parent="Spawns" unique_id=1588656700]
+[node name="FloorRight" type="Marker2D" parent="Spawns" unique_id=872116883]
 position = Vector2(2240, 0)
 script = ExtResource("5_hchn5")
 
-[node name="Bed" type="Marker2D" parent="Spawns" unique_id=1351738188]
-position = Vector2(600, -153.75)
+[node name="Bed" type="Marker2D" parent="Spawns" unique_id=458340235]
+position = Vector2(600, -154.5)
 script = ExtResource("5_hchn5")
 
-[node name="Chest" type="Marker2D" parent="Spawns" unique_id=1147206596]
+[node name="Chest" type="Marker2D" parent="Spawns" unique_id=531688903]
 position = Vector2(1230, -153.75)
 script = ExtResource("5_hchn5")
 
-[node name="Desk" type="Marker2D" parent="Spawns" unique_id=1969349220]
-position = Vector2(1760, -315)
+[node name="Desk" type="Marker2D" parent="Spawns" unique_id=477998198]
+position = Vector2(1760, -262.5)
 script = ExtResource("5_hchn5")
 
-[node name="ShelfTopLeft" type="Marker2D" parent="Spawns" unique_id=824441833]
-position = Vector2(120, -377.5)
+[node name="ShelfTopLeft" type="Marker2D" parent="Spawns" unique_id=1320684633]
+position = Vector2(120, -380)
 script = ExtResource("5_hchn5")
 
-[node name="ShelfTopRight" type="Marker2D" parent="Spawns" unique_id=7565387]
-position = Vector2(2436, -377.5)
+[node name="ShelfTopRight" type="Marker2D" parent="Spawns" unique_id=546428823]
+position = Vector2(2436, -380)
 script = ExtResource("5_hchn5")
 
-[node name="ShelfHighLeft" type="Marker2D" parent="Spawns" unique_id=561161426]
-position = Vector2(860, -775)
+[node name="ShelfHighLeft" type="Marker2D" parent="Spawns" unique_id=68755140]
+position = Vector2(860, -720)
 script = ExtResource("5_hchn5")
 
-[node name="ShelfHighRight" type="Marker2D" parent="Spawns" unique_id=2024667106]
-position = Vector2(1990, -835)
+[node name="ShelfHighRight" type="Marker2D" parent="Spawns" unique_id=610556236]
+position = Vector2(1990, -780)
 script = ExtResource("5_hchn5")
 
-[node name="ShelfMidRight" type="Marker2D" parent="Spawns" unique_id=465720936]
-position = Vector2(2190, -525)
+[node name="ShelfMidRight" type="Marker2D" parent="Spawns" unique_id=963948110]
+position = Vector2(2190, -470)
 script = ExtResource("5_hchn5")
 
-[node name="Pickups" type="Node2D" parent="." unique_id=1775250326]
+[node name="Pickups" type="Node2D" parent="." unique_id=284948499]
 
-[node name="UnderBed" type="Marker2D" parent="Pickups" unique_id=767647307]
+[node name="UnderBed" type="Marker2D" parent="Pickups" unique_id=1153665575]
 position = Vector2(700, 0)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("uzi", "smg")
 
-[node name="Pillow" type="Marker2D" parent="Pickups" unique_id=525453749]
-position = Vector2(470, -153.75)
+[node name="Pillow" type="Marker2D" parent="Pickups" unique_id=1557331077]
+position = Vector2(470, -154.5)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("frag", "health_pack")
 interval = 30.0
 
-[node name="ShelfWindow" type="Marker2D" parent="Pickups" unique_id=1068078654]
-position = Vector2(1278, -875)
+[node name="ShelfWindow" type="Marker2D" parent="Pickups" unique_id=951415230]
+position = Vector2(1278, -820)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("sniper_rifle")
 interval = 90.0
 
-[node name="Fan" type="Marker2D" parent="Pickups" unique_id=1879903675]
-position = Vector2(1160, -980.75)
+[node name="Fan" type="Marker2D" parent="Pickups" unique_id=1961085435]
+position = Vector2(1160, -985)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("rocket_launcher", "assault_rifle", "pump_shotgun", "smg")
 interval = 120.0
 
-[node name="DeskTop" type="Marker2D" parent="Pickups" unique_id=1898575555]
+[node name="DeskTop" type="Marker2D" parent="Pickups" unique_id=276512868]
 position = Vector2(1660, -262.5)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("frag")
 interval = 30.0
 
-[node name="FloorMid" type="Marker2D" parent="Pickups" unique_id=533163497]
+[node name="FloorMid" type="Marker2D" parent="Pickups" unique_id=2137229920]
 position = Vector2(1300, 0)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("health_pack", "battery_pack")
 
-[node name="ShelfOverBed" type="Marker2D" parent="Pickups" unique_id=2122195081]
-position = Vector2(520, -525)
+[node name="ShelfOverBed" type="Marker2D" parent="Pickups" unique_id=819455026]
+position = Vector2(520, -470)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("assault_rifle", "pump_shotgun")
 
-[node name="ShelfRight" type="Marker2D" parent="Pickups" unique_id=379459008]
-position = Vector2(2180, -525)
+[node name="ShelfRight" type="Marker2D" parent="Pickups" unique_id=1231646347]
+position = Vector2(2180, -470)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("pump_shotgun", "uzi")
 
-[node name="Chest" type="Marker2D" parent="Pickups" unique_id=996439070]
+[node name="Chest" type="Marker2D" parent="Pickups" unique_id=1409225752]
 position = Vector2(1180, -153.75)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("frag", "health_pack")
 interval = 30.0
 
-[node name="ShelfLeftHigh" type="Marker2D" parent="Pickups" unique_id=1088358542]
-position = Vector2(170, -695)
+[node name="ShelfLeftHigh" type="Marker2D" parent="Pickups" unique_id=1637742423]
+position = Vector2(170, -640)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("battery_pack", "health_pack")
 
-[node name="ShelfRightHigh" type="Marker2D" parent="Pickups" unique_id=1072768691]
-position = Vector2(2410, -705)
+[node name="ShelfRightHigh" type="Marker2D" parent="Pickups" unique_id=1455676385]
+position = Vector2(2410, -650)
 script = ExtResource("6_0gbdm")
 items = PackedStringArray("smg", "assault_rifle")
 
-[node name="Bases" type="Node2D" parent="." unique_id=506984873]
+[node name="Bases" type="Node2D" parent="." unique_id=1018819837]
 
-[node name="BaseTeam0" type="Marker2D" parent="Bases" unique_id=560213265]
+[node name="BaseTeam0" type="Marker2D" parent="Bases" unique_id=1536987156]
 position = Vector2(120, 0)
 script = ExtResource("7_yw6dh")
 
-[node name="BaseTeam1" type="Marker2D" parent="Bases" unique_id=2008156060]
+[node name="BaseTeam1" type="Marker2D" parent="Bases" unique_id=291959604]
 position = Vector2(2440, 0)
 script = ExtResource("7_yw6dh")
 team = 1
