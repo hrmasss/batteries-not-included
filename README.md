@@ -8,7 +8,8 @@ Built with Godot 4.7, typed GDScript, the Compatibility renderer. Android first.
 
 **Status:** the first playable. Six toys walk, fly, shoot and pop on a bedroom
 map, with touch controls and a HUD. Bootcamp: free-for-all or team deathmatch against 1 to 11
-bots, with five short lessons. LAN play comes next.
+bots, with five short lessons. LAN play: host, join, lobby and
+rematch for up to 12 phones, and the match goes on when the host leaves ([how to host](docs/how-to-host.md)).
 
 ## Run it
 
@@ -73,6 +74,7 @@ game refuses a ruleset with a missing or out-of-range value and names it.
 | Path | What |
 |---|---|
 | `src/sim/` | The match server's simulation: rules, toys, the fixed clock, match rules and bots ([match and bots](docs/match-and-bots.md)). Reads no input, draws nothing |
+| `src/net/` | LAN play: the match server's network side, each phone's copy, finding games, moving hosts ([how to host](docs/how-to-host.md)) |
 | `src/app/`, `src/lessons/` | The app's screens: menu, bootcamp, match, results, lessons, settings |
 | `src/view/` | The app: input, drawing, camera, debug overlay |
 | `src/art/` | The art in the game: sheets, the six toys and their animation, effects, kit pieces ([art in game](docs/art-in-game.md)) |
@@ -83,7 +85,7 @@ game refuses a ruleset with a missing or out-of-range value and names it.
 | `tests/` | Headless tests |
 | `tools/` | Test, screenshot, map and Android build scripts |
 | `platform/android/` | Launcher icon (placeholder) |
-| `docs/` | [Architecture](docs/architecture.md), [map format](docs/map-format.md), [Android](docs/android.md), [art in game](docs/art-in-game.md) |
+| `docs/` | [Architecture](docs/architecture.md), [how to host](docs/how-to-host.md), [map format](docs/map-format.md), [Android](docs/android.md), [art in game](docs/art-in-game.md) |
 
 ## License
 

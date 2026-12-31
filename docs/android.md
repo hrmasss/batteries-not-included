@@ -12,7 +12,7 @@ The Android build: what it targets, how to build it, how to run it in an emulato
 | Orientation | Landscape, either way up | |
 | Package | `io.github.hrmasss.batteriesnotincluded` | Permanent once on the store |
 | Native libraries | Stored uncompressed, 16 KB page aligned | Play's page-size rule for apps targeting Android 15+ |
-| Permissions | Internet | LAN play |
+| Permissions | Internet, network and Wi-Fi state, multicast, wake lock, vibrate | LAN play (below); short shakes |
 
 Setting the min SDK needs Godot's Gradle build, so the export uses it. The Gradle project
 (`android/`) is installed from the export templates by the build script and is not in git.
@@ -62,6 +62,26 @@ for machines that share it.
   fragment uniform vectors, fewer than Godot's 2D shader uses.
 - **KVM.** A user just added to the `kvm` group keeps the old groups until a new login; the
   script then starts the emulator through `sg kvm`.
+
+## Wi-Fi
+
+None of these permissions asks the player anything.
+
+| Permission | For |
+|---|---|
+| `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` | Sockets on the local network |
+| `CHANGE_WIFI_MULTICAST_STATE` | Lets broadcasts in, to find games. The engine takes the lock when a socket turns broadcasting on (`LanFinder`) |
+| `WAKE_LOCK` | The low-latency Wi-Fi lock while in a game (`WifiLock`), so the radio does not nap between packets |
+
+**Before raising the target SDK to 37:** Android 17 then blocks the local network unless the
+player allows `ACCESS_LOCAL_NETWORK`. Apps that target 36 keep working without it
+([Android's page](https://developer.android.com/privacy-and-security/local-network-permission)).
+Ask for it when the player opens Host or Join.
+
+`DISPLAY=:99 tools/android-lan.sh <apk> <out>` hosts a game on this computer and has the emulator
+join it by taps, play it and the rematch. It also saves which Wi-Fi locks Android saw. The
+emulator sits behind its own network, so hosting on it and being found by broadcast are not
+covered. What only phones can show is listed in [how to host](how-to-host.md).
 
 ## What the emulator does not prove
 
