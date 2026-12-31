@@ -111,3 +111,22 @@ def hose(pen, pts, w, m, lw=7):
     off = lambda k: poly([(p[0] - d[1] / (math.hypot(*d) or 1) * k * w, p[1] + d[0] / (math.hypot(*d) or 1) * k * w) for p, d in zip(c, n)], False)
     for k in (-.1, .45): pen.line(off(k), m.line, 3.4, .55); pen.line(off(k - .1), m.light, 2.6, .7)
     pen.line(off(-.55), m.rim, 4, .75, 1)
+
+
+def epaulette(pen, W, k=1.0, g=GOLD):
+    """A gold shoulder board with a fringe, W half its width, centred on 0, 0."""
+    n = 9
+    def fringe():
+        for i in range(n):
+            u = -1 + 2 * i / (n - 1); x = u * W * .96; y = 6 + 8 * (1 - u * u); l = 32 * k; q = rpoly([(x - 5.6 * k, y), (x + 5.6 * k, y), (x * 1.13 + 6 * k, y + l), (x * 1.13 - 6 * k, y + l)], 5); pen.ink(q, g.line, 5)
+            if pen.phase != 'line': pen.line(q, g.line, 4); pen.fill(q, g.mid); pen.edge(q, g.dark, -4, -6, 2, .8); pen.edge(q, g.rim, 2.5, 0, .8, .8)
+        d = curve([(-W * 1.08, 12), (-W * .94, -8), (-W * .5, -25), (0, -30), (W * .5, -25), (W * .94, -8), (W * 1.08, 12), (W * .6, 21), (0, 25), (-W * .6, 21)]); pen.ink(d, g.line, 6)
+        if pen.phase != 'line':
+            pen.fill(d, g.mid); pen.edge(d, g.dark, -5, -8, 6, .8); pen.edge(d, g.rim, 4, 4, 1.5, .9); pen.line(curve([(-W, 2), (-W * .5, 10), (0, 13), (W * .5, 10), (W, 2)], False), g.dark, 4, .95); pen.line(curve([(-W, 5), (-W * .5, 13), (0, 16), (W * .5, 13), (W, 5)], False), g.rim, 2.4, .9)
+            pen.line(oval(0, -10, W * .58, 11), g.dark, 3, .6)
+    pen.two(fringe)
+
+
+def swirl(pen, pts, w=6, m=GOLD):
+    """Gold braid sewn on as a curl."""
+    q = curve(pts, False); pen.line(q, m.line, w + 4.5); pen.line(q, m.mid, w); pen.line(moved(q, -1, -1.4), m.rim, 1.8, .7)

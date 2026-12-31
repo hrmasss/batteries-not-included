@@ -9,6 +9,7 @@ STR = Mat('#1c0804', '#421a0d', '#744028', '#96593d', '#c08870')
 COL = Mat('#1f0a06', '#8f3a2e', '#c05c4b', '#d67864', '#e89a88')
 HR = Hair('#1c0804', '#3f1a08', '#652c10', '#a05828', '#bb6e38', '#dd9558', '#e8a68c')
 G = '#c96f2b'
+UPPER = FORE = THIGH = SHIN = BODY = WD        # which part is made of what: an outfit changes them one by one
 
 
 class Wooden(Fig):
@@ -18,6 +19,7 @@ class Wooden(Fig):
     REST = dict(near_arm=(-28, -15), far_arm=(15, 23), near_leg=(-14, -17, 0), far_leg=(0, -4, 0))
     SOLE = 104; KNEE_R = 52; HARD_ARM = HARD_LEG = SHIN_UNDER = True; HAIR_SWING = False; HAND = WD; HAND_K = (1.2, 1.14); HEADS = 2.7; FACE_BOX = (260, 90, 580, 740)
     PACK = dict(far=(330, 556), near=(410, 564), deg=6, noz=(322, 768), L=200, w=88, mark='')
+    TRUNK = [(548, 556), (640, 580), (690, 566), (712, 606), (736, 700), (752, 820), (766, 906, 0), (762, 928, 0), (680, 944), (580, 945), (468, 926, 0), (466, 896, 0), (486, 800), (506, 680), (520, 590)]
     PACK_CUT = [(230, 480), (464, 480), (458, 566), (438, 770), (438, 850), (230, 850)]
 
     # head -----------------------------------------------------------------
@@ -68,39 +70,50 @@ class Wooden(Fig):
     def leg(s, near): return Limb(*((s.on, s.kn, s.an) if near else (s.of, s.kf, s.af)), [(0, 60), (.5, 50), (1, 56)], bend=.1)
 
     def draw_arm(s, pen, near, hand=True, part=None):
-        m = WD if near else WD.far(.1); k = 1 if near else .84; w = s.wn if near else s.wf
+        f = (lambda m: m) if near else (lambda m: m.far(.1)); m, m2 = f(UPPER), f(FORE); k = 1 if near else .84; w = s.wn if near else s.wf
         at, el = (s.sn, s.en) if near else (s.sf, s.ef); a, b = s.p['near_arm' if near else 'far_arm']
         up = curve([(-49 * k, 10), (-38 * k, -28), (0, -42), (38 * k, -28), (50 * k, 10), (47 * k, 60), (40 * k, 104, 0), (20, 112), (-20, 112), (-42 * k, 104, 0), (-47 * k, 60)])
         fo = curve([(-40 * k, 6), (-25 * k, -12), (0, -16), (25 * k, -12), (40 * k, 6), (50 * k, 45), (47 * k, 104, 0), (20, 113), (-20, 113), (-49 * k, 104, 0), (-54 * k, 45)])
-        def d1():
-            grain(pen, [[(24 * k, -30), (30 * k, 30), (22 * k, 100)], [(8, -36), (10, 20), (4, 104)], [(-14 * k, 40), (-14 * k, 70), (-20 * k, 106)], [(36 * k, 10), (40 * k, 50), (34 * k, 90)]], G, 5, .7)
-            pen.line(curve([(-46, 90), (-20, 98), (20, 98), (46, 90)], False), m.dark, 5, .95); pen.line(curve([(-46, 95), (-20, 103), (20, 103), (46, 95)], False), m.light, 3, .7)
-            if near: s.peg(pen, -12, 10, 21)
-        def d2():
-            grain(pen, [[(-30 * k, 0), (-34 * k, 50), (-30 * k, 104)], [(-6, -10), (-4, 40), (-10, 106)], [(14 * k, -8), (22 * k, 50), (14 * k, 106)], [(32 * k, 10), (38 * k, 50), (30 * k, 100)]], G, 5, .7)
-            pen.fill(curve([(-60, -30), (60, -30), (50, 6), (0, 0), (-50, 6)]), m.dark, .8, 4); pen.line(curve([(-52, 95), (-20, 103), (20, 103), (50, 95)], False), m.light, 4, .7, .7)
         if part != 'upper':
-            pen.form(oval(*el, 36 * k, 36 * k), m, 10, 0, .2)
-            if hand and not part: s.draw_hand(pen, near, w, b, m)
-            seg(pen, el, b, fo, m, 15, 9 if near else 5, deco=d2)
-        if part != 'fore': seg(pen, at, a, up, m, 15, 9 if near else 5, deco=d1)
+            pen.form(oval(*el, 36 * k, 36 * k), m2, 10, 0, .2)
+            if hand and not part: s.draw_hand(pen, near, w, b, f(WD))
+            seg(pen, el, b, fo, m2, 15, 9 if near else 5, deco=lambda: s.fore_marks(pen, near, m2, k)); s.over_fore(pen, near, el, b, f, k)
+        if part != 'fore': seg(pen, at, a, up, m, 15, 9 if near else 5, deco=lambda: s.arm_marks(pen, near, m, k)); s.over_arm(pen, near, at, a, f, k)
+
+    def over_arm(s, pen, near, at, a, f, k): """What sits on the upper arm: an epaulette."""
+    def over_fore(s, pen, near, el, b, f, k): """What sits on the forearm: a cuff."""
+
+    def arm_marks(s, pen, near, m, k):
+        grain(pen, [[(24 * k, -30), (30 * k, 30), (22 * k, 100)], [(8, -36), (10, 20), (4, 104)], [(-14 * k, 40), (-14 * k, 70), (-20 * k, 106)], [(36 * k, 10), (40 * k, 50), (34 * k, 90)]], G, 5, .7)
+        pen.line(curve([(-46, 90), (-20, 98), (20, 98), (46, 90)], False), m.dark, 5, .95); pen.line(curve([(-46, 95), (-20, 103), (20, 103), (46, 95)], False), m.light, 3, .7)
+        if near: s.peg(pen, -12, 10, 21)
+
+    def fore_marks(s, pen, near, m, k):
+        grain(pen, [[(-30 * k, 0), (-34 * k, 50), (-30 * k, 104)], [(-6, -10), (-4, 40), (-10, 106)], [(14 * k, -8), (22 * k, 50), (14 * k, 106)], [(32 * k, 10), (38 * k, 50), (30 * k, 100)]], G, 5, .7)
+        pen.fill(curve([(-60, -30), (60, -30), (50, 6), (0, 0), (-50, 6)]), m.dark, .8, 4); pen.line(curve([(-52, 95), (-20, 103), (20, 103), (50, 95)], False), m.light, 4, .7, .7)
 
     def peg(s, pen, x, y, r):
         o = oval(x, y, r, r * 1.05); pen.line(o, '#a5531d', 5); pen.fill(o, WD.mid); pen.edge(o, WD.dark, -4, -5, 4, .8); pen.edge(o, WD.light, 4, 5, 3, .8); pen.line(oval(x, y, r * .62, r * .64), '#c9722f', 3, .8); pen.fill(oval(x, y, r * .3, r * .36), '#7a3410'); pen.fill(oval(x + 1.5, y + 2, r * .13, r * .15), '#c9722f')
 
     def draw_leg(s, pen, near, boot=True, part=None):
-        m = WD if near else WD.far(.1); h, kn = (s.on, s.kn) if near else (s.of, s.kf); a, b = s.p['near_leg' if near else 'far_leg'][:2]; k = 1 if near else .94; rim = 9 if near else 7
+        f = (lambda m: m) if near else (lambda m: m.far(.1)); m, m2 = f(THIGH), f(SHIN); h, kn = (s.on, s.kn) if near else (s.of, s.kf); a, b = s.p['near_leg' if near else 'far_leg'][:2]; k = 1 if near else .94; rim = 9 if near else 7
         th = curve([(-62 * k, 0), (-40, -40), (40, -40), (62 * k, 0), (60 * k, 50), (50 * k, 108), (30, 132), (0, 138), (-34 * k, 130), (-52 * k, 106), (-60 * k, 50)])
         sh = curve([(-54 * k, 18), (-44 * k, -4), (-20, -2), (0, 6), (24, 0), (44 * k, -4), (53 * k, 16), (57 * k, 80), (56 * k, 168, 0), (0, 176), (-58 * k, 168, 0), (-60 * k, 80)])
         if part != 'thigh':
             sh2 = union(sh, oval(0, 0, 46, 46)) if part or abs(a - b) > 25 else sh
-            seg(pen, kn, b, sh2, m, 18, rim, deco=lambda: (grain(pen, [[(-34, 10), (-38, 80), (-32, 160)], [(-12, 20), (-14, 90), (-6, 165)], [(12, 30), (18, 90), (8, 165)], [(34, 14), (42, 80), (30, 160)]], G, 5, .7), pen.fill(oval(0, -6, 60, 36), m.dark, .85, 4), pen.line(curve([(-52, 14), (-24, 26), (0, 38), (24, 30), (52, 12)], False), m.light, 6, .8, 1)))
+            seg(pen, kn, b, sh2, m2, 18, rim, deco=lambda: s.shin_marks(pen, near, m2, k))
             if boot and not part: s.draw_foot(pen, near)
         if part != 'shin':
-            def d():
-                grain(pen, [[(-34, -20), (-38, 40), (-28, 118)], [(-8, 0), (-10, 60), (2, 130)], [(20, -10), (26, 50), (18, 96)], [(42, 0), (46, 50), (36, 110)]], G, 5, .7); pen.fill(curve([(-70, -50), (70, -50), (64, 30), (20, 42), (-30, 38), (-66, 24)]), m.dark, .8, 6)
-            seg(pen, h, a, th, m, 18, rim, deco=d)
+            seg(pen, h, a, th, m, 18, rim, deco=lambda: s.thigh_marks(pen, near, m, k)); s.over_thigh(pen, near, h, a, f, k)
             with pen.frame(kn, -a): c = oval(6, 0, 26, 27); pen.fill(c, WD.line) if pen.phase != 'line' else None; pen.ink(c, WD.line, 5); s.peg(pen, 6, 0, 24)
+
+    def over_thigh(s, pen, near, h, a, f, k): """What sits on the thigh: the leg of a pair of shorts."""
+
+    def shin_marks(s, pen, near, m, k):
+        (grain(pen, [[(-34, 10), (-38, 80), (-32, 160)], [(-12, 20), (-14, 90), (-6, 165)], [(12, 30), (18, 90), (8, 165)], [(34, 14), (42, 80), (30, 160)]], G, 5, .7), pen.fill(oval(0, -6, 60, 36), m.dark, .85, 4), pen.line(curve([(-52, 14), (-24, 26), (0, 38), (24, 30), (52, 12)], False), m.light, 6, .8, 1))
+
+    def thigh_marks(s, pen, near, m, k):
+        grain(pen, [[(-34, -20), (-38, 40), (-28, 118)], [(-8, 0), (-10, 60), (2, 130)], [(20, -10), (26, 50), (18, 96)], [(42, 0), (46, 50), (36, 110)]], G, 5, .7); pen.fill(curve([(-70, -50), (70, -50), (64, 30), (20, 42), (-30, 38), (-66, 24)]), m.dark, .8, 6)
 
     def draw_foot(s, pen, near, shaft=None):
         far = lambda m: m if near else m.far(.1); at = s.an if near else s.af; foot = s.p['near_leg' if near else 'far_leg'][2]; m = far(SHOE)
@@ -117,24 +130,35 @@ class Wooden(Fig):
 
     # body -----------------------------------------------------------------
     def pelvis(s, pen):
-        t = s.T; pen.form(curve([t((490, 880)), t((730, 880)), t((726, 940)), t((640, 962)), t((560, 962)), t((484, 940))]), WD.far(.35), 12, 0, 0)
+        t = s.T; pen.form(curve([t((490, 880)), t((730, 880)), t((726, 940)), t((640, 962)), t((560, 962)), t((484, 940))]), THIGH.far(.35), 12, 0, 0)
 
     def strap_far(s, pen): strap(pen, [(664, 560), (704, 578), (734, 630), (746, 700), (744, 760)], 15, STR)
 
     def torso_all(s, pen):
-        m = WD; nk = curve([(552, 500, 0), (643, 500, 0), (643, 550, 0), (650, 575), (644, 604, 0), (596, 588), (552, 556, 0)])
-        bd = curve([(548, 556), (640, 580), (690, 566), (712, 606), (736, 700), (752, 820), (766, 906, 0), (762, 928, 0), (680, 944), (580, 945), (468, 926, 0), (466, 896, 0), (486, 800), (506, 680), (520, 590)])
+        m = BODY; nk = curve([(552, 500, 0), (643, 500, 0), (643, 550, 0), (650, 575), (644, 604, 0), (596, 588), (552, 556, 0)])
+        bd = curve(s.TRUNK)
         pen.form(bd, m, 20, 0, .3, soft=16)
         if pen.phase == 'line': return
+        s.front(pen, bd, m); s.button(pen); s.neck_skin(pen, nk); s.collar(pen); s.pack_strap(pen)
+
+    def front(s, pen, bd, m):
         with pen.clip(bd):
             pen.fill(curve([(400, 560), (580, 560), (600, 660), (560, 760), (500, 830), (400, 840)]), m.dark, .55, 12); pen.glow(640, 780, 110, 130, m.light, .5)
             rings(pen, 690, 900, 6, 25, G, 6, .7); grain(pen, [[(500, 800), (520, 850), (500, 910)], [(548, 760), (540, 840), (560, 916)], [(580, 700), (570, 800), (584, 880)], [(606, 640), (610, 700), (600, 780)], [(708, 620), (724, 700), (734, 780)], [(690, 700), (700, 730), (716, 790)]], G, 6, .6)
             pen.line(curve([(460, 897), (560, 915), (670, 917), (770, 893)], False), m.dark, 5, .95); pen.line(curve([(460, 904), (560, 922), (670, 924), (770, 900)], False), m.rim, 6, .95, .7)
+
+    def button(s, pen, m=WD):
         o = oval(660, 670, 25, 27); pen.fill(oval(657, 675, 29, 29), m.dark, .7, 5); pen.line(o, '#7a3410', 7); pen.fill(o, '#ffc56a'); pen.edge(o, '#d98a35', -4, -5, 2, .9); pen.edge(o, '#ffe9b8', 3, 4, 1, .9); pen.line(oval(660, 669, 19, 20.5), '#e09a45', 3, .8)
         for x, y in ((653, 662), (664, 660), (656, 674), (667, 672)): pen.fill(oval(x, y, 4.2, 5), '#7a3410')
+
+    def neck_skin(s, pen, nk):
         pen.form(nk, FC, 14, 0, .3, lw=6)
         with pen.clip(nk): pen.fill(oval(600, 512, 70, 26), '#c06a30', .85, 8); pen.brush([(640, 546), (646, 566), (640, 578)], 4, '#a5531d', .8)
+
+    def collar(s, pen):
         def col():
             for q in ([(540, 556, 0), (552, 548, 0), (590, 572), (645, 601, 0), (640, 622), (622, 634), (596, 628), (576, 606)], [(646, 552, 0), (670, 566), (690, 596), (690, 616), (676, 625), (658, 616), (645, 601, 0), (654, 580)]): p = curve(q); pen.form(p, COL, 9, 4, .3, lw=6)
         pen.two(col)
+
+    def pack_strap(s, pen):
         s.strap_near(pen, [(424, 604), (452, 574), (500, 562), (546, 586), (571, 640), (566, 706), (534, 764), (488, 796), (436, 812)], 23, STR, lw=7, stitch=True)

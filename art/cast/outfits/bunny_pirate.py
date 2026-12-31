@@ -58,16 +58,7 @@ class Look(dress(B.Bunny, SLV=RED, BDY=RED, LEG=CRM, TAN=CRM, STRP=LTH)):
         super().draw_arm(pen, near, hand, part)
         L = s.arm(near); z = (-.05 + .3 * clamp(abs(s.p['near_arm'][0] + 21) / 80)) if near else .25; c = L.pt(-.01, z) if near else L.pt(.02, .7); g = GOLD if near else GOLD.far(.1); k = 1 if near else .84
         with pen.frame(c, -s.p['near_arm' if near else 'far_arm'][0] * (.55 if near else .9) - (8 if near else -14)):
-            n = 9; W = 46 * k
-            def fringe():
-                for i in range(n):
-                    u = -1 + 2 * i / (n - 1); x = u * W * .96; y = 6 + 8 * (1 - u * u); l = 32 * k; q = rpoly([(x - 5.6 * k, y), (x + 5.6 * k, y), (x * 1.13 + 6 * k, y + l), (x * 1.13 - 6 * k, y + l)], 5); pen.ink(q, g.line, 5)
-                    if pen.phase != 'line': pen.line(q, g.line, 4); pen.fill(q, g.mid); pen.edge(q, g.dark, -4, -6, 2, .8); pen.edge(q, g.rim, 2.5, 0, .8, .8)
-                d = curve([(-W * 1.08, 12), (-W * .94, -8), (-W * .5, -25), (0, -30), (W * .5, -25), (W * .94, -8), (W * 1.08, 12), (W * .6, 21), (0, 25), (-W * .6, 21)]); pen.ink(d, g.line, 6)
-                if pen.phase != 'line':
-                    pen.fill(d, g.mid); pen.edge(d, g.dark, -5, -8, 6, .8); pen.edge(d, g.rim, 4, 4, 1.5, .9); pen.line(curve([(-W, 2), (-W * .5, 10), (0, 13), (W * .5, 10), (W, 2)], False), g.dark, 4, .95); pen.line(curve([(-W, 5), (-W * .5, 13), (0, 16), (W * .5, 13), (W, 5)], False), g.rim, 2.4, .9)
-                    pen.line(oval(0, -10, W * .58, 11), g.dark, 3, .6)
-            pen.two(fringe)
+            epaulette(pen, 46 * k, k, g)
 
     def pant(s, pen, L, near, m, f):
         if near: seam(pen, [L.pt(.44, -.42), L.pt(.52, -.62), L.pt(.62, -.72), L.pt(.76, -.52)], 3, 26, 3.4); pen.brush([L.pt(.56, 1), L.pt(.61, .5), L.pt(.62, -.1)], 13, m.dark, .5, 4)

@@ -47,7 +47,7 @@ def drawer(toy, look):
     dye = next((r['dye'] for r in rows(toy)['looks'] if r['id'] == look and 'dye' in r), None)
     if dye:
         T = load(toy); mod = vars(sys.modules[T.__module__]); new = {}
-        for name, col in dye.items(): m = dyed(mod[name], col); new.update({k: m for k, v in mod.items() if v is mod[name]})
+        for name, col in dye.items(): m = col if isinstance(mod[name], str) else dyed(mod[name], col); new.update({k: m for k, v in mod.items() if v is mod[name]})
         return dress(T, **new)
     return importlib.import_module(f'outfits.{toy}_{look}').Look
 

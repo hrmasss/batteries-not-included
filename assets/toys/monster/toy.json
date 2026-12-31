@@ -3,7 +3,12 @@
 	"title": "Rainbow monster",
 	"scale": 0.92,
 	"looks": [
-		{"id": "base", "title": "Classic"}
+		{"id": "base", "title": "Classic"},
+		{"id": "cosmic", "title": "Cosmic"},
+		{"id": "candy", "title": "Candy"},
+		{"id": "lagoon", "title": "Lagoon", "of": "base", "recolour": [{"hue": [0, 360], "to": 310, "not": ["face"], "sat_x": 0.68, "val_x": 0.94}]},
+		{"id": "grape", "title": "Grape", "of": "base", "recolour": [{"hue": [0, 360], "to": 55, "not": ["face"], "sat_x": 0.62}]},
+		{"id": "ghost", "title": "Ghost", "of": "base", "recolour": [{"hue": [0, 360], "to": 180, "not": ["face"], "sat_x": 0.3, "val_x": 1.12}]}
 	],
 	"pop": {
 		"parts": {"speed": [40, 110], "up": [60, 140], "spin": 3, "gravity": 420, "bounce": 0, "grow": -1.6, "life": [0.4, 0.6]},
