@@ -1134,6 +1134,7 @@ script = ExtResource("2_djorq")
 piece = "floor"
 area = Rect2(-64, -12, 2048, 12)
 along_x = true
+below = Color(0.4743, 0.2311, 0.09055, 1)
 
 [node name="Rug1" type="Node2D" parent="Front" unique_id=337912442]
 position = Vector2(860, 0)

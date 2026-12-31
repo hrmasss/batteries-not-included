@@ -6,6 +6,7 @@ extends Node2D
 ## Tiles start at the area's top-left, or, for `along_x`, sit with their origin on the area's
 ## bottom edge like props on a floor line. World units.
 
+const BELOW_HEIGHT := 60.0
 const PX := 1.0 / ArtAtlas.AUTHOR_PX_PER_U
 
 ## The kit the tile comes from: a folder of assets/maps/.
@@ -32,6 +33,8 @@ const PX := 1.0 / ArtAtlas.AUTHOR_PX_PER_U
 ## Light over the tiles, top to bottom: a soft wash that gives the flat wall some depth.
 @export var wash_top: Color = Color(0, 0, 0, 0)
 @export var wash_bottom: Color = Color(0, 0, 0, 0)
+## Fills the ground under a floor that runs along x, as far as the camera may look; none when clear.
+@export var below: Color = Color(0, 0, 0, 0)
 ## An ink line down both sides of the area, u wide: the cut sides of a hill. 0 for none.
 @export var side_line: float = 0.0
 @export var side_color: Color = Color(0.16, 0.07, 0.05)
@@ -66,6 +69,8 @@ func _draw() -> void:
 		if along_x:
 			break
 		y += step.y
+	if below.a > 0.0:
+		draw_rect(Rect2(area.position.x, y + size.y - 1.0, area.size.x, BELOW_HEIGHT), below)
 	if wash_top.a > 0.0 or wash_bottom.a > 0.0:
 		var r := area
 		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]),

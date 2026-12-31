@@ -26,7 +26,7 @@ func _ready() -> void:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var inside := VBoxContainer.new()
-	inside.add_theme_constant_override("separation", 6)
+	inside.add_theme_constant_override("separation", 3)
 	panel.add_child(inside)
 	if not app.maps.is_empty():
 		var maps := MapPicker.new(app.maps, cfg.map_path)
@@ -93,7 +93,7 @@ func _who_plays(col: VBoxContainer) -> void:
 
 func _foot(page: VBoxContainer) -> void:
 	var start := Ui.action("Start", Say.line("common.start"), _start, "green", 180, "play")
-	start.custom_minimum_size.y = 44.0
+	start.custom_minimum_size.y = 38.0
 	Ui.letters(start, Ui.FONT_BIG, 6)
 	page.add_child(Ui.row([Ui.action("Back", Say.line("common.back"), app.show_menu, "brown", 110, "back"), start]))
 	Ui.start_at(start)
