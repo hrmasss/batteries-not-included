@@ -42,7 +42,8 @@ def bedroom(pen):
         soft(pen, P_([(-214, -10), (980, -10), (930, 34), (640, 14), (-214, 60)]), '#8a5636', '#54301f', '#d89a60', '#2c1610', 0, 60, 0, 12)
         for x in range(-214, 330, 88): soft(pen, P_([(x, 40), (x + 84, 40), (x + 84, 760), (x, 760)]), '#b0744a', '#6e4230', '#e0a068', '#3f2018', 40, 760, 0, 8)
         grain(pen, 0, 60, 540, 760, '#4a2418', 60, 5, .25, 0, (2, 5))
-    lay(pen, 1.6, beams); shade(pen, 60, 400, 460, 460, '#ffc070', .35)
+    lay(pen, 1.6, beams); shade(pen, 60, 400, 460, 460, '#ffc070', .3)
+    shade(pen, 270, 150, 420, 330, '#ffb040', .62); shade(pen, 560, 200, 520, 460, '#c87c34', .6)      # the sun's warmth on the wall
     def window():
         soft(pen, P_([(14, -40), (226, -40), (212, 226), (0, 196)], 4), '#c07a42', '#8a4f28', '#ffd08a', '#4a2412', -40, 220, 4, 12)
         for q in ([(36, -40), (112, -40), (108, 84), (30, 76)], [(126, -40), (204, -40), (198, 94), (122, 86)], [(28, 92), (107, 101), (103, 190), (22, 178)], [(121, 103), (197, 112), (193, 204), (117, 193)]):
@@ -51,7 +52,7 @@ def bedroom(pen):
                 for i in range(12): r = R(i + int(q[0][0])); x, y = q[0][0] + r.uniform(0, 90), q[2][1] - r.uniform(-8, 40); pen.fill(oval(x + OX, y, r.uniform(12, 26), r.uniform(9, 20)), r.choice(('#c9cf58', '#a9bd44', '#e2dd7c')), .75, 3)
         soft(pen, P_([(-24, 196), (250, 236), (250, 262), (-24, 226)], 4), '#c98046', '#7d4522', '#ffd796', '#4a2412', 196, 262, 4, 9)
     lay(pen, .8, window)
-    for x, w, a in ((90, 150, .34), (250, 90, .24), (400, 120, .16)):      # sun through the room
+    for x, w, a in ((90, 150, .5), (250, 90, .4), (400, 120, .3)):      # sun through the room
         p = P_([(x - 40, 0), (x + w * .5, 0), (x + w + 620, 941), (x + 300, 941)]); pen.c.drawPath(p, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kScreen, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 22), Shader=skia.GradientShader.MakeLinear([skia.Point(x + OX, 0), skia.Point(x + 420 + OX, 860)], [hexc('#ffd890', a).toColor(), hexc('#ffb860', 0).toColor()])))
     def bunting():
         pen.line(C_([(290, -14, 0), (400, 22), (540, 26), (660, -16, 0)])if False else curve([(q[0] + OX, q[1]) for q in ((280, -20), (390, 14), (520, 24), (668, -14))], False), '#e6cfa8', 5)
@@ -83,7 +84,7 @@ def bedroom(pen):
     fl = rbox(0, 736, W_, 220, 0); grad_box(pen, fl, '#a4623c', '#7c3f22', 736, 941)
     for i in range(-14, 26):
         x0, x1 = 836 + (i * 74), 836 + (i * 205); p = P_([(x0, 736), (x0 + 73, 736), (x1 + 203, 941), (x1, 941)]); pen.fill(p, R(i + 90).choice(('#c07a48', '#8a4a2a', '#a8623a', '#b87044')), .5); pen.line(P_([(x0, 736), (x1, 941)]), '#4a1f10', 3.4, .6, .8); pen.line(P_([(x0 + 3, 736), (x1 + 5, 941)]), '#e8a870', 1.6, .3, .6)
-    grain(pen, 0, 744, W_, 941, '#5a2814', 130, 12, .28, 0, (2, 5)); shade(pen, 700, 800, 640, 110, '#ffb868', .55); pen.fill(rbox(0, 728, W_, 16, 0), '#3a1a14', .55, 5)
+    grain(pen, 0, 744, W_, 941, '#5a2814', 130, 12, .28, 0, (2, 5)); shade(pen, 700, 800, 680, 120, '#ffb868', .65); shade(pen, 1020, 880, 380, 80, '#ffc890', .5); shade(pen, 60, 740, 300, 90, '#ffb070', .4); pen.fill(rbox(0, 728, W_, 16, 0), '#3a1a14', .55, 5)
     # the rug
     c = (718 + OX, 868)
     for rx, ry, a, b in ((500, 84, '#c8a264', '#8f6a3a'), (482, 76, '#e6c98e', '#b58c52'), (408, 61, '#6b6a96', '#4c4a72'), (292, 43, '#e0c288', '#b48c52'), (276, 40, '#5e6296', '#454872')):

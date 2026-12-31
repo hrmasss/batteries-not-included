@@ -5,7 +5,7 @@ extends Control
 
 ## Where each stands: feet, share of the room's 360 units, and how tall its picture box is.
 const MINE := Vector3(196, 344, 338)
-const OTHERS: Array[Vector3] = [Vector3(62, 310, 244), Vector3(322, 306, 226), Vector3(120, 284, 220), Vector3(270, 286, 214)]
+const OTHERS: Array[Vector3] = [Vector3(62, 310, 244), Vector3(306, 306, 222), Vector3(120, 284, 220), Vector3(262, 284, 212)]
 ## Toys behind are drawn from smaller sheets.
 const TEXELS_BEHIND := 7.0
 

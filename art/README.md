@@ -21,6 +21,7 @@ python3 art/tools/check.py
 | `weapons/` | Guns, throwables, pickups and effects, drawn with `cast/ink.py`. `kit.py` holds the shared parts, `look.py` draws props while you work, `ship.py` writes the game's files |
 | `tools/check.py` | The asset checks |
 | `cast/` | The six toys, drawn with Python and Skia, and `ship.py`, which writes `assets/toys/` ([how](../docs/art-in-game.md#toys-and-looks)) |
+| `ui/` | The screens' buttons, plates, icons and rooms, drawn with `cast/ink.py`. `look.py` draws pieces while you work, `ship.py` writes `assets/ui/` ([how](../docs/screens.md)) |
 | `previews/` | Contact sheets of the first kit |
 
 ## Art lab result (2026-10-15)

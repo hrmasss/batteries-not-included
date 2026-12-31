@@ -18,6 +18,8 @@ The specs live in the workspace (`docs/specs/`); this page maps their parts onto
 | `src/view/` | Game app | `GameView` (runs the clock, feeds intents, draws), `ToyView`, `CombatView`, `GameCamera`, `DebugOverlay`, input sources |
 | `src/art/` | Game app | `ArtAtlas` and `ArtLibrary` (sheets and the art's json), `ToyCast`, `ToyRig` and `ToyAnimator` (the six toys and their looks, posed), `FxField` (effects), `KitProp` and `KitTiles` (map art), `TeamLook`. See [art-in-game.md](art-in-game.md) |
 | `src/audio/` | Game app | `MatchSounds`, `SoundPool`, `SoundBank`, `MusicBox`, `AudioBuses`. See [sound.md](sound.md) |
+| `src/hud/` | Game app | The match display (`Hud`), what it shows (`HudState`) and the screens' art (`UiSkin`). See [screens.md](screens.md) |
+| `src/text/` | Game app | `Say`: every word the game shows, from `data/text/` |
 | `tests/` | | GUT tests: `unit/`, `sim/` (criteria with check "Sim"), `combat/` (the same, for fighting), `net/` (check "Net", in virtual time), `view/`, `app/` |
 | `tools/` | | `test.sh`, `shot.sh`, `make_blockout.gd` |
 
