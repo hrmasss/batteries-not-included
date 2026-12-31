@@ -243,7 +243,8 @@ func _respawn(f: Fighter) -> void:
 
 
 ## T-71: score every allowed point by distance to living enemies and live explosives, pick
-## at random from the best share, skip points used in the last few seconds.
+## at random from the best share, skip points used in the last few seconds, and points beside a
+## living enemy while a clear one is left.
 func choose_spawn(f: Fighter) -> SpawnPoint:
 	var all := sim.map.spawn_points()
 	var allowed: Array[SpawnPoint] = []
@@ -265,24 +266,35 @@ func choose_spawn(f: Fighter) -> SpawnPoint:
 	for r in rockets:
 		explosives.append(r.pos)
 	var scored: Array = []
+	var clear := {}
 	for i in allowed.size():
 		var at := allowed[i].global_position
 		var score := 0.0
+		clear[allowed[i]] = true
 		for other in fighters:
 			if other != f and other.alive and not f.is_teammate(other):
-				score += rules.spawn_enemy_weight * at.distance_to(other.toy.position)
+				var gap := at.distance_to(other.toy.position)
+				score += rules.spawn_enemy_weight * gap
+				if gap < rules.spawn_clear:
+					clear[allowed[i]] = false
 		for e in explosives:
 			score += rules.spawn_explosive_weight * at.distance_to(e)
 		scored.append([score, i])
 	scored.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0] or (a[0] == b[0] and a[1] < b[1]))
 	var pool := maxi(1, ceili(scored.size() * rules.spawn_pick_share))
 	var start := rng.randi_range(0, pool - 1)
-	var pick: SpawnPoint = allowed[scored[start][1]]
+	var pick: SpawnPoint = null
 	for k in scored.size():
 		var p: SpawnPoint = allowed[scored[(start + k) % scored.size()][1]]
-		if time - float(_spawn_used.get(p.get_instance_id(), -INF)) >= rules.spawn_reuse_block:
+		if time - float(_spawn_used.get(p.get_instance_id(), -INF)) < rules.spawn_reuse_block:
+			continue
+		if clear[p]:
 			pick = p
 			break
+		if pick == null:
+			pick = p
+	if pick == null:
+		pick = allowed[scored[start][1]]
 	_spawn_used[pick.get_instance_id()] = time
 	return pick
 

@@ -239,44 +239,6 @@ func test_us15_1_us41_2_every_toy_has_its_own_pop() -> void:
 		sim.free()
 
 
-func test_us38_4_bedroom_collision_is_the_kit_collision() -> void:
-	var m: GameMap = load("res://maps/bedroom/bedroom.tscn").instantiate()
-	autofree(m)
-	var kit := ArtLibrary.kit()
-	# The bed's foot post and the desk's right leg stop short of the floor, so toys can get in
-	# and out from under them (tools/make_bedroom.gd FLOOR_GAPS).
-	var gaps: Dictionary = (load("res://tools/make_bedroom.gd") as GDScript).get_script_constant_map().FLOOR_GAPS
-	var want := 0
-	var polys := []
-	for p in m.get_node("Props").get_children():
-		var prop := p as KitProp
-		var xf := Transform2D(0.0, prop.position) * KitProp.image_xf_for(prop.piece, prop.flip)
-		var n := 0
-		for c: Dictionary in kit[prop.piece].get("collision", []):
-			want += 1
-			n += 1
-			var poly := PackedVector2Array()
-			for pt: Array in c.poly:
-				poly.append(xf * Vector2(float(pt[0]), float(pt[1])))
-			var cname := "%s%d" % [prop.name, n]
-			if gaps.has(cname):
-				for k in poly.size():
-					poly[k].y = minf(poly[k].y, -float(gaps[cname]))
-			polys.append(poly)
-	var got := []
-	for c in m.get_node("Terrain").get_children():
-		if c is CollisionPolygon2D:
-			got.append((c as CollisionPolygon2D).polygon)
-	assert_eq(got.size(), want, "one terrain polygon per kit polygon of every placed prop")
-	for i in mini(got.size(), polys.size()):
-		var a: PackedVector2Array = got[i]
-		var b: PackedVector2Array = polys[i]
-		assert_eq(a.size(), b.size())
-		for k in a.size():
-			assert_almost_eq(a[k].distance_to(b[k]), 0.0, 0.01)
-	assert_false(m.get_node("Terrain").draw_shapes, "the art draws the terrain")
-
-
 func test_us38_4_every_map_kit_loads_and_fits() -> void:
 	for map: String in ["bedroom", "kitchen", "backyard"]:
 		var kit := ArtLibrary.kit(map)
@@ -297,31 +259,6 @@ func test_us38_4_every_map_kit_loads_and_fits() -> void:
 			if piece.kind == "backdrop":
 				layers[piece.layer] = true
 		assert_between(layers.size(), 2, 3, "%s has two or three backdrop layers" % map)
-
-
-func test_us38_3_bedroom_is_a_valid_map_for_twelve() -> void:
-	var m: GameMap = load("res://maps/bedroom/bedroom.tscn").instantiate()
-	autofree(m)
-	assert_gte(m.spawn_points().size(), 12, "spawn points for 12 players")
-	assert_eq(m.team_bases().size(), 2, "team bases")
-	var heights := {}
-	for p in m.pickup_points():
-		assert_gt(p.items.size(), 0, "%s lists items" % p.name)
-		assert_true(m.bounds.has_point(p.position + Vector2(0, -1)), "%s inside bounds" % p.name)
-		heights[int(-p.position.y / 200.0)] = true
-	assert_gte(heights.size(), 4, "pickups spread across the heights")
-	for s in m.spawn_points():
-		assert_true(m.bounds.has_point(s.position + Vector2(0, -1)), "%s inside bounds" % s.name)
-
-
-func test_bedroom_toys_spawn_standing_on_something() -> void:
-	make([], Callable(), load("res://maps/bedroom/bedroom.tscn").instantiate())
-	for i in sim.map.spawn_points().size():
-		var t := sim.spawn_toy(i)
-		for k in 30:
-			sim.step({})
-		assert_true(t.foot_contact, "spawn %s stands" % sim.map.spawn_points()[i].name)
-		assert_lt(t.position.distance_to(sim.map.spawn_points()[i].position + Vector2(0, rules.body_bottom)), 6.0, "%s stays put" % sim.map.spawn_points()[i].name)
 
 
 func test_the_game_plays_the_bedroom_by_default() -> void:

@@ -1,6 +1,6 @@
 class_name BootcampSetup
 extends Control
-## Bootcamp: play against 1 to 11 bots (US-36.1). Mode, teams, map, bots, skill, match time,
+## Bootcamp: play against 1 to 11 bots (US-36.1). The map by its picture; mode, teams, bots, skill, match time,
 ## kill limit, pickups and Batteries Included (US-19.1, US-19.2), each from the ruleset's
 ## allowed choices. The last setup is kept for next time.
 
@@ -25,7 +25,14 @@ func _ready() -> void:
 	cols.add_theme_constant_override("separation", 8)
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	panel.add_child(cols)
+	var inside := VBoxContainer.new()
+	inside.add_theme_constant_override("separation", 6)
+	panel.add_child(inside)
+	if not app.maps.is_empty():
+		var maps := MapPicker.new(app.maps, cfg.map_path)
+		maps.changed.connect(func(path: String) -> void: cfg.map_path = path)
+		inside.add_child(maps)
+	inside.add_child(cols)
 	page.add_child(panel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 4)
@@ -40,10 +47,6 @@ func _ready() -> void:
 	var team_counts: Array = range(int(rules.teams_min), int(rules.teams_max) + 1)
 	_teams_row = _add(col, "Teams", "teams", team_counts, PackedStringArray(team_counts.map(func(n: int) -> String: return Say.count("setup.team_count", n))), cfg.teams, func(v: Variant) -> void: cfg.teams = v)
 	_teams_row.visible = cfg.is_teams()
-	var map_paths: Array = app.maps.map(func(m: Dictionary) -> String: return m.path)
-	var map_names := PackedStringArray(app.maps.map(map_name))
-	if not map_paths.is_empty():
-		_add(col, "Map", "map", map_paths, map_names, cfg.map_path, func(v: Variant) -> void: cfg.map_path = v)
 	_who_plays(col)
 	var lengths: Array = []
 	var t := rules.match_length_min
@@ -79,7 +82,6 @@ func _ready() -> void:
 
 func _head(page: VBoxContainer) -> void:
 	page.add_child(Ui.title(Say.line("setup.title")))
-	page.add_child(Ui.label(Say.line("setup.about"), Ui.FONT_SMALL))
 
 
 func _who_plays(col: VBoxContainer) -> void:

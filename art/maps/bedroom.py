@@ -356,15 +356,19 @@ def _(pen):
 
 # backdrop: drawn in full, then softened towards the wall by ship.py (haze, blur) -----------------------------------
 WALL = '#7f7b86'
-@piece('wall_tile', kind='backdrop', layer='far', box=(0, 0, 1024, 1024), haze=(WALL, .15), blur=2, repeat='both', note='wallpaper; repeats both ways')
+@piece('wall_tile', kind='backdrop', layer='far', box=(0, 0, 1024, 1024), haze=(WALL, .15), blur=2, repeat='both', note='striped wallpaper; repeats both ways. Clouds are wall_cloud')
 def _(pen):
     pen.fill(box(-9, -9, 1040, 1040, 0), '#807d8a'); r = random.Random(5)
     for i in range(8): x = i * 128; pen.fill(box(x, -9, x + 62, 1040, 0), '#73748a' if i % 2 else '#777588', 1, 1); pen.line(poly([(x, -9), (x, 1040)], False), '#8d8995', 3, .6, 1)
     st = [(r.uniform(0, 1024), r.uniform(0, 1024), r.uniform(80, 260), r.choice(('#8a8794', '#6c6d80'))) for _ in range(50)]
     wrap(pen, 1024, lambda: [pen.brush([(x, y), (x + 1, y + L / 2), (x, y + L)], 5, c, .35, 2) for x, y, L, c in st], 1024)
+
+
+@piece('wall_cloud', kind='backdrop', layer='far', haze=(WALL, .15), blur=2, note='one cloud of the wallpaper: scatter them unevenly, so the wall never shows a repeat. Origin is its foot, in the middle')
+def _(pen):
     def cloud(x, y, k):
         p = union(box(x - 76 * k, y - 34 * k, x + 76 * k, y, 17 * k), oval(x - 4 * k, y - 38 * k, 40 * k, 36 * k), oval(x + 40 * k, y - 24 * k, 26 * k, 24 * k), oval(x - 42 * k, y - 22 * k, 24 * k, 22 * k)); pen.fill(moved(p, 3, 5), '#5f5d6e', .35, 5); pen.fill(p, '#b9a29a'); pen.edge(p, '#cbb5aa', 4, 6, 4, .7)
-    for x, y in ((190, 250), (700, 470), (330, 800), (880, 930)): cloud(x, y, 1)
+    cloud(0, 0, 1)
 
 
 @piece('skirting', kind='backdrop', layer='near', repeat='x', box=(0, -224, 1024, 224), haze=(WALL, .30), blur=1.6, note='panel along the foot of the wall; repeats along x, y = 0 is the floor')
@@ -497,7 +501,7 @@ def _(pen):
 
 
 # the reference scene, laid out with this kit: px of the 1672 x 941 picture -------------------------------------------
-SCENE = dict(w=1672, h=941, k=1.38, back=[('wall_tile', x, y) for x in range(0, 1700, 742) for y in (-100, 642)] + [
+SCENE = dict(w=1672, h=941, k=1.38, back=[('wall_tile', x, y) for x in range(0, 1700, 742) for y in (-100, 642)] + [('wall_cloud', x, y) for x, y in ((88, 520), (640, 130), (1010, 60), (470, 640), (1490, 420))] + [
     ('window', -112, -196, dict(k=.62)), ('poster', 932, 50, dict(k=.62)), ('shelf_back', 404, 160), ('bed_back', 232, 818), ('window_light', -112, -196, dict(k=.62)), ('plant_back', 12, 288), ('ladder', 1016, 818, dict(k=.98))],
     props=[('shelf_small', 698, 344), ('shelf_long', 1126, 444, dict(k=.72)), ('table', 330, 551), ('book_stack', 368, 549, dict(k=.36)), ('books_small', 882, 342), ('castle', 1386, 442), ('block_heart', 1190, 818, dict(k=.76)), ('block_star', 1290, 818, dict(k=.76)), ('block_moon', 1296, 718, dict(k=.76)), ('block_leaf', 1348, 636, dict(k=.76)), ('ball', 1472, 818, dict(k=.96)),
            ('duck', 214, 818), ('bear', 322, 818), ('floor', 0, 818), ('floor', 1408 / 1.38 - .6, 818)],

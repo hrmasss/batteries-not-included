@@ -170,18 +170,11 @@ of its own any more, and toys off screen are neither posed nor drawn. The emulat
 (10 to 15 frames a second), so its frame rate says nothing about a phone. Bedroom sheet memory is about
 27 MB plus mipmaps (RGBA8); VRAM compression at load would cut it to a quarter.
 
-## Under the bed and the desk
-
-The kit draws the bed's foot post and the desk's right leg down to the floor, and its collision
-did the same, which sealed the spaces under them with spawn points and a pickup inside.
-`tools/make_bedroom.gd` lifts those two polygons 53 u off the floor (`FLOOR_GAPS`, the bed
-rail's height, over a standing toy's 39.5 u), so toys walk in and out in front of the drawn leg.
-
 ## Tools
 
 ```sh
 xvfb-run -a godot --path . --resolution 1600x900 -s tools/art/pose_sheet.gd -- out.png all soldier,robot   # every state; also a list of cells, and `all` looks
-xvfb-run -a godot --path . --resolution 2400x1000 -s tools/art/map_overview.gd -- res://maps/bedroom/bedroom.tscn out.png collision
+tools/map_shot.sh bedroom out/ views marks                                                        # a map whole, at play zoom, and its solid shapes
 tools/shot.sh tools/shot/runs/toys-lineup.json out/ --size 1920x1080                               # the six toys at game size
 tools/shot.sh tools/shot/runs/art-fight.json out/ --movie                                         # run, fly, shoot, pop
 ```
