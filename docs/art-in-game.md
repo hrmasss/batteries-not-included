@@ -1,6 +1,6 @@
 # The art in the game
 
-How the art lab's SVGs become the game's drawing (`src/art/`, `src/view/toy_view.gd`,
+How the art becomes the game's drawing (`src/art/`, `src/view/toy_view.gd`,
 `src/view/combat_view.gd`). Specs: `docs/art/` in the workspace, US-03.1, US-03.4, US-11.5,
 US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 
@@ -8,9 +8,9 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 
 | Step | What |
 |---|---|
-| Source | `assets/**/*.svg`, imported as **keep**: they ship as SVG, Godot makes no texture of its own |
-| Raster | On first use, `ArtAtlas` rasters each SVG with Godot's ThorVG at `texels_per_u` (2 to 4, picked from the screen height: 3 on a 1080 px phone) |
-| Pack | One sheet per family: `actors` (soldier, weapons, effects, pickups), `bedroom` (props) and `bedroom_back` (backdrop, at 0.75 density). Edges are extruded into the gaps, then mipmaps |
+| Source | `assets/**/*.svg` and `*.webp`, imported as **keep**: they ship as they are, Godot makes no texture of its own |
+| Raster | On first use, `ArtAtlas` rasters each SVG with Godot's ThorVG, or resizes each picture, at `texels_per_u` (2 to 4, picked from the screen height: 3 on a 1080 px phone) |
+| Pack | One sheet per family: `actors` (the toys in the match, weapons, effects, pickups), `bedroom` (props) and `bedroom_back` (backdrop, at 0.75 density). Edges are extruded into the gaps, then mipmaps |
 | Draw | Callers draw pieces in author px (8 per u) with `ArtAtlas.draw()`; a toy, its gun and its flash share one texture, so they batch |
 
 Measured on hapl-aux: actors sheet 664 x 672 in about 30 ms, bedroom sheet 2572 x 2680 in about
@@ -22,8 +22,9 @@ Six toys, each with its looks. A look is data: two files and one row, no code.
 
 ```
 assets/toys/cast.json                  the toys, in picker order
-assets/toys/<toy>/toy.json             title, size, and one row per look
+assets/toys/<toy>/toy.json             title, size, how it pops, and one row per look
 assets/toys/<toy>/clips.json           poses and loops, shared by every look (made by ship.py)
+assets/toys/<toy>/bits.webp, .json     what flies out when it pops, shared by every look (made by ship.py)
 assets/toys/<toy>/looks/<look>.webp    every piece on one picture, 2 px per author px (made by ship.py)
 assets/toys/<toy>/looks/<look>.json    where the pieces are and how they hang together (made by ship.py)
 ```
@@ -62,7 +63,8 @@ The rows in `toy.json`, `base` first:
 | Draw order | `z` low first: hair 0, pack 1, far arm 2 to 4, legs 6 to 12, torso 15, gun 16, near arm 17 to 19, head 20 to 22 |
 
 `spring`: `freq` swings per second; `damp` 1 stops dead, .2 swings on; `drag` degrees per 100 u/s of wind;
-`limit` degrees either way; `bend` 0 turns stiff, 1 bends along its length.
+`limit` degrees either way; `bend` 0 turns stiff, 1 bends along its length;
+`up` for what stands up from its joint (ears).
 
 ### Add a colour variant
 
@@ -89,20 +91,33 @@ py ship.py --sheet /tmp/heroine.png heroine         # every look: poses, faces, 
 
 `tests/art/test_toy_looks.gd` checks every row in the game.
 
-## The soldier
+### The pop
+
+`pop` in `toy.json` says how a toy comes apart. `parts` is for its own parts, `high` names the one
+that goes straight up, `sparks` adds sparks, and each row of `bits` throws `count` of one piece from
+`art/cast/bits.py`.
+
+| Key | Meaning |
+|---|---|
+| `speed`, `up`: [from, to] | Outward and upward speed, u/s |
+| `life`: [from, to], `scale`: [from, to] | Seconds, size |
+| `spin`, `gravity`, `drag`, `grow`, `bounce` | Turns, falls, slows, swells (or shrinks under 0), bounces off the ground |
+
+## The toys in a match
 
 | Part | How |
 |---|---|
-| Rig | `ToyRig` reads `rig.json`: parts, pivots, parents, z order. Forward kinematics in code |
-| Arms | Two-bone IK to the weapon's `grip` (near hand) and `support` (far hand), the same maths as `art/tools/compose.py`. Off-hand guns take the far hand. `handless` floats the gun beside the body (US-11.5) |
-| Aim | The gun angle is the fighter's aim exactly, whatever the lean; the grip swings about the chest |
-| Poses | Stand and fly from `poses.json`; run is a cycle on distance travelled; jump, fall and crouch are set in `ToyAnimator` |
-| Lean | T-17, from the ruleset (US-03.4): about the feet on the ground, the hips in the air |
-| Acting | Recoil on every shot, a flinch away from the hit, faces: determined, cocky in flight or after a pop, hurt when hit, shocked near death or out of battery |
+| Choice | `SimToy.toy_type` and `toy_look`, picked in My toy and kept in `user://app.cfg` (US-41.1). The sim reads neither (US-41.3). `ToyCast.deal` gives the bots all six toys |
+| Rig | `ToyRig.of(toy, look)`: parts, pieces on the `actors` sheet, springs, sockets. `ToyRig.big` is the same on a sharper sheet, for menus |
+| Poses | Clips from `clips.json`: stand, crouch, rise, drop, a run loop that follows the distance covered (backwards when backing off), a flying loop with the legs trailing |
+| Arms | Two-bone reach to the gun. Both hands hold every gun: the far one on its `support` point or, when that is out of reach, as far along as it gets. A second gun takes the far hand. `handless` floats the gun (US-11.5) |
+| Aim | The gun angle is the fighter's aim exactly, whatever the lean. Aimed up, the gun moves in front of the face to one side of it |
+| Lean | T-17, from the ruleset (US-03.4) |
+| Acting | Recoil, a flinch away from the hit, faces: happy, angry for 2 s after a shot, hurt when hit or under a quarter health, knocked out with a flat battery in the air and in the pop |
+| Springs | Hair, ears, skirts and capes: one damped spring each, pushed by wind, tilt and thighs. A bending piece is drawn in 6 slanted slices, so it curves and still batches |
 | Thrust | Flames from both nozzles along the push, light added on top, smoke puffs, a smoke ring on take-off (US-03.1) |
-| Team | Greyscale battery layer tinted by `TeamPalette`, a pattern per team (plain, stripes, dots, chevrons), and `TeamOutline` around the toy. Free-for-all keeps the copper top (US-26.1, US-26.2) |
-| Pop | Every part flies off from where it was and bounces on the terrain, the helmet highest; a snap at each joint, a burst and POP! (US-15.1) |
-| Hitbox | The sim's T-18 shapes; the art never touches them (tested) |
+| Team | Batteries tinted by `TeamPalette` under a pattern per team (plain, stripes, dots, chevrons). The outline is every piece's own grown silhouette, laid under all of them (US-26.1, US-26.2). Free-for-all keeps the copper top and no outline |
+| Head | The toys are drawn at .92 so the head fills the head circle (T-18). The whole drawing shifts to keep the head over it: sideways always, upright too in the air. The hitbox never moves |
 
 ## Effects
 
@@ -137,7 +152,7 @@ rail's height, over a standing toy's 39.5 u), so toys walk in and out in front o
 ## Tools
 
 ```sh
-xvfb-run -a godot --path . --resolution 1600x900 -s tools/art/pose_sheet.gd -- out.png 3        # every rig state
+xvfb-run -a godot --path . --resolution 1600x900 -s tools/art/pose_sheet.gd -- out.png all soldier,robot   # every state; also a list of cells, and `all` looks
 xvfb-run -a godot --path . --resolution 2400x1000 -s tools/art/map_overview.gd -- res://maps/bedroom/bedroom.tscn out.png collision
 tools/shot.sh tools/shot/runs/art-fight.json out/ --movie                                         # run, fly, shoot, pop
 ```

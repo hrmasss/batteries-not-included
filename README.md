@@ -6,7 +6,7 @@ needed.
 
 Built with Godot 4.7, typed GDScript, the Compatibility renderer. Android first.
 
-**Status:** the first playable. Plastic army soldiers walk, fly, shoot and pop on a bedroom
+**Status:** the first playable. Six toys walk, fly, shoot and pop on a bedroom
 map, with touch controls and a HUD. Bootcamp: free-for-all or team deathmatch against 1 to 11
 bots, with five short lessons. LAN play comes next.
 
@@ -75,8 +75,8 @@ game refuses a ruleset with a missing or out-of-range value and names it.
 | `src/sim/` | The match server's simulation: rules, toys, the fixed clock, match rules and bots ([match and bots](docs/match-and-bots.md)). Reads no input, draws nothing |
 | `src/app/`, `src/lessons/` | The app's screens: menu, bootcamp, match, results, lessons, settings |
 | `src/view/` | The app: input, drawing, camera, debug overlay |
-| `src/art/` | The art in the game: SVG sheets, the soldier rig and its animation, effects, kit pieces ([art in game](docs/art-in-game.md)) |
-| `assets/`, `art/` | The SVG art and the scripts that draw it ([assets](assets/README.md), [art](art/README.md)) |
+| `src/art/` | The art in the game: sheets, the six toys and their animation, effects, kit pieces ([art in game](docs/art-in-game.md)) |
+| `assets/`, `art/` | The art and the scripts that draw it ([assets](assets/README.md), [art](art/README.md)) |
 | `src/rules/` | Ruleset schema, values and loader |
 | `src/maps/`, `maps/` | Map node types and the maps ([format](docs/map-format.md)) |
 | `data/rulesets/` | Rulesets |

@@ -14,6 +14,9 @@ extends Node2D
 @export var spawn_index: int = 0
 ## The player's team; 0 is no team (free-for-all).
 @export var player_team: int = Fighter.NO_TEAM
+## The player's toy and its look (US-41.1).
+@export var player_toy: StringName = &"soldier"
+@export var player_look: StringName = &"base"
 ## Seeds every random roll of the match (spread, pickups, spawns).
 @export var combat_seed: int = 0
 
@@ -53,7 +56,8 @@ func _ready() -> void:
 	sim.name = "MatchSim"
 	sim.setup(ruleset, map_scene.instantiate())
 	add_child(sim)
-	player = sim.spawn_toy(spawn_index)
+	player = sim.spawn_toy(spawn_index, player_toy)
+	player.toy_look = player_look
 	combat = sim.start_combat(combat_seed)
 	me = combat.join(player, player_team)
 	for t in sim.toys:
@@ -139,6 +143,10 @@ func add_dummy(team: int, at: Variant = null, protect: bool = true) -> Fighter:
 		f = combat.spawn(team)
 	else:
 		f = combat.join(sim.spawn_toy(0, &"soldier", at), team, protect)
+	var others := ToyCast.deal(toy_views.size(), combat_seed, player_toy)
+	if not others.is_empty():
+		f.toy.toy_type = others.back()[0]
+		f.toy.toy_look = others.back()[1]
 	_add_toy_view(f.toy)
 	return f
 

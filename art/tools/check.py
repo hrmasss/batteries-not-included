@@ -70,34 +70,8 @@ def check_json():
     for p in svg_files():
         root = ET.parse(p).getroot()
         sizes[p] = (float(root.get("width")), float(root.get("height")))
-    # rig
-    sd = os.path.join(ASSETS, "toys", "soldier")
-    rig = json.load(open(os.path.join(sd, "rig.json")))
-    names = {p["name"] for p in rig["parts"]} | {"root"}
-    zs = [p["z"] for p in rig["parts"]]
-    if len(zs) != len(set(zs)):
-        fail("rig.json: draw orders repeat")
-    for p in rig["parts"]:
-        f = os.path.join(sd, p["file"])
-        if f not in sizes:
-            fail(f"rig.json: {p['name']} file {p['file']} missing")
-            continue
-        if p["parent"] not in names:
-            fail(f"rig.json: {p['name']} parent {p['parent']} unknown")
-        inside(p["pivot"], sizes[f], name=f"rig.json {p['name']} pivot")
-    for k, f in list(rig["faces"].items()) + list(rig["team"]["baked"].items()) + list(rig["team"].get("pattern_files", {}).items()):
-        if os.path.join(sd, f) not in sizes:
-            fail(f"rig.json: {k} file {f} missing")
-    poses = json.load(open(os.path.join(sd, "poses.json")))
+    # the toys have their own checks: art/cast/ship.py and tests/art/test_toy_looks.gd
     weapons = json.load(open(os.path.join(ASSETS, "weapons", "weapons.json")))["weapons"]
-    for pn, pose in poses.items():
-        if pn.startswith("_"):
-            continue
-        for part in pose.get("rot", {}):
-            if part not in names:
-                fail(f"poses.json {pn}: unknown part {part}")
-        if pose.get("weapon") and pose["weapon"] not in weapons:
-            fail(f"poses.json {pn}: unknown weapon {pose['weapon']}")
     # weapons
     for wn, w in weapons.items():
         f = os.path.join(ASSETS, "weapons", w["file"])
@@ -141,10 +115,6 @@ def check_json():
         inside(e["origin"], sizes[f], name=f"pickups.json {n} origin")
     # every svg is referenced by some json
     referenced = set()
-    for p in rig["parts"]:
-        referenced.add(os.path.join(sd, p["file"]))
-    for f in list(rig["faces"].values()) + list(rig["team"]["baked"].values()) + list(rig["team"].get("pattern_files", {}).values()):
-        referenced.add(os.path.join(sd, f))
     for w in weapons.values():
         referenced.add(os.path.join(ASSETS, "weapons", w["file"]))
     for e in fx.values():

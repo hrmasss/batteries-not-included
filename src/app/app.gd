@@ -69,6 +69,10 @@ func show_bootcamp() -> void:
 	_show(BootcampSetup.new(self))
 
 
+func show_toy_picker() -> void:
+	_show(ToyPicker.new(self))
+
+
 func show_lessons() -> void:
 	_show(LessonsScreen.new(self))
 
