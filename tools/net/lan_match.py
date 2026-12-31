@@ -124,7 +124,8 @@ def check(a, ev, late):
         if gone and all(back[n] for n in stay):
             took = [back[n][0]["at"] - gone["at"] for n in stay]
             say(max(took) <= 5.0, "back in play %.2f to %.2f s after the host went (limit 5 s)" % (min(took), max(took)))
-            hosts = {e["host"] for n in stay for e in of(n, "moved") if e["at"] >= since}
+            # Each phone's first move only: at the very end the copies quit one by one and hosting moves again.
+            hosts = {next((e["host"] for e in of(n, "moved") if e["at"] >= since), "nobody") for n in stay}
             say(len(hosts) == 1, "everyone has the same new host: %s" % ", ".join(sorted(hosts)))
             clocks = [back[n][0]["clock"] for n in stay]
             say(max(abs(c - gone["clock"]) for c in clocks) <= 1.5, "clock kept: %.1f s before, %.1f to %.1f s after" % (gone["clock"], min(clocks), max(clocks)))
