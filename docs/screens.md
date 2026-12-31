@@ -27,7 +27,7 @@ Green starts a match, gold is the main step, blue is the rest, brown goes back.
 ## Words
 
 Every word is in `data/text/en.json`. `Say.line("menu.play")` reads one; `Say.count("setup.bot_count", 3)` picks one or many.
-A new language is a new file with the same keys. The network screens and the toy picker still hold their own words.
+A new language is a new file with the same keys.
 
 ## Rules the tests hold
 

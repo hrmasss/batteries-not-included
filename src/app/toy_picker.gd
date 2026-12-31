@@ -18,7 +18,7 @@ func _init(owner_app: App) -> void:
 
 func _ready() -> void:
 	var page := Ui.screen(self)
-	page.add_child(Ui.label("MY TOY", Ui.FONT_BIG, Ui.ACCENT))
+	page.add_child(Ui.title(Say.line("toy.title")))
 	var cols := HBoxContainer.new()
 	cols.alignment = BoxContainer.ALIGNMENT_CENTER
 	cols.add_theme_constant_override("separation", 18)
@@ -54,9 +54,9 @@ func _ready() -> void:
 	_look_slot = VBoxContainer.new()
 	col.add_child(_look_slot)
 	col.add_child(_name_row())
-	var done := Ui.button("Done", app.show_menu, true, 160)
+	var done := Ui.action("Done", Say.line("common.done"), app.show_menu, "gold", 160)
 	col.add_child(done)
-	done.grab_focus.call_deferred()
+	Ui.start_at(done)
 	_show_choice()
 
 
@@ -87,7 +87,7 @@ func _head_button(toy: StringName) -> Button:
 
 
 func _name_row() -> Control:
-	var l := Ui.label("Name", Ui.FONT_SMALL, Ui.TEXT_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
+	var l := Ui.label(Say.line("toy.name"), Ui.FONT_SMALL, Ui.TEXT_DIM, HORIZONTAL_ALIGNMENT_RIGHT)
 	l.custom_minimum_size = Vector2(44, 0)
 	var edit := LineEdit.new()
 	edit.name = "PlayerName"
@@ -132,6 +132,6 @@ func _show_choice() -> void:
 	_look_slot.add_child(Ui.label(ToyCast.title(toy), Ui.FONT))
 	var looks: Array = ToyCast.looks(toy)
 	var titles := PackedStringArray(looks.map(func(l: StringName) -> String: return ToyCast.look_title(toy, l)))
-	var row := ChoiceRow.new("Look", looks, titles, app.settings.toy_look, 44.0)
+	var row := ChoiceRow.new(Say.line("toy.look"), looks, titles, app.settings.toy_look, 44.0, 104.0, "Look")
 	row.changed.connect(pick_look)
 	_look_slot.add_child(row)

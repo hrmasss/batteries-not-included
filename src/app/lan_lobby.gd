@@ -29,8 +29,9 @@ func _init(owner_app: App) -> void:
 
 func _ready() -> void:
 	var page := Ui.screen(self)
-	_title = Ui.label("", Ui.FONT_BIG, Ui.ACCENT)
-	page.add_child(_title)
+	var plate := Ui.title("")
+	_title = plate.get_child(0) as Label
+	page.add_child(plate)
 	_address = Ui.label("", Ui.FONT_SMALL, Ui.TEXT)
 	page.add_child(_address)
 	_rules = Ui.label("", Ui.FONT_SMALL, Ui.TEXT_DIM)
@@ -54,7 +55,7 @@ func _ready() -> void:
 	client.chat.connect(_on_chat)
 	client.noted.connect(func(line: String) -> void: _say(line))
 	app.lan.moving.connect(_say)
-	app.lan.moved.connect(func(host: String) -> void: _say("%s hosts now." % host))
+	app.lan.moved.connect(func(host: String) -> void: _say(Say.line("lobby.hosts", {"who": host})))
 	refresh()
 
 
@@ -69,11 +70,11 @@ func refresh() -> void:
 	var lobby := client.lobby
 	var mine := client.i_am_host()
 	var host: Dictionary = client.player(int(lobby.get("host", 0)))
-	_title.text = "%s's game" % str(host.get("name", ""))
+	_title.text = Say.line("lobby.title", {"who": str(host.get("name", ""))})
 	var port := NetProtocol.PORT
 	if mine and app.lan.server != null and app.lan.server.port != null:
 		port = app.lan.server.port.port
-	_address.text = "Friends on this Wi-Fi or hotspot tap Join game, or type %s%s" % [LanFinder.own_address(), "" if port == NetProtocol.PORT else ":%d" % port] if mine else "Waiting for %s to start." % str(host.get("name", ""))
+	_address.text = Say.line("lobby.address", {"at": LanFinder.own_address() + ("" if port == NetProtocol.PORT else ":%d" % port)}) if mine else Say.line("lobby.wait_for", {"who": str(host.get("name", ""))})
 	var cfg := client.match_config()
 	_rules.text = LanJoin.rules_line({"map": cfg.map_path.get_file().get_basename(), "mode": int(cfg.mode), "teams": cfg.teams, "length": cfg.length,
 		"limit": cfg.kill_limit if cfg.kill_limit_on else 0, "pickups": cfg.pickup_interval, "batteries": cfg.batteries_included,
@@ -89,15 +90,25 @@ func refresh() -> void:
 	_fill_buttons(cfg, mine)
 
 
+## Why the match cannot start yet, or "": too few players, or all on one team.
+static func why_wait(lobby: Dictionary, cfg: MatchConfig, least: int) -> String:
+	var players: Array = lobby.get("players", [])
+	if players.size() < least:
+		return Say.line("lobby.alone")
+	if cfg.is_teams() and players.all(func(p: Dictionary) -> bool: return p.team == players[0].team):
+		return Say.line("lobby.one_team")
+	return ""
+
+
 func _show_count() -> void:
 	match client.phase():
 		LanServer.Phase.COUNTDOWN:
-			_count.text = "Starting in %d" % ceili(_left)
+			_count.text = Say.line("lobby.starting", {"n": ceili(_left)})
 		LanServer.Phase.LOADING:
-			_count.text = "Loading the map…"
+			_count.text = Say.line("lobby.loading")
 		_:
 			var here: int = client.lobby.get("players", []).size()
-			_count.text = "Waiting for another player." if here < int(app.rules.players_min) else ""
+			_count.text = why_wait(client.lobby, client.match_config(), int(app.rules.players_min)) if here > 0 else ""
 
 
 func _fill_teams(cfg: MatchConfig, mine: bool) -> void:
@@ -107,7 +118,7 @@ func _fill_teams(cfg: MatchConfig, mine: bool) -> void:
 	var players: Array = client.lobby.get("players", [])
 	if not cfg.is_teams():
 		# Everyone for themselves: one panel, two columns when it gets long.
-		_teams.add_child(_team_panel("Free-for-all", Ui.TEXT, players.slice(0, 6), mine))
+		_teams.add_child(_team_panel(Say.line("mode.ffa"), Ui.TEXT, players.slice(0, 6), mine))
 		if players.size() > 6:
 			_teams.add_child(_team_panel(" ", Ui.TEXT, players.slice(6), mine))
 		return
@@ -129,12 +140,12 @@ func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Con
 		who.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		who.clip_text = true
 		row.add_child(who)
-		row.add_child(Ui.label("host" if p.host else _bars(p), Ui.FONT_SMALL, Ui.TEXT_DIM))
+		row.add_child(Ui.label(Say.line("lobby.host") if p.host else _bars(p), Ui.FONT_SMALL, Ui.TEXT_DIM))
 		if mine and not p.host:
 			var x := Button.new()
 			x.name = "Remove"
 			x.text = "×"
-			x.tooltip_text = "Remove %s" % str(p.name)
+			x.tooltip_text = Say.line("lobby.remove_who", {"who": str(p.name)})
 			x.custom_minimum_size = Vector2(26, 18)
 			for state in ["normal", "hover", "pressed"]:
 				var slab := Ui.box(Ui.PANEL_LIGHT)
@@ -151,9 +162,9 @@ func _team_panel(title: String, color: Color, players: Array, mine: bool) -> Con
 ## How good a player's connection is, in words that fit a corner.
 static func _bars(p: Dictionary) -> String:
 	if not bool(p.get("here", true)):
-		return "away"
+		return Say.line("lobby.away")
 	var ms := int(p.get("ping", 0))
-	return "" if ms < 80 else "slow" if ms < 200 else "very slow"
+	return "" if ms < 80 else Say.line("lobby.slow") if ms < 200 else Say.line("lobby.very_slow")
 
 
 func _fill_buttons(cfg: MatchConfig, mine: bool) -> void:
@@ -161,19 +172,22 @@ func _fill_buttons(cfg: MatchConfig, mine: bool) -> void:
 		_buttons.remove_child(c)
 		c.queue_free()
 	var waiting := client.phase() in [LanServer.Phase.LOBBY, LanServer.Phase.RESULTS]
-	_buttons.add_child(Ui.button("Leave", app.leave_lan, false, 70))
+	_buttons.add_child(Ui.action("Leave", Say.line("lobby.leave"), app.leave_lan, "brown", 78))
 	if cfg.is_teams() and client.phase() != LanServer.Phase.LOADING:
-		_buttons.add_child(Ui.button("Switch team", _switch_team.bind(cfg.teams), false, 100))
-	_buttons.add_child(Ui.button("Say", _open_chat, false, 60))
+		_buttons.add_child(Ui.action("SwitchTeam", Say.line("lobby.switch"), _switch_team.bind(cfg.teams), "blue", 112))
+	_buttons.add_child(Ui.action("Say", Say.line("lan.say"), _open_chat, "blue", 62))
 	if not mine:
 		return
 	if waiting:
 		if cfg.is_teams():
-			_buttons.add_child(Ui.button("Balance", client.command.bind("balance"), false, 80))
-		_buttons.add_child(Ui.button("Rules", app.show_host_rules, false, 70))
-		_buttons.add_child(Ui.button("Start", client.command.bind("start"), true, 110))
+			_buttons.add_child(Ui.action("Balance", Say.line("lobby.balance"), client.command.bind("balance"), "blue", 86))
+		_buttons.add_child(Ui.action("Rules", Say.line("lobby.rules"), app.show_host_rules, "blue", 74))
+		var go := Ui.action("Start", Say.line("common.start"), client.command.bind("start"), "green", 130, "play")
+		Ui.letters(go, Ui.FONT_BIG, 6)
+		go.disabled = why_wait(client.lobby, cfg, int(app.rules.players_min)) != ""
+		_buttons.add_child(go)
 	elif bool(client.lobby.get("cancel", false)):
-		_buttons.add_child(Ui.button("Cancel", client.command.bind("cancel"), true, 110))
+		_buttons.add_child(Ui.action("Cancel", Say.line("lobby.cancel"), client.command.bind("cancel"), "red", 110))
 
 
 func _switch_team(teams: int) -> void:
@@ -183,10 +197,10 @@ func _switch_team(teams: int) -> void:
 
 func _ask_remove(p: Dictionary) -> void:
 	_open([
-		Ui.label("Remove %s from this game?" % str(p.name), Ui.FONT),
-		Ui.row([Ui.button("Keep", _close_menu, false, 90), Ui.button("Remove", func() -> void:
+		Ui.label(Say.line("lobby.ask_remove", {"who": str(p.name)}), Ui.FONT),
+		Ui.row([Ui.action("Keep", Say.line("lobby.keep"), _close_menu, "brown", 90), Ui.action("Remove", Say.line("lobby.remove"), func() -> void:
 			client.command("kick", {"pid": p.pid})
-			_close_menu(), true, 110)]),
+			_close_menu(), "red", 110)]),
 	])
 
 
@@ -221,7 +235,7 @@ func _close_menu() -> void:
 
 
 func _on_chat(line: String, from: Dictionary, to_team: bool) -> void:
-	_say("%s%s: %s" % [str(from.get("name", "")), " (team)" if to_team else "", line])
+	_say("%s%s: %s" % [str(from.get("name", "")), " " + Say.line("chat.to_team") if to_team else "", line])
 
 
 func _say(line: String) -> void:

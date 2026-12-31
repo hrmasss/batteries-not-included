@@ -102,3 +102,17 @@ func test_an_unknown_toy_or_look_falls_back() -> void:
 
 func _later(d: Dictionary, part: String) -> bool:
 	return d.parts.any(func(p: Dictionary) -> bool: return p.name == part)
+
+
+func test_us41_1_bots_are_a_mix_of_all_six_toys() -> void:
+	var seen := {}
+	for seed_value in 200:
+		var here := {}
+		for x: Array in ToyCast.deal(11, seed_value, &"soldier"):
+			here[x[0]] = here.get(x[0], 0) + 1
+			seen[x[0]] = seen.get(x[0], 0) + 1
+		assert_eq(here.size(), 6, "all six toys among eleven bots, match %d" % seed_value)
+		assert_eq(here[&"soldier"], 1, "and the player's own toy only once")
+	for toy in ToyCast.toys():
+		if toy != &"soldier":
+			assert_eq(seen[toy], 400, "%s twice a match" % toy)

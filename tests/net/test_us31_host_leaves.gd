@@ -145,6 +145,40 @@ func test_nobody_leaves_a_host_that_is_only_slow() -> void:
 	assert_true(room.phones.all(func(p: NetRoom.Phone) -> bool: return p.moves.is_empty()))
 
 
+func test_a_phone_whose_line_stalls_stays_in_the_match() -> void:
+	# A phone's Wi-Fi goes deaf for a second or two while it looks for other networks.
+	play(4, 0.03)
+	room.run(2.0)
+	for round_nr in 3:
+		var p := room.phones[1 + round_nr]
+		for l: LocalLink in p.links:
+			l.cut = true
+		room.run(2.2)
+		for l: LocalLink in p.links:
+			l.cut = false
+		room.run(2.0)
+	assert_true(room.phones.all(func(p: NetRoom.Phone) -> bool: return p.moves.is_empty() and p.session.client.is_live()), "nobody left")
+
+
+func test_a_phone_that_took_over_an_empty_match_goes_back() -> void:
+	play(4, 0.03)
+	room.run(2.0)
+	var lost := room.phones[3]
+	var name_before: String = lost.session.client.me().name
+	var line := lost.session.dial
+	for l: LocalLink in lost.links:
+		l.cut = true
+	lost.session.dial = func(_a: String, _n: int) -> NetLink: return room.dial("nowhere", 1, lost)
+	assert_true(room.run_until(func() -> bool: return lost.session.mode == LanSession.Mode.HOSTING, 12.0), "cut off, it carries on alone")
+	room.run(3.0)
+	assert_eq(lost.session.mode, LanSession.Mode.HOSTING, "and keeps playing while nobody answers")
+	lost.session.dial = line
+	assert_true(room.run_until(func() -> bool: return lost.session.mode == LanSession.Mode.JOINED and lost.session.client.is_live(), 5.0), "back with the others once the line is")
+	assert_eq(lost.session.client.me().name, name_before)
+	assert_eq(room.server().seats.filter(func(s: LanSeat) -> bool: return s.link != null).size(), 4, "in its own seat")
+	assert_eq(room.phones.filter(func(p: NetRoom.Phone) -> bool: return p.session.server != null).size(), 1, "one host")
+
+
 func test_us31_2_a_better_connection_goes_first() -> void:
 	room = NetRoom.new(self, rules)
 	room.gather(4)

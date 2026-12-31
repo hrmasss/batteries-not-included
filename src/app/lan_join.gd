@@ -24,7 +24,7 @@ func _init(owner_app: App, message: String = "") -> void:
 
 func _ready() -> void:
 	var page := Ui.screen(self)
-	page.add_child(Ui.label("JOIN A GAME", Ui.FONT_BIG, Ui.ACCENT))
+	page.add_child(Ui.title(Say.line("join.title")))
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	page.add_child(panel)
@@ -43,15 +43,15 @@ func _ready() -> void:
 	page.add_child(_status)
 	_address = LineEdit.new()
 	_address.name = "Address"
-	_address.placeholder_text = "Host's address, like 192.168.1.20"
+	_address.placeholder_text = Say.line("join.hint")
 	_address.text = app.settings.last_address
 	_address.max_length = 60
 	_address.custom_minimum_size = Vector2(230, Ui.BUTTON_HEIGHT)
 	_address.text_submitted.connect(func(_t: String) -> void: _join_typed())
-	var go := Ui.button("Join address", _join_typed, false, 120)
-	page.add_child(Ui.row([Ui.button("Back", app.leave_lan, false, 90), _address, go]))
+	var go := Ui.action("JoinAddress", Say.line("join.go"), _join_typed, "green", 130)
+	page.add_child(Ui.row([Ui.action("Back", Say.line("common.back"), app.leave_lan, "brown", 110, "back"), _address, go]))
 	if not finder.open():
-		say("This phone could not look for games. Type the host's address.")
+		say(Say.line("join.no_search"))
 	_fill()
 
 
@@ -71,9 +71,9 @@ func say(text: String) -> void:
 
 func _fill() -> void:
 	if finder.games.is_empty():
-		var text := "Looking for games on this Wi-Fi…"
+		var text := Say.line("join.looking")
 		if _waited > LanFinder.KNOCK_AFTER * 2.0:
-			text = "No games found yet. Be on the same Wi-Fi or hotspot as the host,\nor type the address shown on the host's screen."
+			text = Say.line("join.none")
 		if _list.get_child_count() != 1 or not _list.get_child(0) is Label or (_list.get_child(0) as Label).text != text:
 			_clear()
 			_list.add_child(Ui.label(text, Ui.FONT_SMALL, Ui.TEXT_DIM))
@@ -108,9 +108,9 @@ func _row(g: Dictionary) -> Control:
 	left.add_theme_constant_override("separation", -2)
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(left)
-	left.add_child(Ui.label("%s's game" % str(g.get("host", "?")), Ui.FONT, Ui.TEXT if why == "" else Ui.TEXT_DIM, HORIZONTAL_ALIGNMENT_LEFT))
+	left.add_child(Ui.label(Say.line("lobby.title", {"who": str(g.get("host", "?"))}), Ui.FONT, Ui.TEXT if why == "" else Ui.TEXT_DIM, HORIZONTAL_ALIGNMENT_LEFT))
 	left.add_child(Ui.label(why if why != "" else rules_line(g, app.maps), Ui.FONT_SMALL, Ui.TEXT_DIM, HORIZONTAL_ALIGNMENT_LEFT))
-	var here := Ui.label("%d/%d" % [int(g.get("here", 0)), int(g.get("most", 0))], Ui.FONT, Ui.ACCENT if why == "" else Ui.TEXT_DIM)
+	var here := Ui.label(Say.line("join.here", {"n": int(g.get("here", 0)), "most": int(g.get("most", 0))}), Ui.FONT, Ui.ACCENT if why == "" else Ui.TEXT_DIM)
 	here.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	row.add_child(here)
 	return b
@@ -131,24 +131,24 @@ static func rules_line(g: Dictionary, maps: Array[Dictionary]) -> String:
 	var map_name := str(g.get("map", "")).capitalize()
 	for m in maps:
 		if str(m.path).get_file().get_basename() == str(g.get("map", "")):
-			map_name = m.name
+			map_name = BootcampSetup.map_name(m)
 	parts.append(map_name)
-	parts.append("Free-for-all" if int(g.get("mode", 0)) == MatchConfig.Mode.FFA else "%d teams" % int(g.get("teams", 2)))
+	parts.append(Say.line("mode.ffa") if int(g.get("mode", 0)) == MatchConfig.Mode.FFA else Say.count("setup.team_count", int(g.get("teams", 2))))
 	parts.append(Ui.clock(float(g.get("length", 0.0))))
 	if int(g.get("limit", 0)) > 0:
-		parts.append("first to %d" % int(g.limit))
-	parts.append("no pickups" if float(g.get("pickups", 0.0)) <= 0.0 else "pickups %d s" % int(g.pickups))
+		parts.append(Say.line("rules.limit", {"n": int(g.limit)}))
+	parts.append(Say.line("rules.no_pickups") if float(g.get("pickups", 0.0)) <= 0.0 else Say.line("rules.pickups", {"n": int(g.pickups)}))
 	if bool(g.get("batteries", false)):
-		parts.append("Batteries Included")
+		parts.append(Say.line("rules.batteries"))
 	if not bool(g.get("standard", true)):
-		parts.append("rules: %s" % str(g.get("rules", "custom")))
+		parts.append(Say.line("rules.custom", {"name": str(g.get("rules", "?"))}))
 	if bool(g.get("playing", false)):
-		parts.append("playing now")
+		parts.append(Say.line("rules.playing"))
 	return " · ".join(parts)
 
 
 func _join(address: String, port: int) -> void:
-	say("Joining…")
+	say(Say.line("join.joining"))
 	app.join_game(address, port)
 
 
@@ -159,7 +159,7 @@ func _join_typed() -> void:
 	var ip := parts[0].strip_edges()
 	var port := int(parts[1]) if parts.size() == 2 and parts[1].is_valid_int() else NetProtocol.PORT
 	if parts.size() > 2 or not ip.is_valid_ip_address() or port <= 0 or port > 65535:
-		say("Type the numbers shown on the host's screen, like 192.168.1.20.")
+		say(Say.line("join.bad_address"))
 		return
 	app.settings.last_address = text
 	app.settings.save()

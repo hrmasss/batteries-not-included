@@ -9,6 +9,7 @@ extends Node
 ##   --length S           match length, s (default 60)
 ##   --mode tdm|ffa       --teams N
 ##   --delay MS --loss P --jitter MS      one way, both ways, between this copy and any host
+##   --stall S            the line goes deaf for S seconds every 6 to 16 s
 ##   --leave S | --die S  S seconds into the first match: leave politely, or drop dead
 ##   --matches N          quit once N matches have started and the last ran --tail s
 ##   --app                run the whole app, screens and all, instead of only the network part
@@ -47,6 +48,7 @@ func _ready() -> void:
 	Engine.max_fps = 60
 	if _num("loss") > 0.0 or _num("delay") > 0.0:
 		_net = BadNetwork.new(_num("delay") / 1000.0, _num("loss"), _num("jitter") / 1000.0)
+		_net.stall = _num("stall")
 	var setup := {"mode": int(MatchConfig.Mode.FFA if _args.get("mode", "tdm") == "ffa" else MatchConfig.Mode.TDM), "teams": int(_num("teams", 2)),
 		"length": _num("length", 60.0), "players": 12, "map": "res://maps/bedroom/bedroom.tscn"}
 	var who: String = _args.get("name", "x")
@@ -112,7 +114,10 @@ func _watch(s: LanSession) -> void:
 	s.client.noted.connect(func(line: String) -> void: _say("note", {"line": line}))
 	s.moving.connect(func(_text: String) -> void:
 		_was_live = false
-		_say("moving", _picture()))
+		var d := _picture()
+		d["quiet"] = snappedf(s.client.quiet, 0.01)
+		d["line"] = s.client.link.state if s.client.link != null else -1
+		_say("moving", d))
 	s.moved.connect(func(host: String) -> void: _say("moved", {"host": host}))
 	s.closed.connect(func(text: String) -> void: _say("closed", {"text": text}))
 

@@ -43,7 +43,7 @@ func on_sample(s: NetCodec.ToySample) -> void:
 		var speed := s.pos.distance_to(_last.pos) / ((s.tick - _last.tick) * SimClock.TICK)
 		_too_fast = _too_fast + 1 if speed > rules.top_speed * SPEED_SPARE else 0
 		if _too_fast >= SAMPLES_TO_TELL:
-			_say(&"speed", "moved faster than the rules allow")
+			_say(&"speed")
 	_last = s
 
 
@@ -60,10 +60,10 @@ func on_event(e: Dictionary) -> void:
 	while list[0] <= int(e.tick) - SimClock.TICK_RATE:
 		list.pop_front()
 	if list.size() > ceili(FIRE_SPARE / maxf(gap, SimClock.TICK)) + 2:
-		_say(&"fire", "fired faster than the weapon allows")
+		_say(&"fire")
 
 
-func _say(kind: StringName, what: String) -> void:
+func _say(kind: StringName) -> void:
 	if not _told.has(kind):
 		_told[kind] = true
-		tell.call("%s, who hosts, %s" % [who, what])
+		tell.call(Say.line("net.host." + kind, {"who": who}))

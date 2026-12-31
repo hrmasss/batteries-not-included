@@ -39,6 +39,7 @@ you stop.
 ```sh
 GODOT=/path/to/godot tools/test.sh                    # every test, headless
 GODOT=/path/to/godot tools/test.sh -gselect=test_us02 # one file
+GODOT=/path/to/godot tools/test-parts.sh 3           # every test, three parts side by side
 ```
 
 Tests use [GUT](https://github.com/bitwes/Gut) (vendored in `addons/gut`). Test names carry

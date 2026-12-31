@@ -19,7 +19,7 @@ func _ready() -> void:
 
 
 func _head(page: VBoxContainer) -> void:
-	page.add_child(Ui.label("GAME RULES", Ui.FONT_BIG, Ui.ACCENT))
+	page.add_child(Ui.title(Say.line("rules.title")))
 
 
 func _who_plays(col: VBoxContainer) -> void:
@@ -29,9 +29,9 @@ func _who_plays(col: VBoxContainer) -> void:
 
 
 func _foot(page: VBoxContainer) -> void:
-	var done := Ui.button("Done", _start, true, 180)
-	page.add_child(Ui.row([Ui.button("Back", app.show_lobby, false, 100), done]))
-	done.grab_focus.call_deferred()
+	var done := Ui.action("Done", Say.line("common.done"), _start, "gold", 180)
+	page.add_child(Ui.row([Ui.action("Back", Say.line("common.back"), app.show_lobby, "brown", 110, "back"), done]))
+	Ui.start_at(done)
 
 
 func _start() -> void:
