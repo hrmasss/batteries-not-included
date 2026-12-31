@@ -46,6 +46,8 @@ var stepper: Callable = Callable()
 var debug_keys: bool = true
 var marks: DebugMarks
 var aim_mark: AimMark
+## Everyone else's name over their toy, by toy id (US-26.3).
+var name_tags: Dictionary = {}
 ## The player's intents go in here while it is set (US-37.4).
 var recording: InputTake = null
 
@@ -173,6 +175,26 @@ func _match_toys() -> void:
 			_add_toy_view(t)
 
 
+func _sync_names() -> void:
+	var mine: ToyView = null
+	for v in toy_views:
+		if v.toy == player:
+			mine = v
+	for v in toy_views:
+		if v == mine:
+			continue
+		var tag: NameTag = name_tags.get(v.toy.toy_id)
+		if tag == null:
+			tag = NameTag.new()
+			tag.z_index = 20
+			name_tags[v.toy.toy_id] = tag
+			add_child(tag)
+		tag.target = v
+		tag.viewer = mine
+		tag.player_name = player_hud.source.names.get(v.toy.toy_id, "")
+		tag.team = SimHudSource.hud_team(combat.fighter(v.toy.toy_id))
+
+
 ## US-15.4: the picture stands still for a blink when the player pops someone. The match and the
 ## controls run on under it.
 func _stop_on_pop(e: Dictionary) -> void:
@@ -188,6 +210,7 @@ func _sync_views(delta: float) -> void:
 		v.show_hitboxes = show_hitboxes
 		v.visible = v.toy.active
 		v.sync(alpha, delta)
+	_sync_names()
 	combat_view.sync(delta)
 	aim_mark.sync(player_view_position(), delta)
 	marks.on = show_hitboxes

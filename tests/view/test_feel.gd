@@ -68,3 +68,23 @@ func test_us05_6_a_shot_kicks_the_aim_mark_and_it_settles() -> void:
 	assert_lt(m.position.y, f.toy.position.y - 1.0, "it jumps up")
 	m.sync(f.toy.position, 1.0)
 	assert_lt(m.kick, 0.01, "and comes back")
+
+
+func test_us26_3_names_show_over_the_others_when_near() -> void:
+	var view := GameView.new()
+	view.map_scene = load("res://maps/bedroom_blockout/bedroom_blockout.tscn")
+	add_child_autofree(view)
+	var near := view.add_dummy(1)
+	view.player_hud.source.names = {near.id(): "Pip"}
+	view._process(1.0 / 60.0)
+	var tag: NameTag = view.name_tags[near.id()]
+	assert_eq(tag.player_name, "Pip")
+	assert_eq(tag.team, SimHudSource.hud_team(near))
+	assert_false(view.name_tags.has(view.me.id()), "not over my own")
+	var at := view.player_view_position()
+	for pair: Array in [[100.0, true], [400.0, false]]:
+		near.toy.position = at + Vector2(pair[0], 0)
+		near.toy.prev_position = near.toy.position
+		view.toy_views[-1].position = near.toy.position
+		tag._process(0.0)
+		assert_eq(tag.visible, pair[1], "%d u away" % pair[0])
