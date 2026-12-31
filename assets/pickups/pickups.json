@@ -1,27 +1,41 @@
 {
-  "units": "author px, 4 per game px at 720p; origin is the floor contact, px from the file's top-left",
-  "pickups": {
-    "health_pack": {
-      "file": "health_pack.svg",
-      "size": [
-        128,
-        112
-      ],
-      "origin": [
-        64,
-        108
-      ]
-    },
-    "battery_pack": {
-      "file": "battery_pack.svg",
-      "size": [
-        112,
-        138
-      ],
-      "origin": [
-        56,
-        134
-      ]
-    }
-  }
+	"units": "author px, 8 per u; origin is the floor contact, px from the top-left",
+	"pickups": {
+		"battery_pack": {
+			"file": "battery_pack.webp",
+			"texels": 2,
+			"size": [
+				104,
+				120
+			],
+			"origin": [
+				52,
+				113
+			]
+		},
+		"health_pack": {
+			"file": "health_pack.webp",
+			"texels": 2,
+			"size": [
+				128,
+				116
+			],
+			"origin": [
+				64,
+				109
+			]
+		},
+		"ammo": {
+			"file": "ammo.webp",
+			"texels": 2,
+			"size": [
+				124,
+				104
+			],
+			"origin": [
+				62,
+				96
+			]
+		}
+	}
 }

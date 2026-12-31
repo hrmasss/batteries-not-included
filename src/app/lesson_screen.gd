@@ -32,6 +32,8 @@ func _ready() -> void:
 	view.name = "GameView"
 	view.ruleset = app.rules
 	view.show_overlay = app.settings.tuning_overlay
+	view.player_toy = app.settings.toy
+	view.player_look = app.settings.toy_look
 	add_child(view)
 	lesson = LessonRunner.new(view.sim, view.me, func(team: int, feet: Vector2) -> Fighter: return view.add_dummy(team, feet, false))
 	view.stepper = _step
