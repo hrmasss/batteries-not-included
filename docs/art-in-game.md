@@ -35,7 +35,8 @@ The rows in `toy.json`, `base` first:
 "looks": [
 	{"id": "base", "title": "Classic"},
 	{"id": "pirate", "title": "Pirate"},
-	{"id": "teal", "title": "Teal", "of": "base", "recolour": [{"hue": [285, 335], "to": 185}]}
+	{"id": "teal", "title": "Teal", "of": "base", "recolour": [{"hue": [285, 335], "to": 185}]},
+	{"id": "mint", "title": "Mint", "of": "base", "dye": {"PUR": "#9adbb8"}}
 ]
 ```
 
@@ -44,9 +45,10 @@ The rows in `toy.json`, `base` first:
 1. `art/cast/outfits/<toy>_<look>.py` with a class `Look`, built on the toy:
 
    ```python
-   from heroine import *
+   from outfits.kit import *
+   import heroine as H
 
-   class Look(Heroine):
+   class Look(dress(H.Heroine, PUR=RED)):            # every part made of PUR is now RED
        EXTRA = [dict(name='cape', z=.5, pivot=(520, 570), draw='cape', spring=dict(freq=1.6, damp=.35, drag=12, limit=[-20, 50], bend=.9))]
        def cape(s, pen): ...
        def draw_leg(s, pen, near, **k): ...      # draw any part differently
@@ -57,7 +59,8 @@ The rows in `toy.json`, `base` first:
 | Rule | Why |
 |---|---|
 | Keep `P`, `NECK`, `SN`, `SF`, `HN`, `HF`, `ARM_*`, `LEG_*` and `PACK` | The joints, poses and guns are shared. `ship.py` fails when a joint moves |
-| Hanging things go in `EXTRA` with a `spring` | They swing by themselves. `parent` is `torso` or `head` |
+| Hanging things go in `EXTRA` with a `spring` | They swing by themselves. `parent` is `torso`, `head`, or a limb (`near_thigh`, `far_thigh`, `near_upper_arm`, `far_upper_arm`) for a pocket or a holster |
+| Set `HAND` yourself when sleeves and hands share a material | `dress` swaps every use of a material, bare hands too |
 | `z` of anything that hangs down the back is under 1 | The battery pack is 1. `ship.py` fails when a look shows under 95% of the batteries the base look shows (US-26.4) |
 | Never draw on the batteries | The game tints them in the team colour |
 | Draw order | `z` low first: hair 0, pack 1, far arm 2 to 4, legs 6 to 12, torso 15, gun 16, near arm 17 to 19, head 20 to 22 |
@@ -66,9 +69,16 @@ The rows in `toy.json`, `base` first:
 `limit` degrees either way; `bend` 0 turns stiff, 1 bends along its length;
 `up` for what stands up from its joint (ears).
 
+`outfits/kit.py` has what outfits share: `dress`, cloth, fleece, stitches, trim, buttons, epaulettes, flowers.
+The monster has no clothes, so its outfits are coats: `outfits/monster_coat.py` keeps the shapes, a coat paints `skin()`.
+
 ### Add a colour variant
 
-Only a row: `of` names the look it starts from, and each entry of `recolour` moves one band of colour.
+Only a row: `of` names the look it starts from. Use `dye` when a material should change colour, `recolour` when a
+band of colour should.
+
+`dye` draws the base toy again with some of its materials (the names at the top of `art/cast/<toy>.py`) in a new
+middle tone; shadow and light follow. Each entry of `recolour` moves one band of colour in the finished picture:
 
 | Key | Meaning |
 |---|---|
