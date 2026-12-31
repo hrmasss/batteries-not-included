@@ -5,6 +5,7 @@ extends Node
 ## Plan JSON:
 ##   {
 ##     "autoplay": true,                  a bot plays the player's toy
+##     "perf": true,                      the match prints what it costs (PerfLog)
 ##     "fresh": true,                     start with default app settings
 ##     "config": {"length": 60, ...},     bootcamp setup to start from (MatchConfig keys)
 ##     "steps": [
@@ -47,6 +48,8 @@ func _ready() -> void:
 	_app = (load("res://src/app/main.tscn") as PackedScene).instantiate()
 	_app.autoplay = bool(plan.get("autoplay", false))
 	add_child(_app)
+	if bool(plan.get("perf", false)):
+		_app.settings.perf = true
 	if plan.has("config"):
 		_app.config.read(plan.config)
 		_app.config.clamp_to(_app.rules)

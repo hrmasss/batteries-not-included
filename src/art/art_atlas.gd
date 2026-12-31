@@ -14,6 +14,8 @@ const AUTHOR_PX_PER_U := 8.0
 ## Gap between pieces, texels: room for mipmaps without bleeding.
 const PAD := 8
 const MAX_WIDTH := 4096
+## Narrowest sheet that pieces are added to later: many looks must not make it too tall.
+const GROWING_WIDTH := 2048
 
 ## Sheets by key, built once per run.
 static var _sheets: Dictionary = {}
@@ -33,12 +35,17 @@ var sizes: Dictionary = {}
 var density: float = 3.0
 ## Milliseconds the build took, for the perf note.
 var build_ms: int = 0
+## More pieces come later (toys and their looks).
+var growing: bool = false
 
 var _texture: ImageTexture
 var _sheet: Image
 var _stale: bool = false
 var _width: int = 0
-var _bottom: int = 0
+## The lowest shelf, still open: where its next piece goes, its top and its height.
+var _next_x: int = PAD
+var _shelf_y: int = PAD
+var _shelf_h: int = 0
 
 
 ## Texels per u that match the screen: the standard view is 360 u tall (T-88), so a 1080 px tall
@@ -50,12 +57,13 @@ static func set_density_for_screen(screen_height: float) -> void:
 ## The sheet for `key`, built from `files` on first use: piece name -> res:// path of an SVG, or
 ## [path of a .webp, its size in author px, and if it can do with less than full density, how much].
 ## `scale` multiplies the density, for art that may be softer (a muted backdrop).
-static func sheet(sheet_key: String, files: Dictionary, scale: float = 1.0) -> ArtAtlas:
+static func sheet(sheet_key: String, files: Dictionary, scale: float = 1.0, grows: bool = false) -> ArtAtlas:
 	if _sheets.has(sheet_key):
 		return _sheets[sheet_key]
 	var a := ArtAtlas.new()
 	a.key = sheet_key
 	a.density = texels_per_u * scale
+	a.growing = grows
 	a._build(files)
 	_sheets[sheet_key] = a
 	return a
@@ -149,11 +157,11 @@ func add(images: Array) -> void:
 			widest = maxi(widest, im.get_width() + PAD * 2)
 			area += (im.get_width() + PAD) * (im.get_height() + PAD)
 		# Near square: GPUs cap each side, not the area.
-		var w := maxi(widest, int(sqrt(area) * 1.15))
+		var w := maxi(maxi(widest, int(sqrt(area) * 1.15)), GROWING_WIDTH if growing else 0)
 		_width = clampi((maxi(w, 256) + 3) / 4 * 4, 256, MAX_WIDTH)
-	var x := PAD
-	var y := _bottom + PAD
-	var row := 0
+	var x := _next_x
+	var y := _shelf_y
+	var row := _shelf_h
 	var places: Array[Vector2i] = []
 	for e: Array in images:
 		var img: Image = e[1]
@@ -164,8 +172,10 @@ func add(images: Array) -> void:
 		places.append(Vector2i(x, y))
 		x += img.get_width() + PAD
 		row = maxi(row, img.get_height())
-	_bottom = y + row
-	var grown := Image.create_empty(_width, (_bottom + PAD + 3) / 4 * 4, false, Image.FORMAT_RGBA8)
+	_next_x = x
+	_shelf_y = y
+	_shelf_h = row
+	var grown := Image.create_empty(_width, (y + row + PAD + 3) / 4 * 4, false, Image.FORMAT_RGBA8)
 	if _sheet != null:
 		grown.blit_rect(_sheet, Rect2i(Vector2i.ZERO, _sheet.get_size()), Vector2i.ZERO)
 	_sheet = grown
