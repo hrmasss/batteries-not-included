@@ -13,7 +13,7 @@ US-15.1, US-26.1, US-26.2, US-38.2, US-38.4, US-41.2.
 | Pack | One sheet per family: `actors` (the toys in the match, weapons, effects, pickups), `bedroom` (props) and `bedroom_back` (backdrop, at 0.75 density). Edges are extruded into the gaps, then mipmaps |
 | Draw | Callers draw pieces in author px (8 per u) with `ArtAtlas.draw()`; a toy, its gun and its flash share one texture, so they batch |
 
-Measured on hapl-aux: actors sheet 664 x 672 in about 30 ms, bedroom sheet 2572 x 2680 in about
+Measured on hapl-aux: actors sheet 2048 x 692 in about 300 ms, bedroom sheet 2572 x 2680 in about
 200 ms, both at density 3.
 
 ## Toys and looks
@@ -35,7 +35,8 @@ The rows in `toy.json`, `base` first:
 "looks": [
 	{"id": "base", "title": "Classic"},
 	{"id": "pirate", "title": "Pirate"},
-	{"id": "teal", "title": "Teal", "of": "base", "recolour": [{"hue": [285, 335], "to": 185}]}
+	{"id": "teal", "title": "Teal", "of": "base", "recolour": [{"hue": [285, 335], "to": 185}]},
+	{"id": "mint", "title": "Mint", "of": "base", "dye": {"PUR": "#9adbb8"}}
 ]
 ```
 
@@ -44,9 +45,10 @@ The rows in `toy.json`, `base` first:
 1. `art/cast/outfits/<toy>_<look>.py` with a class `Look`, built on the toy:
 
    ```python
-   from heroine import *
+   from outfits.kit import *
+   import heroine as H
 
-   class Look(Heroine):
+   class Look(dress(H.Heroine, PUR=RED)):            # every part made of PUR is now RED
        EXTRA = [dict(name='cape', z=.5, pivot=(520, 570), draw='cape', spring=dict(freq=1.6, damp=.35, drag=12, limit=[-20, 50], bend=.9))]
        def cape(s, pen): ...
        def draw_leg(s, pen, near, **k): ...      # draw any part differently
@@ -57,7 +59,8 @@ The rows in `toy.json`, `base` first:
 | Rule | Why |
 |---|---|
 | Keep `P`, `NECK`, `SN`, `SF`, `HN`, `HF`, `ARM_*`, `LEG_*` and `PACK` | The joints, poses and guns are shared. `ship.py` fails when a joint moves |
-| Hanging things go in `EXTRA` with a `spring` | They swing by themselves. `parent` is `torso` or `head` |
+| Hanging things go in `EXTRA` with a `spring` | They swing by themselves. `parent` is `torso`, `head`, or a limb (`near_thigh`, `far_thigh`, `near_upper_arm`, `far_upper_arm`) for a pocket or a holster |
+| Set `HAND` yourself when sleeves and hands share a material | `dress` swaps every use of a material, bare hands too |
 | `z` of anything that hangs down the back is under 1 | The battery pack is 1. `ship.py` fails when a look shows under 95% of the batteries the base look shows (US-26.4) |
 | Never draw on the batteries | The game tints them in the team colour |
 | Draw order | `z` low first: hair 0, pack 1, far arm 2 to 4, legs 6 to 12, torso 15, gun 16, near arm 17 to 19, head 20 to 22 |
@@ -66,9 +69,16 @@ The rows in `toy.json`, `base` first:
 `limit` degrees either way; `bend` 0 turns stiff, 1 bends along its length;
 `up` for what stands up from its joint (ears).
 
+`outfits/kit.py` has what outfits share: `dress`, cloth, fleece, stitches, trim, buttons, epaulettes, flowers.
+The monster has no clothes, so its outfits are coats: `outfits/monster_coat.py` keeps the shapes, a coat paints `skin()`.
+
 ### Add a colour variant
 
-Only a row: `of` names the look it starts from, and each entry of `recolour` moves one band of colour.
+Only a row: `of` names the look it starts from. Use `dye` when a material should change colour, `recolour` when a
+band of colour should.
+
+`dye` draws the base toy again with some of its materials (the names at the top of `art/cast/<toy>.py`) in a new
+middle tone; shadow and light follow. Each entry of `recolour` moves one band of colour in the finished picture:
 
 | Key | Meaning |
 |---|---|
@@ -131,20 +141,34 @@ the frag blast (fireball, light, smoke, sparks), thrust smoke, the pop. `CombatV
 tracers (a warm core plus added light), rockets with exhaust, spinning grenades with a blinking
 light, items on the floor as their own art, and spawn protection as a bubble.
 
-## Performance (6 v 6 on the bedroom, `tools/shot/runs/art-perf-6v6.json`)
+## Performance
 
-| What | Mean | Worst |
+Twelve toys on screen at once, all running, flying and firing (2027-01-01, one desktop, the old soldier's
+code and today's run one after the other):
+
+| What | The old soldier | Six toys |
 |---|---|---|
-| Draw calls, world only (HUD hidden) | 15 | 32 |
-| Draw calls, with the HUD | 127 | 208 |
-| Canvas items | 564 | 912 |
-| Toy views' script time per frame, 12 toys | 1.4 ms | |
-| All art drawing callbacks per frame | under 1 ms | |
+| Draw calls for 12 toys, their guns and flames | 37 | 8 |
+| Script time to pose 12 toys, per frame | 1.6 ms | 1.8 ms |
+| Whole frame on the CPU | 6.0 ms | 4.3 ms |
+| `actors` sheet, with mipmaps | 664 x 672, 2.3 MB | 2048 x 692, 7.2 MB |
+| Sheet and rigs ready in | 40 ms | 300 ms |
 
-Frame time here comes from software GL (llvmpipe), so it says nothing about a phone; the
-Android build is where to read it. Each toy's outline is a `CanvasGroup`: one offscreen pass
-per toy, 12 in a full match. Bedroom sheet memory is about 27 MB plus mipmaps (RGBA8); VRAM
-compression at load would cut it to a quarter.
+A 6 v 6 bot match, two teams, all six toys (`tools/shot/plans/toys-6v6.json`; `[debug] perf=true` in
+`user://app.cfg` prints these every 5 s):
+
+| What | Desktop, 1280 x 720 | Android emulator, 2400 x 1080 |
+|---|---|---|
+| Toys, posing and drawing, per frame | 0.8 to 1.5 ms | 1.3 to 2.6 ms |
+| Draw calls, HUD included | 90 to 125, worst 165 | 170 to 208, worst 242 |
+| Video memory | 66 MB | 86 to 91 MB |
+| Memory | 96 MB | 102 to 107 MB |
+
+Before, the HUD included, a 6 v 6 took 127 draw calls, 208 at worst (`tools/shot/runs/art-perf-6v6.json`);
+the same scene now takes 123, 207 at worst. Nearly all of them are the HUD's. The outline needs no pass
+of its own any more, and toys off screen are neither posed nor drawn. The emulator draws with software GL
+(10 to 15 frames a second), so its frame rate says nothing about a phone. Bedroom sheet memory is about
+27 MB plus mipmaps (RGBA8); VRAM compression at load would cut it to a quarter.
 
 ## Under the bed and the desk
 
@@ -158,5 +182,6 @@ rail's height, over a standing toy's 39.5 u), so toys walk in and out in front o
 ```sh
 xvfb-run -a godot --path . --resolution 1600x900 -s tools/art/pose_sheet.gd -- out.png all soldier,robot   # every state; also a list of cells, and `all` looks
 xvfb-run -a godot --path . --resolution 2400x1000 -s tools/art/map_overview.gd -- res://maps/bedroom/bedroom.tscn out.png collision
+tools/shot.sh tools/shot/runs/toys-lineup.json out/ --size 1920x1080                               # the six toys at game size
 tools/shot.sh tools/shot/runs/art-fight.json out/ --movie                                         # run, fly, shoot, pop
 ```

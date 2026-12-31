@@ -6,14 +6,16 @@ python ship.py <toy> <look> [...]   only those looks
 python ship.py --sheet <out.png> <toy> [look ...]   looks side by side from the shipped files, no writing
 
 A look drawn by its own code lives in outfits/<toy>_<look>.py as class Look (a subclass of the toy).
-A look with "of" and "recolour" in its row is made from the other look's picture."""
-import importlib, json, os, sys, tempfile
+A look with "of" and "recolour" in its row is made from the other look's picture.
+A look with "of": "base" and "dye" is the toy drawn again with some materials in another colour."""
+import colorsys, importlib, json, os, sys, tempfile
 import numpy as np
 import rig as R
 from body import *
 from clips import run_pose, run_heights, fly_pose
 from look import load
 from bits import BITS
+from outfits.kit import dress
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TOYS = os.path.normpath(HERE + '/../../assets/toys')
@@ -32,8 +34,21 @@ def rows(toy): return json.load(open(f'{TOYS}/{toy}/toy.json'))
 def cast(): return json.load(open(TOYS + '/cast.json'))['toys']
 
 
+def dyed(m, col):
+    """A material with its middle tone moved to col, the other tones along with it."""
+    hsv = lambda c: colorsys.rgb_to_hsv(*(int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))); h, s, v = hsv(col); h0, s0, v0 = hsv(m.mid); o = []
+    for c in (m.dark, m.mid, m.light, m.rim):
+        a, b, d = hsv(c); q = colorsys.hsv_to_rgb((h + ((a - h0 + .5) % 1 - .5) * .6) % 1, clamp(b * s / max(s0, .02)), clamp(d * v / v0) if d <= v0 else lerp(v, 1, (d - v0) / max(1 - v0, .02))); o.append('#%02x%02x%02x' % tuple(round(x * 255) for x in q))
+    return Mat(m.line, *o)
+
+
 def drawer(toy, look):
     if look == 'base': return load(toy)
+    dye = next((r['dye'] for r in rows(toy)['looks'] if r['id'] == look and 'dye' in r), None)
+    if dye:
+        T = load(toy); mod = vars(sys.modules[T.__module__]); new = {}
+        for name, col in dye.items(): m = col if isinstance(mod[name], str) else dyed(mod[name], col); new.update({k: m for k, v in mod.items() if v is mod[name]})
+        return dress(T, **new)
     return importlib.import_module(f'outfits.{toy}_{look}').Look
 
 
@@ -107,7 +122,11 @@ def ship_look(toy, look):
         if 'leg' in q: q['rest'] = -T.REST['near_leg' if q['leg'] == 'back' else 'far_leg'][0]
     out = dict(toy=toy, look=look, px_per_author=TEX, size=list(size), parts=parts, pieces=pieces, team=team, springs=rig['springs'], sockets=rig['sockets'], head=dict(spot=spot, inside=share))
     d = f'{TOYS}/{toy}/looks'; os.makedirs(d, exist_ok=True)
-    save(s.makeImageSnapshot(), f'{d}/{look}.webp'); dump(out, f'{d}/{look}.json')
+    save(s.makeImageSnapshot(), f'{d}/{look}.webp')
+    row = next(r for r in rows(toy)['looks'] if r['id'] == look)
+    if 'of' in row:         # the game reads the other look's rig, so every piece has to be where it is there
+        assert {k: p['rect'] for k, p in pieces.items()} == {k: p['rect'] for k, p in json.load(open(f'{d}/{row["of"]}.json'))['pieces'].items()}, f'{toy} {look}: pieces moved'
+    else: dump(out, f'{d}/{look}.json')
     return out
 
 
@@ -174,13 +193,16 @@ def ship_poses(toy):
     dump(out, f'{TOYS}/{toy}/clips.json')
 
 
+BIT = 2.0      # the pieces are drawn this much over life size, or nobody sees them at 90 px
+
+
 def ship_bits(toy):
     """What flies out of this toy when it pops."""
     pics, pieces = {}, {}
     for n, fn in BITS[toy].items():
-        p = Pen(240, 240, R.K * TEX, (-120, -120)); fn(p); a = p.image().toarray(colorType=skia.kRGBA_8888_ColorType); ys, xs = np.nonzero(a[..., 3] > 2)
+        p = Pen(240, 240, R.K * TEX * BIT, (-120, -120)); fn(p); a = p.image().toarray(colorType=skia.kRGBA_8888_ColorType); ys, xs = np.nonzero(a[..., 3] > 2)
         pics[n] = p.image().makeSubset(skia.IRect.MakeLTRB(int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
-    at, size = pack_rects({k: (v.width(), v.height()) for k, v in pics.items()}, 160); s = skia.Surface(*size); c = s.getCanvas(); c.clear(0)
+    at, size = pack_rects({k: (v.width(), v.height()) for k, v in pics.items()}, 300); s = skia.Surface(*size); c = s.getCanvas(); c.clear(0)
     for k, r in at.items(): c.drawImage(pics[k], r[0], r[1]); pieces[k] = dict(size=[r[2] / TEX, r[3] / TEX], rect=r)
     save(s.makeImageSnapshot(), f'{TOYS}/{toy}/bits.webp'); dump(dict(toy=toy, pieces=pieces), f'{TOYS}/{toy}/bits.json')
 
@@ -189,7 +211,7 @@ def ship_bits(toy):
 def read(toy, look):
     """A look as the game reads it: the rig and its pieces cut from the picture."""
     row = next(r for r in rows(toy)['looks'] if r['id'] == look); d = f'{TOYS}/{toy}/looks/'
-    rig = json.load(open(d + row.get('of', look) + '.json')) if 'recolour' in row else json.load(open(d + look + '.json')); im = skia.Image.open(d + look + '.webp')
+    rig = json.load(open(d + row.get('of', look) + '.json')); im = skia.Image.open(d + look + '.webp')
     cut_ = lambda r: im.makeSubset(skia.IRect.MakeXYWH(*r))
     return rig, {**{n: cut_(p['rect']) for n, p in rig['pieces'].items()}, **{n + ':edge': cut_(p['edge']['rect']) for n, p in rig['pieces'].items() if 'edge' in p}}
 
@@ -230,11 +252,11 @@ def paint(c, rig, img, pose, face='happy', team=None, pattern=None, only=None, a
 
 def battery_share(toy, look):
     """Share of the base look's visible battery pack that this look still shows, worst pose."""
-    poses = json.load(open(f'{TOYS}/{toy}/clips.json')); worst = 1
+    poses = json.load(open(f'{TOYS}/{toy}/clips.json')); worst = 1; drawn = [read(toy, l) for l in ('base', look)]
     for n, i in (('stand', 0), ('run', 0), ('run', 10), ('fly', 0), ('crouch', 0)):
         seen = []
-        for l in ('base', look):
-            rig, img = read(toy, l); s = skia.Surface(500, 500); s.getCanvas().clear(0); paint(s.getCanvas(), rig, img, poses[n][i], only='pack', at=(250, 440)); a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+        for rig, img in drawn:
+            s = skia.Surface(500, 500); s.getCanvas().clear(0); paint(s.getCanvas(), rig, img, poses[n][i], only='pack', at=(250, 440)); a = s.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
             seen.append(((a[..., 0] > 40) & (a[..., 1] < 20)).sum())
         worst = min(worst, seen[1] / max(1, seen[0]))
     return worst

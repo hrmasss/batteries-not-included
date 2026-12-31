@@ -7,6 +7,7 @@ PINK = Mat('#22050f', '#a8234f', '#ee4a71', '#ff6f8c', '#ffa9b8')
 BOOT = Mat('#1a0612', '#481a40', '#7d356e', '#a04c8c', '#e6a4d8')
 SOLE = Mat('#1a0612', '#4c2038', '#86466a', '#a45f80', '#dc9fba')
 HAIR = Hair('#230903', '#2a0b04', '#55200c', '#9f491d', '#cb6b34', '#f3a066', '#fbdbd3')
+LEG, HIP, BLT, CUF, BKL, TOE = PUR, PURD, PURD, BOOT, GOLD, None      # trousers, hips, belt, boot cuff, buckles, toe cap: an outfit can change each
 ARM_R = [(0, 38), (.2, 39), (.5, 35), (.8, 37), (1, 38)]
 
 
@@ -145,7 +146,7 @@ class Heroine(Fig):
         return Limb(a, b, c, r, o)
 
     def draw_leg(s, pen, near, t0=0.0, t1=1.0, boot=True):
-        L = s.leg(near); P_ = PUR if near else PUR.far(.12); B = BOOT if near else BOOT.far(.12); So = SOLE if near else SOLE.far(.12)
+        L = s.leg(near); P_ = LEG if near else LEG.far(.12); B = BOOT if near else BOOT.far(.12); So = SOLE if near else SOLE.far(.12)
         CU, CL = .735, .865
         def go():
             pant = L.path(t0, min(t1, CU + .02), cap1=t1 < CU)
@@ -164,28 +165,33 @@ class Heroine(Fig):
                         pen.brush([L.pt(.5, -1.0), L.pt(.5, -.35), L.pt(.49, .1)], 8, P_.line, .9)
                         pen.fill(oval(*L.pt(.5, -.8), 34, 34), P_.dark, .75, 10)
                     pen.fill(L.band(CU - .035, CU + .02, pad=6), P_.dark, .6, 5)
-                if t0 < .1 and near: s.pocket(pen, L, P_)
+                if t0 < .1: s.pocket(pen, L, P_, near)
             if shaft:
                 with pen.clip(shaft): pen.fill(L.band(CL - .03, CL + .035, pad=8), B.dark, .9, 5)
-                cuff = soften(L.band(CU, CL, pad=12, bow=-.008, bow1=.016), 7); m2 = B
+                s.on_shaft(pen, L, near)
+                cuff = soften(L.band(CU, CL, pad=12, bow=-.008, bow1=.016), 7); m2 = CUF if near else CUF.far(.12)
                 pen.form(cuff, m2, 14, 7, .35)
                 if pen.phase != 'line':
-                    pen.line(poly(L.across(CU + .014, -.008, pad=9), False), B.rim, 3, .75, .5)
-                    pen.line(poly(L.across(CL - .012, .014, pad=9), False), B.dark, 3, .8, .5)
+                    pen.line(poly(L.across(CU + .014, -.008, pad=9), False), m2.rim, 3, .75, .5)
+                    pen.line(poly(L.across(CL - .012, .014, pad=9), False), m2.dark, 3, .8, .5); s.on_cuff(pen, L, near, cuff)
                 f = lambda t, v: L.pt(t, v, 1 + 12 / L.r(t)); v0, v1 = (-.22, .72) if near and s.p.get('front') else (.08, .92)
                 m = .5 * (CU + CL)
-                plate(pen, [f(m - .05, v0), f(m - .047, v1), f(m + .053, v1), f(m + .055, v0)], hole=[f(m - .02, lerp(v0, v1, .26)), f(m - .018, lerp(v0, v1, .74)), f(m + .022, lerp(v0, v1, .74)), f(m + .024, lerp(v0, v1, .26))], inside=B.dark)
+                plate(pen, [f(m - .05, v0), f(m - .047, v1), f(m + .053, v1), f(m + .055, v0)], hole=[f(m - .02, lerp(v0, v1, .26)), f(m - .018, lerp(v0, v1, .74)), f(m + .022, lerp(v0, v1, .74)), f(m + .024, lerp(v0, v1, .26))], inside=B.dark, m=BKL)
                 for t in (.89, .933):
                     w0, w1 = (-.38, .5) if near and s.p.get('front') else (.1, .98)
-                    z = .004 if near and s.p.get('front') else -.012; plate(pen, [L.pt(t - .014, w0), L.pt(t - .014 + z, w1), L.pt(t + .014 + z, w1), L.pt(t + .014, w0)], lw=3.5, r=4)
+                    z = .004 if near and s.p.get('front') else -.012; plate(pen, [L.pt(t - .014, w0), L.pt(t - .014 + z, w1), L.pt(t + .014 + z, w1), L.pt(t + .014, w0)], BKL, lw=3.5, r=4)
         pen.two(go)
+
+    def on_shaft(s, pen, L, near): pass
+    def on_cuff(s, pen, L, near, cuff): pass
 
     def draw_foot(s, pen, near, shaft=None):
         B, So = (BOOT, SOLE) if near else (BOOT.far(.12), SOLE.far(.12)); foot = s.p['near_leg' if near else 'far_leg'][2]
-        if near and s.p.get('front'): foot_front(pen, s.an, foot, B, So, shaft=shaft)
-        else: foot_side(pen, s.an if near else s.af, foot, B, So, shaft=shaft)
+        if near and s.p.get('front'): foot_front(pen, s.an, foot, B, So, shaft=shaft, toem=TOE)
+        else: foot_side(pen, s.an if near else s.af, foot, B, So, shaft=shaft, toem=TOE and (TOE if near else TOE.far(.12)))
 
-    def pocket(s, pen, L, m):
+    def pocket(s, pen, L, m, near):
+        if not near: return
         q = rpoly([L.pt(.15, -1.1), L.pt(.15, .0), L.pt(.385, -.02), L.pt(.40, -.98)], 14)
         pen.line(q, m.line, 6); pen.fill(q, blend(m.mid, m.dark, .45)); pen.edge(q, m.rim, 7, 0, 1, .9); pen.edge(q, m.light, -4, -4, 1, .8)
         fl = rpoly([L.pt(.12, -1.12), L.pt(.12, .1), L.pt(.215, .08), L.pt(.235, -1.1)], 10)
@@ -206,37 +212,49 @@ class Heroine(Fig):
             pen.form(sl, m, 19, 8 if near else 5, .3, sa=1)
             if pen.phase != 'line':
                 with pen.clip(sl):
-                    if near and t0 < .1:
-                        z = -.82 + .62 * clamp(abs(s.p['near_arm'][0] + 26) / 70); q = curve([L.pt(.10, z - .1), L.pt(.115, z + .45), L.pt(.18, z + .52), L.pt(.25, z + .2), L.pt(.28, z - .3), L.pt(.23, z - .55), L.pt(.14, z - .5)])
-                        pen.fill(q, blend(PINK.dark, m.mid, .35)); pen.line(q, PINK.light, 5)
+                    if t0 < .1: s.shoulder(pen, L, m, near)
                     if t0 < .45 and t1 > .55:
                         f = clamp(abs(L.fold) / 90, .25, 1)
                         pen.brush([L.pt(.47, -.95), L.pt(.50, -.2), L.pt(.56, .55), L.pt(.6, .95)], 6, m.dark, .95); pen.brush([L.pt(.44, .95), L.pt(.5, .35), L.pt(.49, -.2)], 5 + 4 * f, m.dark, .9)
                         pen.brush([L.pt(.49, -.9), L.pt(.525, -.2), L.pt(.58, .5)], 5, m.rim, .5, 1)
                     pen.fill(L.band(C0 - .07, C0 + .03, pad=5), m.dark, .7, 4)
             if t1 >= 1:
-                cu = soften(L.band(C0, C1, pad=10 * k, bow=-.03, bow1=.02), 7)
-                pen.form(cu, m, 15, 8 if near else 5, .35)
-                st = both(cu, L.band(C0 - .04, C0 + .085, pad=12 * k, bow=-.03))
-                pen.fill(st, pk.mid); pen.line(poly(L.across(C0 + .085, -.03, pad=9 * k), False), m.line, 3.5)
-                if pen.phase != 'line':
-                    with pen.clip(st): pen.edge(cu, pk.dark, -18, -6, 9, .9); pen.edge(cu, pk.rim, 7, 3, 1, .8); pen.fill(L.band(C0, C0 + .1, .35, .5, pad=9), pk.rim, .7, 1)
-                    pen.line(poly(L.across(C1 - .04, .015, pad=8 * k), False), m.dark, 3, .7, .4); pen.line(poly(L.across(C1 - .022, .017, pad=8 * k), False), m.light, 2.5, .8, .4)
+                s.cuff(pen, L, near, C0, C1)
         pen.two(go)
 
+    def shoulder(s, pen, L, m, near):
+        if not near: return
+        z = -.82 + .62 * clamp(abs(s.p['near_arm'][0] + 26) / 70); q = curve([L.pt(.10, z - .1), L.pt(.115, z + .45), L.pt(.18, z + .52), L.pt(.25, z + .2), L.pt(.28, z - .3), L.pt(.23, z - .55), L.pt(.14, z - .5)])
+        pen.fill(q, blend(PINK.dark, m.mid, .35)); pen.line(q, PINK.light, 5)
+
+    def cuff(s, pen, L, near, C0, C1):
+        k = 1 if near else .88; m = PUR if near else PUR.far(.12); pk = PINK if near else PINK.far(.15)
+        cu = soften(L.band(C0, C1, pad=10 * k, bow=-.03, bow1=.02), 7)
+        pen.form(cu, m, 15, 8 if near else 5, .35)
+        st = both(cu, L.band(C0 - .04, C0 + .085, pad=12 * k, bow=-.03))
+        pen.fill(st, pk.mid); pen.line(poly(L.across(C0 + .085, -.03, pad=9 * k), False), m.line, 3.5)
+        if pen.phase != 'line':
+            with pen.clip(st): pen.edge(cu, pk.dark, -18, -6, 9, .9); pen.edge(cu, pk.rim, 7, 3, 1, .8); pen.fill(L.band(C0, C0 + .1, .35, .5, pad=9), pk.rim, .7, 1)
+            pen.line(poly(L.across(C1 - .04, .015, pad=8 * k), False), m.dark, 3, .7, .4); pen.line(poly(L.across(C1 - .022, .017, pad=8 * k), False), m.light, 2.5, .8, .4)
+
     def pelvis(s, pen):
-        m = PURD; t = s.T
+        m = HIP; t = s.T
         q = curve([t((560, 720)), t((716, 720)), t((728, 800)), add(s.of, (52, 20)), add(s.of, (0, 40)), add(mixp(s.on, s.of, .5), (-4, 28)), add(s.on, (0, 40)), add(s.on, (-54, 16)), t((550, 800))])
         pen.form(q, m, 14, 0, .2)
         if pen.phase != 'line':
             c = mixp(s.on, s.of, .5); pen.brush([t((664, 740)), t((666, 800)), add(c, (20, 14))], 4, m.line, .8); pen.brush([add(c, (0, 34)), add(c, (22, 22)), add(c, (54, -14))], 4.5, m.line, .8)
 
-    def skirt(s, pen, which):
+    def skirt_warp(s, which):
+        """Moves a point of the skirt the way the thighs push it."""
         b, f = s.swing(); d = b if which == 'back' else f
         o = (562, 735) if which == 'back' else (708, 740)
         def w(q):
             u = clamp((q[1] - 735) / 120) ** .8
             x, y = turn(q, -d * u * (1 if which == 'back' else clamp((q[0] - 670) / 60, .35, 1)), o); return (x, y)
+        return w
+
+    def skirt(s, pen, which):
+        w = s.skirt_warp(which)
         if which == 'back':
             p = [(560, 712, 0), (541, 760), (516, 802), (497, 833, 0), (530, 846), (580, 862), (636, 873, 0), (641, 800), (643, 712, 0)]
             pk = [(560, 712, 0), (540, 760), (516, 802), (497, 833, 0), (530, 846), (600, 865, 0), (616, 800), (628, 712, 0)]
@@ -258,12 +276,11 @@ class Heroine(Fig):
     def hem_shadow(s, pen, which=(False, True)):
         """The skirt darkens the top of the thighs."""
         for near in which:
-            L = s.leg(near); m = PUR
+            L = s.leg(near); m = LEG
             with pen.clip(L.path(0, .4)): pen.fill(L.band(-.1, .135 if near else .16, pad=12, bow=.02), m.dark, .85, 7)
 
     def chest(s, pen):
         t = curve([(545, 545, 0), (600, 540), (665, 548, 0), (704, 572), (724, 606), (734, 636), (722, 664), (713, 692, 0), (714, 736), (560, 738, 0), (548, 690), (528, 640), (528, 590)])
-        neck = curve([(574, 480, 0), (573, 530), (590, 552), (614, 575), (680, 612, 0), (680, 580), (664, 556), (645, 540), (638, 520), (641, 480, 0)])
         def go():
             pen.form(t, PUR, 20, 0, .3)
             if pen.phase == 'line': return
@@ -276,11 +293,15 @@ class Heroine(Fig):
                     pen.line(q, PINK.line, 7); pen.fill(q, PINK.mid); pen.edge(q, PINK.dark, -4, -16, 16, .9); pen.edge(q, PINK.rim, 4, 5, 1.5, .7)
                 pen.fill(curve([(684, 648), (715, 620), (712, 700), (684, 700)]), PINK.dark, .8, 8); pen.line(poly([(690, 640), (686, 700)], False), PINK.line, 4)
                 pen.brush([(707, 575), (727, 612), (722, 650), (708, 690)], 10, PUR.light, .9, 1); pen.brush([(700, 572), (722, 612), (714, 650), (703, 690)], 5, PUR.line, .95)
-            pen.line(neck, '#3b0f08', 8); pen.fill(neck, SKIN.mid)
-            with pen.clip(neck):
-                pen.fill(oval(612, 505, 60, 38), '#c4573c', .85, 9); pen.edge(neck, SKIN.dark, 10, -6, 8, .6); pen.edge(neck, SKIN.dark, -8, 0, 7, .7)
-                pen.brush([(645, 545), (642, 556), (650, 566)], 3.5, '#a63f2c', .8)
+            s.neck_skin(pen)
         pen.two(go)
+
+    def neck_skin(s, pen):
+        neck = curve([(574, 480, 0), (573, 530), (590, 552), (614, 575), (680, 612, 0), (680, 580), (664, 556), (645, 540), (638, 520), (641, 480, 0)])
+        pen.line(neck, '#3b0f08', 8); pen.fill(neck, SKIN.mid)
+        with pen.clip(neck):
+            pen.fill(oval(612, 505, 60, 38), '#c4573c', .85, 9); pen.edge(neck, SKIN.dark, 10, -6, 8, .6); pen.edge(neck, SKIN.dark, -8, 0, 7, .7)
+            pen.brush([(645, 545), (642, 556), (650, 566)], 3.5, '#a63f2c', .8)
 
     def collar(s, pen):
         def go():
@@ -293,10 +314,10 @@ class Heroine(Fig):
 
     def belt(s, pen):
         b = curve([(556, 690, 0), (600, 697), (660, 698), (719, 688, 0), (721, 728, 0), (660, 737), (600, 737), (553, 728, 0)])
-        pen.form(b, PURD, 10, 0, .3, lw=6)
+        pen.form(b, BLT, 10, 0, .3, lw=6)
         if pen.phase != 'line':
-            pen.line(curve([(558, 698), (600, 704), (660, 705), (716, 696)], False), PURD.rim, 2.5, .8); pen.line(curve([(558, 723), (600, 731), (660, 731), (716, 722)], False), PURD.rim, 2, .5)
-            pen.glow(620, 705, 12, 14, PURD.rim, .6)
+            pen.line(curve([(558, 698), (600, 704), (660, 705), (716, 696)], False), BLT.rim, 2.5, .8); pen.line(curve([(558, 723), (600, 731), (660, 731), (716, 722)], False), BLT.rim, 2, .5)
+            pen.glow(620, 705, 12, 14, BLT.rim, .6)
         plate(pen, [(651, 686), (703, 682), (705, 736), (652, 740)], lw=6, hole=[(666, 698), (692, 696), (693, 725), (666, 728)])
         if pen.phase != 'line': pen.line(poly([(664, 712), (674, 712)], False), GOLD.line, 9); pen.line(poly([(662, 712), (674, 712)], False), GOLD.light, 5)
 

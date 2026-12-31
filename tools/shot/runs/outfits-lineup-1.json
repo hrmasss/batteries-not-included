@@ -1,0 +1,141 @@
+{
+ "map": "res://maps/bedroom/bedroom.tscn",
+ "duration": 3.2,
+ "overlay": false,
+ "spawn": 3,
+ "team": 1,
+ "seed": 3,
+ "arm": [
+  "pistol"
+ ],
+ "hitboxes": false,
+ "steps": [
+  {
+   "t": 0,
+   "move": [
+    0,
+    0
+   ],
+   "held": false,
+   "aim": [
+    1,
+    0
+   ]
+  }
+ ],
+ "dummies": [
+  {
+   "at": [
+    1358,
+    0
+   ],
+   "team": 1,
+   "protect": false,
+   "toy": "soldier",
+   "look": "pilot",
+   "arm": [
+    "smg"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1400,
+    0
+   ],
+   "team": 2,
+   "protect": false,
+   "toy": "soldier",
+   "look": "firefighter",
+   "arm": [
+    "assault_rifle"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1442,
+    0
+   ],
+   "team": 3,
+   "protect": false,
+   "toy": "heroine",
+   "look": "explorer",
+   "arm": [
+    "pump_shotgun"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1484,
+    0
+   ],
+   "team": 4,
+   "protect": false,
+   "toy": "heroine",
+   "look": "astronaut",
+   "arm": [
+    "pistol"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1526,
+    0
+   ],
+   "team": 1,
+   "protect": false,
+   "toy": "robot",
+   "look": "copper",
+   "arm": [
+    "uzi"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": [
+    1568,
+    0
+   ],
+   "team": 2,
+   "protect": false,
+   "toy": "robot",
+   "look": "space",
+   "arm": [
+    "sniper_rifle"
+   ],
+   "aim": [
+    1,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "t": 2.6,
+   "name": "outfits-1"
+  },
+  {
+   "t": 3.0,
+   "name": "outfits-1-hitboxes",
+   "hitboxes": true
+  }
+ ]
+}

@@ -3,7 +3,12 @@
 	"title": "Purple heroine",
 	"scale": 0.92,
 	"looks": [
-		{"id": "base", "title": "Classic"}
+		{"id": "base", "title": "Classic"},
+		{"id": "explorer", "title": "Explorer"},
+		{"id": "astronaut", "title": "Astronaut"},
+		{"id": "ocean", "title": "Ocean", "of": "base", "recolour": [{"hue": [285, 330], "to": 200, "sat_x": 1.15, "not": ["face", "head", "hair_front", "hair_back"]}]},
+		{"id": "ruby", "title": "Ruby", "of": "base", "recolour": [{"hue": [285, 330], "to": 354, "sat_x": 1.35, "val_x": 1.1, "not": ["face", "head", "hair_front", "hair_back"]}, {"hue": [338, 355], "to": 42, "sat_x": 1.05, "not": ["face", "head", "hair_front", "hair_back", "near_hand", "far_hand"]}]},
+		{"id": "forest", "title": "Forest", "of": "base", "recolour": [{"hue": [285, 330], "to": 140, "not": ["face", "head", "hair_front", "hair_back"]}, {"hue": [338, 355], "to": 48, "not": ["face", "head", "hair_front", "hair_back", "near_hand", "far_hand"]}]}
 	],
 	"pop": {
 		"parts": {"speed": [90, 190], "up": [150, 270], "spin": 9, "gravity": 380, "bounce": 0.25, "drag": 0.6, "life": [1.6, 2.1]},

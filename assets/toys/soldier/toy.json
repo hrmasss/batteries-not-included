@@ -3,7 +3,12 @@
 	"title": "Green soldier",
 	"scale": 0.92,
 	"looks": [
-		{"id": "base", "title": "Classic"}
+		{"id": "base", "title": "Classic"},
+		{"id": "pilot", "title": "Pilot"},
+		{"id": "firefighter", "title": "Firefighter"},
+		{"id": "desert", "title": "Desert", "of": "base", "recolour": [{"hue": [55, 86], "to": 36, "sat_x": 0.62, "val_x": 1.28}]},
+		{"id": "arctic", "title": "Arctic", "of": "base", "recolour": [{"hue": [55, 86], "to": 205, "sat_x": 0.22, "val_x": 1.5}]},
+		{"id": "night", "title": "Night", "of": "base", "recolour": [{"hue": [55, 86], "to": 262, "sat_x": 0.5, "val_x": 0.72}]}
 	],
 	"pop": {
 		"parts": {"speed": [120, 240], "up": [140, 260], "spin": 12, "gravity": 520, "bounce": 0.4, "life": [1.6, 2.1]},

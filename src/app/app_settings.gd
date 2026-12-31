@@ -25,6 +25,8 @@ var player_name: String = ""
 ## Demo recordings only, set by hand in the file ([debug] autoplay=true): a bot plays the
 ## player's toy. No screen offers it.
 var autoplay: bool = false
+## Same: [debug] perf=true prints the match's cost to the log every few seconds.
+var perf: bool = false
 
 var _path: String = PATH
 
@@ -48,6 +50,7 @@ static func load_or_default(path: String = PATH) -> AppSettings:
 		s.toy_look = ToyCast.look_or_base(s.toy, StringName(str(cfg.get_value("me", "look", s.toy_look))))
 		s.player_name = clean_name(str(cfg.get_value("me", "name", "")))
 		s.autoplay = bool(cfg.get_value("debug", "autoplay", false))
+		s.perf = bool(cfg.get_value("debug", "perf", false))
 	return s
 
 
@@ -64,6 +67,8 @@ func save() -> Error:
 	cfg.set_value("me", "name", player_name)
 	if autoplay:
 		cfg.set_value("debug", "autoplay", true)
+	if perf:
+		cfg.set_value("debug", "perf", true)
 	return cfg.save(_path)
 
 

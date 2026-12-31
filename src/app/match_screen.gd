@@ -64,6 +64,8 @@ func _ready() -> void:
 	hud_source.clock_running = false
 	hud_source.clock = runner.time_left()
 	_build_ui()
+	if app.settings.perf:
+		add_child(PerfLog.new())
 	print("bni: match started, %d bots, %s" % [cfg.bots, "team deathmatch" if cfg.is_teams() else "free-for-all"])
 
 
