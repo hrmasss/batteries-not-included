@@ -152,15 +152,15 @@ def shotgun(pen):
     # brass wind-up cap
     inset(pen, rbox(0, Y - 82, 84, 22, 5), RUBBER, lw=LW); solid(pen, soften(rpoly([(-12, Y - 104), (96, Y - 104), (92, Y - 76), (-8, Y - 76)], 8), 4), GOLD, 9, 4)
     hoop(pen, -128, -82, Y - 72, Y + 82, BROWN, 14); screw(pen, -112, Y - 26, 9); screw(pen, -112, Y + 34, 9)
-    pump = soften(rpoly([(206, P - 40), (392, P - 40), (404, P - 24), (404, P + 34), (388, P + 48), (212, P + 48), (198, P + 32), (198, P - 26)], 12), 7)
+    pump = soften(rpoly([(206, P - 40), (392, P - 40), (404, P - 24), (404, P + 46), (388, P + 60), (212, P + 60), (198, P + 44), (198, P - 26)], 12), 7)
     solid(pen, pump, BROWN, 15, 5)
     if pen.phase != 'line':
-        for i in range(5): dent(pen, rbox(220 + i * 36, P - 24, 13, 58, 6), BROWN)
+        for i in range(5): dent(pen, rbox(220 + i * 36, P - 24, 13, 70, 6), BROWN)
     hoop(pen, 430, 474, Y - 60, P + 38, BROWN, 14); screw(pen, 444, Y - 20, 8); screw(pen, 444, Y + 40, 8)
-    cone(pen, 474, 546, 46, 82, Y, WOOD, 12, 20); hoop(pen, 538, 582, Y - 100, Y + 100, GOLD, 26, open_=False); mouth(pen, 604, Y, 42, 100, GOLD, wall=.66, dark='#3a1a0a')
+    cone(pen, 474, 546, 46, 96, Y, WOOD, 12, 20); hoop(pen, 538, 582, Y - 120, Y + 120, GOLD, 26, open_=False); mouth(pen, 604, Y, 46, 120, GOLD, wall=.66, dark='#3a1a0a')
     # the cork
     with pen.frame((22, 0)): _cork(pen, Y)
-shotgun.meta = dict(support=(292, -18), muzzle=(682, -112), shell=(60, -150), hands=2, label='pump shotgun')
+shotgun.meta = dict(support=(292, -8), muzzle=(682, -112), shell=(60, -150), hands=2, label='pump shotgun')
 
 
 def _cork(pen, Y):

@@ -147,45 +147,6 @@ def team_sheet(out):
 
 # ---------------------------------------------------------------- weapons
 
-def weapons_sheet(out):
-    W, H = 2400, 1500
-    parts = [title(60, 90, "Launch weapons as toy props",
-                   "Separate from the toy. Red: grip (trigger hand). Green: support hand. Yellow: muzzle.")]
-    wd = c.weapons()["weapons"]
-    parts.append(panel(40, 160, 2320, 760))
-    x, y, rowh = 100, 230, 0
-    for name, w in wd.items():
-        sw, sh = w["size"]
-        sc = 1.6
-        if x + sw * sc > 2320:
-            x, y, rowh = 100, y + rowh + 70, 0
-        path = os.path.join(c.WEAPONS, w["file"])
-        parts.append(c.place(path, x, y, scale=sc, topleft=True))
-        for k, col in (("grip", "#ff2d55"), ("support", "#2dff6a"), ("muzzle", "#ffe12d")):
-            if k in w:
-                parts.append(dot(x + w[k][0] * sc, y + w[k][1] * sc, col))
-        parts.append(tag(x + sw * sc / 2, y + sh * sc + 32, w["label"], 24))
-        x += sw * sc + 70
-        rowh = max(rowh, sh * sc + 40)
-    # every weapon in the soldier's hands at game scale and 2x
-    parts.append(panel(40, 960, 2320, 500))
-    parts.append(tag(70, 1005, "In hand: same aim pose, every weapon, at 2x and at game scale", 24, TEXT, "start"))
-    for i, name in enumerate(wd):
-        if name in ("frag_grenade", "rocket"):
-            continue
-        x = 190 + i * 300
-        pose = dict(c.poses()["aim"])
-        pose["weapon"] = name
-        if wd[name]["hands"] == 1:
-            pose["grip_at"] = [80, -190]
-        parts.append(c.toy(pose, root=(x, 1340), team="blue", scale=0.5, outline=TEAM["blue"]))
-        parts.append(c.toy(pose, root=(x + 30, 1430), team="orange", scale=0.25, outline=TEAM["orange"]))
-        parts.append(tag(x + 20, 1100, wd[name]["label"], 20, DIM))
-    c.render_add(parts, [], W, H, out, bg=BG)
-
-
-# ---------------------------------------------------------------- kit
-
 def kit_sheet(out, collision=False):
     W, H = 2400, 1560
     k = frame.kit
@@ -221,65 +182,12 @@ def kit_sheet(out, collision=False):
 
 # ---------------------------------------------------------------- effects
 
-def fx_sheet(out):
-    W, H = 2400, 1820
-    F = os.path.join(c.ASSETS, "fx")
-    fx = lambda n: os.path.join(F, f"{n}.svg")  # noqa: E731
-    parts = [title(60, 90, "Effects",
-                   "Hot shapes drawn normally, glow layers added on top (additive), so they keep colour on a "
-                   "pale map and glow on a dark one.")]
-    glow = []
-    for row, (bg, lab) in enumerate((("#0b0b0e", "on black"), ("#d9e4ea", "on the bedroom wall"))):
-        y0 = 170 + row * 520
-        parts.append(c.raw(f'<rect x="40" y="{y0}" width="{W - 80}" height="480" rx="18" fill="{bg}"/>'))
-        tc = TEXT if row == 0 else "#3a4652"
-        parts.append(tag(70, y0 + 44, lab, 24, tc, "start"))
-        cy = y0 + 250
-        items = [("muzzle_flash", 150, cy, 2.0, 0), ("muzzle_flash_b", 430, cy, 2.0, 0)]
-        for n, x, y, sc, rot in items:
-            parts.append(c.place(fx(n), x, y, scale=sc, rot=rot))
-            glow.append(c.place(fx("muzzle_flash_glow"), x, y, scale=sc, rot=rot))
-        for i, n in enumerate(("thrust_flame", "thrust_flame_b")):
-            x = 760 + i * 150
-            parts.append(c.place(fx(n), x, y0 + 80, scale=1.5))
-            glow.append(c.place(fx("thrust_glow"), x, y0 + 80, scale=1.5))
-        parts.append(c.place(fx("smoke_ring"), 1150, cy + 120, scale=1.4))
-        glow.append(c.place(fx("tracer"), 1500, cy - 60, scale=1.6))
-        glow.append(c.place(fx("tracer"), 1500, cy - 60, scale=1.6))
-        glow.append(c.place(fx("tracer"), 1440, cy + 10, scale=1.6))
-        glow.append(c.place(fx("tracer"), 1440, cy + 10, scale=1.6))
-        glow.append(c.place(fx("frag_blast_glow"), 1900, cy, scale=0.9))
-        parts.append(c.place(fx("blast_smoke"), 1760, cy - 40, scale=1.1))
-        parts.append(c.place(fx("frag_blast"), 1900, cy, scale=0.9))
-        parts.append(c.place(fx("smoke_puff"), 2200, cy - 100, scale=1.2))
-        if row == 0:
-            for x, n in ((150, "muzzle flash a"), (430, "muzzle flash b"), (835, "thrust, 2 frames"),
-                         (1150, "smoke ring"), (1470, "tracers"), (1900, "frag blast"), (2200, "smoke")):
-                parts.append(tag(x, y0 + 460, n, 22, DIM))
-    # the pop, three steps
-    y0 = 1210
-    parts.append(panel(40, y0, W - 80, 570))
-    parts.append(tag(70, y0 + 44, "The soldier's pop: hit, snap at the joints, POP! (parts are the rig's own)",
-                     24, TEXT, "start"))
-    rng = random.Random(3)
-    for i, (spread, word, face) in enumerate(((0.0, False, "face_hurt.svg"), (0.35, False, "face_shocked.svg"),
-                                              (1.0, True, "face_shocked.svg"))):
-        cx = 420 + i * 760
-        p, burst = frame.pop_scene(cx, y0 + 300, "orange", rng, spread=spread, word=word, face=face)
-        k, py = 0.62, y0 + 330
-        parts.append(c.raw(f'<g transform="translate({cx} {py}) scale({k}) translate({-cx} {-py})">'))
-        parts.append(c.join([p, burst]))
-        parts.append(c.raw("</g>"))
-        parts.append(tag(cx, y0 + 545, ("hit", "snap", "POP!")[i], 24, DIM))
-    c.render_add(parts, glow, W, H, out, bg=BG)
-
-
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(c.ROOT, "art", "previews")
     os.makedirs(out, exist_ok=True)
     for fn, name in ((cast_sheet, "cast_sheet.png"), (team_sheet, "team_sheet.png"),
-                     (weapons_sheet, "weapons_sheet.png"), (kit_sheet, "kit_sheet.png"),
-                     (lambda p: kit_sheet(p, collision=True), "kit_collision.png"), (fx_sheet, "fx_sheet.png")):
+                     (kit_sheet, "kit_sheet.png"),
+                     (lambda p: kit_sheet(p, collision=True), "kit_collision.png")):
         print(fn(os.path.join(out, name)) or os.path.join(out, name))
 
 
